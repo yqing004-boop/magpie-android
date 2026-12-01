@@ -211,6 +211,14 @@ with zipfile.ZipFile(base) as zin, zipfile.ZipFile(out, 'w') as zout:
             zout.writestr(zipfile.ZipInfo('assets/bin/magpie.bin', (2026, 1, 1, 0, 0, 0)), f.read(), zipfile.ZIP_STORED)
     else:
         print('    （壳子包：不含内核）')
+    # 内置 Android 版 Bun（插件运行时）：同样不压缩，首启直接拷贝释放。
+    bun_path = os.path.join(root, 'app/src/main/assets/bin/magpie-bun')
+    if os.path.exists(bun_path):
+        with open(bun_path, 'rb') as f:
+            zout.writestr(zipfile.ZipInfo('assets/bin/magpie-bun', (2026, 1, 1, 0, 0, 0)), f.read(), zipfile.ZIP_STORED)
+        print('    （已内置 Android 版 Bun）')
+    else:
+        print('    （未内置 Bun）')
 print('   ', out, os.path.getsize(out), 'bytes')
 PY
 

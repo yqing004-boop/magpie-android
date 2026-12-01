@@ -469,7 +469,8 @@ final class DiagnosticsPack {
             return "";
         }
         // web key 与常见凭据一律打码
-        return s.replaceAll("k=[0-9a-f]{8,}", "k=***")
+        return s.replaceAll("(?i)([?&](?:k|key)=)[^&\\s\"']+", "$1***")
+                .replaceAll("k=[0-9a-f]{8,}", "k=***")
                 .replaceAll("(?i)(key|token|secret|password|passwd|apikey|api_key)=[^\\s\"&,}]+",
                         "$1=***")
                 .replaceAll("\\bsk-[A-Za-z0-9_-]{10,}", "sk-***")

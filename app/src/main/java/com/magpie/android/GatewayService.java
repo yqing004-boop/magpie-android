@@ -54,6 +54,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class GatewayService extends Service {
 
     private static final String TAG = "MagpieGateway";
+    /** 内置 Android 版 Bun（插件运行时）：版本与 asset 路径。 */
+    private static final String BUN_VERSION = "1.4.5";
+    private static final String BUN_ASSET = "bin/magpie-bun";
     private static final int NOTIF_ID = 9101;
     /** 只有用户明确停止服务时才移除；运行/重试状态均保持前台通知常驻。 */
     private static final int FOREGROUND_FLAGS = Notification.FLAG_ONGOING_EVENT;
@@ -115,6 +118,16 @@ public class GatewayService extends Service {
 
     static File binary(Context ctx) {
         return new File(rootDir(ctx), "magpie");
+    }
+
+    /**
+     * 内置 Android 版 Bun 的释放根目录：filesDir/magpie/data/cache/bun/。
+     * <p>这正是 magpie 自己管理 Bun 的缓存目录（CacheCleaner / DiagServer 的
+     * 「清理旧版 Bun」也认它），把内置版放进一个版本子目录并写好 state.json，
+     * magpie 就会把它当当前运行时；再配合 MAGPIE_BUN 环境变量直接指过去。
+     */
+    static File bunRootDir(Context ctx) {
+        return new File(new File(dataDir(ctx), "cache"), "bun");
     }
 
     /**
@@ -288,6 +301,13 @@ public class GatewayService extends Service {
             }
             patchPlugins(this);
             File bin = ensureBinary(this);
+            // 把内置的 Android 版 Bun 释放到 magpie 的缓存目录（幂等），
+            // 让插件能安装/运行；失败也不阻断网关本身。
+            try {
+                ensureBun(this);
+            } catch (Exception e) {
+                appendLog("释放内置 Bun 失败（网关仍可用，插件可能不可用）：" + e.getMessage());
+            }
             startProcess(this, bin);
             // 关闭 magpie 自带更新后置到后台：两次 execQuiet 各可等 30s，别拖住首启（见 #48）。
             Thread q = new Thread(() -> quietOwnUpdater(bin), "magpie-quiet-updater");
@@ -409,6 +429,12 @@ public class GatewayService extends Service {
         env.put("MAGPIE_WEB_KEY", Prefs.webKey(ctx));
         env.put("MAGPIE_UPDATE_FEED", Prefs.updateFeed(ctx));
         env.put("MAGPIE_TRUST_PROXY", "");
+        // 内置 Android 版 Bun：magpie 自带的是 glibc 版（Android 上跑不起来），
+        // 用 MAGPIE_BUN 直接指向内置版，插件的 add/login 才有运行时。
+        File bun = new File(new File(bunRootDir(ctx), BUN_VERSION), "magpie-bun");
+        if (bun.exists() && looksLikeElf(bun)) {
+            env.put("MAGPIE_BUN", bun.getAbsolutePath());
+        }
         if (proxyUrl.length() > 0) {
             // magpie 的 netproxy 在 Settings 没设 Proxy 时会读环境变量
             env.put("HTTP_PROXY", proxyUrl);
@@ -766,6 +792,93 @@ public class GatewayService extends Service {
         dst.setExecutable(true, false);
         appendLog("已从 APK 释放 magpie 二进制（首次/丢失恢复）：" + dst + "（" + n + " 字节）");
         return dst;
+    }
+
+    /**
+     * 把内置的 Android 版 Bun 释放到 magpie 的 Bun 缓存目录，并标记为当前版本。
+     *
+     * <p>目录结构对齐 magpie 自己的约定（也是 CacheCleaner 的约定）：
+     * {@code data/cache/bun/<版本>/magpie-bun} + {@code data/cache/bun/state.json}
+     * 里的 {@code "current":"<版本>"}。这样即使 MAGPIE_BUN 因故没生效，
+     * magpie 按缓存目录找过来时也能命中内置版，不会再去下载跑不起来的 glibc 版。
+     *
+     * <p>幂等：版本目录里已有合法 ELF 就不覆盖（和内核一样，绝不回退用户已有版本）。
+     */
+    static File ensureBun(Context ctx) throws IOException {
+        File root = bunRootDir(ctx);
+        if (!root.isDirectory() && !root.mkdirs()) {
+            throw new IOException("无法创建目录 " + root);
+        }
+        File verDir = new File(root, BUN_VERSION);
+        if (!verDir.isDirectory() && !verDir.mkdirs()) {
+            throw new IOException("无法创建目录 " + verDir);
+        }
+        File dst = new File(verDir, "magpie-bun");
+
+        // 已释放过且是可执行 ELF：只补一次 state.json/current（幂等），直接返回。
+        if (dst.exists() && dst.length() >= 4 && looksLikeElf(dst)) {
+            markBunCurrent(root);
+            return dst;
+        }
+
+        // 壳子包/老包没有 bun asset：不要阻塞启动，返回 null。
+        boolean hasAsset = true;
+        try {
+            ctx.getAssets().open(BUN_ASSET).close();
+        } catch (Exception e) {
+            hasAsset = false;
+        }
+        if (!hasAsset) {
+            appendLog("这个包未内置 Android 版 Bun，插件运行时走 magpie 默认行为");
+            return null;
+        }
+
+        File tmp = new File(verDir, "magpie-bun.tmp");
+        long n = 0;
+        try (InputStream in = new java.io.BufferedInputStream(
+                     ctx.getAssets().open(BUN_ASSET), 1 << 16);
+             OutputStream out = new FileOutputStream(tmp)) {
+            byte[] buf = new byte[1 << 16];
+            int read;
+            while ((read = in.read(buf)) > 0) {
+                out.write(buf, 0, read);
+                n += read;
+            }
+            out.flush();
+            ((FileOutputStream) out).getFD().sync();
+        }
+        if (n < 4 || !looksLikeElf(tmp)) {
+            tmp.delete();
+            throw new IOException("解压出来的 Bun 不是 ELF（" + n + " 字节）");
+        }
+        dst.delete();
+        if (!tmp.renameTo(dst)) {
+            throw new IOException("无法写出 " + dst);
+        }
+        // Android 10+ 的 W^X：filesDir 下要 exec 的 ELF 必须可执行；这里 targetSdk 28 允许。
+        dst.setReadable(true, false);
+        dst.setWritable(true, false);
+        dst.setExecutable(true, false);
+        markBunCurrent(root);
+        appendLog("已从 APK 释放 Android 版 Bun " + BUN_VERSION + "：" + dst + "（" + n + " 字节）");
+        return dst;
+    }
+
+    /** 写 bun/state.json 的 current，指向内置版本；已有且相同就不重写。 */
+    private static void markBunCurrent(File bunRoot) throws IOException {
+        File st = new File(bunRoot, "state.json");
+        String want = "{\"current\":\"" + BUN_VERSION + "\"}";
+        try {
+            if (st.isFile()) {
+                String cur = new String(java.nio.file.Files.readAllBytes(st.toPath()),
+                        StandardCharsets.UTF_8);
+                if (cur.contains("\"" + BUN_VERSION + "\"")) {
+                    return;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        writeFile(st, want);
     }
 
 
