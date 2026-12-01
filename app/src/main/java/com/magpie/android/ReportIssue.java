@@ -103,7 +103,10 @@ final class ReportIssue {
 
         String log = GatewayService.lastLog(200);
         if (log != null && !log.trim().isEmpty()) {
-            String tail = log;
+            // 日志里可能带 magpie 内核打印的 "?k=<webKey>" 地址和上游 sk- 账号密钥。
+            // 这段日志会被拼进公开的 GitHub issue URL、并复制到剪贴板，
+            // 必须先脱敏（与 DiagnosticsPack 对同一份 lastLog() 的处理保持一致）。
+            String tail = DiagnosticsPack.safe(log);
             if (tail.length() > MAX_LOG_CHARS) {
                 tail = "…（前面省略）\n" + tail.substring(tail.length() - MAX_LOG_CHARS);
             }

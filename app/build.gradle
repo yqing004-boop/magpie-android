@@ -61,9 +61,9 @@ android {
         warningsAsErrors false
     }
 
-    // The ~50 MB ELF in assets/ is stored uncompressed so the first-run
-    // extraction is a fast copy instead of a decompression pass.
+    // The ELFs in assets/ (magpie kernel + Android Bun) are stored uncompressed
+    // so the first-run extraction is a fast copy instead of a decompression pass.
     aaptOptions {
-        noCompress "bin"
+        noCompress "bin", "magpie-bun"
     }
 }
