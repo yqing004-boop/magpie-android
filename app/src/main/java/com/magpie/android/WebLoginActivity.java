@@ -72,7 +72,12 @@ public final class WebLoginActivity extends Activity {
     private String baselineToken;
     private String provider = "e2sci";
     private String url = URL_E2SCI;
-    private long mclawExpiresMs;
+    /** 由后台线程写、主线程读，加 volatile。 */
+    private volatile long mclawExpiresMs;
+    /** MClaw 的 Cookie 正在后台读：上一轮没回来就不叠新的。 */
+    private volatile boolean cookieReading;
+    /** 上次提示「登录态写入失败」的时间，用来节流提示（每秒轮询一次，不能每次都弹）。 */
+    private long writeFailAt;
 
     /** localStorage token 抓取（e2sci/chatexcel 用）。 */
     private static final String JS =
@@ -110,11 +115,30 @@ public final class WebLoginActivity extends Activity {
                 return;
             }
             if ("mclaw".equals(provider)) {
-                String cookie = readMclawCookie(url);
-                if (cookie != null && !cookie.isEmpty()
-                        && !cookie.equals(baselineToken)) {
-                    success(cookie, mclawExpiresMs);
-                    return;
+                // 读 Cookie 可能要开 SQLite：以前在主线程里每秒读一次，
+                // WebView 的 Cookies 库一大会登录页就周期性卡一下。挪到后台线程。
+                if (!cookieReading) {
+                    cookieReading = true;
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            final String cookie = readMclawCookie(url);
+                            final long expires = mclawExpiresMs;
+                            ui.post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    cookieReading = false;
+                                    if (grabbed) {
+                                        return;
+                                    }
+                                    if (cookie != null && !cookie.isEmpty()
+                                            && !cookie.equals(baselineToken)) {
+                                        success(cookie, expires);
+                                    }
+                                }
+                            });
+                        }
+                    }, "mclaw-cookie").start();
                 }
             } else {
                 WebView w = web;
@@ -466,12 +490,17 @@ public final class WebLoginActivity extends Activity {
         if (grabbed) {
             return;
         }
-        // 先写文件，写成功才算成功。原来不看返回值就关窗报成功 ——
-        // 插件那边会一直干等 10 分钟
+        // 先落盘、再报成功。以前 writeToken 吞掉所有异常，这里无条件提示
+        // 「已获取登录态」然后关页 —— 存储写不进去时插件等不到文件，
+        // 用户却以为已经好了。失败时按 5 秒节流提示，下一秒轮询会再写一次。
         if (!writeToken(tok, expiresMs)) {
-            Toast.makeText(this, "登录态已获取，但写入本地失败，请重试",
-                    Toast.LENGTH_LONG).show();
-            return;
+            long now = System.currentTimeMillis();
+            if (now - writeFailAt > 5000) {
+                writeFailAt = now;
+                Toast.makeText(this, "登录态已拿到，但写入本地失败（存储空间不足？），正在重试",
+                        Toast.LENGTH_LONG).show();
+            }
+            return;   // 不置 grabbed：下一秒轮询到会再写一次
         }
         grabbed = true;
         ui.removeCallbacks(poll);
@@ -480,8 +509,13 @@ public final class WebLoginActivity extends Activity {
         finish();
     }
 
-    /** 写 token 文件：mclaw→-token.json（含 expires），其余→-token.txt。tmp+rename 原子写。 */
+    /**
+     * 写 token 文件：mclaw→-token.json（含 expires），其余→-token.txt。tmp+rename 原子写。
+     *
+     * @return true = 文件已经就位；false = 没写成功（调用方不能当成登录完成）
+     */
     private boolean writeToken(String tok, long expiresMs) {
+        File tmp = null;
         try {
             File home = GatewayService.homeDir(this);
             if (!home.isDirectory() && !home.mkdirs()) {
@@ -498,7 +532,7 @@ public final class WebLoginActivity extends Activity {
             }
             File f = new File(home, name);
             // tmp 名带随机后缀：多个实例/重入时不会互相覆盖同一个临时文件
-            File tmp = new File(home, name + "." + System.nanoTime() + ".tmp");
+            tmp = new File(home, name + "." + System.nanoTime() + ".tmp");
             try (FileOutputStream out = new FileOutputStream(tmp)) {
                 out.write(o.toString().getBytes("UTF-8"));
                 out.getFD().sync();
@@ -518,8 +552,27 @@ public final class WebLoginActivity extends Activity {
             }
             return true;
         } catch (Exception e) {
+            AppTrace.add("weblogin", "写登录态失败 " + e.getClass().getSimpleName());
+            if (tmp != null) {
+                //noinspection ResultOfMethodCallIgnored
+                tmp.delete();
+            }
             return false;
         }
+    }
+
+    /**
+     * 返回键先在网页里后退。登录流程里点错一个链接是常事，以前一键返回
+     * 直接把整页关掉，填到一半的登录全部作废；退到头了才真正退出。
+     */
+    @Override
+    public void onBackPressed() {
+        WebView w = web;
+        if (w != null && w.canGoBack()) {
+            w.goBack();
+            return;
+        }
+        super.onBackPressed();
     }
 
     private void destroyWeb() {

@@ -47,6 +47,17 @@ final class WbCenter {
     /** 正在读数据。连点「刷新状态」时只允许一份在跑，否则旧结果会盖掉新结果。 */
     private static volatile boolean loading;
 
+    /**
+     * 面板上有手动动作正在执行（签到 / 旅行 / 盲盒…）。
+     *
+     * <p>以前没有这个标志：点了一行之后行照样能点，每点一次就再起一条线程，
+     * 抽奖会连抽、连登兑换会重复消耗连签。
+     */
+    private static volatile boolean acting;
+
+    /** 上次读取时一个 WorkBuddy 账号都没有：六行功能都不可用，点了只提示。 */
+    private static boolean noAccount;
+
     static void show(final Activity act, final Ui ui) {
         // 先关掉上一份：切模式/切账号都会重进这里
         try {
@@ -144,6 +155,12 @@ final class WbCenter {
         tvCreditsSub.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // 一个账号都没有：这个入口改成带用户去添加，别打开一张空明细
+                if (noAccount) {
+                    dlg.dismiss();
+                    act.startActivity(new android.content.Intent(act, AddProviderActivity.class));
+                    return;
+                }
                 showPackages(act, ui);
             }
         });
@@ -160,7 +177,12 @@ final class WbCenter {
         secRow.setPadding(ui.dp(4), ui.dp(20), ui.dp(4), ui.dp(8));
         secRow.addView(ui.text("签到中心", Ui.SP_SUBTITLE, M3.ON_SURFACE, true));
         secRow.addView(new View(act), new LinearLayout.LayoutParams(0, ui.dp(1), 1f));
-        final TextView acctSwitch = ui.text("全部账号 ⌄", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
+        final TextView acctSwitch = ui.text("切换账号 ⌄", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
+        // 单账号模式下这里要显示账号名：限宽单行，别把左边的「签到中心」挤没。
+        // 具体文字等数据回来再定（apply / applyAll），这里只是占位。
+        acctSwitch.setSingleLine(true);
+        acctSwitch.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        acctSwitch.setMaxWidth(ui.dp(150));
         acctSwitch.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -224,7 +246,9 @@ final class WbCenter {
         LinearLayout bar = ui.row();
         bar.setPadding(ui.dp(16), ui.dp(8), ui.dp(16),
                 ui.dp(12) + MainActivity.barHeightOf(act, "navigation_bar_height"));
-        btnSign = ui.text("今日已签到", Ui.SP_BODY_LG, M3.ON_SURFACE_VARIANT, true);
+        // 读取完成前别写「今日已签到」：以前默认就是这四个字，数据没回来
+        // （或读失败）时按钮一直在「撒谎」。加载完 apply / applyAll 会改回来。
+        btnSign = ui.text("读取中…", Ui.SP_BODY_LG, M3.ON_SURFACE_VARIANT, true);
         btnSign.setGravity(Gravity.CENTER);
         btnSign.setPadding(0, ui.dp(16), 0, ui.dp(16));
         btnSign.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 16));
@@ -249,6 +273,10 @@ final class WbCenter {
         bar.addView(btnRefresh, rlp);
         root.addView(bar);
 
+        // 弹层里的按钮同样要按压反馈 —— 这层不走 NativePage，
+        // 页面那层的 autoPressScale 覆盖不到（和 SheetPanel 同一个做法）。
+        ui.autoPressScale(root);
+
         dlg.setContentView(root);
         Window w = dlg.getWindow();
         if (w != null) {
@@ -258,7 +286,8 @@ final class WbCenter {
                     ViewGroup.LayoutParams.MATCH_PARENT);
         }
         dlg.show();
-        load(act, ui);
+        // 新面板的第一次加载不等上一轮：上一轮属于已经关掉的那份面板
+        load(act, ui, true);
     }
 
     /** 左右船型开关：自动 / 手动。 */
@@ -696,19 +725,61 @@ final class WbCenter {
     /** 自动模式下每次进入页面只跑一轮，避免刷新触发的连环执行。 */
     private static boolean autoRan = false;
 
+    /**
+     * 加载轮次号：每开一轮 +1，回来时对不上号就丢弃。
+     *
+     * <p>切账号 / 切模式会重开一份面板。以前 loading 是静态标志，上一轮没回来时
+     * 新面板的 load 直接 return，随后旧线程带着**上一个账号、上一种模式**的快照
+     * 回来，原样画到新面板上 —— 用户看到「切了账号，数据还是刚才那个的」。
+     */
+    private static int loadGen;
+
     private static void load(final Activity act, final Ui ui) {
-        if (loading) {
-            return;   // 上一轮还没回来，别叠着发
+        load(act, ui, false);
+    }
+
+    /**
+     * @param force true = 不等上一轮，直接开新一轮（新面板第一次加载用）。
+     *              旧那轮的结果会被轮次号挡掉，不会盖到新面板上。
+     */
+    private static void load(final Activity act, final Ui ui, final boolean force) {
+        if (loading && !force) {
+            return;   // 上一轮还没回来，别叠着发（同一份面板里连点「刷新状态」）
         }
         loading = true;
+        final int gen = ++loadGen;
         final java.util.List<String> keys = WbApi.activeKeys(act);
+        noAccount = keys.isEmpty();
         if (keys.isEmpty()) {
             loading = false;
             if (tvCredits == null) {
                 return;
             }
+            // 以前只改了积分卡那两行：六个功能行永远停在「读取中…」，
+            // 底部按钮还写着「今日已签到」。一个账号都没有时把整页说清楚。
             tvCredits.setText("—");
-            tvCreditsSub.setText("没有找到 WorkBuddy 账号");
+            tvCreditsSide.setText("");
+            tvCreditsSub.setText("没有找到 WorkBuddy 账号 · 去添加 ›");
+            if (acctSwitchRef != null) {
+                acctSwitchRef.setText("无账号 ⌄");
+            }
+            tvIn.setText("—");
+            tvUsed.setText("—");
+            tvNet.setText("—");
+            tvSignVal.setText("无账号");
+            tvSignSub.setText("登录 WorkBuddy 后这里可以签到");
+            tvTravelVal.setText("无账号");
+            tvTravelSub.setText("登录 WorkBuddy 后可以派遣");
+            tvBoxVal.setText("—");
+            tvBoxSub.setText("登录 WorkBuddy 后可以开盒");
+            tvLotteryVal.setText("—");
+            tvLotterySub.setText("登录 WorkBuddy 后可以抽奖");
+            tvStreakVal.setText("");
+            tvStreakSub.setText("登录 WorkBuddy 后显示档位");
+            tvChatVal.setText("—");
+            tvChatSub.setText("登录 WorkBuddy 后可以对话");
+            btnSign.setText("无账号");
+            btnRefresh.setText("刷新状态");
             return;
         }
         // 面板可能在上一轮 await 期间被关掉（静态控件已置空），这里再判一次
@@ -745,14 +816,15 @@ final class WbCenter {
                 h.post(new Runnable() {
                     @Override
                     public void run() {
+                        if (gen != loadGen) {
+                            return;   // 已经被更新的一轮取代，这份结果作废
+                        }
                         loading = false;
                         snaps = out;
                         if (all) {
                             applyAll(act, out);
                         } else {
-                            Snap sp = out.get(0);
-                            apply(act, sp.credits, sp.sign, sp.travel,
-                                    sp.quota, sp.lottery, sp.streak);
+                            apply(act, out.get(0));
                         }
                         if (Prefs.wbAuto(act) && !autoRan) {
                             autoRan = true;
@@ -880,13 +952,19 @@ final class WbCenter {
         return s.length() > 300 ? s.substring(0, 300) + "…" : s;
     }
 
-    private static void apply(Activity act, JSONObject credits, JSONObject sign,
-                              JSONObject travel, JSONObject quota,
-                              JSONObject lottery, JSONObject streak) {
+    /** 直接传整份快照：账号名在后台线程里就已经算好（读的是文件），主线程别再读一遍。 */
+    private static void apply(Activity act, Snap sp) {
+        JSONObject credits = sp.credits;
+        JSONObject sign = sp.sign;
+        JSONObject travel = sp.travel;
+        JSONObject quota = sp.quota;
+        JSONObject lottery = sp.lottery;
+        JSONObject streak = sp.streak;
 
         if (tvCredits == null) {
             return;   // 弹层已经关了
-        }        lastSign = sign;
+        }
+        lastSign = sign;
         lastTravel = travel;
 
         // 积分：data.TotalCredits
@@ -895,10 +973,11 @@ final class WbCenter {
             total = WbApi.pick(credits, "data", "totalCredits");
         }
         tvCredits.setText(total.isEmpty() ? "—" : total);
-        tvCreditsSub.setText(WbApi.accountName(act) + " · 积分明细 ›");
+        tvCreditsSub.setText(sp.name + " · 积分明细 ›");
         if (acctSwitchRef != null) {
-            int n = WbApi.accountKeys(act).size();
-            acctSwitchRef.setText("全部账号 " + n + " ⌄");
+            // 标签要说出「现在选的是谁」。以前单账号模式也顶着「全部账号 N」，
+            // 和点开后的「当前」标记对不上。
+            acctSwitchRef.setText(sp.name + " ⌄");
         }
         tvCreditsSide.setText("");
 
@@ -956,8 +1035,7 @@ final class WbCenter {
         }
 
         // 自动对话：今天是否已经成功对话过
-        String acct = WbApi.nameFor(act, WbApi.activeKey(act));
-        boolean chatted = WbLog.doneToday(act, acct, "自动对话");
+        boolean chatted = WbLog.doneToday(act, sp.name, "自动对话");
         tvChatVal.setText(chatted ? "已安排" : "未安排");
         tvChatSub.setText(chatted ? "今日已对话，活跃热力图已计分"
                 : "活跃热力图需要真实对话");
@@ -980,6 +1058,11 @@ final class WbCenter {
         // 这里必须判空，否则后台线程回来一执行就 NPE 崩整个 App
         // （实测 2026-12-13 03:40 崩过一次：面板开着、auto 任务在跑，用户关掉面板）。
         if (btnRefresh == null) {
+            return;
+        }
+        // 用户手上正有一项手动动作在跑：这一轮先不叠上去（act 那边也对称地
+        // 避让自动任务），否则两边同时动同一个账号
+        if (acting) {
             return;
         }
         btnRefresh.setText("自动执行中…");
@@ -1117,77 +1200,103 @@ final class WbCenter {
         JSONObject run(String key) throws Exception;
     }
 
-    /** 对当前生效的所有账号执行同一动作（全部账号模式下逐个跑）。 */
-    private static void act(final Activity act, final Ui ui, final String name, final KeyJob job) {
+    /**
+     * 对当前生效的所有账号执行同一动作（全部账号模式下逐个跑）。
+     *
+     * @return true = 已经开始执行；false = 被挡下了（上一项还在跑 / 自动任务在跑 / 没账号）
+     */
+    private static boolean act(final Activity act, final Ui ui, final String name,
+                               final KeyJob job) {
+        if (acting) {
+            // 行和按钮点了不会自动禁用：靠这个标志挡住连点，否则每点一次
+            // 就再起一条线程，抽奖会连抽、连登兑换会重复消耗。
+            toast(act, "上一项还在执行，稍等一下");
+            return false;
+        }
+        if (WbAuto.isRunning()) {
+            toast(act, "自动任务正在执行，等它跑完再点");
+            return false;
+        }
+        if (noAccount) {
+            toast(act, "没有 WorkBuddy 账号，先去「添加供应商」登录");
+            return false;
+        }
+        acting = true;
         btnRefresh.setText("执行中…");
         new Thread(new Runnable() {
             @Override
             public void run() {
-                java.util.List<String> keys = WbApi.activeKeys(act);
-                int ok = 0, fail = 0;
-                String firstErr = "";
-                String firstSkip = "";
-                for (String k : keys) {
-                    boolean good = false;
-                    int reward = 0;
-                    String err = "";
-                    try {
-                        JSONObject r = job.run(k);
-                        good = r != null && r.optInt("code", -1) == 0;
-                        String skipWhy = r == null ? "" : r.optString("_skip", "");
-                        if (good && !skipWhy.isEmpty()) {
-                            // 跳过：既不算成功也不写记录，只告诉用户原因
-                            if (firstSkip.isEmpty()) {
-                                firstSkip = skipWhy;
+                String msg = name + "：没有可执行的账号";
+                try {
+                    java.util.List<String> keys = WbApi.activeKeys(act);
+                    int ok = 0, fail = 0;
+                    String firstErr = "";
+                    String firstSkip = "";
+                    for (String k : keys) {
+                        boolean good = false;
+                        int reward = 0;
+                        String err = "";
+                        try {
+                            JSONObject r = job.run(k);
+                            good = r != null && r.optInt("code", -1) == 0;
+                            String skipWhy = r == null ? "" : r.optString("_skip", "");
+                            if (good && !skipWhy.isEmpty()) {
+                                // 跳过：既不算成功也不写记录，只告诉用户原因
+                                if (firstSkip.isEmpty()) {
+                                    firstSkip = skipWhy;
+                                }
+                                continue;
                             }
-                            continue;
-                        }
-                        if (good) {
-                            reward = r.optInt("_reward", 0);
-                            ok++;
-                        } else {
+                            if (good) {
+                                reward = r.optInt("_reward", 0);
+                                ok++;
+                            } else {
+                                fail++;
+                                err = r == null ? "网络失败" : r.optString("msg", "错误");
+                                if (firstErr.isEmpty()) {
+                                    firstErr = err;
+                                }
+                            }
+                        } catch (Throwable t) {
                             fail++;
-                            err = r == null ? "网络失败" : r.optString("msg", "错误");
+                            err = t.getMessage() == null ? t.getClass().getSimpleName()
+                                    : t.getMessage();
                             if (firstErr.isEmpty()) {
                                 firstErr = err;
                             }
                         }
-                    } catch (Throwable t) {
-                        fail++;
-                        err = t.getMessage() == null ? t.getClass().getSimpleName()
-                                : t.getMessage();
-                        if (firstErr.isEmpty()) {
-                            firstErr = err;
+                        WbLog.add(act, WbApi.nameFor(act, k), name, good, reward);
+                    }
+                    if (fail == 0 && ok == 0 && !firstSkip.isEmpty()) {
+                        msg = name + "：跳过（" + firstSkip + "）";
+                    } else if (keys.size() == 1) {
+                        msg = ok == 1 ? name + "：成功" : name + "：" + firstErr;
+                    } else {
+                        StringBuilder mb = new StringBuilder(name + "：" + ok + " 成功");
+                        if (fail > 0) {
+                            mb.append(" / ").append(fail).append(" 失败：").append(firstErr);
                         }
+                        if (!firstSkip.isEmpty()) {
+                            mb.append(" · 跳过：").append(firstSkip);
+                        }
+                        msg = mb.toString();
                     }
-                    WbLog.add(act, WbApi.nameFor(act, k), name, good, reward);
+                } finally {
+                    // 不管中间出什么事，「执行中」都必须收尾，否则面板再也点不动
+                    final String m = msg;
+                    AppTrace.add("wb", "action " + m);
+                    new Handler(Looper.getMainLooper()).post(new Runnable() {
+                        @Override
+                        public void run() {
+                            acting = false;
+                            toast(act, m);
+                            load(act, ui);
+                        }
+                    });
                 }
-                String msg;
-                if (fail == 0 && ok == 0 && !firstSkip.isEmpty()) {
-                    msg = name + "：跳过（" + firstSkip + "）";
-                } else if (keys.size() == 1) {
-                    msg = ok == 1 ? name + "：成功" : name + "：" + firstErr;
-                } else {
-                    StringBuilder mb = new StringBuilder(name + "：" + ok + " 成功");
-                    if (fail > 0) {
-                        mb.append(" / ").append(fail).append(" 失败：").append(firstErr);
-                    }
-                    if (!firstSkip.isEmpty()) {
-                        mb.append(" · 跳过：").append(firstSkip);
-                    }
-                    msg = mb.toString();
-                }
-                final String m = msg;
-                AppTrace.add("wb", "action " + m);
-                new Handler(Looper.getMainLooper()).post(new Runnable() {
-                    @Override
-                    public void run() {
-                        toast(act, m);
-                        load(act, ui);
-                    }
-                });
             }
         }, "wb-act").start();
+        return true;
     }
 
     private static void doSign(final Activity act, final Ui ui) {
@@ -1199,6 +1308,14 @@ final class WbCenter {
         act(act, ui, "签到", new KeyJob() {
             @Override
             public JSONObject run(String key) throws Exception {
+                // 先看这个账号今天签没签。全部账号模式下难免有已经签过的
+                // （自动任务跑过、或在官方 App 里签过），以前照样直接 POST，
+                // 被服务端拒了就记成一条「失败」。
+                JSONObject st = WbApi.postFor(act, key,
+                        "/v2/billing/meter/checkin-activity-status", new JSONObject());
+                if ("true".equals(WbApi.pick(st, "data", "today_checked_in"))) {
+                    return skip("今天已签到");
+                }
                 JSONObject r = WbApi.postFor(act, key,
                         "/v2/billing/meter/daily-checkin", new JSONObject());
                 if (r != null && r.optInt("code", -1) == 0) {
@@ -1216,8 +1333,7 @@ final class WbCenter {
      * 所以在 job 内部各自查一次 status 再决定领奖、派遣还是跳过。
      */
     private static void doTravel(final Activity act, final Ui ui) {
-        toast(act, WbApi.isAll(act) ? "正在检查各账号旅行状态…" : "正在检查…");
-        act(act, ui, "猫猫旅行", new KeyJob() {
+        if (act(act, ui, "猫猫旅行", new KeyJob() {
             @Override
             public JSONObject run(String key) throws Exception {
                 JSONObject st = WbApi.getFor(act, key,
@@ -1262,7 +1378,10 @@ final class WbCenter {
                 return WbApi.postFor(act, key,
                         "/v2/activity/growth/buddy/travel/depart", b);
             }
-        });
+        })) {
+            // 被挡下时别再提示「正在检查」：那句只在真开始执行后才说
+            toast(act, WbApi.isAll(act) ? "正在检查各账号旅行状态…" : "正在检查…");
+        }
     }
 
     private static void doChat(final Activity act, final Ui ui) {
@@ -1287,7 +1406,13 @@ final class WbCenter {
                 String aff = WbApi.pick(q, "data", "affordable");
                 if ("0".equals(aff) || aff.isEmpty()) {
                     String bal = WbApi.pick(q, "data", "balance");
-                    return skip("能量不足（" + (bal.isEmpty() ? "?" : bal) + "/10）");
+                    // 单次消耗取接口的 cost_per_open（面板上显示的就是它），
+                    // 以前这里写死「/10」，和实际消耗对不上。
+                    String cost = WbApi.pick(q, "data", "cost_per_open");
+                    if (cost.isEmpty()) {
+                        cost = "10";
+                    }
+                    return skip("能量不足（" + (bal.isEmpty() ? "?" : bal) + "/" + cost + "）");
                 }
                 JSONObject b = new JSONObject();
                 b.put("count", 1);

@@ -164,10 +164,15 @@ final class QuotaAgg {
      * 这里只要一个能一眼扫到的数。
      */
     static final class Total {
-        /** 主数字，如 "1.2万"、"366.08"；读不到就是 "—"。 */
+        /** 主数字，如 "1.2万"、"366.08"、"$4.18"；读不到就是 "—"。 */
         String value = "—";
         /** 副文，如 "剩余：1710 / 10903 积分"；读不到就是空串。 */
         String note = "";
+        /**
+         * 主数字的标签：积分组是「总积分」，货币组是「总余额」。
+         * 用户一个积分账号都没有、只有美元余额时，主数字就是余额 —— 再叫「总积分」就错了。
+         */
+        String label = "总积分";
     }
 
     /** 把一组账号的总积分算出来：每个账号都取一个「剩余」数，加在一起。 */
@@ -261,8 +266,16 @@ final class QuotaAgg {
         // 主数字优先积分，没有积分就用第一种货币；其余各组列在后面，绝不混加。
         String mainKey = sums.containsKey("credits") ? "credits" : sums.keySet().iterator().next();
         double mainSum = sums.get(mainKey);
-        t.value = brief(mainSum);
-        StringBuilder note = new StringBuilder("剩余：").append(brief(mainSum));
+        // 主组不是积分时要把单位带上：以前主数字和「剩余：」后面都是裸数字，
+        // "$4.18" 显示成「4.18 · 总积分」，既丢了单位又贴错了标签。
+        // 货币符号放前面（$4.18），词形单位放后面（123 tokens）。
+        boolean credit = "credits".equals(mainKey);
+        boolean currency = !credit && isCurrency(mainKey);
+        String main = currency ? mainKey + brief(mainSum)
+                : brief(mainSum) + (credit ? "" : " " + mainKey);
+        t.value = main;
+        t.label = credit ? "总积分" : (currency ? "总余额" : "总额度");
+        StringBuilder note = new StringBuilder("剩余：").append(main);
         for (Map.Entry<String, Double> ge : sums.entrySet()) {
             if (ge.getKey().equals(mainKey)) {
                 continue;
@@ -303,13 +316,18 @@ final class QuotaAgg {
         return t;
     }
 
+    /** 是不是货币符号单位（$ / ¥ / ￥ / €）。 */
+    private static boolean isCurrency(String unit) {
+        return "$".equals(unit) || "¥".equals(unit) || "￥".equals(unit) || "€".equals(unit);
+    }
+
     /** 归并单位：货币符号各自一组；积分（credits/积分/点数/空）统一记作 "credits"。 */
     private static String groupKey(String unit) {
         if (unit == null) {
             return "credits";
         }
         String u = unit.trim();
-        if (u.equals("$") || u.equals("¥") || u.equals("￥") || u.equals("€")) {
+        if (isCurrency(u)) {
             return u;
         }
         String l = u.toLowerCase(Locale.US);

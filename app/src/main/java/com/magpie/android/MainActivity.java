@@ -897,26 +897,32 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onJsAlert(WebView view, String url, String message, JsResult result) {
-                new AlertDialog.Builder(MainActivity.this)
+                AlertDialog alert = new AlertDialog.Builder(MainActivity.this)
                         .setTitle(view.getTitle())
                         .setMessage(message)
                         .setCancelable(false)
                         .setPositiveButton(android.R.string.ok, (d, w) -> result.confirm())
                         .setOnCancelListener(d -> result.cancel())
-                        .show();
+                        .create();
+                // 和 prompt 同一套外观。以前只有 prompt 套了统一样式，
+                // alert / confirm 还是系统默认的直角白框。
+                Ui.style(MainActivity.this, alert);
+                alert.show();
                 return true;
             }
 
             @Override
             public boolean onJsConfirm(WebView view, String url, String message, JsResult result) {
-                new AlertDialog.Builder(MainActivity.this)
+                AlertDialog confirm = new AlertDialog.Builder(MainActivity.this)
                         .setTitle(view.getTitle())
                         .setMessage(message)
                         .setCancelable(false)
                         .setPositiveButton(android.R.string.ok, (d, w) -> result.confirm())
                         .setNegativeButton(android.R.string.cancel, (d, w) -> result.cancel())
                         .setOnCancelListener(d -> result.cancel())
-                        .show();
+                        .create();
+                Ui.style(MainActivity.this, confirm);
+                confirm.show();
                 return true;
             }
 
@@ -1700,8 +1706,21 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         hideOverlay();
         String view = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_VIEW);
         String url = withView(this, view);
-        Log.i(TAG, "loading " + url);
+        Log.i(TAG, "loading " + redactKey(url));
         web.loadUrl(url);
+    }
+
+    /**
+     * 日志用：把地址里的管理密钥（{@code ?k=…}）抹掉。
+     *
+     * <p>这个地址原样打进了 logcat —— 诊断包、bug 报告、adb 抓日志都会把它带走，
+     * 等于把控制后台的钥匙一起发出去。界面地址本身仍然只放在「复制上次网页地址」里。
+     */
+    static String redactKey(String url) {
+        if (url == null) {
+            return "";
+        }
+        return url.replaceAll("([?&]k=)[^&#]*", "$1…");
     }
 
     /**

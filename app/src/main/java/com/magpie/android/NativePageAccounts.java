@@ -569,7 +569,8 @@ final class NativePageAccounts extends NativePage {
         // 第三格：总积分。比原来的「0 家已关闭」有用得多——那个值几乎恒为 0，
         // 白占三分之一栏位；积分是每天都会看的数。
         QuotaAgg.Total tot = QuotaAgg.total(accounts);
-        row.addView(ui.stat(tot.value, "总积分", M3.ON_SURFACE, 1f));
+        // 标签跟着主数字的类型走：一个积分账号都没有时主数字是余额，不能再叫「总积分」
+        row.addView(ui.stat(tot.value, tot.label, M3.ON_SURFACE, 1f));
 
         card.addView(row);
 
@@ -688,22 +689,39 @@ final class NativePageAccounts extends NativePage {
             swv.setLineSpacing(ui.dp(1), 1f);
             swv.setTag(offN);
             live.put(vendor, swv);
+            // 程序化回拨时要挡住监听器：Toggle 继承 CompoundButton，setChecked() 也会
+            // 回调 onCheckedChanged。不挡的话「设不上 → setChecked(!checked)」会
+            // 再触发一次这里，又去写一遍（把刚失败的开关再设回去）；网关不通时
+            // 两头轮流失败，开关无限翻转、toast 刷屏，关掉弹层都停不下来。
+            // 就算回拨那次成功了，也会多弹一句误导人的「xx 自动签到已开启/关闭」。
+            final boolean[] busy = {false};
             swv.setOnCheckedChangeListener((b, checked) -> {
+                if (busy[0]) {
+                    return;
+                }
+                busy[0] = true;
                 swv.setEnabled(false);
                 host.bg(() -> {
                     JSONObject[] out = {checkinState};
                     String err = Checkins.setSwitch(host, vendor, checked, out);
                     host.post(() -> {
-                        swv.setEnabled(true);
                         if (err != null) {
-                            swv.setChecked(!checked);
+                            busy[0] = true;
+                            try {
+                                swv.setChecked(!checked);
+                            } finally {
+                                busy[0] = false;
+                            }
+                            swv.setEnabled(true);
                             host.toastPublic("设不上：" + err);
-                        } else {
-                            checkinState = out[0];
-                            host.toastPublic(name + " 自动签到已" + (checked ? "开启" : "关闭"));
-                            // 头部状态点跟这口开关联动：立即重读本页
-                            refresh(true);
+                            return;
                         }
+                        swv.setEnabled(true);
+                        busy[0] = false;
+                        checkinState = out[0];
+                        host.toastPublic(name + " 自动签到已" + (checked ? "开启" : "关闭"));
+                        // 头部状态点跟这口开关联动：立即重读本页
+                        refresh(true);
                     });
                 });
             });
@@ -2458,9 +2476,6 @@ final class NativePageAccounts extends NativePage {
 
         if (!unlimited) {
             // 条走剩余：剩余越多越满，0 时缩成红点
-            double usedPct = limit > 0
-                    ? Math.max(0, Math.min(100, amount * 100.0 / limit))
-                    : Math.max(0, Math.min(100, used));
             box.addView(ui.quotaBar(remaining));
         }
 
@@ -2541,7 +2556,9 @@ final class NativePageAccounts extends NativePage {
             }
             MagpieApi.Result r = MagpieApi.post(host, path, "{}", 30000);
             host.post(() -> {
-                button.setText("刷新");
+                // 文字要还原成进页面时的「刷新额度」：以前写回的是「刷新」，
+                // 刷过一次按钮就短一截，和别的账号对不上
+                button.setText("刷新额度");
                 button.setEnabled(true);
                 if (!r.ok()) {
                     android.widget.Toast.makeText(host, "刷新失败：" + r.why(),
@@ -2562,20 +2579,29 @@ final class NativePageAccounts extends NativePage {
     private View emptyState() {
         LinearLayout card = ui.cardWithMargin();
         card.addView(ui.text("还没有账号", Ui.SP_SUBTITLE, M3.ON_SURFACE, true));
+        // 文案跟着现状走：加供应商、登录订阅账号在原生「添加供应商」页就能做，
+        // 以前只会把人往网页界面里推。
         TextView t = ui.text("magpie 的账号是「登录态」：Codex、Claude Code 这些客户端登录过，"
                         + "magpie 会接手它们已经登好的那份，所以这里通常直接就有东西。"
-                        + "如果真的是空的，先去网页界面里加一个供应商或登录一个客户端。",
+                        + "如果真的是空的，点下面「添加供应商」加一个或登录一个订阅账号；"
+                        + "深度设置仍然可以在网页界面里做。",
                 Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
         t.setLayoutParams(ui.matchWrap(10));
         t.setLineSpacing(ui.dp(4), 1f);
         card.addView(t);
 
+        LinearLayout add = ui.actionButton(0, "添加供应商", 0);
+        add.setOnClickListener(v -> host.startActivity(
+                new android.content.Intent(host, AddProviderActivity.class)));
         LinearLayout go = ui.actionButton(0, "打开网页界面", 0);
         // 走统一漏斗，让「控制后台跳转浏览器」开关也管到这里
         go.setOnClickListener(v -> host.openWebViewFor(null));
         LinearLayout row = ui.row();
         row.setLayoutParams(ui.matchWrap(14));
-        row.addView(go);
+        row.addView(add);
+        LinearLayout.LayoutParams glp = ui.wrap();
+        glp.leftMargin = ui.dp(8);
+        row.addView(go, glp);
         card.addView(row);
         return card;
     }
@@ -2583,8 +2609,10 @@ final class NativePageAccounts extends NativePage {
     private View howToAdd() {
         LinearLayout card = ui.cardWithMargin();
         card.addView(ui.text("原生界面的边界", Ui.SP_BODY_LG, M3.ON_SURFACE, true));
-        TextView t = ui.text("这一页只负责「看」和「重读额度」。加供应商、登录账号、改额度上限"
-                        + "这些动作在网页界面里更完整，也更好操作。",
+        // 这页早就不只是「看」了：启停账号、签到、拖动排序都在这里
+        TextView t = ui.text("这一页能看额度、启停账号、签到、拖动卡片排序。"
+                        + "加供应商、登录订阅账号在「添加供应商」里；"
+                        + "改额度上限这类深度设置，网页界面里更全。",
                 Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
         t.setLayoutParams(ui.matchWrap(8));
         t.setLineSpacing(ui.dp(2), 1f);
