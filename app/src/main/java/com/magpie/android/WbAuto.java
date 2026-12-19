@@ -130,17 +130,22 @@ final class WbAuto {
                     boolean boxDone = WbLog.doneToday(ctx, name, "开启能量盲盒");
                     boolean drawDone = WbLog.doneToday(ctx, name, "限时抽奖");
                     boolean travelDone = WbLog.doneToday(ctx, name, "派遣猫猫旅行");
-                    JSONObject sign = WbApi.postFor(ctx, k,
-                            "/v2/billing/meter/checkin-activity-status", new JSONObject());
-                    boolean signed = "true".equals(WbApi.pick(sign, "data", "today_checked_in"));
-                    if (tasks.contains("签到") && !signed && !signedDone) {
-                        JSONObject r = WbApi.postFor(ctx, k,
-                                "/v2/billing/meter/daily-checkin", new JSONObject());
-                        boolean good = r != null && r.optInt("code", -1) == 0;
-                        int rw = good ? num(WbApi.pick(r, "data", "credit")) : 0;
-                        WbLog.add(ctx, name, "每日签到", good, rw);
-                        if (!good) {
-                            allOk = false;
+                    // 每个状态接口只为它自己那一项服务：没勾、或今天已经做过的，
+                    // 连状态都不问。以前签到状态 / 能量 / 抽奖次数是无条件请求的，
+                    // 只勾了「签到」也要白问三次。
+                    if (tasks.contains("签到") && !signedDone) {
+                        JSONObject sign = WbApi.postFor(ctx, k,
+                                "/v2/billing/meter/checkin-activity-status", new JSONObject());
+                        boolean signed = "true".equals(WbApi.pick(sign, "data", "today_checked_in"));
+                        if (!signed) {
+                            JSONObject r = WbApi.postFor(ctx, k,
+                                    "/v2/billing/meter/daily-checkin", new JSONObject());
+                            boolean good = r != null && r.optInt("code", -1) == 0;
+                            int rw = good ? num(WbApi.pick(r, "data", "credit")) : 0;
+                            WbLog.add(ctx, name, "每日签到", good, rw);
+                            if (!good) {
+                                allOk = false;
+                            }
                         }
                     }
 
@@ -204,18 +209,20 @@ final class WbAuto {
                     }
                     }
 
-                    JSONObject quota = WbApi.getFor(ctx, k,
-                            "/v2/activity/growth/buddy/quota");
-                    String aff = WbApi.pick(quota, "data", "affordable");
-                    if (tasks.contains("盲盒") && !boxDone && !aff.isEmpty() && !"0".equals(aff)) {
-                        JSONObject b = new JSONObject();
-                        b.put("count", 1);
-                        JSONObject r = WbApi.postFor(ctx, k,
-                                "/v2/activity/growth/buddy/open", b);
-                        boolean good = r != null && r.optInt("code", -1) == 0;
-                        WbLog.add(ctx, name, "开启能量盲盒", good, 0);
-                        if (!good) {
-                            allOk = false;
+                    if (tasks.contains("盲盒") && !boxDone) {
+                        JSONObject quota = WbApi.getFor(ctx, k,
+                                "/v2/activity/growth/buddy/quota");
+                        String aff = WbApi.pick(quota, "data", "affordable");
+                        if (!aff.isEmpty() && !"0".equals(aff)) {
+                            JSONObject b = new JSONObject();
+                            b.put("count", 1);
+                            JSONObject r = WbApi.postFor(ctx, k,
+                                    "/v2/activity/growth/buddy/open", b);
+                            boolean good = r != null && r.optInt("code", -1) == 0;
+                            WbLog.add(ctx, name, "开启能量盲盒", good, 0);
+                            if (!good) {
+                                allOk = false;
+                            }
                         }
                     }
 
@@ -239,18 +246,20 @@ final class WbAuto {
                         }
                     }
 
-                    JSONObject lot = WbApi.getFor(ctx, k,
-                            "/v2/activity/growth/lottery/chances");
-                    String lb = WbApi.pick(lot, "data", "balance");
-                    if (tasks.contains("抽奖") && !drawDone && !lb.isEmpty() && !"0".equals(lb)) {
-                        JSONObject b = new JSONObject();
-                        b.put("client_token", "draw-" + java.util.UUID.randomUUID());
-                        JSONObject r = WbApi.postFor(ctx, k,
-                                "/v2/activity/growth/lottery/draw", b);
-                        boolean good = r != null && r.optInt("code", -1) == 0;
-                        WbLog.add(ctx, name, "限时抽奖", good, 0);
-                        if (!good) {
-                            allOk = false;
+                    if (tasks.contains("抽奖") && !drawDone) {
+                        JSONObject lot = WbApi.getFor(ctx, k,
+                                "/v2/activity/growth/lottery/chances");
+                        String lb = WbApi.pick(lot, "data", "balance");
+                        if (!lb.isEmpty() && !"0".equals(lb)) {
+                            JSONObject b = new JSONObject();
+                            b.put("client_token", "draw-" + java.util.UUID.randomUUID());
+                            JSONObject r = WbApi.postFor(ctx, k,
+                                    "/v2/activity/growth/lottery/draw", b);
+                            boolean good = r != null && r.optInt("code", -1) == 0;
+                            WbLog.add(ctx, name, "限时抽奖", good, 0);
+                            if (!good) {
+                                allOk = false;
+                            }
                         }
                     }
                 } catch (Throwable t) {
@@ -264,6 +273,13 @@ final class WbAuto {
             synchronized (WbAuto.class) {
                 running = false;
             }
+        }
+    }
+
+    /** 一轮自动任务正在跑。面板上的手动动作据此避让，免得两边同时动同一个账号。 */
+    static boolean isRunning() {
+        synchronized (WbAuto.class) {
+            return running;
         }
     }
 

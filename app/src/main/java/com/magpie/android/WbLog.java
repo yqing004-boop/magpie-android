@@ -21,6 +21,15 @@ final class WbLog {
 
     private static final int KEEP_DAYS = 3;
 
+    /** 条数上限：正常用 3 天远到不了，只防异常情况下（一直失败重试）无限涨。 */
+    private static final int MAX_ITEMS = 400;
+
+    /**
+     * 读-改-写共用这把锁。自动任务线程和面板上的手动操作会同时 add，
+     * 不锁的话两边的「读旧 → 写新」互相覆盖，记录会丢。
+     */
+    private static final Object LOCK = new Object();
+
     static final class Item {
         String account, task, time;
         boolean ok;
@@ -35,22 +44,56 @@ final class WbLog {
     }
 
     static void add(Context ctx, String account, String task, boolean ok, int reward) {
-        try {
-            JSONArray old = read(ctx);
-            JSONObject o = new JSONObject();
-            o.put("day", today());
-            o.put("ts", System.currentTimeMillis());
-            o.put("account", account == null ? "" : account);
-            o.put("task", task == null ? "" : task);
-            o.put("ok", ok);
-            o.put("reward", reward);
-            JSONArray arr = new JSONArray();
-            arr.put(o);
-            for (int i = 0; i < old.length() && i < 400; i++) {
-                arr.put(old.get(i));
+        synchronized (LOCK) {
+            try {
+                JSONArray old = read(ctx);
+                String day = today();
+                JSONObject o = new JSONObject();
+                o.put("day", day);
+                o.put("ts", System.currentTimeMillis());
+                o.put("account", account == null ? "" : account);
+                o.put("task", task == null ? "" : task);
+                o.put("ok", ok);
+                o.put("reward", reward);
+                JSONArray arr = new JSONArray();
+                arr.put(o);
+                // 写的时候顺手清掉过期条目：以前只按条数截断，从没按天清过
+                // （每个账号每天 6 条，400 条能存两个多月），而判重每次都要
+                // 把整份 JSON 解析一遍，越用越慢。
+                String floor = dayShift(day, -(KEEP_DAYS - 1));
+                int kept = 0;
+                for (int i = 0; i < old.length() && kept < MAX_ITEMS - 1; i++) {
+                    JSONObject it = old.optJSONObject(i);
+                    // 旧格式留下的坏条目直接丢
+                    if (it == null) {
+                        continue;
+                    }
+                    String d = it.optString("day", "");
+                    if (!d.isEmpty() && d.compareTo(floor) < 0) {
+                        continue;
+                    }
+                    arr.put(it);
+                    kept++;
+                }
+                Prefs.setWbLog(ctx, arr.toString());
+            } catch (Throwable ignored) {
             }
-            Prefs.setWbLog(ctx, arr.toString());
-        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * 某一天往前/往后挪 n 天，仍是 yyyyMMdd。
+     * 解析不了时返回空串 —— 调用方拿空串当下限会一条都不清，宁可多留也不误删。
+     */
+    private static String dayShift(String day, int n) {
+        try {
+            SimpleDateFormat f = new SimpleDateFormat("yyyyMMdd", Locale.US);
+            java.util.Calendar c = java.util.Calendar.getInstance();
+            c.setTime(f.parse(day));
+            c.add(java.util.Calendar.DAY_OF_MONTH, n);
+            return f.format(c.getTime());
+        } catch (Throwable t) {
+            return "";
         }
     }
 
