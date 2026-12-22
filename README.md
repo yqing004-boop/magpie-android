@@ -1,6 +1,6 @@
-# Magpie for Android：在手机上运行 magpie AI 网关
+# Magpie for Android：在手机上运行 magpie AI 网关（手机 AI 中转站 / magpie 安卓版）
 
-> **Magpie for Android 是 magpie 的安卓 / Android 手机版非官方移植客户端（magpie apk）**：把 magpie gateway 本地 AI 网关装进手机，无需 Root、无需 Magisk、无需 Termux 或其他终端 App。
+> **Magpie for Android 是 magpie 的安卓 / Android 手机版非官方移植客户端（magpie app / magpie apk）**：把 magpie gateway 本地 AI 网关装进手机，也是常说的 **AI 中转站 / AI API 中转站**——把多个 AI 供应商的账号和 API Key 聚合成一个 OpenAI / Anthropic / Gemini 兼容接口。无需 Root、无需 Magisk、无需 Termux 或其他终端 App。
 > 非官方移植，magpie 核心与内嵌 Web UI 来自 [yetone/magpie](https://github.com/yetone/magpie)，版权归上游作者所有，使用 MIT License；APK 内保留上游 MIT 许可证全文
 > 
 > 作者： [酷安 @图图没耳朵](https://www.coolapk.com/u/1642567)｜[酷安发布帖](https://www.coolapk.com/feed/74938122?s=ZjIxZmUyYjcxOTEwNDdnNmFmMWM1ZTd6a1665)｜
@@ -94,6 +94,20 @@ http://127.0.0.1:3425/v1
 ```默认密钥
 magpie
 ```
+
+## 手机上的 AI 中转站
+
+如果你在找 **AI 中转站**（也常被叫作 AI API 中转站、AI 代理、API 聚合网关、OpenAI 中转、Claude 中转、LLM API 网关），它一般指的是把多个模型供应商的账号 / API Key 统一到一个地址、再按模型路由分发的工具。
+
+Magpie for Android 就是把这种 **AI 中转站** 放进 Android 手机里：
+
+- 手机本地运行，不用买服务器、不用 Root、不用 Termux；
+- 多家供应商的账号和 API Key 统一管理，模型、路由、用量、请求都能看；
+- 对外提供 OpenAI / Anthropic / Gemini 兼容的 API，默认地址 `http://127.0.0.1:3425/v1`，同一 Wi-Fi 下其他设备也能连；
+- 原生主界面看用量、账号、路由，不套 WebView。
+
+> 本项目是开源的 Android 客户端，不提供任何免费 API 额度，也不是收费的「中转站服务」；模型费用由你自己的供应商账号承担。
+
 ## 适合什么场景
 
 - 想在手机上直接管理 magpie 的供应商、账号、模型、路由、请求和用量；
@@ -189,6 +203,20 @@ sh scripts/build-apk-local.sh
 ```
 
 产物在 `dist/`。发布者必须安全保管自己的签名密钥，**绝不要把 keystore 提交到公开仓库**。
+
+## 常见问题
+
+**Q：安卓手机怎么搭建 AI 中转站？**
+安装本仓库的 APK → 打开 App → 在「账号」页添加供应商或登录账号 → 在客户端里把 API 地址填成 `http://127.0.0.1:3425/v1` 即可。无需 Root，也无需 Termux。
+
+**Q：这是 AI 中转站吗？**
+是。Magpie 本地 AI 网关就是常说的 AI 中转站 / AI API 中转 / LLM API 网关，只是它运行在 Android 手机上。
+
+**Q：搜 magpie 找不到这个项目？**
+本项目叫 Magpie for Android（magpie app / magpie 安卓版 / magpie 手机版 / magpie apk），是 yetone/magpie 的非官方 Android 移植，仓库是 `yqing004-boop/magpie-android`。
+
+**Q：有免费的 AI 中转站吗？**
+本项目开源、免费下载，但不含任何 API 额度；调用模型的费用由你自己的供应商账号承担。
 
 ## 来源、许可证与反馈
 
