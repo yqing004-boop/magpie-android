@@ -3988,7 +3988,7 @@ public class AddProviderActivity extends Activity {
         String sub = count > 0
                 ? ("已登录 " + count + " 个账号" + (models > 0 ? " · " + models + " 个模型" : ""))
                 : (note.isEmpty() ? str(p, "id") : note);
-        return compactRow(compactIconTile("·"), name, sub, chevron(),
+        return compactRow(KernelIcons.tile(this, ui, str(p, "icon"), name, 30), name, sub, chevron(),
                 () -> openProviderForm(presetRef, null, null));
     }
 
@@ -6178,18 +6178,18 @@ public class AddProviderActivity extends Activity {
     private CharSequence discoverMeta(JSONObject l, JSONObject entry) {
         Spsb sb = new Spsb();
         String kind = kindLabel(kindOf(l));
-        sb.add(kind, ui.col(M3.PRIMARY));
+        sb.add(kindIcon(kindOf(l)), kind, ui.col(M3.PRIMARY));
         JSONObject gh = l.optJSONObject("github");
         int stars = gh == null ? 0 : gh.optInt("stars", 0);
-        if (stars > 0) sb.add("★ " + fmtCount(stars), null);
+        if (stars > 0) sb.add(R.drawable.ic_star, fmtCount(stars), null);
         JSONObject c = countsOf(str(l, "package"));
         int users = c == null ? 0 : c.optInt("users", 0);
         int likes = c == null ? 0 : c.optInt("likes", 0);
-        if (users > 0) sb.add(fmtCount(users) + " 人用", null);
-        if (likes > 0) sb.add("♥ " + fmtCount(likes), null);
+        if (users > 0) sb.add(R.drawable.ic_circle_user_round, fmtCount(users) + " 人用", null);
+        if (likes > 0) sb.add(R.drawable.ic_heart, fmtCount(likes), null);
         JSONObject npm = l.optJSONObject("npm");
         int weekly = npm == null ? 0 : npm.optInt("weekly", 0);
-        if (weekly > 0) sb.add("↓ " + fmtCount(weekly) + "/周", null);
+        if (weekly > 0) sb.add(R.drawable.ic_download, fmtCount(weekly) + "/周", null);
         String installedVer = entry == null ? "" : str(entry, "version");
         String npmVer = npm == null ? "" : str(npm, "version");
         if (!installedVer.isEmpty() && !npmVer.isEmpty() && !installedVer.equals(npmVer)) {
@@ -6200,7 +6200,7 @@ public class AddProviderActivity extends Activity {
             sb.add("v" + installedVer, null);
         }
         if (!str(l, "replaces").isEmpty() || l.optBoolean("replaces")) {
-            sb.add("替代内置", null);
+            sb.add("替代内置", ui.col(M3.PRIMARY));
         }
         if (entry != null && !entry.optString("error").isEmpty() && !entry.optBoolean("off")) {
             sb.add("未加载", null);
@@ -6216,19 +6216,29 @@ public class AddProviderActivity extends Activity {
         Spsb sb = new Spsb();
         JSONObject gh = l.optJSONObject("github");
         int stars = gh == null ? 0 : gh.optInt("stars", 0);
-        if (stars > 0) sb.add("★ " + fmtCount(stars), null);
+        if (stars > 0) sb.add(R.drawable.ic_star, fmtCount(stars), null);
         JSONObject c = countsOf(str(l, "package"));
         int users = c == null ? 0 : c.optInt("users", 0);
         int likes = c == null ? 0 : c.optInt("likes", 0);
-        if (users > 0) sb.add(fmtCount(users) + " 人用", null);
-        if (likes > 0) sb.add("♥ " + fmtCount(likes), null);
+        if (users > 0) sb.add(R.drawable.ic_circle_user_round, fmtCount(users) + " 人用", null);
+        if (likes > 0) sb.add(R.drawable.ic_heart, fmtCount(likes), null);
         if (!str(l, "replaces").isEmpty() || l.optBoolean("replaces")) {
-            sb.add("替代内置", null);
+            sb.add("替代内置", ui.col(M3.PRIMARY));
         }
         if (entry != null && !entry.optString("error").isEmpty() && !entry.optBoolean("off")) {
             sb.add("未加载", null);
         }
         return sb.build();
+    }
+
+    private static int kindIcon(String kind) {
+        switch (kind) {
+            case "mw": return R.drawable.ic_route;
+            case "ag": return R.drawable.ic_bot;
+            case "tl": return R.drawable.ic_terminal;
+            case "pg": return R.drawable.ic_layout_dashboard;
+            default: return R.drawable.ic_plug;
+        }
     }
 
     private JSONObject countsOf(String pkg) {
@@ -6241,12 +6251,35 @@ public class AddProviderActivity extends Activity {
         private final SpannableStringBuilder b = new SpannableStringBuilder();
 
         void add(String text, Integer color) {
-            if (text == null || text.isEmpty()) return;
+            add(0, text, color);
+        }
+
+        void add(int iconRes, String text, Integer color) {
+            if ((text == null || text.isEmpty()) && iconRes == 0) return;
             if (b.length() > 0) b.append("  ·  ");
-            int start = b.length();
-            b.append(text);
-            if (color != null) {
-                b.setSpan(new ForegroundColorSpan(color), start, b.length(),
+            int col = color != null ? color : ui.col(M3.ON_SURFACE_VARIANT);
+            if (iconRes != 0) {
+                try {
+                    android.graphics.drawable.Drawable d = getDrawable(iconRes);
+                    if (d != null) {
+                        d = d.mutate();
+                        int sz = ui.dp(12);
+                        d.setBounds(0, 0, sz, sz);
+                        d.setTint(col);
+                        int s = b.length();
+                        b.append(" ");
+                        b.setSpan(new android.text.style.ImageSpan(d,
+                                        android.text.style.ImageSpan.ALIGN_BASELINE),
+                                s, s + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                        b.append(" ");
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            if (text != null && !text.isEmpty()) {
+                int start = b.length();
+                b.append(text);
+                b.setSpan(new ForegroundColorSpan(col), start, b.length(),
                         Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
         }
