@@ -97,7 +97,7 @@ magpie
 
 ## 手机上的 AI 中转站
 
-如果你在找 **AI 中转站**（也常被叫作 AI API 中转站、AI 代理、API 聚合网关、OpenAI 中转、Claude 中转、LLM API 网关），它一般指的是把多个模型供应商的账号 / API Key 统一到一个地址、再按模型路由分发的工具。
+如果你在找 **AI 中转站**（也写 AI中转站，常被叫作 AI API 中转站、AI 代理、API 聚合网关、OpenAI 中转、Claude 中转、LLM API 网关），它一般指的是把多个模型供应商的账号 / API Key 统一到一个地址、再按模型路由分发的工具。
 
 Magpie for Android 就是把这种 **AI 中转站** 放进 Android 手机里：
 
