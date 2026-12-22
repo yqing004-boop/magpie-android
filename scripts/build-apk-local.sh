@@ -323,7 +323,25 @@ with zipfile.ZipFile(base) as zin, zipfile.ZipFile(out, 'w') as zout:
     if os.path.exists(icons_lic):
         with open(icons_lic, 'rb') as f:
             zout.writestr(zipfile.ZipInfo('assets/ICONS_LICENSE.txt', (2026, 1, 1, 0, 0, 0)), f.read(), zipfile.ZIP_DEFLATED)
+    adb_lic = os.path.join(root, 'app/src/main/assets/ADB_LICENSES.txt')
+    if os.path.exists(adb_lic):
+        with open(adb_lic, 'rb') as f:
+            zout.writestr(zipfile.ZipInfo('assets/ADB_LICENSES.txt', (2026, 1, 1, 0, 0, 0)), f.read(), zipfile.ZIP_DEFLATED)
     # 二进制：不压缩，首启是拷贝而不是解压（aaptOptions noCompress "bin" 同义）
+    # Shizuku 之外的本机无线 ADB 依赖：spake2 JNI（供 libadb-android 配对用）
+    jni_root = os.path.join(root, 'app/libs/spake2-jni')
+    if os.path.isdir(jni_root):
+        for abi in sorted(os.listdir(jni_root)):
+            so = os.path.join(jni_root, abi, 'libspake2.so')
+            if not os.path.isfile(so):
+                continue
+            zi = zipfile.ZipInfo('lib/' + abi + '/libspake2.so',
+                                 date_time=(2026, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            with open(so, 'rb') as f:
+                zout.writestr(zi, f.read())
+            print('    lib/' + abi + '/libspake2.so', os.path.getsize(so), 'bytes')
     # SKIP_KERNEL=1（壳子包）时不写内核——手机上已装的内核不会被覆盖
     skip_kernel = os.environ.get('SKIP_KERNEL', '0') == '1'
     if skip_kernel:

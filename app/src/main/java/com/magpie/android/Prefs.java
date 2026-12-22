@@ -1372,6 +1372,7 @@ public final class Prefs {
 
     private static final String SHIZUKU_KL_APPLIED = "shizuku_keepalive_applied";
     private static final String SHIZUKU_GUARD_ON = "shizuku_keepalive_guard_on";
+    private static final String GUARD_BACKEND = "shizuku_guard_backend";
 
     public static boolean shizukuKeepAliveApplied(Context ctx) {
         return sp(ctx).getBoolean(SHIZUKU_KL_APPLIED, false);
@@ -1387,6 +1388,16 @@ public final class Prefs {
 
     public static void setShizukuGuardOn(Context ctx, boolean on) {
         sp(ctx).edit().putBoolean(SHIZUKU_GUARD_ON, on).apply();
+    }
+
+    /** 守护/策略最近一次使用的权限后端："shizuku" 或 "adb"。 */
+    public static String guardBackend(Context ctx) {
+        return sp(ctx).getString(GUARD_BACKEND, "shizuku");
+    }
+
+    public static void setGuardBackend(Context ctx, String backend) {
+        sp(ctx).edit().putString(GUARD_BACKEND,
+                "adb".equals(backend) ? "adb" : "shizuku").apply();
     }
 
     /** 保存策略修改前的原始系统设置值，key 为内部标识。 */

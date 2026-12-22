@@ -77,6 +77,7 @@ public class App extends Application {
         } catch (Throwable ignored) {
         }
         // 之前开启过 Shizuku 守护脚本且 Shizuku 仍可用：恢复守护
+        AdbShellManager.init(this);
         try {
             ShizukuKeepAlive.resumeGuardAsync(this);
         } catch (Throwable ignored) {

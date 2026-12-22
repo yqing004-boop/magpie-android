@@ -19,6 +19,38 @@ import java.util.regex.Pattern;
  */
 final class ShizukuKeepAlive {
 
+    /** 权限执行后端：Shizuku 或无线调试 ADB shell。 */
+    interface Shell {
+        String name();
+        boolean available();
+        boolean granted();
+        int uid();
+        ShizukuShell.Result exec(String cmd);
+        String describe();
+    }
+
+    static final Shell SHIZUKU = new Shell() {
+        public String name() { return "shizuku"; }
+        public boolean available() { return ShizukuShell.available(); }
+        public boolean granted() { return ShizukuShell.granted(); }
+        public int uid() { return ShizukuShell.uid(); }
+        public ShizukuShell.Result exec(String cmd) { return ShizukuShell.exec(cmd); }
+        public String describe() { return "Shizuku：" + ShizukuShell.describe(); }
+    };
+
+    static final Shell ADB = new Shell() {
+        public String name() { return "adb"; }
+        public boolean available() { return AdbShellManager.supported(); }
+        public boolean granted() { return AdbShellManager.isConnected(); }
+        public int uid() { return AdbShellManager.uid(); }
+        public ShizukuShell.Result exec(String cmd) { return AdbShellManager.exec(cmd); }
+        public String describe() { return "无线调试：" + AdbShellManager.describe(); }
+    };
+
+    static Shell shellFor(Context ctx) {
+        return "adb".equals(Prefs.guardBackend(ctx)) ? ADB : SHIZUKU;
+    }
+
     private static final String SCRIPT = "/data/local/tmp/magpie_shizuku_guard.sh";
     private static final String PID = "/data/local/tmp/magpie_shizuku_guard.pid";
     private static final String BEAT = "/data/local/tmp/magpie_shizuku_guard.beat";
@@ -43,10 +75,12 @@ final class ShizukuKeepAlive {
         String guardPid = "";
         long guardBeatAgeSec = -1;
         boolean policyApplied;
+        String backendDesc = "";
+        String lastLog = "";
 
         String summary() {
             StringBuilder sb = new StringBuilder();
-            sb.append("Shizuku：").append(ShizukuShell.describe());
+            sb.append(backendDesc == null || backendDesc.isEmpty() ? "连接状态未知" : backendDesc);
             sb.append("\n守护脚本：");
             if (!available || !granted) {
                 sb.append("无法查询（需要 Shizuku 授权）");
@@ -60,6 +94,9 @@ final class ShizukuKeepAlive {
                 sb.append("未运行");
             }
             sb.append("\n后台策略：").append(policyApplied ? "已应用（可点关闭撤销）" : "未应用");
+            if (lastLog != null && !lastLog.isEmpty()) {
+                sb.append("\n最近日志：").append(lastLog);
+            }
             return sb.toString();
         }
     }
@@ -103,20 +140,26 @@ final class ShizukuKeepAlive {
     // ------------------------------------------------------------------
 
     static Status query(Context ctx) {
+        return query(ctx, SHIZUKU);
+    }
+
+    static Status query(Context ctx, Shell sh) {
         Status s = new Status();
-        s.available = ShizukuShell.available();
-        s.granted = s.available && ShizukuShell.granted();
-        s.uid = s.granted ? ShizukuShell.uid() : -1;
+        s.backendDesc = sh.describe();
+        s.available = sh.available();
+        s.granted = s.available && sh.granted();
+        s.uid = s.granted ? sh.uid() : -1;
         s.policyApplied = Prefs.shizukuKeepAliveApplied(ctx);
         if (!s.granted) {
             return s;
         }
-        ShizukuShell.Result r = ShizukuShell.exec(
+        ShizukuShell.Result r = sh.exec(
                 "pid=$(cat " + PID + " 2>/dev/null); "
                         + "if [ -n \"$pid\" ] && kill -0 \"$pid\" 2>/dev/null; then echo RUNNING:$pid; "
                         + "else echo STOPPED; fi; "
                         + "beat=$(cat " + BEAT + " 2>/dev/null); now=$(date +%s); "
-                        + "if [ -n \"$beat\" ] && [ -n \"$now\" ]; then echo AGE:$((now - beat)); fi");
+                        + "if [ -n \"$beat\" ] && [ -n \"$now\" ]; then echo AGE:$((now - beat)); fi; "
+                        + "log=$(tail -n 1 " + LOG + " 2>/dev/null); if [ -n \"$log\" ]; then echo LOG:$log; fi");
         if (r != null && r.ok()) {
             for (String line : r.out.split("\\n")) {
                 line = line.trim();
@@ -128,6 +171,8 @@ final class ShizukuKeepAlive {
                         s.guardBeatAgeSec = Long.parseLong(line.substring(4).trim());
                     } catch (Throwable ignored) {
                     }
+                } else if (line.startsWith("LOG:")) {
+                    s.lastLog = line.substring(4).trim();
                 }
             }
         }
@@ -140,12 +185,16 @@ final class ShizukuKeepAlive {
 
     /** 必须在后台线程调用。 */
     static OpResult startAll(Context ctx) {
-        OpResult out = applyPolicy(ctx);
-        if (!ShizukuShell.available() || !ShizukuShell.granted()) {
-            out.report = out.report + "\n守护脚本：跳过（Shizuku 未授权）";
+        return startAll(ctx, SHIZUKU);
+    }
+
+    static OpResult startAll(Context ctx, Shell sh) {
+        OpResult out = applyPolicy(ctx, sh);
+        if (!sh.available() || !sh.granted()) {
+            out.report = out.report + "\n守护脚本：跳过（权限未授权）";
             return out;
         }
-        String guard = startGuardNow(ctx);
+        String guard = startGuardNow(ctx, sh);
         out.report = out.report + "\n" + guard;
         if (!guard.startsWith("守护脚本：已启动")) {
             out.okCount = Math.max(0, out.okCount);
@@ -157,23 +206,27 @@ final class ShizukuKeepAlive {
 
     /** 必须在后台线程调用。 */
     static OpResult stopAll(Context ctx) {
+        return stopAll(ctx, SHIZUKU);
+    }
+
+    static OpResult stopAll(Context ctx, Shell sh) {
         OpResult out = new OpResult();
         StringBuilder sb = new StringBuilder();
         int[] cnt = new int[2];
         writeOffMarker(ctx);
         Prefs.setShizukuGuardOn(ctx, false);
-        if (!ShizukuShell.available() || !ShizukuShell.granted()) {
-            sb.append("已写入停止标记（Shizuku 不可用，无法发送停止命令；守护脚本将不再拉起网关，但系统策略尚未撤销；请先启动并授权 Shizuku 再点一次关闭并撤销）");
+        if (!sh.available() || !sh.granted()) {
+            sb.append("已写入停止标记（当前权限后端未连接，无法发送停止命令；守护脚本将不再拉起网关，但系统策略尚未撤销；请先连接权限后端再点一次关闭并撤销）");
             out.report = sb.toString();
             out.ok = false;
             return out;
         }
-        step(sb, cnt, "停止守护脚本", ShizukuShell.exec(
+        step(sb, cnt, "停止守护脚本", sh.exec(
                 "pid=$(cat " + PID + " 2>/dev/null); "
                         + "if [ -n \"$pid\" ]; then kill \"$pid\" 2>/dev/null; fi; "
                         + "for p in $(pgrep -f 'magpie_shizuku_guard[.]sh' 2>/dev/null); do kill \"$p\" 2>/dev/null; done; "
                         + "rm -f " + PID + " " + BEAT + "; echo STOPPED"));
-        OpResult rev = revertPolicy(ctx);
+        OpResult rev = revertPolicy(ctx, sh);
         sb.append('\n').append(rev.report);
         out.okCount = cnt[0] + rev.okCount;
         out.failCount = cnt[1] + rev.failCount;
@@ -189,14 +242,15 @@ final class ShizukuKeepAlive {
             return;
         }
         final Context app = ctx.getApplicationContext();
+        final Shell sh = shellFor(ctx);
         new Thread(() -> {
             try {
-                if (!ShizukuShell.available() || !ShizukuShell.granted()) {
+                if (!sh.available() || !sh.granted()) {
                     return;
                 }
-                Status st = query(app);
+                Status st = query(app, sh);
                 if (!st.guardRunning) {
-                    startGuardNow(app);
+                    startGuardNow(app, sh);
                 }
             } catch (Throwable ignored) {
             }
@@ -206,13 +260,14 @@ final class ShizukuKeepAlive {
     /** 用户停止网关时调用：写停止标记并异步停止守护，避免和用户对着干。 */
     static void onGatewayStopped(Context ctx) {
         writeOffMarker(ctx);
-        if (!ShizukuShell.available() || !ShizukuShell.granted()) {
+        final Shell sh = pickAvailableShell(ctx);
+        if (sh == null) {
             return;
         }
         final Context app = ctx.getApplicationContext();
         new Thread(() -> {
             try {
-                ShizukuShell.exec(
+                sh.exec(
                         "pid=$(cat " + PID + " 2>/dev/null); "
                                 + "if [ -n \"$pid\" ]; then kill \"$pid\" 2>/dev/null; fi; "
                                 + "for p in $(pgrep -f 'magpie_shizuku_guard[.]sh' 2>/dev/null); do kill \"$p\" 2>/dev/null; done; "
@@ -220,6 +275,18 @@ final class ShizukuKeepAlive {
             } catch (Throwable ignored) {
             }
         }, "magpie-shizuku-stop").start();
+    }
+
+    private static Shell pickAvailableShell(Context ctx) {
+        Shell preferred = shellFor(ctx);
+        if (preferred.available() && preferred.granted()) {
+            return preferred;
+        }
+        Shell other = preferred == ADB ? SHIZUKU : ADB;
+        if (other.available() && other.granted()) {
+            return other;
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------
@@ -254,12 +321,12 @@ final class ShizukuKeepAlive {
     }
 
     /** 必须在后台线程调用；返回给用户看的说明。 */
-    static String startGuardNow(Context ctx) {
-        if (!ShizukuShell.available()) {
-            return "守护脚本：Shizuku 未运行";
+    static String startGuardNow(Context ctx, Shell sh) {
+        if (!sh.available()) {
+            return "守护脚本：当前权限后端不可用";
         }
-        if (!ShizukuShell.granted()) {
-            return "守护脚本：尚未获得 Shizuku 授权";
+        if (!sh.granted()) {
+            return "守护脚本：尚未授权";
         }
         clearOffMarker(ctx);
         String script = buildGuardScript(ctx);
@@ -272,7 +339,7 @@ final class ShizukuKeepAlive {
                 + "sleep 1\n"
                 + "pid=$(cat " + PID + " 2>/dev/null); "
                 + "if [ -n \"$pid\" ] && kill -0 \"$pid\" 2>/dev/null; then echo OK:$pid; else echo FAIL; fi";
-        ShizukuShell.Result r = ShizukuShell.exec(cmd);
+        ShizukuShell.Result r = sh.exec(cmd);
         String outp = r == null ? "" : r.out;
         if (r != null && r.ok() && outp.contains("OK:")) {
             String pid = outp.substring(outp.indexOf("OK:") + 3).trim();
@@ -281,6 +348,7 @@ final class ShizukuKeepAlive {
                 pid = pid.substring(0, nl).trim();
             }
             Prefs.setShizukuGuardOn(ctx, true);
+            Prefs.setGuardBackend(ctx, sh.name());
             return "守护脚本：已启动（PID " + pid + "，每 30 秒检查一次）";
         }
         return "守护脚本：启动失败" + (r != null && r.error != null ? "：" + r.error : "");
@@ -291,72 +359,76 @@ final class ShizukuKeepAlive {
     // ------------------------------------------------------------------
 
     static OpResult applyPolicy(Context ctx) {
+        return applyPolicy(ctx, SHIZUKU);
+    }
+
+    static OpResult applyPolicy(Context ctx, Shell sh) {
         OpResult out = new OpResult();
         StringBuilder sb = new StringBuilder();
         int[] cnt = new int[2];
-        if (!ShizukuShell.available()) {
+        if (!sh.available()) {
             out.ok = false;
-            out.report = "Shizuku 未运行";
+            out.report = "当前权限后端不可用";
             return out;
         }
-        if (!ShizukuShell.granted()) {
+        if (!sh.granted()) {
             out.ok = false;
-            out.report = "尚未获得 Shizuku 授权";
+            out.report = "尚未授权";
             return out;
         }
         String pkg = ctx.getPackageName();
         boolean already = Prefs.shizukuKeepAliveApplied(ctx);
         if (!already) {
-            saveOriginal(ctx, "bucket", readValue("am get-standby-bucket " + pkg));
-            saveOriginal(ctx, "inactive", boolValue(readValue("am get-inactive " + pkg)));
-            saveOriginal(ctx, "cached_freezer", readValue("settings get global cached_apps_freezer"));
-            saveOriginal(ctx, "phantom_monitor", readValue("settings get global settings_enable_monitor_phantom_procs"));
-            saveOriginal(ctx, "phantom_max", readValue("device_config get activity_manager max_phantom_processes"));
+            saveOriginal(ctx, "bucket", readValue(sh, "am get-standby-bucket " + pkg));
+            saveOriginal(ctx, "inactive", boolValue(readValue(sh, "am get-inactive " + pkg)));
+            saveOriginal(ctx, "cached_freezer", readValue(sh, "settings get global cached_apps_freezer"));
+            saveOriginal(ctx, "phantom_monitor", readValue(sh, "settings get global settings_enable_monitor_phantom_procs"));
+            saveOriginal(ctx, "phantom_max", readValue(sh, "device_config get activity_manager max_phantom_processes"));
             if (FreezeGuard.isMiui()) {
-                saveOriginal(ctx, "miui_greezer", readValue("settings get system cloud_greezer_enable"));
-                saveOriginal(ctx, "miui_mem", readValue("settings get system cloud_memFreeze_control"));
-                saveOriginal(ctx, "miui_sleep", readValue("settings get system cloud_sleepmode_networkpolicy_enabled"));
+                saveOriginal(ctx, "miui_greezer", readValue(sh, "settings get system cloud_greezer_enable"));
+                saveOriginal(ctx, "miui_mem", readValue(sh, "settings get system cloud_memFreeze_control"));
+                saveOriginal(ctx, "miui_sleep", readValue(sh, "settings get system cloud_sleepmode_networkpolicy_enabled"));
             }
             Prefs.setShizukuKeepAliveApplied(ctx, true);
         }
 
-        step(sb, cnt, "Doze / 电池优化白名单", ShizukuShell.exec("dumpsys deviceidle whitelist +" + pkg));
+        step(sb, cnt, "Doze / 电池优化白名单", sh.exec("dumpsys deviceidle whitelist +" + pkg));
         for (String op : new String[]{"RUN_IN_BACKGROUND", "RUN_ANY_IN_BACKGROUND",
                 "START_ACTIVITIES_FROM_BACKGROUND", "WAKE_LOCK"}) {
             step(sb, cnt, "AppOps " + op + "=allow",
-                    ShizukuShell.exec("cmd appops set " + pkg + " " + op + " allow"));
+                    sh.exec("cmd appops set " + pkg + " " + op + " allow"));
         }
-        step(sb, cnt, "待机桶 active", ShizukuShell.exec("am set-standby-bucket " + pkg + " active"));
-        step(sb, cnt, "inactive=false", ShizukuShell.exec("am set-inactive " + pkg + " false"));
+        step(sb, cnt, "待机桶 active", sh.exec("am set-standby-bucket " + pkg + " active"));
+        step(sb, cnt, "inactive=false", sh.exec("am set-inactive " + pkg + " false"));
         step(sb, cnt, "后台限制等级 exempted",
-                ShizukuShell.exec("am set-bg-restriction-level " + pkg + " exempted"));
+                sh.exec("am set-bg-restriction-level " + pkg + " exempted"));
 
-        String uid = uidOf(pkg);
+        String uid = uidOf(sh, pkg);
         if (uid != null) {
             step(sb, cnt, "流量节省白名单",
-                    ShizukuShell.exec("cmd netpolicy add restrict-background-whitelist " + uid));
+                    sh.exec("cmd netpolicy add restrict-background-whitelist " + uid));
         } else {
             step(sb, cnt, "流量节省白名单", fail("读不到应用 UID"));
         }
 
         // 全局加强：用户明确要求关闭 phantom 进程限制；缓存应用冻结同属原脚本全局项。
         step(sb, cnt, "全局缓存应用冻结关",
-                ShizukuShell.exec("settings put global cached_apps_freezer disabled"));
+                sh.exec("settings put global cached_apps_freezer disabled"));
         step(sb, cnt, "全局 phantom 查杀关",
-                ShizukuShell.exec("settings put global settings_enable_monitor_phantom_procs false"));
+                sh.exec("settings put global settings_enable_monitor_phantom_procs false"));
         step(sb, cnt, "全局 phantom 进程上限最大",
-                ShizukuShell.exec("device_config put activity_manager max_phantom_processes 2147483647"));
+                sh.exec("device_config put activity_manager max_phantom_processes 2147483647"));
         if (FreezeGuard.isMiui()) {
             step(sb, cnt, "MIUI cloud_greezer_enable=false",
-                    ShizukuShell.exec("settings put system cloud_greezer_enable false"));
+                    sh.exec("settings put system cloud_greezer_enable false"));
             step(sb, cnt, "MIUI cloud_memFreeze_control=0",
-                    ShizukuShell.exec("settings put system cloud_memFreeze_control 0"));
+                    sh.exec("settings put system cloud_memFreeze_control 0"));
             step(sb, cnt, "MIUI 睡眠省电网络策略=off",
-                    ShizukuShell.exec("settings put system cloud_sleepmode_networkpolicy_enabled off"));
+                    sh.exec("settings put system cloud_sleepmode_networkpolicy_enabled off"));
         }
-        if (ShizukuShell.uid() == 0) {
+        if (sh.uid() == 0) {
             step(sb, cnt, "root oom_score_adj=-1000",
-                    ShizukuShell.exec("for p in $(pidof " + pkg + " 2>/dev/null); do echo -1000 > /proc/$p/oom_score_adj 2>/dev/null; done; echo done"));
+                    sh.exec("for p in $(pidof " + pkg + " 2>/dev/null); do echo -1000 > /proc/$p/oom_score_adj 2>/dev/null; done; echo done"));
         }
         out.okCount = cnt[0];
         out.failCount = cnt[1];
@@ -366,12 +438,16 @@ final class ShizukuKeepAlive {
     }
 
     static OpResult revertPolicy(Context ctx) {
+        return revertPolicy(ctx, SHIZUKU);
+    }
+
+    static OpResult revertPolicy(Context ctx, Shell sh) {
         OpResult out = new OpResult();
         StringBuilder sb = new StringBuilder();
         int[] cnt = new int[2];
-        if (!ShizukuShell.available() || !ShizukuShell.granted()) {
+        if (!sh.available() || !sh.granted()) {
             out.ok = false;
-            out.report = "Shizuku 不可用，无法撤销系统策略";
+            out.report = "当前权限后端不可用，无法撤销系统策略";
             return out;
         }
         if (!Prefs.shizukuKeepAliveApplied(ctx)) {
@@ -381,11 +457,11 @@ final class ShizukuKeepAlive {
         }
         String pkg = ctx.getPackageName();
         step(sb, cnt, "移出 Doze 白名单",
-                ShizukuShell.exec("dumpsys deviceidle whitelist -" + pkg));
+                sh.exec("dumpsys deviceidle whitelist -" + pkg));
         for (String op : new String[]{"RUN_IN_BACKGROUND", "RUN_ANY_IN_BACKGROUND",
                 "START_ACTIVITIES_FROM_BACKGROUND", "WAKE_LOCK"}) {
             step(sb, cnt, "AppOps " + op + "=default",
-                    ShizukuShell.exec("cmd appops set " + pkg + " " + op + " default"));
+                    sh.exec("cmd appops set " + pkg + " " + op + " default"));
         }
         String bucket = Prefs.shizukuOriginal(ctx, "bucket");
         if (bucket == null) {
@@ -393,37 +469,37 @@ final class ShizukuKeepAlive {
         }
         bucket = bucket.replaceAll("[^0-9]", "");
         step(sb, cnt, "恢复待机桶",
-                ShizukuShell.exec("am set-standby-bucket " + pkg + " "
+                sh.exec("am set-standby-bucket " + pkg + " "
                         + (bucket.isEmpty() ? "working_set" : bucket)));
         String inactive = Prefs.shizukuOriginal(ctx, "inactive");
         if ("true".equals(inactive) || "false".equals(inactive)) {
             step(sb, cnt, "恢复 inactive",
-                    ShizukuShell.exec("am set-inactive " + pkg + " " + inactive));
+                    sh.exec("am set-inactive " + pkg + " " + inactive));
         }
         step(sb, cnt, "恢复后台限制等级",
-                ShizukuShell.exec("am set-bg-restriction-level " + pkg + " adaptive_bucket"));
-        String uid = uidOf(pkg);
+                sh.exec("am set-bg-restriction-level " + pkg + " adaptive_bucket"));
+        String uid = uidOf(sh, pkg);
         if (uid != null) {
             step(sb, cnt, "移除流量节省白名单",
-                    ShizukuShell.exec("cmd netpolicy remove restrict-background-whitelist " + uid));
+                    sh.exec("cmd netpolicy remove restrict-background-whitelist " + uid));
         }
-        restoreGlobal(ctx, sb, cnt, "cached_freezer",
+        restoreGlobal(ctx, sh, sb, cnt, "cached_freezer",
                 "settings delete global cached_apps_freezer",
                 "settings put global cached_apps_freezer ");
-        restoreGlobal(ctx, sb, cnt, "phantom_monitor",
+        restoreGlobal(ctx, sh, sb, cnt, "phantom_monitor",
                 "settings delete global settings_enable_monitor_phantom_procs",
                 "settings put global settings_enable_monitor_phantom_procs ");
-        restoreGlobal(ctx, sb, cnt, "phantom_max",
+        restoreGlobal(ctx, sh, sb, cnt, "phantom_max",
                 "device_config delete activity_manager max_phantom_processes",
                 "device_config put activity_manager max_phantom_processes ");
         if (FreezeGuard.isMiui()) {
-            restoreGlobal(ctx, sb, cnt, "miui_greezer",
+            restoreGlobal(ctx, sh, sb, cnt, "miui_greezer",
                     "settings delete system cloud_greezer_enable",
                     "settings put system cloud_greezer_enable ");
-            restoreGlobal(ctx, sb, cnt, "miui_mem",
+            restoreGlobal(ctx, sh, sb, cnt, "miui_mem",
                     "settings delete system cloud_memFreeze_control",
                     "settings put system cloud_memFreeze_control ");
-            restoreGlobal(ctx, sb, cnt, "miui_sleep",
+            restoreGlobal(ctx, sh, sb, cnt, "miui_sleep",
                     "settings delete system cloud_sleepmode_networkpolicy_enabled",
                     "settings put system cloud_sleepmode_networkpolicy_enabled ");
         }
@@ -437,7 +513,7 @@ final class ShizukuKeepAlive {
         return out;
     }
 
-    private static void restoreGlobal(Context ctx, StringBuilder sb, int[] cnt, String key,
+    private static void restoreGlobal(Context ctx, Shell sh, StringBuilder sb, int[] cnt, String key,
                                       String deleteCmd, String putPrefix) {
         String orig = Prefs.shizukuOriginal(ctx, key);
         if (orig == null || orig.isEmpty()) {
@@ -445,10 +521,10 @@ final class ShizukuKeepAlive {
             return;
         }
         if ("null".equalsIgnoreCase(orig.trim())) {
-            step(sb, cnt, "恢复全局设置 " + key, ShizukuShell.exec(deleteCmd));
+            step(sb, cnt, "恢复全局设置 " + key, sh.exec(deleteCmd));
         } else {
             step(sb, cnt, "恢复全局设置 " + key,
-                    ShizukuShell.exec(putPrefix + shQuote(orig.trim())));
+                    sh.exec(putPrefix + shQuote(orig.trim())));
         }
     }
 
@@ -458,8 +534,8 @@ final class ShizukuKeepAlive {
         }
     }
 
-    private static String readValue(String cmd) {
-        ShizukuShell.Result r = ShizukuShell.exec(cmd);
+    private static String readValue(Shell sh, String cmd) {
+        ShizukuShell.Result r = sh.exec(cmd);
         if (r == null || !r.ok()) {
             return null;
         }
@@ -481,9 +557,9 @@ final class ShizukuKeepAlive {
         return null;
     }
 
-    private static String uidOf(String pkg) {
+    private static String uidOf(Shell sh, String pkg) {
         try {
-            ShizukuShell.Result r = ShizukuShell.exec(
+            ShizukuShell.Result r = sh.exec(
                     "cmd package list packages -U " + pkg + " 2>/dev/null; "
                             + "dumpsys package " + pkg + " 2>/dev/null | grep -m1 userId=");
             if (r == null || r.out == null) {

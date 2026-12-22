@@ -1,0 +1,20 @@
+Third-party components used for wireless ADB (Shizuku alternative):
+
+libadb-android 3.1.1
+  Copyright (C) Muntashir Al-Islam
+  License: Apache-2.0 OR GPL-3.0-or-later (used under Apache-2.0)
+  https://github.com/MuntashirAkon/libadb-android
+
+spake2-java 2.2.1 (spake2-android)
+  Copyright (C) Muntashir Al-Islam
+  License: GNU Lesser General Public License v3.0 (LGPL-3.0)
+  https://github.com/MuntashirAkon/spake2-java
+
+Bouncy Castle (bcprov-jdk15to18 1.81)
+  Copyright (c) 2000-2025 The Legion Of The Bouncy Castle Inc.
+  License: Bouncy Castle Licence (MIT-style)
+  https://www.bouncycastle.org/licence.html
+
+sun-security-android 1.1
+  License: GPL-2.0 with Classpath Exception
+  https://github.com/MuntashirAkon/sun-security-android

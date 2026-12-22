@@ -10,6 +10,7 @@ import android.net.ConnectivityManager;
 import android.os.Build;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,6 +18,7 @@ import android.view.Window;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.EditText;
 
 import java.util.List;
 import java.util.Locale;
@@ -207,6 +209,10 @@ final class KeepAliveCenter {
                                         : "已检测到 root：" + name)))));
         addFull(list, rc);
 
+        // ---- ADB 脚本守护（无线调试，不依赖 Shizuku）----
+        list.addView(sectionTitle(act, ui, "ADB 脚本守护（无线调试）", "免 Shizuku"));
+        addFull(list, adbCard(act, ui));
+
         // ---- Shizuku / ADB 保活 ----
         list.addView(sectionTitle(act, ui, "Shizuku 保活（ADB 权限）", "免 root"));
         addFull(list, shizukuCard(act, ui));
@@ -319,6 +325,189 @@ final class KeepAliveCenter {
     // ------------------------------------------------------------------
     // 组件
     // ------------------------------------------------------------------
+
+    private static LinearLayout adbCard(final Activity act, final Ui ui) {
+        LinearLayout c = card(act, ui);
+        final TextView status = ui.text("读取无线调试与守护状态…", Ui.SP_CAPTION,
+                M3.ON_SURFACE_VARIANT, false);
+        status.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(10));
+        status.setLineSpacing(ui.dp(2), 1f);
+        c.addView(status);
+
+        final TextView result = ui.text("", Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+        result.setPadding(ui.dp(16), 0, ui.dp(16), ui.dp(8));
+        result.setLineSpacing(ui.dp(2), 1f);
+        c.addView(result);
+
+        final Runnable[] refresh = new Runnable[1];
+        refresh[0] = () -> new Thread(() -> {
+            final ShizukuKeepAlive.Status s =
+                    ShizukuKeepAlive.query(act, ShizukuKeepAlive.ADB);
+            act.runOnUiThread(() -> {
+                if (alive(act)) {
+                    status.setText(s.summary());
+                }
+            });
+        }, "上游服务-adb-status").start();
+
+        final Runnable[] openPair = new Runnable[1];
+        openPair[0] = () -> showAdbPairDialog(act, ui, () -> refresh[0].run());
+
+        c.addView(divider(act, ui));
+        c.addView(actionRow(act, ui, "无线调试授权",
+                "打开开发者选项 → 无线调试，配对后输入配对端口和 6 位配对码；无需安装 Shizuku",
+                "授权", v -> openPair[0].run()));
+        c.addView(divider(act, ui));
+        c.addView(actionRow(act, ui, "开启 ADB 保活",
+                "应用后台策略并启动 shell 守护脚本（每 30 秒检查 GatewayService，不在时尝试拉起）",
+                "开启", v -> {
+                    if (!AdbShellManager.isConnected()) {
+                        toast(act, "请先完成无线调试授权");
+                        openPair[0].run();
+                        return;
+                    }
+                    toast(act, "正在应用 ADB 保活…");
+                    new Thread(() -> {
+                        final ShizukuKeepAlive.OpResult r =
+                                ShizukuKeepAlive.startAll(act, ShizukuKeepAlive.ADB);
+                        act.runOnUiThread(() -> {
+                            if (!alive(act)) {
+                                return;
+                            }
+                            result.setText(r.report);
+                            toast(act, r.failCount == 0
+                                    ? "ADB 保活已开启"
+                                    : "部分完成（" + r.failCount + " 项失败）");
+                            refresh[0].run();
+                        });
+                    }, "上游服务-adb-apply").start();
+                }));
+        c.addView(divider(act, ui));
+        c.addView(actionRow(act, ui, "关闭并撤销",
+                "停止守护脚本并尽量恢复原始后台设置；全局 phantom 进程限制 / 缓存冻结一并还原",
+                "关闭", v -> {
+                    if (!AdbShellManager.isConnected()) {
+                        toast(act, "请先连接无线调试");
+                        openPair[0].run();
+                        return;
+                    }
+                    toast(act, "正在停止并撤销…");
+                    new Thread(() -> {
+                        final ShizukuKeepAlive.OpResult r =
+                                ShizukuKeepAlive.stopAll(act, ShizukuKeepAlive.ADB);
+                        act.runOnUiThread(() -> {
+                            if (!alive(act)) {
+                                return;
+                            }
+                            result.setText(r.report);
+                            toast(act, r.failCount == 0 ? "已关闭并撤销" : "已执行，部分命令失败");
+                            refresh[0].run();
+                        });
+                    }, "上游服务-adb-stop").start();
+                }));
+
+        TextView warn = ui.text(
+                "无线调试需要 Android 11+。手机重启后无线调试会关闭，需要重新打开并连接（普通 App 不能自动开启）。"
+                        + "同时会关闭全局缓存应用冻结 / phantom 进程限制（影响整机、可能增加耗电），不保证永不被杀。",
+                Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+        warn.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(12));
+        warn.setLineSpacing(ui.dp(2), 1f);
+        c.addView(warn);
+
+        refresh[0].run();
+        return c;
+    }
+
+    private static void showAdbPairDialog(final Activity act, final Ui ui, final Runnable onChanged) {
+        final EditText[] pairPortRef = new EditText[1];
+        final EditText[] codeRef = new EditText[1];
+        final EditText[] connectPortRef = new EditText[1];
+        Dlg.show(act, ui, "无线调试授权",
+                "先在开发者选项里打开「无线调试」，点「使用配对码配对设备」查看配对端口和 6 位配对码；"
+                        + "本机配对直接用 127.0.0.1。配对成功后会自动尝试连接无线调试。",
+                body -> {
+                    pairPortRef[0] = addEdit(act, ui, body, "配对端口（配对弹窗里的端口）", true);
+                    codeRef[0] = addEdit(act, ui, body, "配对码（6 位数字）", true);
+                    connectPortRef[0] = addEdit(act, ui, body,
+                            "连接端口（可选，无线调试主页面显示的端口；自动连接失败时用）", true);
+                    TextView open = ui.text("打开开发者选项", Ui.SP_BODY, M3.PRIMARY, true);
+                    open.setPadding(0, ui.dp(8), 0, 0);
+                    open.setOnClickListener(v -> {
+                        try {
+                            act.startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
+                        } catch (Throwable t) {
+                            toast(act, "打不开开发者选项");
+                        }
+                    });
+                    body.addView(open);
+                },
+                "配对并连接", () -> {
+                    int pairPort = parsePort(pairPortRef[0]);
+                    int connectPort = parsePort(connectPortRef[0]);
+                    String code = codeRef[0] == null ? "" : codeRef[0].getText().toString().trim();
+                    if (pairPort <= 0 || code.isEmpty()) {
+                        toast(act, "请填写配对端口和配对码");
+                        return;
+                    }
+                    toast(act, "正在配对，请稍候…");
+                    new Thread(() -> {
+                        final AdbShellManager.PairResult r =
+                                AdbShellManager.pairAndConnect(act, pairPort, code, connectPort);
+                        act.runOnUiThread(() -> {
+                            if (alive(act)) {
+                                toast(act, r.message);
+                                onChanged.run();
+                            }
+                        });
+                    }, "上游服务-adb-pair").start();
+                },
+                new String[]{"自动连接/按端口连接"}, new Runnable[]{
+                        () -> {
+                            final int cp = parsePort(connectPortRef[0]);
+                            toast(act, cp > 0 ? "正在按端口连接无线调试…" : "正在自动连接无线调试…");
+                            new Thread(() -> {
+                                final AdbShellManager.PairResult r = cp > 0
+                                        ? AdbShellManager.connectPort(act, cp)
+                                        : AdbShellManager.autoConnect(act);
+                                act.runOnUiThread(() -> {
+                                    if (alive(act)) {
+                                        toast(act, r.message);
+                                        onChanged.run();
+                                    }
+                                });
+                            }, "上游服务-adb-connect").start();
+                        }
+                });
+    }
+
+    private static EditText addEdit(Activity act, Ui ui, LinearLayout body, String hint, boolean number) {
+        TextView label = ui.text(hint, Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+        label.setPadding(0, ui.dp(8), 0, ui.dp(2));
+        body.addView(label);
+        EditText e = new EditText(act);
+        e.setHint(hint);
+        e.setTextSize(14f);
+        e.setTextColor(ui.col(M3.ON_SURFACE));
+        e.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
+        if (number) {
+            e.setInputType(InputType.TYPE_CLASS_NUMBER);
+        }
+        e.setSingleLine(true);
+        body.addView(e);
+        return e;
+    }
+
+    private static int parsePort(EditText e) {
+        if (e == null) {
+            return -1;
+        }
+        try {
+            int p = Integer.parseInt(e.getText().toString().trim());
+            return p > 0 && p <= 65535 ? p : -1;
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
 
     private static LinearLayout shizukuCard(final Activity act, final Ui ui) {
         LinearLayout c = card(act, ui);
