@@ -207,6 +207,10 @@ final class KeepAliveCenter {
                                         : "已检测到 root：" + name)))));
         addFull(list, rc);
 
+        // ---- Shizuku / ADB 保活 ----
+        list.addView(sectionTitle(act, ui, "Shizuku 保活（ADB 权限）", "免 root"));
+        addFull(list, shizukuCard(act, ui));
+
         // ---- 系统权限与限制实测 ----
         list.addView(sectionTitle(act, ui, "系统权限与限制实测", "自动读取"));
         LinearLayout pc = card(act, ui);
@@ -315,6 +319,115 @@ final class KeepAliveCenter {
     // ------------------------------------------------------------------
     // 组件
     // ------------------------------------------------------------------
+
+    private static LinearLayout shizukuCard(final Activity act, final Ui ui) {
+        LinearLayout c = card(act, ui);
+        final TextView status = ui.text("读取 Shizuku 状态…", Ui.SP_CAPTION,
+                M3.ON_SURFACE_VARIANT, false);
+        status.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(10));
+        status.setLineSpacing(ui.dp(2), 1f);
+        c.addView(status);
+
+        final TextView result = ui.text("", Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+        result.setPadding(ui.dp(16), 0, ui.dp(16), ui.dp(8));
+        result.setLineSpacing(ui.dp(2), 1f);
+        c.addView(result);
+
+        final Runnable[] refresh = new Runnable[1];
+        refresh[0] = () -> new Thread(() -> {
+            final ShizukuKeepAlive.Status s = ShizukuKeepAlive.query(act);
+            act.runOnUiThread(() -> {
+                if (alive(act)) {
+                    status.setText(s.summary());
+                }
+            });
+        }, "上游服务-shizuku-status").start();
+
+        c.addView(divider(act, ui));
+        c.addView(actionRow(act, ui, "Shizuku 授权",
+                "先安装并启动 Shizuku；授权后通常以 ADB shell（uid 2000）身份执行，部分命令可能被系统拒绝",
+                "授权/打开", v -> {
+                    if (!ShizukuShell.available()) {
+                        toast(act, "Shizuku 未运行，先安装并启动 Shizuku");
+                        ShizukuShell.openApp(act);
+                        return;
+                    }
+                    if (ShizukuShell.granted()) {
+                        toast(act, "Shizuku 已授权：" + ShizukuShell.describe());
+                        refresh[0].run();
+                        return;
+                    }
+                    ShizukuShell.request(act, granted -> act.runOnUiThread(() -> {
+                        toast(act, granted ? "Shizuku 已授权" : "Shizuku 授权被拒绝");
+                        refresh[0].run();
+                    }));
+                }));
+        c.addView(divider(act, ui));
+        c.addView(actionRow(act, ui, "开启 Shizuku 保活",
+                "应用 Doze / AppOps / 待机桶等后台策略，并启动 shell 守护脚本（每 30 秒检查并尝试拉起网关）",
+                "开启", v -> {
+                    if (!ShizukuShell.available()) {
+                        toast(act, "Shizuku 未运行，先安装并启动 Shizuku");
+                        ShizukuShell.openApp(act);
+                        return;
+                    }
+                    final Runnable doStart = () -> {
+                        toast(act, "正在应用 Shizuku 保活…");
+                        new Thread(() -> {
+                            final ShizukuKeepAlive.OpResult r = ShizukuKeepAlive.startAll(act);
+                            act.runOnUiThread(() -> {
+                                if (!alive(act)) {
+                                    return;
+                                }
+                                result.setText(r.report);
+                                toast(act, r.failCount == 0
+                                        ? "Shizuku 保活已开启"
+                                        : "部分完成（" + r.failCount + " 项失败，见下方结果）");
+                                refresh[0].run();
+                            });
+                        }, "上游服务-shizuku-apply").start();
+                    };
+                    if (ShizukuShell.granted()) {
+                        doStart.run();
+                    } else {
+                        ShizukuShell.request(act, granted -> act.runOnUiThread(() -> {
+                            if (granted) {
+                                doStart.run();
+                            } else {
+                                toast(act, "需要先授权 Shizuku");
+                            }
+                        }));
+                    }
+                }));
+        c.addView(divider(act, ui));
+        c.addView(actionRow(act, ui, "关闭并撤销",
+                "停止守护脚本并尽量恢复原始后台设置；全局 phantom 进程限制 / 缓存冻结会一并还原",
+                "关闭", v -> {
+                    toast(act, "正在停止并撤销…");
+                    new Thread(() -> {
+                        final ShizukuKeepAlive.OpResult r = ShizukuKeepAlive.stopAll(act);
+                        act.runOnUiThread(() -> {
+                            if (!alive(act)) {
+                                return;
+                            }
+                            result.setText(r.report);
+                            toast(act, r.failCount == 0 ? "已关闭并撤销" : "已执行，部分命令失败");
+                            refresh[0].run();
+                        });
+                    }, "上游服务-shizuku-stop").start();
+                }));
+
+        TextView warn = ui.text(
+                "注意：会通过 Shizuku（ADB 权限）修改系统后台策略，并关闭全局缓存应用冻结 / phantom 进程限制（影响整机，可能增加耗电）；"
+                        + "不是不会被杀的保证。Shizuku 停止或手机重启后守护脚本也会停止，需要重新开启。",
+                Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+        warn.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(12));
+        warn.setLineSpacing(ui.dp(2), 1f);
+        c.addView(warn);
+
+        refresh[0].run();
+        return c;
+    }
 
     interface OnToggle {
         void on(boolean checked);

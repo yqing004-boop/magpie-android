@@ -1368,6 +1368,39 @@ public final class Prefs {
         }
     }
 
+    // ---- Shizuku / ADB 保活（策略是否已应用、原始设置用于撤销） ----
+
+    private static final String SHIZUKU_KL_APPLIED = "shizuku_keepalive_applied";
+    private static final String SHIZUKU_GUARD_ON = "shizuku_keepalive_guard_on";
+
+    public static boolean shizukuKeepAliveApplied(Context ctx) {
+        return sp(ctx).getBoolean(SHIZUKU_KL_APPLIED, false);
+    }
+
+    public static void setShizukuKeepAliveApplied(Context ctx, boolean on) {
+        sp(ctx).edit().putBoolean(SHIZUKU_KL_APPLIED, on).apply();
+    }
+
+    public static boolean shizukuGuardOn(Context ctx) {
+        return sp(ctx).getBoolean(SHIZUKU_GUARD_ON, false);
+    }
+
+    public static void setShizukuGuardOn(Context ctx, boolean on) {
+        sp(ctx).edit().putBoolean(SHIZUKU_GUARD_ON, on).apply();
+    }
+
+    /** 保存策略修改前的原始系统设置值，key 为内部标识。 */
+    public static String shizukuOriginal(Context ctx, String key) {
+        return sp(ctx).getString("shizuku_orig_" + key, "");
+    }
+
+    public static void setShizukuOriginal(Context ctx, String key, String value) {
+        if (value == null) {
+            value = "";
+        }
+        sp(ctx).edit().putString("shizuku_orig_" + key, value).apply();
+    }
+
     /** magpie's own key format: 16 random bytes, hex — see
      *  gui.webKey/gui.NewWebKey in the Go source. */
     private static String newKey() {

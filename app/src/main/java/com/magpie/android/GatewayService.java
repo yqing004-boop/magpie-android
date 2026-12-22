@@ -351,6 +351,12 @@ public class GatewayService extends Service {
                 off.delete();
             } catch (Throwable ignored) {
             }
+            // 用户/App 重新启动网关：清掉 Shizuku 守护的停止标记
+            ShizukuKeepAlive.clearOffMarker(this);
+            try {
+                ShizukuKeepAlive.resumeGuardAsync(this);
+            } catch (Throwable ignored) {
+            }
         }
 
         if (intent != null && ACTION_RESTART.equals(intent.getAction())) {
@@ -394,6 +400,13 @@ public class GatewayService extends Service {
         // 记下「用户是主动停的」：root 独立守护看到这个标记就不会把网关又拉起来
         try {
             new java.io.File(ctx.getFilesDir(), "gateway.off").createNewFile();
+        } catch (Throwable ignored) {
+        }
+        // Shizuku 守护脚本（如开启）同样停止，避免用户主动停止后被重新拉起
+        try {
+            if (Prefs.shizukuGuardOn(ctx)) {
+                ShizukuKeepAlive.onGatewayStopped(ctx);
+            }
         } catch (Throwable ignored) {
         }
         try {
