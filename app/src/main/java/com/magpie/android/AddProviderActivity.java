@@ -118,6 +118,8 @@ public class AddProviderActivity extends Activity {
     // 插件数据
     private JSONObject pluginsState;
     private JSONArray listings;
+    /** /api/plugins/counts 的 plugins 映射：package → {users, likes, new}。 */
+    private JSONObject pluginCounts;
     private JSONArray githubRepos;
     private JSONArray builtins;
     private JSONArray waitingUpdates;
@@ -1473,6 +1475,53 @@ public class AddProviderActivity extends Activity {
     private View listRow(View icon, CharSequence title, String sub, View trailing,
                          Runnable onClick) {
         return listRowWithBadge(icon, title, null, sub, trailing, onClick);
+    }
+
+    /** 同 listRow，但副标题下再加一行紧凑元信息（热度 / 点赞 / 版本 / 替代内置）。 */
+    private View listRowWithMeta(View icon, CharSequence title, String sub,
+                                 CharSequence meta, View trailing, Runnable onClick) {
+        LinearLayout row = ui.row();
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
+        row.setMinimumHeight(ui.dp(56));
+        ui.clickable(row, ui.round(0, 12));
+        if (icon != null) row.addView(icon);
+        LinearLayout texts = ui.column();
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        tlp.leftMargin = ui.dp(12);
+        row.addView(texts, tlp);
+        TextView t = ui.text(title.toString(), 14.5f, M3.ON_SURFACE, true);
+        t.setText(title);
+        t.setSingleLine(true);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        texts.addView(t);
+        if (sub != null && !sub.isEmpty()) {
+            TextView s = ui.text(sub, Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
+            s.setMaxLines(2);
+            s.setEllipsize(TextUtils.TruncateAt.END);
+            s.setLayoutParams(ui.matchWrap(2));
+            texts.addView(s);
+        }
+        if (meta != null && meta.length() > 0) {
+            TextView m = ui.text("", 11.5f, M3.ON_SURFACE_VARIANT, false);
+            m.setText(meta);
+            m.setMaxLines(2);
+            m.setEllipsize(TextUtils.TruncateAt.END);
+            m.setLayoutParams(ui.matchWrap(4));
+            texts.addView(m);
+        }
+        if (trailing != null) {
+            LinearLayout.LayoutParams trlp = trailing.getLayoutParams() instanceof LinearLayout.LayoutParams
+                    ? (LinearLayout.LayoutParams) trailing.getLayoutParams()
+                    : new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT);
+            trlp.leftMargin = ui.dp(8);
+            row.addView(trailing, trlp);
+        }
+        if (onClick != null) row.setOnClickListener(v -> onClick.run());
+        return row;
     }
 
     /** 同 listRow，但标题后可跟一枚小标签（模型倍率/免费等）。 */
@@ -5585,6 +5634,23 @@ public class AddProviderActivity extends Activity {
                 renderInstalledPage();
             });
         });
+        // 发现页卡片的热度/点赞（同网页 plugincounts.js）：单独一路，
+        // 失败就保持旧值或留空，不阻塞列表本身。
+        bg(() -> {
+            MagpieApi.Result cr = MagpieApi.get(this, "/api/plugins/counts",
+                    MagpieApi.CONNECT_MS, MagpieApi.READ_SLOW_MS);
+            onUi(() -> {
+                if (myGen != pluginGen) {
+                    return;
+                }
+                if (cr.ok() && cr.json() != null) {
+                    JSONObject p = cr.json().optJSONObject("plugins");
+                    if (p != null) pluginCounts = p;
+                    renderPlugins();
+                    renderInstalledPage();
+                }
+            });
+        });
     }
 
     private List<JSONObject> installedPlugins() {
@@ -5914,21 +5980,22 @@ public class AddProviderActivity extends Activity {
     }
 
     private void sortDiscover(List<JSONObject> shelf) {
-        // 网页 byHot：magpie 使用数（本页未拉 counts）→ npm 周下载 →
-        // GitHub 星数 → 名称。已安装不置顶，严格按此序。
+        // 同网页：最热按使用人数 → npm 周下载 → GitHub 星数；
+        // 最受好评按点赞 → 使用人数 → 最热。已安装不置顶。
         shelf.sort((a, b) -> {
             if ("name".equals(pluginSortPick)) {
                 return str(a, "name").compareToIgnoreCase(str(b, "name"));
             }
+            JSONObject ca = countsOf(str(a, "package"));
+            JSONObject cb = countsOf(str(b, "package"));
             if ("liked".equals(pluginSortPick)) {
-                // 「最受好评」：以 GitHub 星数为依据（真实字段，不编造点赞数）
-                int la = a.optJSONObject("github") == null ? 0
-                        : a.optJSONObject("github").optInt("stars");
-                int lb = b.optJSONObject("github") == null ? 0
-                        : b.optJSONObject("github").optInt("stars");
+                int la = ca == null ? 0 : ca.optInt("likes", 0);
+                int lb = cb == null ? 0 : cb.optInt("likes", 0);
                 if (la != lb) return Integer.compare(lb, la);
-                return str(a, "name").compareToIgnoreCase(str(b, "name"));
             }
+            int ua = ca == null ? 0 : ca.optInt("users", 0);
+            int ub = cb == null ? 0 : cb.optInt("users", 0);
+            if (ua != ub) return Integer.compare(ub, ua);
             int wa = a.optJSONObject("npm") == null ? 0
                     : a.optJSONObject("npm").optInt("weekly");
             int wb = b.optJSONObject("npm") == null ? 0
@@ -5942,6 +6009,7 @@ public class AddProviderActivity extends Activity {
             return str(a, "name").compareToIgnoreCase(str(b, "name"));
         });
     }
+
 
     private View discoverBar(List<JSONObject> all) {
         LinearLayout box = ui.column();
@@ -6095,15 +6163,97 @@ public class AddProviderActivity extends Activity {
         } else {
             sub.append(bylineOf(l));
         }
-        sub.append(" · ").append(kindLabel(kindOf(l)));
         if (entry != null && entry.optBoolean("off")) sub.append(" · 已停用");
         String fullSub = desc.isEmpty() ? sub.toString() : desc + "\n" + sub;
+        CharSequence meta = discoverMeta(l, entry);
 
         // 点名字/整行 = 弹插件说明（不再展开卡片管理）
         LinearLayout wrap = ui.column();
-        wrap.addView(listRow(iconTile(iconOfListing(l), name), name, fullSub,
-                trailing, () -> openPluginDetail(name, pkg, desc, pkg, providerIds)));
+        wrap.addView(listRowWithMeta(iconTile(iconOfListing(l), name), name, fullSub,
+                meta, trailing, () -> openPluginDetail(name, pkg, desc, pkg, providerIds)));
         return wrap;
+    }
+
+    /** 发现页卡片的元信息行：种类 · 星标 · 使用人数 · 点赞 · npm 周下载 · 版本 · 替代内置。 */
+    private CharSequence discoverMeta(JSONObject l, JSONObject entry) {
+        Spsb sb = new Spsb();
+        String kind = kindLabel(kindOf(l));
+        sb.add(kind, ui.col(M3.PRIMARY));
+        JSONObject gh = l.optJSONObject("github");
+        int stars = gh == null ? 0 : gh.optInt("stars", 0);
+        if (stars > 0) sb.add("★ " + fmtCount(stars), null);
+        JSONObject c = countsOf(str(l, "package"));
+        int users = c == null ? 0 : c.optInt("users", 0);
+        int likes = c == null ? 0 : c.optInt("likes", 0);
+        if (users > 0) sb.add(fmtCount(users) + " 人用", null);
+        if (likes > 0) sb.add("♥ " + fmtCount(likes), null);
+        JSONObject npm = l.optJSONObject("npm");
+        int weekly = npm == null ? 0 : npm.optInt("weekly", 0);
+        if (weekly > 0) sb.add("↓ " + fmtCount(weekly) + "/周", null);
+        String installedVer = entry == null ? "" : str(entry, "version");
+        String npmVer = npm == null ? "" : str(npm, "version");
+        if (!installedVer.isEmpty() && !npmVer.isEmpty() && !installedVer.equals(npmVer)) {
+            sb.add("v" + installedVer + " → v" + npmVer, null);
+        } else if (!npmVer.isEmpty()) {
+            sb.add("v" + npmVer, null);
+        } else if (!installedVer.isEmpty()) {
+            sb.add("v" + installedVer, null);
+        }
+        if (!str(l, "replaces").isEmpty() || l.optBoolean("replaces")) {
+            sb.add("替代内置", null);
+        }
+        if (entry != null && !entry.optString("error").isEmpty() && !entry.optBoolean("off")) {
+            sb.add("未加载", null);
+        } else if (entry != null && entry.optBoolean("off")) {
+            sb.add("已停用", null);
+        }
+        return sb.build();
+    }
+
+    /** 已安装卡片用的社媒/替代信息：★ 星标 · 使用人数 · 点赞 · 替代内置。 */
+    private CharSequence socialMeta(JSONObject l, JSONObject entry) {
+        if (l == null) return "";
+        Spsb sb = new Spsb();
+        JSONObject gh = l.optJSONObject("github");
+        int stars = gh == null ? 0 : gh.optInt("stars", 0);
+        if (stars > 0) sb.add("★ " + fmtCount(stars), null);
+        JSONObject c = countsOf(str(l, "package"));
+        int users = c == null ? 0 : c.optInt("users", 0);
+        int likes = c == null ? 0 : c.optInt("likes", 0);
+        if (users > 0) sb.add(fmtCount(users) + " 人用", null);
+        if (likes > 0) sb.add("♥ " + fmtCount(likes), null);
+        if (!str(l, "replaces").isEmpty() || l.optBoolean("replaces")) {
+            sb.add("替代内置", null);
+        }
+        if (entry != null && !entry.optString("error").isEmpty() && !entry.optBoolean("off")) {
+            sb.add("未加载", null);
+        }
+        return sb.build();
+    }
+
+    private JSONObject countsOf(String pkg) {
+        if (pluginCounts == null || pkg == null || pkg.isEmpty()) return null;
+        return pluginCounts.optJSONObject(pkg);
+    }
+
+    /** 简易的可着色拼接文本。 */
+    private final class Spsb {
+        private final SpannableStringBuilder b = new SpannableStringBuilder();
+
+        void add(String text, Integer color) {
+            if (text == null || text.isEmpty()) return;
+            if (b.length() > 0) b.append("  ·  ");
+            int start = b.length();
+            b.append(text);
+            if (color != null) {
+                b.setSpan(new ForegroundColorSpan(color), start, b.length(),
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+        }
+
+        CharSequence build() {
+            return b;
+        }
     }
 
     /** 插件订阅 → 供应商页对应的展开 key（优先 pid，其次已登录账号 id）。 */
@@ -6631,6 +6781,15 @@ public class AddProviderActivity extends Activity {
             sm.setEllipsize(TextUtils.TruncateAt.END);
             sm.setLayoutParams(ui.matchWrap(2));
             who.addView(sm);
+        }
+        CharSequence smeta = socialMeta(lst, e);
+        if (smeta.length() > 0) {
+            TextView mt = ui.text("", 11.5f, M3.ON_SURFACE_VARIANT, false);
+            mt.setText(smeta);
+            mt.setMaxLines(2);
+            mt.setEllipsize(TextUtils.TruncateAt.END);
+            mt.setLayoutParams(ui.matchWrap(2));
+            who.addView(mt);
         }
 
         // 承载 chip（moved + serves）+ 种类 chip
