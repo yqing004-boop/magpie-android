@@ -147,9 +147,9 @@ final class RunConditions {
             PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
             boolean ok = Build.VERSION.SDK_INT >= 23 && pm != null
                     && pm.isIgnoringBatteryOptimizations(ctx.getPackageName());
-            Check c = new Check("电池优化已豁免", ok ? OK : WARN,
-                    ok ? "系统不会因为省电把网关杀掉"
-                            : "系统还在「优化」本应用，息屏一段时间可能被限制");
+            Check c = new Check("Android 电池优化豁免", ok ? OK : WARN,
+                    ok ? "已豁免 Android 电池优化，可降低标准省电限制；厂商后台策略仍需单独确认"
+                            : "Android 电池优化尚未豁免；建议豁免以降低息屏限制风险（不保证厂商策略放行）");
             if (!ok) {
                 try {
                     c.action = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
@@ -168,8 +168,8 @@ final class RunConditions {
                     ctx.getSystemService(Context.NOTIFICATION_SERVICE);
             boolean ok = nm != null && nm.areNotificationsEnabled();
             Check c = new Check("通知权限", ok ? OK : WARN,
-                    ok ? "常驻通知能正常显示（保活的关键）"
-                            : "通知被关了，前台服务会被降级，后台更容易被杀");
+                    ok ? "通知允许显示，方便查看网关前台服务状态和异常恢复提醒"
+                            : "通知关闭不等于前台服务一定停止；但状态与异常恢复提醒可能看不到");
             if (!ok) {
                 try {
                     c.action = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -190,8 +190,8 @@ final class RunConditions {
                         ctx.getSystemService(Context.ACTIVITY_SERVICE);
                 boolean restricted = am != null && am.isBackgroundRestricted();
                 Check c = new Check("系统后台限制", restricted ? WARN : OK,
-                        restricted ? "系统把这个应用的后台限制住了，切走就会被停"
-                                : "系统没有对本应用做后台限制");
+                        restricted ? "Android 报告本应用受到后台限制；这可能影响后台运行"
+                                : "Android 未报告标准后台限制；厂商自有策略仍可能另有限制");
                 if (restricted) {
                     c.action = appDetails(ctx);
                     c.actionLabel = "去设置";
@@ -244,8 +244,8 @@ final class RunConditions {
         // 6) 悬浮球保活（能查）
         boolean ball = Prefs.ballEnabled(ctx);
         out.add(new Check("悬浮球保活", ball ? OK : UNKNOWN,
-                ball ? "已开启，系统不太容易把它当成纯后台进程"
-                        : "没开。设了无限制仍被杀时，加个悬浮球通常能稳住（菜单 → 保活）"));
+                ball ? "已开启；可能改善部分系统的后台处理，但不保证免于冻结或回收"
+                        : "未开启。部分机型上可能有帮助，但效果因系统版本而异（菜单 → 保活）"));
 
         // 7~9) 各家私有开关：查不到，只能给路径
         Check auto = new Check("自启动 / 关联启动", UNKNOWN,
@@ -352,6 +352,11 @@ final class RunConditions {
             t.setLayoutParams(ui.matchWrap(6));
             guide.addView(t);
         }
+        TextView manual = ui.text("上面的厂商开关无法由 Android 通用接口读取，请手动确认；显示已开启不代表 ROM 一定按时执行后台任务。设置名称会随 MIUI / HyperOS 版本变化。",
+                Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+        manual.setLineSpacing(ui.dp(2), 1f);
+        manual.setLayoutParams(ui.matchWrap(8));
+        guide.addView(manual);
         LinearLayout.LayoutParams glp2 = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         list.addView(guide, glp2);

@@ -324,7 +324,8 @@ final class DiagnosticsPack {
         // ---- 运行状态：被杀/冻结排查用 ----
         sb.append("\n—— 运行状态 ——\n");
         sb.append("上次退出是否正常: ")
-                .append(Prefs.runLastExitClean(ctx) ? "是" : "否（被系统回收，或崩溃）").append('\n');
+                .append(Prefs.runLastExitClean(ctx) ? "是" : "否（异常退出；可能是系统回收、崩溃或强制停止，单凭此标记无法确认原因）").append('\n');
+        sb.append("自动恢复调度: ").append(AutoRevive.scheduleSummary(ctx)).append('\n');
         try {
             sb.append("当前进程内存: ").append(android.os.Debug.getPss() / 1024).append(" MB\n");
             sb.append("最近一次后台时内存: ")

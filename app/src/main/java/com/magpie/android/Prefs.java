@@ -1329,7 +1329,7 @@ public final class Prefs {
         sp(ctx).edit().putBoolean("accessibility_keepalive", on).apply();
     }
 
-    /** 免 root 自动恢复：JobScheduler 定时自检（默认关）。 */
+    /** 免 root 自动恢复：JobScheduler 定时自检（默认开；系统可延迟执行）。 */
     public static boolean autoReviveJob(Context ctx) {
         return sp(ctx).getBoolean("auto_revive_job", true);   // 默认开启：定时自检并自动重启
     }
@@ -1338,7 +1338,7 @@ public final class Prefs {
         sp(ctx).edit().putBoolean("auto_revive_job", on).apply();
     }
 
-    /** 免 root 自动恢复：AlarmManager 精确唤醒（默认关）。 */
+    /** 免 root 自动恢复：AlarmManager 申请精确唤醒（默认开；系统仍可能限制）。 */
     public static boolean autoReviveAlarm(Context ctx) {
         return sp(ctx).getBoolean("auto_revive_alarm", true);   // 默认开启：精确唤醒更准时
     }

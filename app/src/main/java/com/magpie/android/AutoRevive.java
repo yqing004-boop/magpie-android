@@ -219,8 +219,12 @@ final class AutoRevive {
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_NONE)
                 .setPersisted(true)
                 .setPeriodic(PERIOD);
-        js.schedule(b.build());
-        GatewayService.appendLog("[自动恢复] JobScheduler 已调度（15 分钟）");
+        int result = js.schedule(b.build());
+        if (result == JobScheduler.RESULT_SUCCESS) {
+            GatewayService.appendLog("[自动恢复] JobScheduler 已登记（周期约 15 分钟，系统可延迟执行）");
+        } else {
+            GatewayService.appendLog("[自动恢复] JobScheduler 登记失败，result=" + result);
+        }
     }
 
     private static void cancelJob(Context ctx) {
@@ -244,7 +248,7 @@ final class AutoRevive {
             } else {
                 am.setExact(AlarmManager.RTC_WAKEUP, at, pi);
             }
-            GatewayService.appendLog("[自动恢复] Alarm 已排下一次（15 分钟）");
+            GatewayService.appendLog("[自动恢复] Alarm 已登记下一次（约 15 分钟；系统仍可能合并或延迟）");
         } catch (Throwable t) {
             GatewayService.appendLog("[自动恢复] Alarm 排程失败：" + t);
         }
@@ -267,5 +271,45 @@ final class AutoRevive {
         }
         return PendingIntent.getBroadcast(ctx, ALARM_REQ,
                 new Intent(ctx, ReviveAlarmReceiver.class), flags);
+    }
+
+    /** 供后台保活中心和诊断包展示；只说明登记状态，不代表系统一定按时执行。 */
+    static String scheduleSummary(Context ctx) {
+        StringBuilder out = new StringBuilder();
+        boolean jobOn = Prefs.autoReviveJob(ctx);
+        out.append("JobScheduler=");
+        if (!jobOn) {
+            out.append("关");
+        } else {
+            try {
+                JobScheduler js = (JobScheduler) ctx.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+                out.append(js != null && js.getPendingJob(JOB_ID) != null ? "已登记" : "未登记");
+            } catch (Throwable t) {
+                out.append("查询失败");
+            }
+        }
+
+        out.append("；Alarm=");
+        if (!Prefs.autoReviveAlarm(ctx)) {
+            out.append("关");
+        } else {
+            if (Build.VERSION.SDK_INT >= 31 && !KeepAliveCenter.canScheduleExact(ctx)) {
+                out.append("精确闹钟权限未授权");
+            } else {
+                try {
+                    int flags = PendingIntent.FLAG_NO_CREATE;
+                    if (Build.VERSION.SDK_INT >= 23) {
+                        flags |= PendingIntent.FLAG_IMMUTABLE;
+                    }
+                    PendingIntent pi = PendingIntent.getBroadcast(ctx, ALARM_REQ,
+                            new Intent(ctx, ReviveAlarmReceiver.class), flags);
+                    out.append(pi != null ? "请求已登记" : "未登记");
+                } catch (Throwable t) {
+                    out.append("查询失败");
+                }
+            }
+        }
+        out.append("（系统可能延迟执行，不是存活保证）");
+        return out.toString();
     }
 }

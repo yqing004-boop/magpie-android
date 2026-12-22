@@ -250,31 +250,48 @@ final class PowerLab {
         LinearLayout autoCard = card(act, ui);
         final Toggle[] jobRef = new Toggle[1];
         final TextView[] jobSt = new TextView[1];
+        final TextView[] scheduleRef = new TextView[1];
         autoCard.addView(switchBlock(act, ui, "定时自检并自动重启",
-                Prefs.autoReviveJob(act), "", jobRef, jobSt));
+                Prefs.autoReviveJob(act), "周期任务由 Android 调度，可能延迟执行", jobRef, jobSt));
         final Runnable jobUpdate = () -> jobSt[0].setText(
-                Prefs.autoReviveJob(act) ? "当前：每 15 分钟检查一次" : "当前：已关闭");
+                Prefs.autoReviveJob(act) ? "当前：已启用，约每 15 分钟检查（系统可延迟）" : "当前：已关闭");
         jobUpdate.run();
         jobRef[0].setOnCheckedChangeListener((b, on) -> {
             Prefs.setAutoReviveJob(act, on);
             AutoRevive.apply(act);
             jobUpdate.run();
+            if (scheduleRef[0] != null) {
+                scheduleRef[0].setText("调度登记不是运行保证：省电策略、待机、强制停止和厂商后台管理仍可能延迟或阻止检查。当前状态："
+                        + AutoRevive.scheduleSummary(act));
+            }
             toast(act, on ? "已开启定时自检" : "已关闭定时自检");
         });
         divider(act, ui, autoCard);
         final Toggle[] alarmRef = new Toggle[1];
         final TextView[] alarmSt = new TextView[1];
         autoCard.addView(switchBlock(act, ui, "精确唤醒（更准时，略耗电）",
-                Prefs.autoReviveAlarm(act), "", alarmRef, alarmSt));
+                Prefs.autoReviveAlarm(act), "尝试约 15 分钟唤醒一次；Android / 厂商系统仍可能合并或延迟", alarmRef, alarmSt));
         final Runnable alarmUpdate = () -> alarmSt[0].setText(
-                Prefs.autoReviveAlarm(act) ? "当前：每 15 分钟精确唤醒" : "当前：已关闭");
+                Prefs.autoReviveAlarm(act) ? "当前：已开启（是否按时执行由系统决定）" : "当前：已关闭");
         alarmUpdate.run();
         alarmRef[0].setOnCheckedChangeListener((b, on) -> {
             Prefs.setAutoReviveAlarm(act, on);
             AutoRevive.apply(act);
             alarmUpdate.run();
+            if (scheduleRef[0] != null) {
+                scheduleRef[0].setText("调度登记不是运行保证：省电策略、待机、强制停止和厂商后台管理仍可能延迟或阻止检查。当前状态："
+                        + AutoRevive.scheduleSummary(act));
+            }
             toast(act, on ? "已开启精确唤醒" : "已关闭精确唤醒");
         });
+        TextView scheduleNote = ui.text(
+                "调度登记不是运行保证：省电策略、待机、强制停止和厂商后台管理仍可能延迟或阻止检查。当前状态："
+                        + AutoRevive.scheduleSummary(act),
+                Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+        scheduleRef[0] = scheduleNote;
+        scheduleNote.setLineSpacing(ui.dp(2), 1f);
+        scheduleNote.setLayoutParams(ui.matchWrap(8));
+        autoCard.addView(scheduleNote);
         divider(act, ui, autoCard);
         TextView guideTitle = ui.text("引导设置（做完这三项效果最好）", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
         guideTitle.setPadding(0, ui.dp(8), 0, ui.dp(8));
