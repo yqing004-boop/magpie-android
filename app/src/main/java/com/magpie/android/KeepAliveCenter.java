@@ -111,6 +111,15 @@ final class KeepAliveCenter {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         addFull(list, hero);
 
+        // ---- ADB 脚本守护（无线调试，不依赖 Shizuku）----
+        list.addView(sectionTitle(act, ui, "ADB 脚本守护（无线调试）", "免 Shizuku"));
+        addFull(list, adbCard(act, ui));
+
+        // ---- Shizuku / ADB 保活 ----
+        list.addView(sectionTitle(act, ui, "Shizuku 保活（ADB 权限）", "免 root"));
+        addFull(list, shizukuCard(act, ui));
+
+
         // ---- 保活策略实验室（原 PowerLab 直接并进来，不再单独开一页）----
         list.addView(sectionTitle(act, ui, "保活策略实验室", "按需开启"));
         PowerLab.buildInto(act, ui, list);
@@ -208,14 +217,6 @@ final class KeepAliveCenter {
                                 rootState.setText(name.isEmpty() ? "未检测到 root（或未授权）"
                                         : "已检测到 root：" + name)))));
         addFull(list, rc);
-
-        // ---- ADB 脚本守护（无线调试，不依赖 Shizuku）----
-        list.addView(sectionTitle(act, ui, "ADB 脚本守护（无线调试）", "免 Shizuku"));
-        addFull(list, adbCard(act, ui));
-
-        // ---- Shizuku / ADB 保活 ----
-        list.addView(sectionTitle(act, ui, "Shizuku 保活（ADB 权限）", "免 root"));
-        addFull(list, shizukuCard(act, ui));
 
         // ---- 系统权限与限制实测 ----
         list.addView(sectionTitle(act, ui, "系统权限与限制实测", "自动读取"));
