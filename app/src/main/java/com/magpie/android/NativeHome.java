@@ -575,6 +575,12 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
      * <p>逻辑跟旧壳一致：不动网关、不自动装，只告诉你有新版，装在「检查更新」页。
      */
     private void autoCheckUpdates() {
+        // 内置 bun 版的内核打在 libmagpie.so 里，只能随 App 整包更新，
+        // 不能单独升级内核；再提醒「可以更新了」只会让用户白点一次，
+        // 所以这个变体不检测、也不提醒内核更新。
+        if (GatewayService.isBundledBun(this)) {
+            return;
+        }
         long since = System.currentTimeMillis() - Prefs.lastCheck(this);
         if (since < 24L * 60 * 60 * 1000) {
             String known = Prefs.knownLatest(this);
@@ -2092,6 +2098,10 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
             case 3: // 更新：检查内核 / 检查App / 更新设置
                 switch (index) {
                     case 0:
+                        if (GatewayService.isBundledBun(this)) {
+                            toast("内置 bun 版内核随 App 更新，无需单独更新");
+                            break;
+                        }
                         startActivity(new Intent(this, UpdateActivity.class));
                         break;
                     case 1:
@@ -2126,6 +2136,10 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                         break;
                     case 1:
                         // 只查内核：走 UpdateActivity（内核有自己的渠道和镜像设置）
+                        if (GatewayService.isBundledBun(this)) {
+                            toast("内置 bun 版内核随 App 更新，无需单独更新");
+                            break;
+                        }
                         startActivity(new Intent(this, UpdateActivity.class));
                         break;
                     default:

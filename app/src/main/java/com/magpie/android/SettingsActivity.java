@@ -235,11 +235,20 @@ public class SettingsActivity extends Activity {
     private void checkShellUpdate() {
         final String local = ShellUpdater.localVersion(this);
         // 和菜单入口一致：先给个转圈，否则点了没反应会让人以为没点上
+        // 网络连不上时可能卡到超时，连续按两次返回键可取消。
+        final boolean[] cancelled = {false};
         final BusyDialog spin = BusyDialog.show(this, null,
                 getString(R.string.shell_update_title),
-                getString(R.string.shell_checking), false);
+                getString(R.string.shell_checking), false,
+                () -> {
+                    cancelled[0] = true;
+                    Toast.makeText(this, "已取消检查更新", Toast.LENGTH_SHORT).show();
+                });
         final long started = System.currentTimeMillis();
         ShellUpdater.check(this, r -> {
+            if (cancelled[0]) {
+                return;
+            }
             try {
                 if (spin.isShowing()) {
                     spin.dismiss();

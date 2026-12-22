@@ -91,16 +91,28 @@ final class ShellUpdateFlow {
 
         // 检查要发好几个网络请求（清单→重定向→镜像→API），慢的时候一两秒
         // 才有结果。不给任何反馈的话用户不知道点上了没有，会反复点。
+        // 网络连不上时可能卡到超时，连续按两次返回键可取消（不等结果）。
+        final boolean[] cancelled = {false};
         final BusyDialog spin = BusyDialog.show(act, onStyle,
                 act.getString(R.string.shell_update_title),
-                act.getString(R.string.shell_checking), false);
+                act.getString(R.string.shell_checking), false,
+                () -> {
+                    cancelled[0] = true;
+                    Toast.makeText(act, "已取消检查更新", Toast.LENGTH_SHORT).show();
+                });
         final long started = System.currentTimeMillis();
 
         ShellUpdater.check(act, r -> {
+            if (cancelled[0]) {
+                return; // 用户已取消：结果回来也不弹了
+            }
             // 先收转圈，再弹结果 —— 两个对话框不能叠着
             long used = System.currentTimeMillis() - started;
             long wait = Math.max(0L, MIN_SPIN_MS - used);
             final Runnable showResult = () -> {
+                if (cancelled[0]) {
+                    return;
+                }
                 spin.dismiss();          // 先收转圈，再弹结果，两个框不叠
                 showResultDialog(act, onStyle, local, r);
             };
@@ -256,27 +268,58 @@ final class ShellUpdateFlow {
             dlg.show();
             return;
         }
-        // 下载能算出进度：横条 + 百分比，比一直转圈清楚得多
+        // 下载能算出进度：横条 + 百分比，比一直转圈清楚得多。
+        // 网络慢或断网时可能一直卡着，连续按两次返回键取消下载并删掉临时文件。
+        final java.util.concurrent.atomic.AtomicBoolean cancelled =
+                new java.util.concurrent.atomic.AtomicBoolean(false);
+        final HttpURLConnection[] connRef = {null};
+        final Thread[] workerRef = {null};
         final BusyDialog busy = BusyDialog.show(act, onStyle,
                 act.getString(R.string.shell_update_title),
-                act.getString(R.string.shell_downloading), true);
-        new Thread(() -> {
+                act.getString(R.string.shell_downloading), true,
+                () -> {
+                    cancelled.set(true);
+                    try {
+                        if (connRef[0] != null) {
+                            connRef[0].disconnect();
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                    if (workerRef[0] != null) {
+                        workerRef[0].interrupt();
+                    }
+                    deleteQuietly(new File(new File(act.getCacheDir(), "apk"),
+                            "magpie-update.apk.tmp"));
+                    Toast.makeText(act, "已取消下载", Toast.LENGTH_SHORT).show();
+                });
+        Thread worker = new Thread(() -> {
             File apk = null;
             String error = null;
+            boolean aborted = false;
             try {
                 File dir = new File(act.getCacheDir(), "apk");
                 if (!dir.isDirectory() && !dir.mkdirs()) {
                     throw new IOException("无法创建下载目录");
                 }
                 apk = new File(dir, "magpie-update.apk");
-                download(url, apk, busy::progress);
+                download(url, apk, busy::progress, cancelled, connRef);
             } catch (IOException e) {
-                error = e.getMessage();
-                Log.w(TAG, "下载 APK 失败: " + e);
+                if (cancelled.get()) {
+                    aborted = true; // 用户取消，不算下载失败
+                } else {
+                    error = e.getMessage();
+                    Log.w(TAG, "下载 APK 失败: " + e);
+                }
             }
             final File file = apk;
             final String why = error;
+            final boolean wasAborted = aborted || cancelled.get();
             act.runOnUiThread(() -> {
+                if (wasAborted) {
+                    deleteQuietly(new File(new File(act.getCacheDir(), "apk"),
+                            "magpie-update.apk.tmp"));
+                    return;
+                }
                 // 下载可能几十秒，用户早退出了：这时再 dismiss/show 会 BadTokenException
                 if (act.isFinishing()
                         || (android.os.Build.VERSION.SDK_INT >= 17 && act.isDestroyed())) {
@@ -330,7 +373,9 @@ final class ShellUpdateFlow {
                         Toast.LENGTH_SHORT).show();
                 install(act, file);
             });
-        }, "magpie-apk-download").start();
+        }, "magpie-apk-download");
+        workerRef[0] = worker;
+        worker.start();
     }
 
     private static void deleteQuietly(File f) {
@@ -362,13 +407,21 @@ final class ShellUpdateFlow {
         void on(long have, long total);
     }
 
-    private static void download(String url, File dest, Progress progress) throws IOException {
+    private static void download(String url, File dest, Progress progress,
+                                 java.util.concurrent.atomic.AtomicBoolean cancelled,
+                                 HttpURLConnection[] connRef) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setRequestProperty("User-Agent", "magpie-android-shell");
         c.setInstanceFollowRedirects(true);
         c.setConnectTimeout(15_000);
         c.setReadTimeout(60_000);
+        if (connRef != null) {
+            connRef[0] = c;
+        }
         try {
+            if (cancelled != null && cancelled.get()) {
+                throw new IOException("已取消");
+            }
             int code = c.getResponseCode();
             if (code != 200) {
                 throw new IOException("HTTP " + code);
@@ -391,6 +444,9 @@ final class ShellUpdateFlow {
                 byte[] buf = new byte[1 << 16];
                 int n;
                 while ((n = in.read(buf)) != -1) {
+                    if (cancelled != null && cancelled.get()) {
+                        throw new IOException("已取消");
+                    }
                     out.write(buf, 0, n);
                     have += n;
                     if (have > MAX) {
@@ -406,6 +462,9 @@ final class ShellUpdateFlow {
                 }
                 out.flush();
             }
+            if (cancelled != null && cancelled.get()) {
+                throw new IOException("已取消");
+            }
             if (progress != null) {
                 progress.on(have, have > 0 ? have : total);
             }
@@ -413,6 +472,9 @@ final class ShellUpdateFlow {
                 throw new IOException("写不出目标文件");
             }
         } finally {
+            if (connRef != null) {
+                connRef[0] = null;
+            }
             c.disconnect();
         }
     }

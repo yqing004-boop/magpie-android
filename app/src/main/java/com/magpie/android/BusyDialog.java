@@ -45,6 +45,17 @@ final class BusyDialog {
      */
     static BusyDialog show(Activity act, ShellUpdateFlow.Style onStyle,
                            String title, String message, boolean determinate) {
+        return show(act, onStyle, title, message, determinate, null);
+    }
+
+    /**
+     * 可取消版本：连续按两次返回键触发 {@code onCancel}（第一次按会提示
+     * 「再按一次返回取消」）。只给更新检查 / 更新下载这类可能卡在网络上的
+     * 流程用，其它「正在做某件事」的弹窗保持不可取消。
+     */
+    static BusyDialog show(Activity act, ShellUpdateFlow.Style onStyle,
+                           String title, String message, boolean determinate,
+                           final Runnable onCancel) {
         float d = act.getResources().getDisplayMetrics().density;
         int[] c = M3.current(act);
         int fg = c[M3.ON_SURFACE];
@@ -126,7 +137,47 @@ final class BusyDialog {
             pct.setVisibility(android.view.View.GONE);
         }
 
-        AlertDialog dlg = new AlertDialog.Builder(act).setView(box).create();
+        if (onCancel != null) {
+            TextView hint = new TextView(act);
+            hint.setText("连续按两次返回可取消");
+            hint.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            hint.setTextColor(sub);
+            hint.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+            LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+            hlp.topMargin = Math.round(10 * d);
+            box.addView(hint, hlp);
+        }
+
+        final AlertDialog dlg = new AlertDialog.Builder(act).setView(box).create();
+        if (onCancel != null) {
+            final boolean[] armed = {false};
+            final long[] lastAt = {0L};
+            dlg.setOnKeyListener((dialog, keyCode, event) -> {
+                if (keyCode != android.view.KeyEvent.KEYCODE_BACK
+                        || event.getAction() != android.view.KeyEvent.ACTION_UP) {
+                    return false;
+                }
+                long now = System.currentTimeMillis();
+                if (armed[0] && now - lastAt[0] <= 2000L) {
+                    armed[0] = false;
+                    try {
+                        if (dlg.isShowing()) {
+                            dlg.dismiss();
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                    onCancel.run();
+                } else {
+                    armed[0] = true;
+                    lastAt[0] = now;
+                    android.widget.Toast.makeText(act, "再按一次返回取消",
+                            android.widget.Toast.LENGTH_SHORT).show();
+                }
+                return true;
+            });
+        }
         if (onStyle != null) {
             onStyle.apply(dlg);
         } else {

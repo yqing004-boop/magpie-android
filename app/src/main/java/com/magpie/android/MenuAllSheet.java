@@ -285,17 +285,30 @@ final class MenuAllSheet {
                 new Section("备份",
                         Item.nav("backup", R.drawable.ic_folder_open, 7, 0, "备份与恢复")),
 
-                new Section("更新与系统",
-                        // 又拆回两行了：合并那次点一次会同时弹两个窗口（一个 App、
-                        // 一个内核），用户分不清在看哪个；而且两者更新渠道、
-                        // 失败原因完全不同，混在一起没法判断该换哪个源。
-                        Item.nav("update", R.drawable.ic_download, 5, 0, "检查 App 更新"),
-                        Item.nav("kernelupdate", R.drawable.ic_download, 5, 1, "检查内核更新"),
-                        Item.nav("updatesettings", R.drawable.ic_settings_2, 3, 2, "更新设置"),
-                        Item.nav("appsettings", R.drawable.ic_settings, 4, 2, "App 设置"),
-                        Item.act("about", R.drawable.ic_info, 4, 3, "关于"),
-                        Item.act("guide", R.drawable.ic_hand_heart, 4, 4, "新手引导")),
+                updateSystemSection(act),
         };
+    }
+
+    /** 「更新与系统」分组：内置 bun 版内核随包更新，不显示「检查内核更新」。 */
+    private static Section updateSystemSection(Activity act) {
+        // 又拆回两行了：合并那次点一次会同时弹两个窗口（一个 App、
+        // 一个内核），用户分不清在看哪个；而且两者更新渠道、
+        // 失败原因完全不同，混在一起没法判断该换哪个源。
+        if (GatewayService.isBundledBun(act)) {
+            return new Section("更新与系统",
+                    Item.nav("update", R.drawable.ic_download, 5, 0, "检查 App 更新"),
+                    Item.nav("updatesettings", R.drawable.ic_settings_2, 3, 2, "更新设置"),
+                    Item.nav("appsettings", R.drawable.ic_settings, 4, 2, "App 设置"),
+                    Item.act("about", R.drawable.ic_info, 4, 3, "关于"),
+                    Item.act("guide", R.drawable.ic_hand_heart, 4, 4, "新手引导"));
+        }
+        return new Section("更新与系统",
+                Item.nav("update", R.drawable.ic_download, 5, 0, "检查 App 更新"),
+                Item.nav("kernelupdate", R.drawable.ic_download, 5, 1, "检查内核更新"),
+                Item.nav("updatesettings", R.drawable.ic_settings_2, 3, 2, "更新设置"),
+                Item.nav("appsettings", R.drawable.ic_settings, 4, 2, "App 设置"),
+                Item.act("about", R.drawable.ic_info, 4, 3, "关于"),
+                Item.act("guide", R.drawable.ic_hand_heart, 4, 4, "新手引导"));
     }
 
     /** 可以放进菜单的候选（除三个固定项之外的全部一级项）。 */
