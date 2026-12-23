@@ -372,6 +372,10 @@ final class WhatsNew {
                 "• 菜单弹层底部仍剩一条灰条：窗口高度没算进导航条 inset，现按真实 inset 加高并铺到底边",
                 "• 「运行条件」弹层、「检查内核更新」页面也补上系统栏沉浸",
         });
+        NOTES.put(18438, new String[]{
+                "修复",
+                "• 对话框（设置页/菜单页）底部还是有一条白边：API 30+ 除了 setDecorFitsSystemWindows(false)，还要同时保留 SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION 等旧 flag，窗口才会真正铺到导航条下面",
+        });
         NOTES.put(18425, new String[]{
                 "新增",
                 "• 「极简模式」：一套独立的四页界面（概览 / 路由 / 用量 / 请求），暖白底 + 松石绿强调、纯白圆角卡片、悬浮胶囊底栏，右上角 ⋮ 仍可进完整菜单、账号、脱敏、插件和设置",

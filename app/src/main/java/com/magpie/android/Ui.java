@@ -564,6 +564,18 @@ final class Ui {
             int lum = (((page >> 16) & 0xFF) * 299 + ((page >> 8) & 0xFF) * 587
                     + (page & 0xFF) * 114) / 1000;
             boolean light = lum > 140;
+            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+            if (light && Build.VERSION.SDK_INT >= 23) {
+                flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            }
+            if (light && Build.VERSION.SDK_INT >= 26) {
+                flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            // 老 flag 在 API 30+ 也还要设：只设 setDecorFitsSystemWindows(false) 有时
+            // 只让顶部铺下去，导航条那条底还是留给窗口外面。
+            w.getDecorView().setSystemUiVisibility(flags);
             if (Build.VERSION.SDK_INT >= 30) {
                 w.setDecorFitsSystemWindows(false);
                 android.view.WindowInsetsController c = w.getInsetsController();
@@ -572,17 +584,6 @@ final class Ui {
                             | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
                     c.setSystemBarsAppearance(light ? mask : 0, mask);
                 }
-            } else {
-                int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
-                if (light && Build.VERSION.SDK_INT >= 23) {
-                    flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-                }
-                if (light && Build.VERSION.SDK_INT >= 26) {
-                    flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                }
-                w.getDecorView().setSystemUiVisibility(flags);
             }
         } catch (Throwable ignored) {
         }
@@ -629,6 +630,18 @@ final class Ui {
             int lum = (((page >> 16) & 0xFF) * 299 + ((page >> 8) & 0xFF) * 587
                     + (page & 0xFF) * 114) / 1000;
             boolean light = lum > 140;
+            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+            if (light && Build.VERSION.SDK_INT >= 23) {
+                flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            }
+            if (light && Build.VERSION.SDK_INT >= 26) {
+                flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            // Dialog 自己的 decorView，不是 act.getWindow() 的。
+            // 老 flag 在 API 30+ 也要设，否则导航条底那截可能还留在窗口外面。
+            w.getDecorView().setSystemUiVisibility(flags);
             if (Build.VERSION.SDK_INT >= 30) {
                 // Dialog 内容真的铺到系统栏后面（Dialog 默认 decorFitsSystemWindows=true）
                 w.setDecorFitsSystemWindows(false);
@@ -638,18 +651,6 @@ final class Ui {
                             | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
                     c.setSystemBarsAppearance(light ? mask : 0, mask);
                 }
-            } else {
-                int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
-                if (light && Build.VERSION.SDK_INT >= 23) {
-                    flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-                }
-                if (light && Build.VERSION.SDK_INT >= 26) {
-                    flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                }
-                // Dialog 自己的 decorView，不是 act.getWindow() 的
-                w.getDecorView().setSystemUiVisibility(flags);
             }
         } catch (Throwable ignored) {
         }
