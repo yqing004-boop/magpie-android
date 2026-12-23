@@ -546,6 +546,49 @@ final class Ui {
     }
 
     /**
+     * Activity 版沉浸：在 {@link #setupImmersive(Activity, Ui)} 的透明系统栏基础上，
+     * 再把内容铺到系统栏后面（API 30+ setDecorFitsSystemWindows），并按页面底色设
+     * 系统栏图标明暗。调用后别忘了用 {@link #installDialogInsets} 给根 view 留白。
+     */
+    static void setupImmersiveActivity(Activity act, Ui ui) {
+        if (act == null || ui == null) {
+            return;
+        }
+        try {
+            setupImmersive(act, ui);
+            Window w = act.getWindow();
+            if (w == null) {
+                return;
+            }
+            int page = ui.pageBg();
+            int lum = (((page >> 16) & 0xFF) * 299 + ((page >> 8) & 0xFF) * 587
+                    + (page & 0xFF) * 114) / 1000;
+            boolean light = lum > 140;
+            if (Build.VERSION.SDK_INT >= 30) {
+                w.setDecorFitsSystemWindows(false);
+                android.view.WindowInsetsController c = w.getInsetsController();
+                if (c != null) {
+                    int mask = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                            | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                    c.setSystemBarsAppearance(light ? mask : 0, mask);
+                }
+            } else {
+                int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+                if (light && Build.VERSION.SDK_INT >= 23) {
+                    flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                }
+                if (light && Build.VERSION.SDK_INT >= 26) {
+                    flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                }
+                w.getDecorView().setSystemUiVisibility(flags);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
      * Dialog 版沉浸式：Dialog 有自己独立的 Window，Activity 的
      * setSystemUiVisibility / flags 管不到它。
      *

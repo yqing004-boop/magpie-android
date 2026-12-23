@@ -392,8 +392,9 @@ final class RunConditions {
             w.setGravity(Gravity.BOTTOM);
             w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         }
-        Ui.clearSystemBarContrast(dialog.getWindow());
+        Ui.setupImmersiveDialog(dialog, ui);
         dialog.show();
+        Ui.installDialogInsets(root, ui, 16, 12, 16);
     }
 
     private static View divider(Activity act, Ui ui) {

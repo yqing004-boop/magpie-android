@@ -147,6 +147,20 @@ public final class MenuSheet {
         // 系统栏图标跟着弹层底色翻黑白由 Dialog 自己的 Window 处理；
         // 底部用真实 WindowInsets 留白（顶部保持 12dp）。
         Ui.installDialogBottomInset(root, ui, 16, 12, 16);
+        // 0.88 屏高的窗口默认只到导航条上沿（还会留一条灰条）。按真实 bottom inset
+        // 加高窗口，让弹层背景真的铺到屏幕最底边。
+        final int baseH = (int) (Ui.windowHeightPx(act) * 0.88f);
+        root.post(() -> {
+            try {
+                android.view.WindowInsets ins = root.getRootWindowInsets();
+                int b = ins == null ? 0 : Ui.systemBarInsets(ins)[3];
+                Window ww = dialog.getWindow();
+                if (ww != null && b > 0) {
+                    ww.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, baseH + b);
+                }
+            } catch (Throwable ignored) {
+            }
+        });
     }
 
     /** 菜单里一张可点的卡片：图标底块 + 标题 + 说明，带描边和涟漪。 */
