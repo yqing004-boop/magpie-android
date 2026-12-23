@@ -175,6 +175,8 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
 
     private NativePage[] pages;
     private int tab = TAB_OVERVIEW;
+    /** 每个 Tab 的滚动位置（scrollY）：切页时保存，返回时恢复。 */
+    private final int[] tabScrollY = new int[5];
 
     /** 当前模式下的 tab 数量：完整模式 5 个，极简模式 4 个。 */
     int tabCount() {
@@ -353,40 +355,21 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         selectTab(tab, true);
         snapshotConfig();   // 记下本次构建用的配置，供 onConfigurationChanged 比对
 
-        // 版本更新弹窗 / 保活引导 / 两个自动检查：都排成固定字段，退后台时能撤销；
-        // 回调里再判 resumed && !isFinishing()，避免已离开还弹框、拉 Activity。
-        // 上次是不是被系统杀的：读完标志就立刻标记「本会话未正常结束」
+        // 版本更新弹窗 / 保活引导 / 两个自动检查：统一串行队列，一次只弹一个。
+        // 之前 1-6 秒内分别调度，Dialog 不会 pause Activity，resumed 检查不能阻止
+        // 后续弹窗盖上来。现在按优先级排队，等上一个 dismiss 再弹下一个。
         try {
             RunHealth.onLaunch(this);
         } catch (Throwable ignored) {
         }
-        // 装错包检测要排在所有引导之前：它比「新功能引导」重要得多
-        // （用户以为数据丢了，其实只是换了目录）。排在 WhatsNew 前 200ms。
-        uiHandler.postDelayed(() -> {
-            if (resumed && !isFinishing() && !isDestroyed()) {
-                try {
-                    InstallMismatch.maybeWarn(NativeHome.this);
-                } catch (Throwable ignored) {
-                }
-            }
-        }, 1000);
-        uiHandler.postDelayed(launchWhatsNew, 1200);
-        uiHandler.postDelayed(launchBackgroundGuide, 2500);
-        uiHandler.postDelayed(launchFreezeNudge, 3200);
-        // 升级后介绍本版新功能（每个新功能在 FeatureNudge.ALL 里登记一条）
-        uiHandler.postDelayed(() -> {
-            if (uiAlive()) {
-                FeatureNudge.maybeShow(this);
-            }
-        }, 5200);
-        uiHandler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                if (resumed && !isFinishing() && !isDestroyed()) {
-                    FeatureGuide.maybeShowOnLaunch(NativeHome.this);
-                }
-            }
-        }, 4200);
+        LaunchQueue.enqueue(this, () -> InstallMismatch.maybeWarn(this), 1000);
+        LaunchQueue.enqueue(this, launchWhatsNew, 1200);
+        LaunchQueue.enqueue(this, launchBackgroundGuide, 2500);
+        LaunchQueue.enqueue(this, launchFreezeNudge, 3200);
+        LaunchQueue.enqueue(this, () -> FeatureGuide.maybeShowOnLaunch(this), 4200);
+        LaunchQueue.enqueue(this, () -> FeatureNudge.maybeShow(this), 5200);
+        LaunchQueue.enqueue(this, launchAutoCheck, 4000);
+        LaunchQueue.enqueue(this, launchShellCheck, 6000);
         // 签到站自动执行：启动后检查一遍，缺什么补什么（仅在「自动」模式）
         try {
             uiHandler.postDelayed(new Runnable() {
@@ -397,8 +380,6 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
             }, 6000);
         } catch (Throwable ignored) {
         }
-        uiHandler.postDelayed(launchAutoCheck, 4000);
-        uiHandler.postDelayed(launchShellCheck, 6000);
 
         // 若这次重建来自切主题：新内容从透明淡入，把重建卡顿藏成一次渐变
         ThemeSwitch.fadeInIfPending(this);
@@ -767,6 +748,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         uiHandler.removeCallbacks(launchFreezeNudge);
         uiHandler.removeCallbacks(launchAutoCheck);
         uiHandler.removeCallbacks(launchShellCheck);
+        LaunchQueue.clear();
         // 停掉网关探测循环：退后台不再每 ~50s 唤醒探测
         stopPolling();
     }
@@ -1229,7 +1211,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                 Minimal.cardStroke(this)));
         minThemeBtn.setContentDescription("切换明暗");
         minThemeBtn.setOnClickListener(v -> toggleMinimalTheme());
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ui.dp(38), ui.dp(38));
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44));
         row.addView(minThemeBtn, tlp);
 
         // 更多菜单圆钮
@@ -1241,7 +1223,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         more.setOnClickListener(v -> showMenu());
         // 新手引导/新功能提示里「右上角菜单」的锚点也要指向它，否则是 null 会一直重试
         menuBtn = more;
-        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(ui.dp(38), ui.dp(38));
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44));
         mlp.leftMargin = ui.dp(8);
         row.addView(more, mlp);
 
@@ -1638,6 +1620,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
     }
 
     void selectTab(int which, boolean refresh) {
+        final int oldTab = tab;
         tab = Math.max(0, Math.min(tabCount() - 1, which));
         // 设计稿：选中态用青色文字 + 青色图标，无胶囊背景，更克制
         // 每个 tab 一个固定色相（概览蓝 / 用量金 / 账号紫 / 脱敏绿 / 路由青）：
@@ -1688,14 +1671,17 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         p.onAttach();
         // 底栏上滑隐藏 / 下滑出现：每个页面有自己的 ScrollView，切页时重挂
         bindTabBarAutoHide(p);
+        // 保存旧页的滚动位置，恢复目标页的滚动位置。
+        // 之前每次 selectTab 都 scrollTo(0,0)，对照信息时丢阅读位置。
+        NativePage old = pages[oldTab];
+        if (old != null && old.scroll != null) {
+            tabScrollY[oldTab] = old.scroll.getScrollY();
+        }
         pageHost.removeAllViews();
         pageHost.addView(p.view(), new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        // 切页要从头看：上一个页的滚动位置留着没意义（而且点进来看到一半的内容很奇怪）
-        // 注意必须滚 p.scroll（内层 ScrollView）——
-        // 原来滚的是 p.view()（外层 PullToRefresh 这个 FrameLayout），
-        // FrameLayout 没有可滚内容，这句等于什么都没做。
-        p.scroll.post(() -> p.scroll.scrollTo(0, 0));
+        // 恢复目标页的滚动位置（首次为 0）
+        p.scroll.post(() -> p.scroll.scrollTo(0, tabScrollY[tab]));
         if (gatewayReady) {
             if (refresh) {
                 p.refresh(false);
@@ -2592,12 +2578,23 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
 
         TextView diag = ui.text("导出诊断包", Ui.SP_BODY_LG, M3.PRIMARY, true);
         diag.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
-        diag.setOnClickListener(v -> confirmAndDiagnose());
+        final android.app.Dialog[] dlgRef = new android.app.Dialog[1];
+        diag.setOnClickListener(v -> {
+            if (dlgRef[0] != null) {
+                dlgRef[0].dismiss();   // 先关日志弹层，避免 Dialog 套 Dialog
+            }
+            confirmAndDiagnose();
+        });
         actions.addView(diag, ui.weight(1));
 
         TextView report = ui.text("上报问题", Ui.SP_BODY_LG, M3.PRIMARY, true);
         report.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
-        report.setOnClickListener(v -> ReportIssue.show(this, ui));
+        report.setOnClickListener(v -> {
+            if (dlgRef[0] != null) {
+                dlgRef[0].dismiss();
+            }
+            ReportIssue.show(this, ui);
+        });
         actions.addView(report, ui.weight(1));
 
         TextView close = ui.text("关闭", Ui.SP_BODY_LG, M3.PRIMARY, true);
@@ -2611,6 +2608,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         box.addView(actions);
 
         android.app.Dialog dlg = new android.app.Dialog(this, R.style.Theme_Magpie_Sheet);
+        dlgRef[0] = dlg;
         close.setTag(dlg);
         GradientDrawable bg = ui.round(ui.pageBg(), 28);
         bg.setCornerRadii(new float[]{

@@ -4262,6 +4262,10 @@ public class AddProviderActivity extends Activity {
             subTitle.setText("共选择" + picked.size() + "个模型 · " + free + "个免费");
         };
         refresh[0] = () -> {
+            // 重建前收割当前输入：否则筛选/全选/展开会清空未保存的 EditText 内容
+            harvestModelPrefs(models, prefs, nameIn, sameIn, localIdIn,
+                    systemIn, priceIn, priceOut, imageToggles, tierPick,
+                    effortPick, apiIn, kindPick);
             body.removeAllViews();
             updateSub.run();
             // serves 模式 + 全选

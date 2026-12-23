@@ -1411,8 +1411,16 @@ final class WbCenter {
     }
 
     /** 对当前生效的所有账号执行同一动作（全部账号模式下逐个跑）。 */
+    private static volatile boolean actionBusy = false;
+
     private static void act(final Activity act, final Ui ui, final String name, final KeyJob job) {
+        if (actionBusy) {
+            toast(act, "正在执行中，请稍候…");
+            return;
+        }
+        actionBusy = true;
         btnRefresh.setText("执行中…");
+        btnRefresh.setEnabled(false);
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -1475,6 +1483,8 @@ final class WbCenter {
                 new Handler(Looper.getMainLooper()).post(new Runnable() {
                     @Override
                     public void run() {
+                        actionBusy = false;
+                        btnRefresh.setEnabled(true);
                         toast(act, m);
                         load(act, ui);
                     }

@@ -648,8 +648,10 @@ final class NativePageMasking extends NativePage {
                 && providers.length() > 0) {
             body.addView(ui.divider());
             body.addView(flowGraph(agents, providers));
-            TextView flowCap = ui.text("magpie 在这台手机上脱敏", Ui.SP_TINY,
-                    M3.ON_SURFACE_VARIANT, false);
+            TextView flowCap = ui.text(pairs == null || pairs.isEmpty()
+                            ? "magpie 在这台手机上脱敏（配对明细暂不可用，仅显示总量）"
+                            : "magpie 在这台手机上脱敏",
+                    Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
             flowCap.setGravity(Gravity.CENTER);
             flowCap.setPadding(0, ui.dp(8), 0, ui.dp(2));
             body.addView(flowCap);
@@ -798,9 +800,8 @@ final class NativePageMasking extends NativePage {
                         }
                     }
                     if (!drew) {
-                        // 没有配对数据：退回「同索引」画法，保证图不空
-                        int j = Math.min(i, pn - 1);
-                        canvas.drawLine(midX, magY, pLineX, py[j], line);
+                        // 没有配对数据：不画右段，避免把无证据的「同索引」关系
+                        // 展示成事实（原代码会按数组索引强行连线）
                     }
                 }
 
@@ -890,6 +891,17 @@ final class NativePageMasking extends NativePage {
                 Pastel.fill(host, Pastel.MINT, 0x2E),
                 ui.col(M3.ON_SURFACE_VARIANT));
         chart.setData(vals, labels, true);
+        // 无障碍：读屏用户至少能听到总量与峰值日
+        long totalN = 0;
+        int peak = 0;
+        for (int i = 0; i < n; i++) {
+            totalN += (long) vals[i];
+            if (vals[i] > vals[peak]) {
+                peak = i;
+            }
+        }
+        chart.setContentDescription("按天脱敏量柱状图：共 " + totalN + " 次"
+                + (n > 0 ? "，最高 " + labels[peak] + " " + (long) vals[peak] + " 次" : ""));
         LinearLayout.LayoutParams lp = ui.matchWrap(10);
         chart.setLayoutParams(lp);
         return chart;
@@ -1152,6 +1164,98 @@ final class NativePageMasking extends NativePage {
     }
 
     /** 按值视图：脱敏最多的值排行（横条 + 次数）。 */
+    private View valueList(JSONArray recs) {
+        // 有 agent/provider 筛选时，从过滤后的记录聚合，不能用全局 summary.values
+        boolean filtered = (filterAgent != null && !filterAgent.isEmpty())
+                || (filterProvider != null && !filterProvider.isEmpty());
+        if (filtered) {
+            return valueListFromRecords(recs);
+        }
+        return valueList();
+    }
+
+    /** 从过滤后的记录聚合「按值」排行（字段名与 summary.values 对齐）。 */
+    private View valueListFromRecords(JSONArray recs) {
+        LinearLayout list = ui.column();
+        java.util.Map<String, JSONObject> agg = new java.util.LinkedHashMap<>();
+        if (recs != null) {
+            for (int i = 0; i < recs.length(); i++) {
+                JSONObject r = NativeData.at(recs, i);
+                if (r == null) {
+                    continue;
+                }
+                JSONArray vals = NativeData.arr(r, "values");
+                if (vals == null) {
+                    continue;
+                }
+                for (int j = 0; j < vals.length(); j++) {
+                    JSONObject v = NativeData.at(vals, j);
+                    if (v == null) {
+                        continue;
+                    }
+                    String k = NativeData.str(v, "k", "");
+                    String h = NativeData.str(v, "h", "");
+                    long len = NativeData.lng(v, "l");
+                    String key = k + "|" + h + "|" + len;
+                    JSONObject cur = agg.get(key);
+                    long n = NativeData.lng(v, "n");
+                    if (cur == null) {
+                        try {
+                            cur = new JSONObject();
+                            cur.put("kind", k);
+                            cur.put("h", h);
+                            cur.put("len", len);
+                            cur.put("n", n);
+                        } catch (Exception ignored) {
+                            continue;
+                        }
+                        agg.put(key, cur);
+                    } else {
+                        try {
+                            cur.put("n", NativeData.lng(cur, "n") + n);
+                        } catch (Exception ignored) {
+                        }
+                    }
+                }
+            }
+        }
+        if (agg.isEmpty()) {
+            TextView e = ui.text("没有匹配当前筛选的值。", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
+            e.setPadding(0, ui.dp(8), 0, 0);
+            list.addView(e);
+            return list;
+        }
+        java.util.List<JSONObject> rows = new java.util.ArrayList<>(agg.values());
+        java.util.Collections.sort(rows, (a, b) ->
+                Long.compare(NativeData.lng(b, "n"), NativeData.lng(a, "n")));
+        long max = 1;
+        for (JSONObject v : rows) {
+            max = Math.max(max, NativeData.lng(v, "n"));
+        }
+        int shown = 0;
+        for (JSONObject v : rows) {
+            if (shown >= 20) {
+                break;
+            }
+            String kind = NativeData.str(v, "kind", "");
+            if ("secret".equals(filterFacet) && !isSecretKind(kind)) {
+                continue;
+            }
+            if ("blocked".equals(filterFacet)) {
+                continue;
+            }
+            shown++;
+            list.addView(valueRow(v, max, shown));
+        }
+        if (shown == 0) {
+            TextView e = ui.text("没有匹配当前筛选的值。", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
+            e.setPadding(0, ui.dp(8), 0, 0);
+            list.addView(e);
+        }
+        return list;
+    }
+
+    /** 按值视图：脱敏最多的值排行（横条 + 次数）。 */
     private View valueList() {
         LinearLayout list = ui.column();
         JSONArray values = lastSummary == null ? null
@@ -1283,7 +1387,7 @@ final class NativePageMasking extends NativePage {
             return card;
         }
         if (mode.equals("val")) {
-            card.addView(valueList());
+            card.addView(valueList(recs));
             return card;
         }
         if (recs == null || recs.length() == 0) {
@@ -1829,6 +1933,8 @@ final class NativePageMasking extends NativePage {
 
         TextView status = ui.text("", Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
         status.setPadding(ui.dp(4), ui.dp(8), 0, 0);
+        // status 必须加入视图：之前只创建不添加，保存中/成功/失败全部不可见
+        root.addView(status);
 
         // 先拉当前 settings，再画
         TextView loading = ui.text("正在读取设置…", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);

@@ -278,7 +278,7 @@ final class FloatingBallSheet {
                 .setTitle("悬浮球图标")
                 .setItems(items, (dl, which) -> {
                     if (which == 1) {
-                        Prefs.setBallIconMode(act, Prefs.BALL_ICON_CUSTOM);
+                        // 先不写自定义模式：等相册选图成功后再写，取消/失败不丢原图标
                         Intent i = new Intent(Intent.ACTION_PICK);
                         i.setType("image/*");
                         try {
@@ -349,19 +349,30 @@ final class FloatingBallSheet {
         input.setText(String.valueOf(cur));
         input.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(14f));
         input.setHint(min + " - " + max);
-        AlertDialog d = new AlertDialog.Builder(act)
+        final AlertDialog d = new AlertDialog.Builder(act)
                 .setTitle(title)
                 .setView(input)
-                .setPositiveButton("保存", (dl, w) -> {
-                    try {
-                        int n = Integer.parseInt(input.getText().toString().trim());
-                        apply.accept(Math.max(min, Math.min(max, n)));
-                    } catch (Exception ignored) {
-                    }
-                })
+                .setPositiveButton("保存", null)
                 .setNegativeButton("取消", null)
                 .create();
         styleDialog(act, ui, d);
+        // 非法输入留在原地报错，不静默关闭
+        d.setOnShowListener(dl -> d.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
+                    int n;
+                    try {
+                        n = Integer.parseInt(input.getText().toString().trim());
+                    } catch (Exception e) {
+                        input.setError("请输入 " + min + " - " + max + " 的数字");
+                        return;
+                    }
+                    if (n < min || n > max) {
+                        input.setError("范围 " + min + " - " + max);
+                        return;
+                    }
+                    apply.accept(n);
+                    d.dismiss();
+                }));
         d.show();
     }
 

@@ -49,7 +49,7 @@ public final class MenuSheet {
         // 拖拽条：整条可点，点一下关闭
         FrameLayout handleWrap = new FrameLayout(act);
         handleWrap.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(28)));
+                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44)));
         View handle = new View(act);
         handle.setBackground(ui.round(ui.col(M3.OUTLINE_VARIANT), 2));
         FrameLayout.LayoutParams hlp = new FrameLayout.LayoutParams(ui.dp(32), ui.dp(4));
@@ -113,8 +113,12 @@ public final class MenuSheet {
             Runnable run = () -> MenuAllSheet.perform(act, ui, host, dialog, it);
             if (it.hasSwitch) {
                 Toggle sw = ui.toggle(false);
-                sw.setChecked(Prefs.hideFromRecents(act));
-                sw.setOnClickListener(v -> run.run());
+                // 按 key 读取对应状态，不再统一读 hideFromRecents
+                sw.setChecked(switchState(act, it.key));
+                sw.setOnClickListener(v -> {
+                    // 开关点击直接执行对应动作，不走 group/index 分发
+                    handleSwitch(act, ui, host, dialog, it, sw);
+                });
                 list.addView(menuCard(act, ui, it.icon, it.title,
                         MenuAllSheet.desc(it.key), run, sw));
             } else {
@@ -167,6 +171,64 @@ public final class MenuSheet {
     /** 菜单里一张可点的卡片：图标底块 + 标题 + 说明，带描边和涟漪。 */
     static View menuCard(android.app.Activity act, Ui ui, int iconRes, String title, String sub, Runnable action) {
         return menuCard(act, ui, iconRes, title, sub, action, null);
+    }
+
+    /** 按 key 读取开关当前状态。 */
+    private static boolean switchState(android.app.Activity act, String key) {
+        switch (key) {
+            case "lan": return Prefs.lan(act);
+            case "haptic": return Prefs.hapticOn(act);
+            case "webbrowser": return Prefs.backendInBrowser(act);
+            case "hiderecent": return Prefs.hideFromRecents(act);
+            default: return false;
+        }
+    }
+
+    /** 开关点击：按 key 执行对应动作，不走 group/index 分发。 */
+    private static void handleSwitch(android.app.Activity act, Ui ui,
+                                     MenuSheet.Host host, Dialog dialog,
+                                     MenuAllSheet.Item it, Toggle sw) {
+        String key = it.key;
+        if ("lan".equals(key)) {
+            boolean now = !Prefs.lan(act);
+            LanSync.set(act, now);
+            try { SkillMcp.sync(act); } catch (Throwable ignored) {}
+            sw.setChecked(now);
+            android.widget.Toast.makeText(act,
+                    now ? "已开启局域网共享，正在重启网关生效"
+                            : "已关闭局域网共享，正在重启网关生效",
+                    android.widget.Toast.LENGTH_SHORT).show();
+            act.getWindow().getDecorView().postDelayed(
+                    () -> GatewayService.restart(act), 900);
+            return;
+        }
+        if ("haptic".equals(key)) {
+            boolean now = !Prefs.hapticOn(act);
+            Prefs.setHapticOn(act, now);
+            sw.setChecked(now);
+            if (now) { Motion.haptic(sw); }
+            return;
+        }
+        if ("webbrowser".equals(key)) {
+            boolean now = !Prefs.backendInBrowser(act);
+            Prefs.setBackendInBrowser(act, now);
+            sw.setChecked(now);
+            android.widget.Toast.makeText(act, now
+                            ? "已开启：控制后台改用系统浏览器打开"
+                            : "已关闭：控制后台在 App 内打开",
+                    android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if ("hiderecent".equals(key)) {
+            boolean now = !Prefs.hideFromRecents(act);
+            Prefs.setHideFromRecents(act, now);
+            NativeHome.applyHideFromRecents(act, now);
+            sw.setChecked(now);
+            return;
+        }
+        // 未知开关：回退到旧分发
+        dialog.dismiss();
+        host.onMenuAction(it.group, it.index, it.actionTitle);
     }
 
     /** 菜单行；trailing 非空时放在最右侧（如「隐藏最近任务」的开关）。 */

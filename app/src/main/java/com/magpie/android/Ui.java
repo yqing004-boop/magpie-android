@@ -101,7 +101,7 @@ final class Ui {
             }
         } catch (Throwable ignored) {
         }
-        return clampScale(fontScale * Prefs.textScaleMul(ctx));
+        return clampText(fontScale * Prefs.textScaleMul(ctx));
     }
 
     /** 令牌字号 → 实际像素（静态版）。 */
@@ -124,6 +124,14 @@ final class Ui {
             return SCALE_MIN;
         }
         return Math.min(v, SCALE_MAX);
+    }
+
+    /** 字体缩放单独放宽上限：系统大字体最高 1.6 倍，不再被 1.3 封顶。 */
+    static float clampText(float v) {
+        if (v < SCALE_MIN) {
+            return SCALE_MIN;
+        }
+        return Math.min(v, 1.6f);
     }
 
     /**
@@ -152,12 +160,13 @@ final class Ui {
         }
         int fixedMode = modeOf(ctx);
         if (fixedMode > 0) {
-            // 用户固定选了小/适中/大：完全按档位，不再叠加系统字体，避免又一次爆版
+            // 用户固定选了小/适中/大：以档位为基准，同时仍尊重系统字体缩放（上限 1.6），
+            // 不再完全忽略系统设置
             this.uiScale = FIXED_UI[fixedMode];
-            this.textScale = FIXED_TEXT[fixedMode];
+            this.textScale = clampText(FIXED_TEXT[fixedMode] * fontScale);
         } else {
             this.uiScale = clampScale(wDp / BASE_W_DP);
-            this.textScale = clampScale(fontScale * Prefs.textScaleMul(ctx));
+            this.textScale = clampText(fontScale * Prefs.textScaleMul(ctx));
         }
         this.style = M3.style(ctx);
         this.design = this.style.accentBorder;
@@ -428,6 +437,8 @@ final class Ui {
             b.setSingleLine(true);
             b.setEllipsize(android.text.TextUtils.TruncateAt.END);
             b.setPadding(dp(4), dp(8), dp(4), dp(8));
+            // 触控目标至少 44dp 高（原先只有文字+padding 约 34dp）
+            b.setMinHeight(dp(44));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             b.setLayoutParams(lp);
@@ -758,15 +769,18 @@ final class Ui {
                 }
                 case android.view.MotionEvent.ACTION_UP:
                 case android.view.MotionEvent.ACTION_CANCEL: {
+                    boolean cancel = ev.getActionMasked()
+                            == android.view.MotionEvent.ACTION_CANCEL;
                     if (!dragging[0]) {
-                        if (ev.getActionMasked() == android.view.MotionEvent.ACTION_UP) {
+                        if (!cancel) {
                             dialog.dismiss();   // 轻点小横条照旧关闭
                         }
                         return true;
                     }
-                    if (root.getTranslationY() > threshold) {
+                    if (!cancel && root.getTranslationY() > threshold) {
                         dialog.dismiss();
                     } else {
+                        // 系统中断（CANCEL）只复位，不关闭
                         root.animate().translationY(0).setDuration(180).start();
                     }
                     return true;
@@ -1731,12 +1745,12 @@ final class Ui {
         if (btn == null || task == null) {
             return;
         }
-        final CharSequence oldText = (btn instanceof TextView)
-                ? ((TextView) btn).getText() : null;
+        final TextView label = labelOf(btn);
+        final CharSequence oldText = label != null ? label.getText() : null;
         btn.setEnabled(false);
         btn.setAlpha(0.6f);
-        if (btn instanceof TextView && busyText != null) {
-            ((TextView) btn).setText(busyText);
+        if (label != null && busyText != null) {
+            label.setText(busyText);
         }
         final android.app.Activity act = (ctx instanceof android.app.Activity)
                 ? (android.app.Activity) ctx : null;
@@ -1747,8 +1761,8 @@ final class Ui {
                 Runnable restore = () -> {
                     btn.setEnabled(true);
                     btn.setAlpha(1f);
-                    if (btn instanceof TextView && oldText != null) {
-                        ((TextView) btn).setText(oldText);
+                    if (label != null && oldText != null) {
+                        label.setText(oldText);
                     }
                 };
                 if (act != null && !act.isFinishing()) {
@@ -1758,6 +1772,33 @@ final class Ui {
                 }
             }
         }, "ui-busy").start();
+    }
+
+    /** 找到按钮里的文字控件：TextView 直接返回；LinearLayout 类型的
+     *  actionButton 返回其内部第一个 TextView，这样忙碌文字才显示得出来。 */
+    static TextView labelOf(android.view.View btn) {
+        if (btn == null) {
+            return null;
+        }
+        if (btn instanceof TextView) {
+            return (TextView) btn;
+        }
+        if (btn instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) btn;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                android.view.View c = g.getChildAt(i);
+                if (c instanceof TextView) {
+                    return (TextView) c;
+                }
+                if (c instanceof android.view.ViewGroup) {
+                    TextView t = labelOf(c);
+                    if (t != null) {
+                        return t;
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     TextView pillButton(String s, int bgRole, int fgRole) {

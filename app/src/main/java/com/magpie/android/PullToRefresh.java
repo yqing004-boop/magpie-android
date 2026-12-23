@@ -200,7 +200,6 @@ final class PullToRefresh extends FrameLayout {
                 }
                 break;
             case MotionEvent.ACTION_UP:
-            case MotionEvent.ACTION_CANCEL:
                 if (!dragging) {
                     break;
                 }
@@ -215,6 +214,20 @@ final class PullToRefresh extends FrameLayout {
                     offset = 0;
                     return true;
                 }
+                if (offset > 0) {
+                    offset = 0;
+                    applyOffset(0);
+                    return true;
+                }
+                break;
+            case MotionEvent.ACTION_CANCEL:
+                // 系统中断手势：只复位，不触发刷新
+                if (!dragging) {
+                    break;
+                }
+                dragging = false;
+                activePointer = -1;
+                slopPassed = false;
                 if (offset > 0) {
                     offset = 0;
                     applyOffset(0);

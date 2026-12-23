@@ -274,6 +274,7 @@ final class FloatingBall {
         }
 
         // 拖动 + 点击
+        final int touchSlop = android.view.ViewConfiguration.get(ctx).getScaledTouchSlop();
         iv.setOnTouchListener(new View.OnTouchListener() {
             private int startX, startY;
             private float touchX, touchY;
@@ -292,7 +293,7 @@ final class FloatingBall {
                     case MotionEvent.ACTION_MOVE: {
                         int dx = (int) (e.getRawX() - touchX);
                         int dy = (int) (e.getRawY() - touchY);
-                        if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+                        if (Math.abs(dx) > touchSlop || Math.abs(dy) > touchSlop) {
                             moved = true;
                         }
                         int nx = startX + dx;

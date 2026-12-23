@@ -1321,6 +1321,10 @@ final class NativePageOverview extends NativePage {
                 ui.col(M3.SURFACE_CONTAINER_LOWEST)); // 底色
         chart.setLayoutParams(ui.matchWrap(12));
         chart.setData(values, labels);
+        // 无障碍：读屏用户能听到总量和峰值
+        chart.setContentDescription("用量趋势图：共 " + NativeData.tokens(sum) + " token"
+                + (peak > 0 ? "，峰值 " + NativeData.tokens(peak)
+                + (peakLabel.isEmpty() ? "" : "（" + peakLabel + "）") : ""));
         final org.json.JSONArray ds = trendSeries;
         chart.setTooltipSource(i -> buildTrendRows(i, ds));
         chart.setHeaderText(i -> (i >= 0 && i < labels.length) ? labels[i] : "");

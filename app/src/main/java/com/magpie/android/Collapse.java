@@ -144,6 +144,8 @@ final class Collapse {
         final TextView arrow;
         final View body;
         final View teaser;
+        /** 真正可点击的整行头（wire 时补上），无障碍状态挂在它身上。 */
+        View header;
         boolean expanded;
 
         Unit(TextView arrow, View body, View teaser, boolean expanded) {
@@ -192,11 +194,10 @@ final class Collapse {
                 teaser.setVisibility(expanded ? View.GONE : View.VISIBLE);
             }
             // 无障碍：TalkBack 需要知道「现在展开了没有」。
-            // 箭头只是个文本符号 ▸/▾，读屏念不出状态。
-            if (body != null) {
-                if (android.os.Build.VERSION.SDK_INT >= 30) {
-                    body.setStateDescription(expanded ? "已展开" : "已收起");
-                }
+            // 状态必须挂在真正可点击的 header 上，挂 body 上读屏聚焦标题时读不到。
+            View stateHost = header != null ? header : body;
+            if (stateHost != null && android.os.Build.VERSION.SDK_INT >= 30) {
+                stateHost.setStateDescription(expanded ? "已展开" : "已收起");
             }
         }
     }
@@ -205,6 +206,10 @@ final class Collapse {
      * 给一行标题装上折叠能力，点了就地展开/收起（不重画页面，滚动位置不跳）。
      */
     static void wire(final Context ctx, View header, final Unit unit, final String key) {
+        unit.header = header;
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            header.setStateDescription(unit.expanded ? "已展开" : "已收起");
+        }
         header.setClickable(true);
         header.setFocusable(true);
         header.setOnClickListener(v -> {

@@ -575,7 +575,11 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         super.onStop();
         appInBackground = true;
         // 退后台收掉文件选择回调，别让 WebView/页面挂着等结果（否则泄漏/卡死）
-        clearFileCallback();
+        // 注意：全屏系统文件选择器会使本 Activity onStop，但此时不能清回调！
+        // 只有不在文件选择流程中（用户真的切走）才清理；选择器返回时会走 onActivityResult。
+        if (!isChangingConfigurations() && !fileChooserActive) {
+            clearFileCallback();
+        }
         ui.removeCallbacks(releaseWebTask);
         int minutes = Prefs.webReleaseMinutes(this);
         if (minutes > 0 && !isChangingConfigurations()) {
@@ -637,7 +641,11 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
      */
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode == KeyEvent.KEYCODE_BACK && web != null && !overlayBusy) {
+        if (keyCode == KeyEvent.KEYCODE_BACK && web != null) {
+            if (overlayBusy) {
+                // 上一次返回的 JS 还没回调：消费掉这次返回，不往下传
+                return true;
+            }
             overlayBusy = true;
             try {
                 web.evaluateJavascript(CLOSE_OVERLAY_JS, v -> {
@@ -796,8 +804,10 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         s.setAllowFileAccessFromFileURLs(false);
         s.setAllowUniversalAccessFromFileURLs(false);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setSupportZoom(false);
-        s.setBuiltInZoomControls(false);
+        // 恢复可缩放能力 + 跟随系统字体缩放：之前固定 100 并禁用缩放，
+        // 系统大字体在 WebView 页面里完全不生效
+        s.setSupportZoom(true);
+        s.setBuiltInZoomControls(true);
         s.setDisplayZoomControls(false);
         // 让网页自己的 <meta name="viewport" content="width=device-width"> 生效：
         // useWideViewPort=true = 支持 viewport meta；loadWithOverviewMode=true = 按该宽度铺满屏幕。
@@ -806,7 +816,16 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         // 挤成一行，浏览器打开却正常」——正是这里必须设的原因。（旧注释把因果写反了。）
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
-        s.setTextZoom(100);
+        // 跟随系统字体缩放（原来固定 100 忽略系统设置）
+        int textZoom = 100;
+        try {
+            float fs = getResources().getConfiguration().fontScale;
+            if (fs > 0f) {
+                textZoom = Math.round(Math.min(1.6f, Math.max(0.85f, fs)) * 100);
+            }
+        } catch (Throwable ignored) {
+        }
+        s.setTextZoom(textZoom);
 
         CookieManager cm = CookieManager.getInstance();
         cm.setAcceptCookie(true);
@@ -1031,8 +1050,8 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         });
 
         web.setPadding(0, 0, 0, 0);
-        // 只隐藏滚动条，不禁用网页及其嵌套列表的滚动（PR #4 的 ②，唯一直接可用的一条）。
-        web.setVerticalScrollBarEnabled(false);
+        // 保留细滚动条给长内容一点位置感（原先是全隐藏）
+        web.setVerticalScrollBarEnabled(true);
         web.setHorizontalScrollBarEnabled(false);
         // 只在 debuggable 构建里开远程调试。
         // 原来无条件 true：release 包同样生效，只要接通一台已授权的 USB 电脑，
@@ -1193,7 +1212,7 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
                 + "+'<path d=\"M6.25 13.75v-4h3.5v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>'"
                 + "+'</svg>';"
                 + "b.style.cssText=['position:absolute','left:100%','top:50%','transform:translateY(-50%)',"
-                + "'margin-left:2px','width:26px','height:26px','border-radius:7px',"
+                + "'margin-left:2px','width:40px','height:40px','border-radius:7px',"
                 + "'background:rgba(128,128,128,0.12)','z-index:2147483647','--wails-draggable:no-drag'].join(';');"
                 + "b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{MagpieAndroid.openNativeMenu();}catch(_){ }});"
                 + "var brand=document.querySelector('header.top .brand');"
@@ -1309,10 +1328,11 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
                 // 再压成 4px 就会把 header 顶进状态栏（用户实测 12:14 和 magpie 重叠）。
                 + "+'body.web .top .brand{flex-shrink:0 !important;}'"
                 + "+'body.web .top .actions{flex-shrink:0 !important;}'"
-                // 隐藏 DOM 层滚动条（Java 侧 setVerticalScrollBarEnabled 只管 WebView 自身那一层，
-                // .view / 代码块这些嵌套滚动容器要靠 CSS）。滚动本身完全保留。
-                + "+'html,html *{scrollbar-width:none !important;}'"
-                + "+'html::-webkit-scrollbar,html *::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important;}'"
+                // 细滚动条：Java 侧 setVerticalScrollBarEnabled 只管 WebView 自身那一层，
+                // .view / 代码块这些嵌套滚动容器要靠 CSS。保留 4px 淡色条，不彻底隐藏。
+                + "+'html,html *{scrollbar-width:thin !important;}'"
+                + "+'html::-webkit-scrollbar,html *::-webkit-scrollbar{width:4px !important;height:4px !important;}'"
+                + "+'html::-webkit-scrollbar-thumb,html *::-webkit-scrollbar-thumb{background:rgba(128,128,128,.35) !important;border-radius:2px !important;}'"
                 // 左右对称 padding：个别 WebView 会谎报一个很大的 env(safe-area-inset-right)，
                 // 页面按 max(12px, env(right)) 只给右边加，内容就整体偏左。
                 // 只在「左右真的不等」时才加 .magpie-asym-fix 覆盖，正常机型一点不碰

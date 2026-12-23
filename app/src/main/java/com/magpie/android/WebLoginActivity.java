@@ -6,6 +6,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.CookieManager;
 import android.webkit.WebResourceRequest;
@@ -86,6 +87,7 @@ public final class WebLoginActivity extends Activity {
     /** localStorage token 抓取（e2sci/chatexcel 用）。 */
     /** 顶栏显示当前域名（用户能核对是不是自己在登的那个站）。 */
     private TextView hostBar;
+    private TextView statusBar;
 
     /**
      * 允许登录的主机后缀白名单。
@@ -342,6 +344,14 @@ public final class WebLoginActivity extends Activity {
         hint.setTextSize(12.5f);
         root.addView(hint);
 
+        // 加载/错误状态条：断网、证书错误时能看到原因并就地重试
+        statusBar = new TextView(this);
+        statusBar.setPadding(pad, pad / 2, pad, pad / 2);
+        statusBar.setTextSize(12f);
+        statusBar.setTextColor(0xFF8A8A8E);
+        statusBar.setVisibility(View.GONE);
+        root.addView(statusBar);
+
         if ("mclaw".equals(provider)) {
             CookieManager.getInstance().setAcceptCookie(true);
         }
@@ -368,6 +378,40 @@ public final class WebLoginActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String u) {
                 return handleUrl(u);
+            }
+
+            @Override
+            public void onPageStarted(WebView view, String u, android.graphics.Bitmap favicon) {
+                super.onPageStarted(view, u, favicon);
+                statusBar.setText("正在加载页面…");
+                statusBar.setTextColor(0xFF8A8A8E);
+                statusBar.setOnClickListener(null);
+                statusBar.setVisibility(View.VISIBLE);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String u) {
+                super.onPageFinished(view, u);
+                statusBar.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest req,
+                                        android.webkit.WebResourceError err) {
+                super.onReceivedError(view, req, err);
+                if (req == null || !req.isForMainFrame()) {
+                    return;
+                }
+                String desc = err == null ? "" : String.valueOf(err.getDescription());
+                statusBar.setText("加载失败：" + desc + "（点此重试）");
+                statusBar.setTextColor(0xFFC62828);
+                statusBar.setOnClickListener(v -> {
+                    statusBar.setVisibility(View.GONE);
+                    if (web != null) {
+                        web.loadUrl(url);
+                    }
+                });
+                statusBar.setVisibility(View.VISIBLE);
             }
         });
         root.addView(web, new LinearLayout.LayoutParams(

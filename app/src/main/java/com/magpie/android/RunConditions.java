@@ -308,6 +308,15 @@ final class RunConditions {
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         tlp.leftMargin = ui.dp(4);
         bar.addView(title, tlp);
+        // 重新检查按钮：从系统设置返回后刷新权限状态
+        TextView refresh = ui.text("刷新", Ui.SP_BODY, M3.PRIMARY, true);
+        refresh.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
+        refresh.setOnClickListener(v -> {
+            dialog.dismiss();
+            show(act, ui, host);
+        });
+        bar.addView(refresh, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(bar);
 
         ScrollView scroll = new ScrollView(act);

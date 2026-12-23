@@ -766,6 +766,10 @@ final class MinimalPageRoutes extends MinimalPage {
             if (sb.length() > 0) sb.append(" · ");
             sb.append("文件/技能 ").append(pct(files, sum));
         }
+        if (other > 0) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append("其他 ").append(pct(other, sum));
+        }
         legend.addView(text(sb.toString(), 11.5f, cSub(), false), weight(1));
         int turns = NativeData.num(prompt, "turns");
         if (turns > 0) {

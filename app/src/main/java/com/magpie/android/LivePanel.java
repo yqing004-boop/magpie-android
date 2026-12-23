@@ -233,9 +233,15 @@ final class LivePanel {
      * 组头 + 策略说明 + Agent→magpie + 按 provider 分组的候选账号（可展开）+ 底部解释。
      * 取「最新进行中」的那条 route 作为 featured（都在跑就取最新一条）。
      */
+    /** 上次渲染的签名：数据没变就跳过整树重建（原来每 200ms 必重建一次）。 */
+    private String lastRenderedSig = "";
+
     private void syncBody() {
         if (entries.isEmpty()) {
-            renderEmpty();
+            if (!lastRenderedSig.isEmpty()) {
+                lastRenderedSig = "";
+                renderEmpty();
+            }
             return;
         }
         java.util.List<Entry> list = new java.util.ArrayList<>(entries.values());
@@ -250,6 +256,17 @@ final class LivePanel {
         if (feat == null) {
             feat = list.get(0);
         }
+        // 数据签名：完全相同就不再重建视图，避免打断按压/焦点/读屏
+        StringBuilder sigB = new StringBuilder();
+        for (Entry e : list) {
+            sigB.append(e.id).append('#')
+                    .append(e.route == null ? "" : e.route.toString()).append(';');
+        }
+        String sig = sigB.toString();
+        if (sig.equals(lastRenderedSig)) {
+            return;
+        }
+        lastRenderedSig = sig;
         final JSONObject route = feat.route;
         final JSONObject group = NativeData.obj(route, "group");
 
@@ -771,11 +788,11 @@ final class LivePanel {
             return null;
         }
         if (!NativeData.flag(t, "done")) {
-            return badge("回答中…" + tryBytes(t), ui.col(M3.PRIMARY), 0xFFFFFFFF);
+            return badge("回答中…" + tryBytes(t), ui.col(M3.PRIMARY), ui.col(M3.ON_PRIMARY));
         }
         int st = NativeData.num(t, "status");
         if (st >= 400) {
-            return badge(st + " · 失败", ui.col(M3.ERROR), 0xFFFFFFFF);
+            return badge(st + " · 失败", ui.col(M3.ERROR), ui.col(M3.ON_ERROR));
         }
         return null;
     }
@@ -796,11 +813,11 @@ final class LivePanel {
             return null;
         }
         if (!NativeData.flag(t, "done")) {
-            return badge("回答中…" + tryBytes(t), ui.col(M3.PRIMARY), 0xFFFFFFFF);
+            return badge("回答中…" + tryBytes(t), ui.col(M3.PRIMARY), ui.col(M3.ON_PRIMARY));
         }
         int st = NativeData.num(t, "status");
         if (st >= 400) {
-            return badge(st + " · 失败", ui.col(M3.ERROR), 0xFFFFFFFF);
+            return badge(st + " · 失败", ui.col(M3.ERROR), ui.col(M3.ON_ERROR));
         }
         long ms = (long) NativeData.dec(t, "ms");
         return badge(ms > 0 ? "已答 · " + NativeData.ms(ms) : "已答",

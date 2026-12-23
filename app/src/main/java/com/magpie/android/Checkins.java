@@ -167,6 +167,9 @@ final class Checkins {
                 // 没有记录：内置四家当作「今天还没签」，插件型才判 none
                 return api != null ? "due" : "none";
             }
+            // 多账号供应商：全部可签账号都完成才返回 done。
+            // 之前任意一条成功就返回 done，导致「已签 1/N」时剩余账号无法继续。
+            int total = 0, signed = 0;
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject c = NativeData.at(arr, i);
                 if (c == null) {
@@ -175,13 +178,17 @@ final class Checkins {
                 String day = NativeData.str(c, "day", "");
                 String outcome = NativeData.str(c, "outcome", "");
                 boolean again = NativeData.flag(c, "again");
+                total++;
                 // 口径统一到 notClaimed：captcha / own-app / ineligible 之类
                 // 都不是「已签到」，以前只认 failed 会把它们当签完（01 #P2-9）
                 if (today.equals(day) && !notClaimed(outcome) && !again) {
-                    return "done";
+                    signed++;
                 }
             }
-            return "due";
+            if (total == 0) {
+                return api != null ? "due" : "none";
+            }
+            return signed == total ? "done" : "due";
         } catch (Exception e) {
             Log.w(TAG, "statusOf: " + e.getMessage());
             return "none";
@@ -666,8 +673,8 @@ final class Checkins {
         try {
             String today = todayBeijing();
             java.util.Set<String> pre = diskPrefixes(providerId);
-            boolean any = false;
-            boolean done = false;
+            int total = 0;
+            int doneCount = 0;
             java.util.Iterator<String> it = recs.keys();
             while (it.hasNext()) {
                 String k = it.next();
@@ -679,18 +686,19 @@ final class Checkins {
                 if (r == null) {
                     continue;
                 }
-                any = true;
+                total++;
                 String day = NativeData.str(r, "day", "");
                 String outcome = NativeData.str(r, "outcome", "");
-                if (today.equals(day) && !notClaimed(outcome)) {
-                    done = true;
-                    break;
+                boolean again = NativeData.flag(r, "again");
+                if (today.equals(day) && !notClaimed(outcome) && !again) {
+                    doneCount++;
                 }
             }
-            if (done) {
-                return "done";
+            if (total == 0) {
+                return "none";
             }
-            return any ? "due" : "none";
+            // 全部账号都签到才返回 done；部分完成保留 due 让用户继续签
+            return doneCount >= total ? "done" : "due";
         } catch (Throwable t) {
             return null;
         }

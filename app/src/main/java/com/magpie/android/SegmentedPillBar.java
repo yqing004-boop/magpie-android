@@ -66,8 +66,12 @@ public final class SegmentedPillBar extends LinearLayout {
             }
         }
         t.setOnClickListener(v -> {
-            if (!value.equals(selected) && pick != null) {
-                setSelected(value);
+            if (value.equals(selected)) {
+                return;
+            }
+            // 即使没设监听器也更新内部选中状态，视觉不会“点了没反应”
+            setSelected(value);
+            if (pick != null) {
                 pick.onPick(value);
             }
         });
@@ -95,6 +99,7 @@ public final class SegmentedPillBar extends LinearLayout {
         for (int i = 0; i < items.size(); i++) {
             TextView t = items.get(i);
             boolean on = values.get(i).equals(selected);
+            t.setSelected(on);   // 无障碍：读屏能读出选中状态
             t.setTextColor(on ? ui.col(M3.ON_PRIMARY) : ui.col(M3.ON_SURFACE_VARIANT));
             Drawable d = t.getCompoundDrawables()[0];
             if (d != null) {

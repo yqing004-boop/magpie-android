@@ -400,6 +400,9 @@ final class MenuAllSheet {
         host.onMenuAction(it.group, it.index, it.actionTitle);
     }
 
+    /** 保存设置页滚动位置：返回菜单再进来时恢复。 */
+    private static int savedScrollY = 0;
+
     static void show(final Activity act, final Ui ui, final MenuSheet.Host host) {
         final Dialog dialog = new Dialog(act, R.style.Theme_Magpie_Sheet);
         LinearLayout root = ui.column();
@@ -410,6 +413,9 @@ final class MenuAllSheet {
         root.setBackground(bg);
         root.setPadding(ui.dp(16), ui.dp(12), ui.dp(16),
                 ui.dp(16) + MainActivity.barHeightOf(act, "navigation_bar_height"));
+
+        final ScrollView scroll = new ScrollView(act);
+        scroll.setVerticalScrollBarEnabled(false);
 
         // 标题行：左箭头「返回」回菜单（用户对设置页的预期就是能退回去）
         LinearLayout bar = ui.row();
@@ -424,6 +430,7 @@ final class MenuAllSheet {
         backHit.setFocusable(true);
         backHit.addView(back, new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20)));
         backHit.setOnClickListener(v -> {
+            savedScrollY = scroll.getScrollY();
             dialog.dismiss();
             MenuSheet.show(act, ui, host);
         });
@@ -436,8 +443,6 @@ final class MenuAllSheet {
         bar.addView(title, tlp);
         root.addView(bar);
 
-        ScrollView scroll = new ScrollView(act);
-        scroll.setVerticalScrollBarEnabled(false);
         LinearLayout list = ui.column();
         scroll.addView(list, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -482,6 +487,7 @@ final class MenuAllSheet {
             // DOWN 也要吃掉：只吃 UP 的话，DOWN 那一下会先走 Dialog 默认的 cancel()，
             // 弹层已经关了，UP 再来就没意义了。
             if (event.getAction() == android.view.KeyEvent.ACTION_UP) {
+                savedScrollY = scroll.getScrollY();
                 d.dismiss();
                 MenuSheet.show(act, ui, host);
             }
@@ -522,6 +528,10 @@ final class MenuAllSheet {
         // 内容用真实 WindowInsets 留白。旧代码写 act.getWindow().getDecorView()
         // 是主 Activity 的 Window，管不到 Dialog，还会改坏主界面的系统栏状态。
         Ui.installDialogInsets(root, ui, 16, 10, 16);
+        // 恢复上次的滚动位置（从菜单返回设置页时还停在原处）
+        if (savedScrollY > 0) {
+            scroll.post(() -> scroll.scrollTo(0, savedScrollY));
+        }
     }
 
     /** 读一份 /api/settings 快照；读不到返回 null。 */
@@ -688,11 +698,15 @@ final class MenuAllSheet {
             r.addView(v, vlp);
         }
 
-        android.widget.ImageView chev = ui.icon(R.drawable.ic_chevron_right,
-                M3.ON_SURFACE_VARIANT, 15);
-        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ui.dp(15), ui.dp(15));
-        clp.leftMargin = ui.dp(8);
-        r.addView(chev, clp);
+        // 只有会跳页/开二级面板的才显示箭头；重启、复制这类直接执行的动作
+        // 不显示箭头，免得让人以为还会再进一层
+        if (it.children != null || it.keepsSheet) {
+            android.widget.ImageView chev = ui.icon(R.drawable.ic_chevron_right,
+                    M3.ON_SURFACE_VARIANT, 15);
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ui.dp(15), ui.dp(15));
+            clp.leftMargin = ui.dp(8);
+            r.addView(chev, clp);
+        }
 
         r.setOnClickListener(v -> perform(act, ui, host, parent, it));
         return r;

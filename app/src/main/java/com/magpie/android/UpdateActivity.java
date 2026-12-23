@@ -41,6 +41,7 @@ public class UpdateActivity extends Activity {
     /** 操作行（整行可点，禁用时整行变淡）。 */
     private View rowCheck, rowUpdateNow, rowOpenPage, rowRollback, rowChangeSource, rowTestSource;
     private TextView tipLabel;
+    private LinearLayout tipRow;
     /** 更新说明的容器（markdown 渲染进去）。 */
     private LinearLayout notesHost;
 
@@ -144,12 +145,14 @@ public class UpdateActivity extends Activity {
                     status.setText(R.string.update_testing);
                     UpdateMirror.testCurrentAsync(this, this::showTestResult);
                 });
-        tipLabel = actionRow(actCard, tipText(), R.drawable.ic_bell, M3.ON_SURFACE, false,
+        tipRow = actionRow(actCard, tipText(), R.drawable.ic_bell, M3.ON_SURFACE, false,
                 v -> {
                     boolean now = !Prefs.kernelUpdateTip(this);
                     Prefs.setKernelUpdateTip(this, now);
                     tipLabel.setText(tipText());
                 });
+        // tipLabel 从 row 里取第二个子 View（TextView），用于更新文字
+        tipLabel = (TextView) tipRow.getChildAt(1);
         addBlock(col, actCard);
 
         // ---- 更新说明 ----
@@ -200,8 +203,8 @@ public class UpdateActivity extends Activity {
      * @param tint   标题颜色令牌
      * @param bold   主操作用粗体
      */
-    private TextView actionRow(LinearLayout card, String title, int iconRes, int tint,
-                               boolean bold, View.OnClickListener onClick) {
+    private LinearLayout actionRow(LinearLayout card, String title, int iconRes, int tint,
+                                   boolean bold, View.OnClickListener onClick) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
@@ -226,7 +229,7 @@ public class UpdateActivity extends Activity {
             card.addView(divider());
         }
         card.addView(row);
-        return t;
+        return row;
     }
 
     private View divider() {

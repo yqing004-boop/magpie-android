@@ -1760,7 +1760,9 @@ final class NativePageAccounts extends NativePage {
         }
         String status;
         if (anyRecord) {
-            status = doneCount > 0 ? "done" : "due";
+            // 全部可签账号都完成才显示「已签到」；部分完成保留按钮让用户继续签
+            int applicable = total - notApplicable;
+            status = (applicable > 0 && doneCount >= applicable) ? "done" : "due";
         } else {
             status = Checkins.diskStatus(diskCheckinRecs, providerId);
             if (status == null) {
@@ -1806,7 +1808,9 @@ final class NativePageAccounts extends NativePage {
         }
         // 签到＝待完成的动作，用薄荷绿（和「更新/安装」同一语义），
         // 不再用主色蓝——现在全站是粉彩体系，一块蓝色很突兀。
-        TextView btn = ui.pillColor("签到",
+        // 部分账号已签时按钮显示「继续签到」，提示还有账号没签完
+        String btnLabel = (fTotal > 0 && fDone > 0 && fDone < fTotal) ? "继续签到" : "签到";
+        TextView btn = ui.pillColor(btnLabel,
                 Pastel.fill(host, Pastel.MINT, 0x4A), Pastel.fg(host, Pastel.MINT));
         LinearLayout.LayoutParams lp = ui.wrap();
         lp.rightMargin = ui.dp(4);

@@ -50,7 +50,7 @@ final class SheetPanel {
         // 拖拽条：整条可点，点一下关闭统一面板
         android.widget.FrameLayout handleWrap = new android.widget.FrameLayout(act);
         LinearLayout.LayoutParams hwlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(28));
+                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44));
         View handle = new View(act);
         handle.setBackground(ui.round(ui.col(M3.OUTLINE_VARIANT), 2));
         android.widget.FrameLayout.LayoutParams hlp =
@@ -109,9 +109,20 @@ final class SheetPanel {
                 w.setStatusBarContrastEnforced(false);
                 w.setNavigationBarContrastEnforced(false);
             }
-            int hp = act.getResources().getDisplayMetrics().heightPixels;
+            // 高度自适应：内容少时按内容高度（WRAP_CONTENT），
+            // 超过屏幕 88% 才限制为 88% 并滚动。
+            int hp = Ui.windowHeightPx(act);
             int maxH = (int) (hp * 0.88f);
-            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, Math.min(maxH, hp));
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            final int maxHeight = maxH;
+            root.post(() -> {
+                if (dlg.isShowing() && root.getHeight() > maxHeight) {
+                    Window ww = dlg.getWindow();
+                    if (ww != null) {
+                        ww.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, maxHeight);
+                    }
+                }
+            });
         }
         dlg.show();
         return dlg;

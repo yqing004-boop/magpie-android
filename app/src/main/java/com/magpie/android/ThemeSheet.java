@@ -69,6 +69,7 @@ final class ThemeSheet {
         String[] appModeNames = {"完整模式", "极简模式"};
         for (int i = 0; i < 2; i++) {
             final boolean wantMinimal = i == 1;
+            final String modeName = appModeNames[i];
             boolean on = curMinimal == wantMinimal;
             final TextView chip = optionButton(ui, appModeNames[i], on);
             LinearLayout.LayoutParams lp = ui.wrap();
@@ -82,12 +83,21 @@ final class ThemeSheet {
                     if (curMinimal == wantMinimal) {
                         return;
                     }
-                    Prefs.setMinimalMode(act, wantMinimal);
-                    if (dlgHolder[0] != null) {
-                        dlgHolder[0].dismiss();
-                    }
-                    Toast.makeText(act, "正在重启 App 以应用界面模式…", Toast.LENGTH_SHORT).show();
-                    AppRestart.restart(act);
+                    // 切换界面模式要冷重启 App：先确认，避免误触丢失未保存输入
+                    new AlertDialog.Builder(act)
+                            .setTitle("切换到" + modeName + "？")
+                            .setMessage("切换后会自动重启 App 生效。")
+                            .setPositiveButton("切换并重启", (d, w) -> {
+                                Prefs.setMinimalMode(act, wantMinimal);
+                                if (dlgHolder[0] != null) {
+                                    dlgHolder[0].dismiss();
+                                }
+                                Toast.makeText(act, "正在重启 App 以应用界面模式…",
+                                        Toast.LENGTH_SHORT).show();
+                                AppRestart.restart(act);
+                            })
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
                 }
             });
             appModeRow.addView(chip);
@@ -346,6 +356,8 @@ final class ThemeSheet {
         clp.topMargin = ui.dp(4);
         box.addView(chip, clp);
 
+        // 预览是装饰样品：读屏只读主题行本身，不要逐字念「93.6」
+        box.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         return box;
     }
 }

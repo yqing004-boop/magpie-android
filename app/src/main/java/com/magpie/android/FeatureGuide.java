@@ -273,6 +273,12 @@ final class FeatureGuide {
             w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         }
         dlg.setCanceledOnTouchOutside(true);
+        // 系统返回键关闭弹窗也要走跳过逻辑（原来只 dismiss 不记录已读，下次启动又弹）
+        dlg.setOnCancelListener(dlg1 -> {
+            if (onSkip != null) {
+                onSkip.run();
+            }
+        });
         dlg.show();
     }
 }

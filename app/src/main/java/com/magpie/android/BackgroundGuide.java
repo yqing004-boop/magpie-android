@@ -77,8 +77,11 @@ public final class BackgroundGuide {
             dlg.dismiss();
         });
         dlg.getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener(v -> {
-            if (!entry) {
-                Prefs.setBackgroundGuideSeen(activity, true);
+            // "以后再说"只关闭本次，不写永久标记；"不再提示"才写
+            if (entry) {
+                // 从设置页进入："完成"只关闭，不动已读标记
+            } else {
+                // 首次引导："以后再说"不写永久标记，下次还会提醒
             }
             dlg.dismiss();
         });

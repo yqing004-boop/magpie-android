@@ -305,21 +305,25 @@ final class BackupCenter {
                     parent.mkdirs();
                 }
                 // 覆盖前先把原文件挪到 .pre-restore；失败时能原样放回。
+                // 写前登记恢复信息：即使写一半失败也能回滚。
                 File keep = null;
                 if (out.isFile()) {
                     keep = new File(out.getParentFile(), out.getName() + ".pre-restore");
                     if (!out.renameTo(keep)) {
-                        keep = null;   // 挪不动就不动它，下面直接覆盖
+                        // 保护副本失败：立即中止，不冒险覆盖
+                        throw new IOException("无法保护原文件 " + out.getName() + "，恢复中止");
                     }
                 }
+                // 先登记再写入：写一半失败时这个文件也在回滚列表里
+                touched.add(out);
+                backups.add(keep);
                 try (FileOutputStream fos = new FileOutputStream(out)) {
                     int r;
                     while ((r = zin.read(buf)) > 0) {
                         fos.write(buf, 0, r);
                     }
+                    fos.getFD().sync();  // 确保持久化
                 }
-                touched.add(out);
-                backups.add(keep);
                 n++;
             }
         } catch (IOException e) {
@@ -1120,6 +1124,55 @@ final class BackupCenter {
         return new File(p);
     }
 
+    /** 校验备份压缩包：格式/版本/内容。通过返回摘要文案，失败抛 IOException。 */
+    private static String validateBackup(InputStream raw) throws IOException {
+        String format = null;
+        String app = "";
+        int ver = 0;
+        int files = 0;
+        boolean any = false;
+        try (ZipInputStream zin = new ZipInputStream(new BufferedInputStream(raw))) {
+            ZipEntry e;
+            while ((e = zin.getNextEntry()) != null) {
+                any = true;
+                if (MANIFEST.equals(e.getName())) {
+                    java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+                    byte[] b = new byte[1024];
+                    int r;
+                    while ((r = zin.read(b)) > 0) {
+                        bos.write(b, 0, r);
+                        if (bos.size() > 65536) {
+                            break;
+                        }
+                    }
+                    try {
+                        org.json.JSONObject m = new org.json.JSONObject(bos.toString("UTF-8"));
+                        format = m.optString("format", "");
+                        ver = m.optInt("version", 0);
+                        app = m.optString("app", "");
+                    } catch (Exception ignored) {
+                    }
+                } else if (!e.isDirectory()) {
+                    files++;
+                }
+            }
+        }
+        if (!any) {
+            throw new IOException("不是有效的 zip 文件");
+        }
+        if (format == null || !"magpie-android-backup".equals(format)) {
+            throw new IOException("不是 Magpie 的备份文件（缺少清单）");
+        }
+        if (ver > 1) {
+            throw new IOException("备份版本 " + ver + " 比当前 App 新，无法恢复");
+        }
+        if (files == 0) {
+            throw new IOException("备份里没有可恢复的文件");
+        }
+        return "备份来自 " + (app.isEmpty() ? "未知版本" : ("Magpie " + app))
+                + "，包含 " + files + " 个文件";
+    }
+
     /** 让用户选一个 zip 再恢复。 */
     private static void pickAndRestore(final Activity act, final Ui ui) {
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
@@ -1156,9 +1209,23 @@ final class BackupCenter {
             return;
         }
         final Ui ui = pendingUi == null ? new Ui(act) : pendingUi;
+        // 先只读校验备份清单：不是 Magpie 的备份 / 版本不认识 / 空包都直接拒绝
+        final String sourceInfo;
+        try (InputStream in = act.getContentResolver().openInputStream(uri)) {
+            if (in == null) {
+                throw new IOException("读不到这个文件");
+            }
+            sourceInfo = validateBackup(in);
+        } catch (Throwable t) {
+            String msg = t.getMessage() == null ? t.toString() : t.getMessage();
+            Toast.makeText(act, "无法恢复：" + msg, Toast.LENGTH_LONG).show();
+            show(act, ui);
+            return;
+        }
         new android.app.AlertDialog.Builder(act)
                 .setTitle("覆盖当前配置？")
-                .setMessage("会用这个文件里的内容覆盖现在的供应商、账号、路由、脱敏等配置。\n\n"
+                .setMessage(sourceInfo + "\n\n"
+                        + "会用这个文件里的内容覆盖现在的供应商、账号、路由、脱敏等配置。\n\n"
                         + "覆盖前会自动备份当前配置，万一不对可以恢复。")
                 .setPositiveButton("覆盖恢复", (d, w) -> {
                     final BusyDialog pd = BusyDialog.show(act, null, "恢复备份", "正在恢复…", false);

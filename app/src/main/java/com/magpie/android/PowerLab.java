@@ -742,37 +742,42 @@ final class PowerLab {
                                       final LinearLayout statusBox) {
         // 先确认权限：没有 su 也没有已授权的 Shizuku，改数据库一定失败，
         // 与其弹「确认修改」让人白点，不如直接说清楚该走哪条路。
-        boolean canRoot = hasSuOrShizuku();
-        if (!canRoot) {
-            new AlertDialog.Builder(act)
-                    .setTitle("需要 root 或 Shizuku")
-                    .setMessage("一键修改要读写 MIUI 的省电策略数据库，必须有 root 授权"
-                            + "（或已授权且以 root 身份运行的 Shizuku）。\n\n"
-                            + "当前两者都不可用。可以：\n"
-                            + "· 用「Shizuku 授权」装上并授权（以 root 启动最稳）\n"
-                            + "· 或直接点下面「打开系统省电设置」，手动把 Magpie 设为「无限制」\n\n"
-                            + "手动设置的效果和这里一键改完全一样。")
-                    .setPositiveButton("打开系统省电设置", (d, w) -> {
-                        try {
-                            act.startActivity(new Intent(
-                                    Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
-                        } catch (Throwable ignored) {
-                        }
-                    })
-                    .setNegativeButton("知道了", null)
-                    .show();
-            return;
-        }
-        new AlertDialog.Builder(act)
-                .setTitle("修改系统省电策略？")
-                .setMessage("这会直接改写 MIUI 的省电策略数据库：\n\n"
-                        + DB_PATH + "\n\n"
-                        + "把 " + act.getPackageName() + " 的 bgControl 改成 noRestrict（无限制），"
-                        + "等于替你在系统设置里点了「无限制」。\n\n"
-                        + "改完会尝试重启 PowerKeeper 让它重读。需要 root 授权。")
-                .setPositiveButton("确认修改", (d, w) -> doFix(act, ui, statusBox))
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        // 权限探测放后台线程：su 授权弹窗期间主线程 waitFor 会 ANR。
+        new Thread(() -> {
+            boolean canRoot = hasSuOrShizuku();
+            act.runOnUiThread(() -> {
+                if (!canRoot) {
+                    new AlertDialog.Builder(act)
+                            .setTitle("需要 root 或 Shizuku")
+                            .setMessage("一键修改要读写 MIUI 的省电策略数据库，必须有 root 授权"
+                                    + "（或已授权且以 root 身份运行的 Shizuku）。\n\n"
+                                    + "当前两者都不可用。可以：\n"
+                                    + "· 用「Shizuku 授权」装上并授权（以 root 启动最稳）\n"
+                                    + "· 或直接点下面「打开系统省电设置」，手动把 Magpie 设为「无限制」\n\n"
+                                    + "手动设置的效果和这里一键改完全一样。")
+                            .setPositiveButton("打开系统省电设置", (d, w) -> {
+                                try {
+                                    act.startActivity(new Intent(
+                                            Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+                                } catch (Throwable ignored) {
+                                }
+                            })
+                            .setNegativeButton("知道了", null)
+                            .show();
+                    return;
+                }
+                new AlertDialog.Builder(act)
+                        .setTitle("修改系统省电策略？")
+                        .setMessage("这会直接改写 MIUI 的省电策略数据库：\n\n"
+                                + DB_PATH + "\n\n"
+                                + "把 " + act.getPackageName() + " 的 bgControl 改成 noRestrict（无限制），"
+                                + "等于替你在系统设置里点了「无限制」。\n\n"
+                                + "改完会尝试重启 PowerKeeper 让它重读。需要 root 授权。")
+                        .setPositiveButton("确认修改", (d, w) -> doFix(act, ui, statusBox))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+            });
+        }, "magpie-powerlab-check").start();
     }
 
     private static void doFix(final Activity act, final Ui ui, final LinearLayout statusBox) {
