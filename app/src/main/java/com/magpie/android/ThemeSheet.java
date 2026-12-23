@@ -181,9 +181,25 @@ final class ThemeSheet {
         foot.setLayoutParams(flp);
         root.addView(foot);
 
+        // 关闭按钮放在内容末尾（不再用 AlertDialog 底部按钮栏）：
+        // 内容较高时底部按钮会被窗口边缘裁掉一半，放进滚动内容里就不会裁切。
+        LinearLayout closeRow = ui.row();
+        closeRow.setGravity(Gravity.END);
+        LinearLayout.LayoutParams crlp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        crlp.topMargin = ui.dp(16);
+        closeRow.setLayoutParams(crlp);
+        TextView closeBtn = optionButton(ui, "关闭", false);
+        closeBtn.setOnClickListener(v -> {
+            if (dlgHolder[0] != null) {
+                dlgHolder[0].dismiss();
+            }
+        });
+        closeRow.addView(closeBtn);
+        root.addView(closeRow);
+
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
-                .setNegativeButton("关闭", null)
                 .create();
         dlgHolder[0] = dlg;
         try {
@@ -193,40 +209,6 @@ final class ThemeSheet {
         } catch (Exception ignored) {
         }
         dlg.show();
-        styleCloseButton(act, ui, dlg);
-    }
-
-    /** 把 AlertDialog 默认的橙色文字「关闭」改成与面板一致的圆角描边按钮。 */
-    private static void styleCloseButton(Activity act, Ui ui, AlertDialog dlg) {
-        try {
-            android.widget.Button neg = dlg.getButton(AlertDialog.BUTTON_NEGATIVE);
-            if (neg == null) {
-                return;
-            }
-            neg.setText("关闭");
-            neg.setAllCaps(false);
-            neg.setTextColor(ui.col(M3.ON_SURFACE));
-            neg.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(14f));
-            neg.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-            neg.setMinWidth(0);
-            neg.setMinimumWidth(0);
-            neg.setMinHeight(0);
-            neg.setMinimumHeight(0);
-            neg.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGHEST),
-                    14f, ui.col(M3.OUTLINE), 1f));
-            neg.setPadding(ui.dp(24), ui.dp(10), ui.dp(24), ui.dp(10));
-            neg.setElevation(ui.dp(1));
-            Motion.press(neg);
-            android.view.ViewGroup.LayoutParams lp = neg.getLayoutParams();
-            if (lp instanceof LinearLayout.LayoutParams) {
-                LinearLayout.LayoutParams llp = (LinearLayout.LayoutParams) lp;
-                llp.leftMargin = ui.dp(8);
-                llp.rightMargin = ui.dp(8);
-                llp.bottomMargin = ui.dp(8);
-                neg.setLayoutParams(llp);
-            }
-        } catch (Throwable ignored) {
-        }
     }
 
     /** 面板里的选项按钮：带描边和轻微阴影，按下有缩放，不再像平铺色片。 */

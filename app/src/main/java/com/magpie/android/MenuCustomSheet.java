@@ -102,13 +102,12 @@ final class MenuCustomSheet {
         root.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        // 底部：取消 / 保存
+        // 底部：恢复默认 / 取消 / 保存（都做成明显的按钮：描边胶囊 + 主色实心）
         LinearLayout btns = ui.row();
         btns.setGravity(Gravity.CENTER_VERTICAL);
         btns.setPadding(ui.dp(4), ui.dp(12), ui.dp(4), ui.dp(4));
 
-        TextView reset = ui.text("恢复默认", Ui.SP_BODY_LG, M3.ON_SURFACE_VARIANT, false);
-        reset.setPadding(ui.dp(8), ui.dp(12), ui.dp(8), ui.dp(12));
+        TextView reset = footButton(ui, "恢复默认", false);
         reset.setOnClickListener(v -> {
             // 直接落盘，别让用户以为点了没反应（以前只是把勾选重置在面板里，
             // 还得再按一次「保存」才生效）
@@ -125,22 +124,24 @@ final class MenuCustomSheet {
 
         btns.addView(new View(act), new LinearLayout.LayoutParams(0, ui.dp(1), 1f));
 
-        TextView cancel = ui.text("取消", Ui.SP_BODY_LG, M3.ON_SURFACE_VARIANT, false);
-        cancel.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
+        TextView cancel = footButton(ui, "取消", false);
         cancel.setOnClickListener(v -> dialog.dismiss());
-        btns.addView(cancel, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        clp.leftMargin = ui.dp(8);
+        btns.addView(cancel, clp);
 
-        TextView save = ui.text("保存", Ui.SP_BODY_LG, M3.PRIMARY, true);
-        save.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
+        TextView save = footButton(ui, "保存", true);
         save.setOnClickListener(v -> {
             Prefs.setMenuExtra(act, picked);
             dialog.dismiss();
             // 保存后直接回菜单，能立刻看到效果
             MenuSheet.show(act, ui, host);
         });
-        btns.addView(save, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        slp.leftMargin = ui.dp(8);
+        btns.addView(save, slp);
         root.addView(btns);
 
         dialog.setOnKeyListener((d, keyCode, event) -> {
@@ -229,5 +230,23 @@ final class MenuCustomSheet {
             }
         });
         return row;
+    }
+
+    /** 底部操作按钮：中性=描边胶囊，主操作=主色实心胶囊，带按压缩放。 */
+    private static TextView footButton(Ui ui, String label, boolean primary) {
+        TextView b = ui.text(label, Ui.SP_BODY_LG,
+                primary ? M3.ON_PRIMARY : M3.ON_SURFACE, true);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
+        b.setMinHeight(ui.dp(44));
+        b.setBackground(primary
+                ? ui.round(ui.col(M3.PRIMARY), 999)
+                : ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGHEST), 999,
+                        ui.col(M3.OUTLINE), 1f));
+        b.setElevation(ui.dp(1));
+        b.setClickable(true);
+        b.setFocusable(true);
+        Motion.press(b);
+        return b;
     }
 }
