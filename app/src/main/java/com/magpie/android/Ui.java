@@ -720,6 +720,63 @@ final class Ui {
         return act.getResources().getDisplayMetrics().heightPixels;
     }
 
+    /**
+     * 底部弹层的小横条：向下拖跟手、过阈关闭；轻点仍是关闭。
+     *
+     * <p>用 setOnTouchListener 的 view 返回 true 后不会触发 OnClickListener，
+     * 所以没拖动时（UNDO 没超过 touch slop）这里直接 dismiss，保留原来的轻点行为。
+     */
+    static void enableSwipeToDismiss(final android.app.Dialog dialog,
+                                     final View root, final View dragHandle) {
+        if (dialog == null || root == null || dragHandle == null) {
+            return;
+        }
+        final int slop = android.view.ViewConfiguration.get(root.getContext())
+                .getScaledTouchSlop();
+        final float threshold = 90 * root.getContext().getResources()
+                .getDisplayMetrics().density;
+        final float[] downY = {0};
+        final boolean[] dragging = {false};
+        dragHandle.setOnTouchListener((v, ev) -> {
+            switch (ev.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                    downY[0] = ev.getRawY();
+                    dragging[0] = false;
+                    return true;
+                case android.view.MotionEvent.ACTION_MOVE: {
+                    float dy = ev.getRawY() - downY[0];
+                    if (!dragging[0] && dy > slop) {
+                        dragging[0] = true;
+                    }
+                    if (dragging[0]) {
+                        if (dy < 0) {
+                            dy = 0;
+                        }
+                        root.setTranslationY(dy);
+                    }
+                    return true;
+                }
+                case android.view.MotionEvent.ACTION_UP:
+                case android.view.MotionEvent.ACTION_CANCEL: {
+                    if (!dragging[0]) {
+                        if (ev.getActionMasked() == android.view.MotionEvent.ACTION_UP) {
+                            dialog.dismiss();   // 轻点小横条照旧关闭
+                        }
+                        return true;
+                    }
+                    if (root.getTranslationY() > threshold) {
+                        dialog.dismiss();
+                    } else {
+                        root.animate().translationY(0).setDuration(180).start();
+                    }
+                    return true;
+                }
+                default:
+                    return false;
+            }
+        });
+    }
+
     /** 状态栏高度（px）。 */
     static int statusBarHeight(Activity act) {
         return MainActivity.barHeightOf(act, "status_bar_height");

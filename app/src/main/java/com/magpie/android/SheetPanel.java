@@ -95,6 +95,7 @@ final class SheetPanel {
         // 弹层里的按钮同样要按压反馈 —— 它们不走 NativePage，
         // 页面那层的 autoPressScale 覆盖不到。
         ui.autoPressScale(root);
+        Ui.enableSwipeToDismiss(dlg, root, handleWrap);
 
         dlg.setContentView(root);
         Window w = dlg.getWindow();

@@ -56,6 +56,7 @@ public final class MenuSheet {
         hlp.gravity = Gravity.CENTER;
         handleWrap.addView(handle, hlp);
         handleWrap.setOnClickListener(v -> dialog.dismiss());
+        Ui.enableSwipeToDismiss(dialog, root, handleWrap);
         root.addView(handleWrap);
 
         TextView title = ui.text("菜单", Ui.SP_SUBTITLE, M3.ON_SURFACE, true);
