@@ -48,7 +48,7 @@ check_pinned() {
     while read -r want path; do
         case "$want" in ""|\#*) continue ;; esac
         if [ "$path" = "bun" ]; then
-            real_path="${BUN_BIN:-/tmp/bun-1.4.5}"
+            real_path="${BUN_BIN:-/tmp/bun-1.5.0}"
         else
             real_path="$ROOT/$path"
         fi
@@ -212,16 +212,16 @@ fi
 
 # BUNDLE_BUN=1：打「内置 bun」版——把 bun 以 STORED 塞进 lib/arm64-v8a/libmagpiebun.so，
 # 首次装完即可装插件（不用运行时从 GitHub 下 108M bun，国内常 403）。产物名加 -bun。
-# 依赖：bun 官方 android-aarch64 构建（ET_DYN），默认 /tmp/bun-1.4.5，可用 BUN_BIN 指定；
-#       也可从设备 /data/data/com.magpie.android/files/magpie/data/cache/bun/1.4.5/magpie-bun 导出。
+# 依赖：bun 官方 android-aarch64 构建（ET_DYN），默认 /tmp/bun-1.5.0，可用 BUN_BIN 指定；
+#       也可从设备 /data/data/com.magpie.android/files/magpie/data/cache/bun/1.5.0/magpie-bun 导出。
 # 用户硬规则：没说发布内置版，就不需要发布也不用编译内置版——按需构建，平时只出普通包。
-BUN_BIN="${BUN_BIN:-/tmp/bun-1.4.5}"
+BUN_BIN="${BUN_BIN:-/tmp/bun-1.5.0}"
 if [ "${BUNDLE_BUN:-0}" = "1" ]; then
     if [ "${SKIP_KERNEL:-0}" = "1" ]; then
         die "BUNDLE_BUN=1 与 SKIP_KERNEL=1 互斥（内置版必须是含内核整包）"
     fi
     if [ ! -f "$BUN_BIN" ]; then
-        die "BUNDLE_BUN=1 但找不到 bun：$BUN_BIN（用 BUN_BIN 指定，或从设备 cache/bun/1.4.5/magpie-bun 导出）"
+        die "BUNDLE_BUN=1 但找不到 bun：$BUN_BIN（用 BUN_BIN 指定，或从设备 cache/bun/1.5.0/magpie-bun 导出）"
     fi
     export BUN_BIN
     OUT_SUFFIX="-bun"
@@ -238,8 +238,9 @@ mkdir -p "$BUILD/gen" "$BUILD/classes" "$BUILD/dex" "$OUT_DIR"
 # 构建时复制一份补上，源文件保持干净。
 if [ "${BUNDLE_BUN:-0}" = "1" ]; then
     # 内置 bun 需要 extractNativeLibs=true，安装时系统才会把 .so 解到 nativeLibraryDir
+    # 源 Manifest 从 1.8.429 起已带该属性；只在缺少时补，避免重复属性让 aapt2 报错。
     sed "s|<manifest |<manifest package=\"$APP_ID\" |" app/src/main/AndroidManifest.xml \
-        | sed 's|<application|<application android:extractNativeLibs="true"|' \
+        | perl -0pe 's|<application(?![^>]*android:extractNativeLibs=)|<application android:extractNativeLibs="true"|' \
         > "$BUILD/AndroidManifest.xml"
 else
     # 非内置版 targetSdk 28：把 specialUse 前台服务类型摘掉。

@@ -72,7 +72,7 @@
 ```
 1. 从主会话拿到当前分支状态（git log 最新 commit）
 2. 在独立 worktree 里改，不要直接动主工作区
-3. 只编 bun 版：BUNDLE_BUN=1 VERSION_NAME=<新版> BUN_BIN=/tmp/bun-1.4.5
+3. 只编 bun 版：BUNDLE_BUN=1 VERSION_NAME=<新版> BUN_BIN=/tmp/bun-1.5.0
 4. 构建脚本的变体自检必须打印「✓ 内置 bun 版」，否则就是改错了
 5. 真机验证（见第四节）
 6. 把产物 + md5 + 改动说明交给主会话
@@ -172,7 +172,7 @@ cd /root/workspace/magpie-android
 ANDROID_SDK=/root/android-sdk \
   VERSION_NAME=1.8.323 \
   BUNDLE_BUN=1 \
-  BUN_BIN=/tmp/bun-1.4.5 \
+  BUN_BIN=/tmp/bun-1.5.0 \
   sh scripts/build-apk-local.sh
 
 # 产物位置

@@ -269,6 +269,7 @@ public final class Updater {
      */
     public static Release latest(Context ctx) throws IOException {
         String primary = feed(ctx);
+        boolean stable = Prefs.stableChannel(ctx);
         IOException first = null;
         try {
             Release r = parse(ctx, fetchJson(ctx, primary));
@@ -278,7 +279,9 @@ public final class Updater {
             first = e;
             Log.w(TAG, "更新源 " + primary + " 失败: " + e);
         }
-        if (!primary.startsWith(GITHUB_FEED)) {
+        // 稳定版渠道不能退回 GitHub 的最新 Release：那等于用户选了稳定版却被推最新
+        // 测试版。稳定版源不可用时宁可报错，也不跨渠道。
+        if (!stable && !primary.startsWith(GITHUB_FEED)) {
             try {
                 Release r = parse(ctx, fetchJson(ctx, GITHUB_FEED));
                 checked = r;
@@ -287,6 +290,10 @@ public final class Updater {
                 Log.w(TAG, "备用更新源失败: " + e);
                 throw new IOException(first.getMessage() + "；GitHub 也没成：" + e.getMessage());
             }
+        }
+        if (stable) {
+            throw new IOException("稳定版更新源不可用：" + first.getMessage()
+                    + "（已保持稳定版渠道，不会改用最新版；可稍后重试或切换为测试版）");
         }
         throw first;
     }

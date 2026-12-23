@@ -7182,22 +7182,40 @@ public class AddProviderActivity extends Activity {
     private int npmSearchGen;
 
     private void installPlugin(String spec, String key, List<String> providerIds) {
-        installPlugin(spec, key, providerIds, null);
+        installPlugin(spec, key, providerIds, null, 0);
     }
 
     private void installPlugin(String spec, String key, List<String> providerIds,
                                final Runnable afterDone) {
+        installPlugin(spec, key, providerIds, afterDone, 0);
+    }
+
+    /**
+     * @param seen 用户已确认的安全扫描警告条数（内核 0.1.6637 起的 held 流程）；0 = 第一次尝试
+     */
+    private void installPlugin(String spec, String key, List<String> providerIds,
+                               final Runnable afterDone, final int seen) {
         if (installing.contains(key)) return;
         installing.add(key);
         installNote.remove(key);
         renderPlugins();
         bg(() -> {
             JSONObject body = new JSONObject();
-            try { body.put("spec", spec); } catch (Exception ignored) { }
+            try {
+                body.put("spec", spec);
+                if (seen > 0) body.put("seen", seen);
+            } catch (Exception ignored) { }
             MagpieApi.Result r = MagpieApi.post(this, "/api/plugins/add",
                     body.toString(), 600_000);
             onUi(() -> {
                 installing.remove(key);
+                // 0.1.6637 起：安全扫描有警告时 HTTP 仍 200，但 body 是
+                // {"held":{...}}，插件已经被撤下，其实没有安装 —— 不能当成功。
+                JSONObject held = r.ok() ? PluginHeld.reportOf(r.json()) : null;
+                if (held != null) {
+                    showPluginHeldConfirm(spec, key, providerIds, afterDone, held);
+                    return;
+                }
                 if (r.ok()) {
                     installNote.put(key, "已安装");
                     toast("插件已安装");
@@ -7216,6 +7234,32 @@ public class AddProviderActivity extends Activity {
                 }
             });
         });
+    }
+
+    /** 安装被安全扫描拦下：给用户看警告，确认后带 seen 再装一次。 */
+    private void showPluginHeldConfirm(final String spec, final String key,
+                                       final List<String> providerIds, final Runnable afterDone,
+                                       final JSONObject report) {
+        final int warns = PluginHeld.warnCount(report);
+        if (warns <= 0) {
+            installNote.put(key, "安装被安全扫描拦下（没有警告明细）");
+            toast("安装被安全扫描拦下，请稍后重试");
+            renderPlugins();
+            refreshPluginDetailIfShowing(key);
+            return;
+        }
+        AlertDialog dlg = new AlertDialog.Builder(this)
+                .setTitle("插件有 " + warns + " 条安全警告")
+                .setMessage(PluginHeld.summary(report))
+                .setPositiveButton("仍然安装", (d, w) ->
+                        installPlugin(spec, key, providerIds, afterDone, warns))
+                .setNegativeButton("取消", (d, w) -> {
+                    installNote.put(key, "安装已取消（安全警告未确认）");
+                    renderPlugins();
+                })
+                .create();
+        Ui.style(this, dlg);
+        dlg.show();
     }
 
     /** 轻操作（开关/清理/设置）用普通写超时；只有安装/升级这类才该等 10 分钟。 */

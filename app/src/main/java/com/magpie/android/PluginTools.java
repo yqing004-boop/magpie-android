@@ -312,7 +312,7 @@ final class PluginTools {
                     }
                     throw new IOException("替换失败 " + name);
                 }
-                String err = postPluginAdd(act, dst.getAbsolutePath());
+                String err = addPluginWithConfirm(act, dst.getAbsolutePath());
                 if (err != null) {
                     rollback(dst, oldFile, had);
                     throw new IOException(err);
@@ -372,7 +372,7 @@ final class PluginTools {
                 }
                 throw new IOException("替换失败 " + baseName);
             }
-            String err = postPluginAdd(act, dst.getAbsolutePath());
+            String err = addPluginWithConfirm(act, dst.getAbsolutePath());
             if (err != null) {
                 rollback(dst, old, had);
                 throw new IOException(err);
@@ -547,14 +547,79 @@ final class PluginTools {
     // 与 magpie 说话
     // ==================================================================
 
-    /** 调 magpie 的 POST /api/plugins/add，spec=沙箱绝对路径。返回 null 成功，否则错误文案。 */
-    private static String postPluginAdd(Context ctx, String spec) {
-        String body = "{\"spec\":\"" + jsonEscape(spec) + "\"}";
-        MagpieApi.Result r = MagpieApi.post(ctx, "/api/plugins/add", body, MagpieApi.WRITE_MS);
+    /** 一次 /api/plugins/add 的结果：err 非空 = 失败；held 非空 = 安全扫描拦下（尚未安装）。 */
+    private static final class AddReply {
+        String err;
+        JSONObject held;
+    }
+
+    /** 调 magpie 的 POST /api/plugins/add；seen 是用户已确认的警告数。 */
+    private static AddReply postPluginAddOnce(Context ctx, String spec, int seen) {
+        AddReply out = new AddReply();
+        JSONObject body = new JSONObject();
+        try {
+            body.put("spec", spec);
+            if (seen > 0) body.put("seen", seen);
+        } catch (Exception ignored) { }
+        MagpieApi.Result r = MagpieApi.post(ctx, "/api/plugins/add",
+                body.toString(), MagpieApi.WRITE_MS);
         if (!r.ok()) {
-            return "magpie 返回 " + (r.code != 0 ? r.code : r.why());
+            out.err = "magpie 返回 " + (r.code != 0 ? r.code : r.why());
+            return out;
         }
-        return null;
+        out.held = PluginHeld.reportOf(r.json());
+        return out;
+    }
+
+    /**
+     * 安装插件（POST /api/plugins/add）；若被内核的安全扫描拦下（0.1.6637 起
+     * 仍回 200 + held），弹窗让用户看过警告，确认后带 seen 再发一次。
+     */
+    private static String addPluginWithConfirm(Activity act, String spec) {
+        AddReply a = postPluginAddOnce(act, spec, 0);
+        if (a.held != null) {
+            int warns = PluginHeld.warnCount(a.held);
+            if (warns <= 0) {
+                return "被安全扫描拦下，但没有给出警告明细";
+            }
+            int seen = confirmHeld(act, a.held, warns);
+            if (seen < 0) {
+                return "已取消：插件有 " + warns + " 条安全警告未确认";
+            }
+            a = postPluginAddOnce(act, spec, seen);
+        }
+        return a.err;
+    }
+
+    /** 安全扫描确认框：返回 warns（用户点「仍然安装」）或 -1。 */
+    private static int confirmHeld(final Activity act, final JSONObject report, final int warns) {
+        final java.util.concurrent.CountDownLatch latch =
+                new java.util.concurrent.CountDownLatch(1);
+        final int[] answer = {-1};
+        try {
+            act.runOnUiThread(() -> {
+                try {
+                    AlertDialog dlg = new AlertDialog.Builder(act)
+                            .setTitle("插件有 " + warns + " 条安全警告")
+                            .setMessage(PluginHeld.summary(report))
+                            .setPositiveButton("仍然安装", (d, w) -> {
+                                answer[0] = warns;
+                                latch.countDown();
+                            })
+                            .setNegativeButton("取消", (d, w) -> latch.countDown())
+                            .setOnCancelListener(d -> latch.countDown())
+                            .create();
+                    Ui.style(act, dlg);
+                    dlg.show();
+                } catch (Throwable t) {
+                    latch.countDown();
+                }
+            });
+            latch.await(10, java.util.concurrent.TimeUnit.MINUTES);
+        } catch (Throwable t) {
+            latch.countDown();
+        }
+        return answer[0];
     }
 
     /**
