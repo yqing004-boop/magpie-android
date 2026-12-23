@@ -532,18 +532,8 @@ final class NativePageOverview extends NativePage {
         if (canceled > 0) {
             reqNotes.append("\n").append(canceled).append(" 次已取消");
         }
-        StringBuilder corner = new StringBuilder();
-        if (upBytes > 0) {
-            corner.append("↑ ").append(NativeData.bytes(upBytes));
-        }
-        if (downBytes > 0) {
-            if (corner.length() > 0) {
-                corner.append('\n');
-            }
-            corner.append("↓ ").append(NativeData.bytes(downBytes));
-        }
         LinearLayout reqCell = cell("请求", NativeData.count(calls),
-                reqNotes.toString(), corner.toString(), M3.ON_SURFACE);
+                reqNotes.toString(), null, M3.ON_SURFACE);
         if (errors > 0) {
             // 有失败时把副文染红：cell 内部默认用 ON_SURFACE_VARIANT
             int n = reqCell.getChildCount();
@@ -705,26 +695,6 @@ final class NativePageOverview extends NativePage {
         elp.topMargin = ui.dp(8);
         card.addView(exifView, elp);
 
-        StringBuilder traffic = new StringBuilder();
-        if (upBytes > 0) {
-            traffic.append("↑ ").append(NativeData.bytes(upBytes));
-        }
-        if (downBytes > 0) {
-            if (traffic.length() > 0) {
-                traffic.append("   ");
-            }
-            traffic.append("↓ ").append(NativeData.bytes(downBytes));
-        }
-        if (traffic.length() > 0) {
-            android.widget.TextView tv = ui.text(traffic.toString(), 11.5f, M3.OUTLINE, false);
-            tv.setTypeface(android.graphics.Typeface.create("monospace",
-                    android.graphics.Typeface.NORMAL));
-            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            tlp.topMargin = ui.dp(4);
-            card.addView(tv, tlp);
-        }
-
         // ---- 实时输出（内联，不套卡片）----
         card.addView(liveCard());
         card.addView(ui.hairline());
@@ -851,11 +821,9 @@ final class NativePageOverview extends NativePage {
         row1.addView(designCell("Token 用量", NativeData.tokens(total),
                 (CharSequence) splitLine(in, out, cacheRead, cacheWrite)), designCellLp());
 
-        // 请求卡：失败红 / 重试绿 / 取消黄 分色，流量在数字右侧竖排
-        // 请求数量：大数字独占整行；流量角标放卡片底部右对齐
+        // 请求卡：失败红 / 重试绿 / 取消黄 分色（不再显示流量角标）
         row1.addView(designCell("请求数量", NativeData.count(calls),
-                coloredNotes(errors, calls, retried, canceled),
-                trafficCorner(upBytes, downBytes)),
+                coloredNotes(errors, calls, retried, canceled)),
                 designCellLp(true));
         grid.addView(row1);
 
@@ -1028,44 +996,18 @@ final class NativePageOverview extends NativePage {
 
     /** 设计稿单张数据卡：标签 + 大号无衬线数字 + 副文，独立发光卡片。 */
     private LinearLayout designCell(CharSequence title, String big, CharSequence sub) {
-        return designCell(title, big, sub, null);
-    }
-
-    /**
-     * 设计稿单张数据卡：标签 + 大号无衬线数字 + 副文，独立发光卡片。
-     *
-     * @param corner 右上角角标小字（如上下行流量），可为 null
-     */
-    private LinearLayout designCell(CharSequence title, String big, CharSequence sub,
-                                    String corner) {
         LinearLayout box = ui.card();
         box.setPadding(ui.dp(20), ui.dp(16), ui.dp(20), ui.dp(16));
         box.setGravity(Gravity.START);
 
-        // 标题行：左边标签，右边可选流量角标。
-        // 角标是次要信息，不跟大数字抢宽度：以前角标和大数字同一行，
-        // 360dp 的卡片里大数字只剩约 72dp，系统字体放大一档时 4.54k 就被裁了。
-        LinearLayout titleRow = ui.row();
-        titleRow.setGravity(Gravity.CENTER_VERTICAL);
+        // 标题行：只有标签（流量角标已去掉，不再占用标题行 / 数字行的宽度）
         TextView t = ui.text(title.toString(), 13, M3.ON_SURFACE_VARIANT, false);
         t.setSingleLine(true);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        titleRow.addView(t, ui.weight(1));
-        if (corner != null && !corner.isEmpty()) {
-            TextView cv = ui.text(corner, SIDE_CORNER_SP, M3.ON_SURFACE_VARIANT, false);
-            cv.setMaxLines(2);
-            cv.setLineSpacing(ui.dp(1), 1f);
-            cv.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-            cv.setSingleLine(false);
-            LinearLayout.LayoutParams clp2 = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            clp2.leftMargin = ui.dp(8);
-            titleRow.addView(cv, clp2);
-        }
-        box.addView(titleRow);
+        box.addView(t);
 
-        // 数字行：整行只放大数字（autoSize 由 Ui.bigNum 统一设置：PX 单位、下限 14sp，
-        // 不再在这里用 SP 单位重设——SP 会再乘一次系统 fontScale，把下限抬到 20sp 以上）。
+        // 数字行：整行只放大数字。autoSize 由 Ui.bigNum 统一设置（PX 单位、下限 14sp），
+        // 不要在这里用 SP 单位重设——SP 会再乘一次系统 fontScale，把下限抬到 20sp 以上。
         LinearLayout numRow = ui.row();
         numRow.setClipChildren(true);
         numRow.setClipToPadding(true);
@@ -1086,8 +1028,6 @@ final class NativePageOverview extends NativePage {
         // 副文三行（失败/重试/取消各一行），放不下才省略
         s.setMaxLines(3);
         s.setEllipsize(android.text.TextUtils.TruncateAt.END);
-
-        // 副文只放副文；流量角标在标题行右侧。
         box.addView(s);
         return box;
     }
@@ -1144,41 +1084,6 @@ final class NativePageOverview extends NativePage {
         }
 
         return sb;
-    }
-
-    /** 请求卡大数字右侧的角标：竖排 ↑流量 / ↓流量。成功率只在有失败时出现在副文。 */
-    private String trafficCorner(long upBytes, long downBytes) {
-        if (upBytes + downBytes <= 0) {
-            return null;
-        }
-        // D：紧凑写法（↑2.1G / ↓157K），比「↑ 2.1 GB」短一半，并排也不容易撞
-        return "↑" + compactBytes(upBytes) + "\n↓" + compactBytes(downBytes);
-    }
-
-    /** 1024 进制紧凑字节：2.1G / 157K / 44M */
-    private static String compactBytes(long b) {
-        if (b <= 0) {
-            return "0";
-        }
-        String[] u = {"B", "K", "M", "G", "T"};
-        double v = b;
-        int i = 0;
-        while (v >= 1024 && i < u.length - 1) {
-            v /= 1024;
-            i++;
-        }
-        String s;
-        if (i == 0) {
-            return String.valueOf((long) v);
-        } else if (v >= 10) {
-            s = String.format(java.util.Locale.US, "%.0f", v);
-        } else {
-            s = String.format(java.util.Locale.US, "%.1f", v);
-        }
-        if (s.endsWith(".0")) {
-            s = s.substring(0, s.length() - 2);
-        }
-        return s + u[i];
     }
 
     /**
