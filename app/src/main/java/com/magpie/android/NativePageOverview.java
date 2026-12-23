@@ -1042,31 +1042,15 @@ final class NativePageOverview extends NativePage {
         box.setPadding(ui.dp(20), ui.dp(16), ui.dp(20), ui.dp(16));
         box.setGravity(Gravity.START);
 
-        // 标题行：左边标签
+        // 标题行：左边标签，右边可选流量角标。
+        // 角标是次要信息，不跟大数字抢宽度：以前角标和大数字同一行，
+        // 360dp 的卡片里大数字只剩约 72dp，系统字体放大一档时 4.54k 就被裁了。
+        LinearLayout titleRow = ui.row();
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
         TextView t = ui.text(title.toString(), 13, M3.ON_SURFACE_VARIANT, false);
         t.setSingleLine(true);
-        box.addView(t);
-
-        // 数字行：左边大数字（自动缩字号/省略，绝不压到右侧角标），右边可选流量角标
-        LinearLayout numRow = ui.row();
-        numRow.setClipChildren(true);
-        numRow.setClipToPadding(true);
-        // 字号和等宽跟随主题（经典 30sp 无衬线 / 紧凑 28sp tnum）
-        TextView v = ui.bigNum(big);
-        v.setSingleLine(true);
-        v.setMaxLines(1);
-        try {
-            // 数字太长时自动缩字号（18sp~主题字号），保证不越界、不压角标
-            int maxSp = Math.max(20, Math.round(v.getTextSize()
-                    / host.getResources().getDisplayMetrics().scaledDensity));
-            if (android.os.Build.VERSION.SDK_INT >= 26) {
-                v.setAutoSizeTextTypeUniformWithConfiguration(20, maxSp, 1,
-                        android.util.TypedValue.COMPLEX_UNIT_SP);
-            }
-        } catch (Throwable ignored) {
-        }
-        numRow.addView(v, ui.weight(1));
-        // 流量角标：贴在大数字右侧、垂直居中，不额外占高度
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        titleRow.addView(t, ui.weight(1));
         if (corner != null && !corner.isEmpty()) {
             TextView cv = ui.text(corner, SIDE_CORNER_SP, M3.ON_SURFACE_VARIANT, false);
             cv.setMaxLines(2);
@@ -1076,8 +1060,21 @@ final class NativePageOverview extends NativePage {
             LinearLayout.LayoutParams clp2 = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             clp2.leftMargin = ui.dp(8);
-            numRow.addView(cv, clp2);
+            titleRow.addView(cv, clp2);
         }
+        box.addView(titleRow);
+
+        // 数字行：整行只放大数字（autoSize 由 Ui.bigNum 统一设置：PX 单位、下限 14sp，
+        // 不再在这里用 SP 单位重设——SP 会再乘一次系统 fontScale，把下限抬到 20sp 以上）。
+        LinearLayout numRow = ui.row();
+        numRow.setClipChildren(true);
+        numRow.setClipToPadding(true);
+        // 字号和等宽跟随主题（经典 30sp 无衬线 / 紧凑 28sp tnum）
+        TextView v = ui.bigNum(big);
+        v.setSingleLine(true);
+        v.setMaxLines(1);
+        v.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        numRow.addView(v, ui.weight(1));
         LinearLayout.LayoutParams nrlp = ui.matchWrap(6);
         box.addView(numRow, nrlp);
 
@@ -1090,9 +1087,7 @@ final class NativePageOverview extends NativePage {
         s.setMaxLines(3);
         s.setEllipsize(android.text.TextUtils.TruncateAt.END);
 
-        // 副文只放副文。流量挪到「大数字那一行」的右侧（见上面的 numRow）：
-        // 数字行本来就高（约 40sp），塞两行 10sp 流量不会增加任何高度，
-        // 从此不再出现「卡片被流量拉长」的问题。
+        // 副文只放副文；流量角标在标题行右侧。
         box.addView(s);
         return box;
     }
