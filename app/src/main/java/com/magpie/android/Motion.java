@@ -103,21 +103,34 @@ final class Motion {
         });
     }
 
+    /** 触感诊断只记一次，避免每次点击都刷 AppTrace。 */
+    private static volatile boolean hapticLogged;
+
+    private static void hapticLog(String msg) {
+        if (hapticLogged) {
+            return;
+        }
+        hapticLogged = true;
+        AppTrace.add("haptic", msg);
+    }
+
     /**
      * 触觉反馈：短促轻震。
      *
      * <p>为什么不用 {@code performHapticFeedback}：它对 View 有额外要求
      * （要在窗口里、hapticFeedbackEnabled 为 true、还要系统认那个常数），
      * 实测在 MIUI 上经常静默失效 —— 用户报「好像没震动」就是这个。
-     * 直接拿 Vibrator 发一个 15ms 短震最可靠。
+     * 直接拿 Vibrator 发一个 28ms 轻震最可靠（15ms 对转子马达还没转起来就停）。
      *
-     * <p>用 {@code VibrationEffect.createOneShot} 而不是废弃的 {@code vibrate(long)}，
-     * 但 API 24-25 没有 createOneShot，那边退回老接口。
+     * <p>API 30+ 优先用系统调过的 EFFECT_CLICK（机型支持时）；否则用带振幅的
+     * oneShot（有振幅控制给 180，没有就 DEFAULT_AMPLITUDE）。带 AudioAttributes
+     * 的 usage，避免部分 ROM 把它当「未知用途」缩放/吞掉。API 24-25 没有
+     * createOneShot，那边退回老接口。
      *
      * @param v 用于取 Context 和判断是否允许震动
      */
     static void haptic(android.view.View v) {
-        if (v == null || !v.isHapticFeedbackEnabled()) {
+        if (v == null) {
             return;
         }
         // 用户在 设置 → 控制台 里关掉「触感反馈」后就不再震
@@ -131,21 +144,49 @@ final class Motion {
             }
             Object svc = ctx.getSystemService(android.content.Context.VIBRATOR_SERVICE);
             if (!(svc instanceof android.os.Vibrator)) {
+                hapticLog("no Vibrator service");
                 return;
             }
             android.os.Vibrator vib = (android.os.Vibrator) svc;
             if (!vib.hasVibrator()) {
+                hapticLog("hasVibrator=false");
                 return;
             }
+            final int ms = 28;
             if (android.os.Build.VERSION.SDK_INT >= 26) {
-                vib.vibrate(android.os.VibrationEffect.createOneShot(
-                        15, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
+                android.os.VibrationEffect effect = null;
+                if (android.os.Build.VERSION.SDK_INT >= 30) {
+                    try {
+                        int[] supported = vib.areEffectsSupported(
+                                android.os.VibrationEffect.EFFECT_CLICK);
+                        if (supported != null && supported.length > 0
+                                && supported[0] == android.os.Vibrator.VIBRATION_EFFECT_SUPPORT_YES) {
+                            effect = android.os.VibrationEffect.createPredefined(
+                                    android.os.VibrationEffect.EFFECT_CLICK);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+                if (effect == null) {
+                    int amplitude = vib.hasAmplitudeControl() ? 180
+                            : android.os.VibrationEffect.DEFAULT_AMPLITUDE;
+                    effect = android.os.VibrationEffect.createOneShot(ms, amplitude);
+                }
+                android.media.AudioAttributes attrs =
+                        new android.media.AudioAttributes.Builder()
+                                .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                .build();
+                vib.vibrate(effect, attrs);
+                hapticLog("ok sdk=" + android.os.Build.VERSION.SDK_INT
+                        + " hasAmplitude=" + vib.hasAmplitudeControl());
             } else {
                 // API 24-25：createOneShot 还不存在
-                vib.vibrate(15);
+                vib.vibrate(ms);
             }
-        } catch (Throwable ignored) {
-            // 权限被拒、服务异常、系统关掉触感 —— 都不该影响点击
+        } catch (Throwable t) {
+            // 权限被拒、服务异常、系统关掉触感 —— 都不该影响点击；但留一条诊断
+            hapticLog("haptic fail: " + t);
         }
     }
 

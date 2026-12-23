@@ -545,6 +545,137 @@ final class Ui {
         }
     }
 
+    /**
+     * Dialog 版沉浸式：Dialog 有自己独立的 Window，Activity 的
+     * setSystemUiVisibility / flags 管不到它。
+     *
+     * <p>Dialog 默认 decorFitsSystemWindows=true，系统仍把内容夹在状态栏/导航条
+     * 之间；光加 FLAG_LAYOUT_IN_SCREEN + FLAG_LAYOUT_NO_LIMITS 不够。API 30+
+     * 必须在 Dialog 自己的 Window 上 setDecorFitsSystemWindows(false)，系统栏
+     * 图标也要设在它自己的 decorView / insetsController 上。
+     *
+     * <p>调用时机：dialog.setContentView(root) 之后、dialog.show() 之前。
+     */
+    static void setupImmersiveDialog(android.app.Dialog dialog, Ui ui) {
+        if (dialog == null || ui == null) {
+            return;
+        }
+        Window w = dialog.getWindow();
+        if (w == null) {
+            return;
+        }
+        try {
+            w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS
+                    | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                    | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+            w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS
+                    | WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+            w.setStatusBarColor(android.graphics.Color.TRANSPARENT);
+            w.setNavigationBarColor(android.graphics.Color.TRANSPARENT);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                w.setStatusBarContrastEnforced(false);
+                w.setNavigationBarContrastEnforced(false);
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                WindowManager.LayoutParams a = w.getAttributes();
+                a.layoutInDisplayCutoutMode =
+                        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                w.setAttributes(a);
+            }
+            int page = ui.pageBg();
+            int lum = (((page >> 16) & 0xFF) * 299 + ((page >> 8) & 0xFF) * 587
+                    + (page & 0xFF) * 114) / 1000;
+            boolean light = lum > 140;
+            if (Build.VERSION.SDK_INT >= 30) {
+                // Dialog 内容真的铺到系统栏后面（Dialog 默认 decorFitsSystemWindows=true）
+                w.setDecorFitsSystemWindows(false);
+                android.view.WindowInsetsController c = w.getInsetsController();
+                if (c != null) {
+                    int mask = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                            | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                    c.setSystemBarsAppearance(light ? mask : 0, mask);
+                }
+            } else {
+                int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+                if (light && Build.VERSION.SDK_INT >= 23) {
+                    flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                }
+                if (light && Build.VERSION.SDK_INT >= 26) {
+                    flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                }
+                // Dialog 自己的 decorView，不是 act.getWindow() 的
+                w.getDecorView().setSystemUiVisibility(flags);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 从 WindowInsets 取系统栏真实占位：{top, left, right, bottom}（不含输入法）。 */
+    static int[] systemBarInsets(android.view.WindowInsets ins) {
+        if (ins == null) {
+            return new int[]{0, 0, 0, 0};
+        }
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.graphics.Insets i = ins.getInsets(
+                    android.view.WindowInsets.Type.systemBars());
+            return new int[]{i.top, i.left, i.right, i.bottom};
+        }
+        return new int[]{ins.getSystemWindowInsetTop(), ins.getSystemWindowInsetLeft(),
+                ins.getSystemWindowInsetRight(), ins.getSystemWindowInsetBottom()};
+    }
+
+    /**
+     * 沉浸式 Dialog 的根 view 按真实 WindowInsets 设 padding：
+     * top = 状态栏 + topPadDp，bottom = 导航条 + bottomPadDp。
+     */
+    static void installDialogInsets(final View root, final Ui ui,
+                                    final int sideDp, final int topPadDp, final int bottomPadDp) {
+        if (root == null || ui == null) {
+            return;
+        }
+        root.setOnApplyWindowInsetsListener((v, ins) -> {
+            int[] b = systemBarInsets(ins);
+            int top = b[0] > 0 ? b[0] : MainActivity.barHeightOf(ui.ctx, "status_bar_height");
+            int bottom = b[3] > 0 ? b[3]
+                    : MainActivity.barHeightOf(ui.ctx, "navigation_bar_height");
+            root.setPadding(ui.dp(sideDp), top + ui.dp(topPadDp), ui.dp(sideDp),
+                    bottom + ui.dp(bottomPadDp));
+            return ins;
+        });
+        root.requestApplyInsets();
+    }
+
+    /** 菜单页：顶部固定 topDp，底部 = 导航条 + bottomPadDp。 */
+    static void installDialogBottomInset(final View root, final Ui ui,
+                                         final int sideDp, final int topDp,
+                                         final int bottomPadDp) {
+        if (root == null || ui == null) {
+            return;
+        }
+        root.setOnApplyWindowInsetsListener((v, ins) -> {
+            int[] b = systemBarInsets(ins);
+            int bottom = b[3] > 0 ? b[3]
+                    : MainActivity.barHeightOf(ui.ctx, "navigation_bar_height");
+            root.setPadding(ui.dp(sideDp), ui.dp(topDp), ui.dp(sideDp),
+                    bottom + ui.dp(bottomPadDp));
+            return ins;
+        });
+        root.requestApplyInsets();
+    }
+
+    /** 当前窗口真实高度（px）：API30+ 用 WindowMetrics，旧版退回 display metrics。 */
+    static int windowHeightPx(Activity act) {
+        try {
+            if (Build.VERSION.SDK_INT >= 30) {
+                return act.getWindowManager().getCurrentWindowMetrics().getBounds().height();
+            }
+        } catch (Throwable ignored) {
+        }
+        return act.getResources().getDisplayMetrics().heightPixels;
+    }
+
     /** 状态栏高度（px）。 */
     static int statusBarHeight(Activity act) {
         return MainActivity.barHeightOf(act, "status_bar_height");

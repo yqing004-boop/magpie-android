@@ -139,40 +139,14 @@ public final class MenuSheet {
                 w.setStatusBarContrastEnforced(false);
                 w.setNavigationBarContrastEnforced(false);
             }
-            int maxH = (int) (act.getResources().getDisplayMetrics().heightPixels * 0.88f);
-            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
-                    Math.min(maxH, act.getResources().getDisplayMetrics().heightPixels));
+            int screenH = Ui.windowHeightPx(act);
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, (int) (screenH * 0.88f));
         }
+        Ui.setupImmersiveDialog(dialog, ui);
         dialog.show();
-        // 系统栏图标跟着弹层底色翻黑白（弹层铺满了整个屏幕，图标画在我们这层上面）
-        applySystemBarTint(act, ui);
-    }
-
-    /**
-     * 系统栏图标跟着弹层底色翻黑白。
-     *
-     * <p>弹层铺满整个屏幕（含状态栏区域），状态栏图标画在我们这层上面，
-     * 所以必须按我们的底色定，而不是按后面那个页面 —— 否则浅色弹层上
-     * 会出现看不见的白图标。
-     */
-    private static void applySystemBarTint(Activity act, Ui ui) {
-        try {
-            int page = ui.pageBg();
-            int lum = (((page >> 16) & 0xFF) * 299 + ((page >> 8) & 0xFF) * 587
-                    + (page & 0xFF) * 114) / 1000;
-            boolean light = lum > 140;
-            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
-            if (light && android.os.Build.VERSION.SDK_INT >= 23) {
-                flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-            }
-            if (light && android.os.Build.VERSION.SDK_INT >= 26) {
-                flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-            }
-            act.getWindow().getDecorView().setSystemUiVisibility(flags);
-        } catch (Throwable ignored) {
-        }
+        // 系统栏图标跟着弹层底色翻黑白由 Dialog 自己的 Window 处理；
+        // 底部用真实 WindowInsets 留白（顶部保持 12dp）。
+        Ui.installDialogBottomInset(root, ui, 16, 12, 16);
     }
 
     /** 菜单里一张可点的卡片：图标底块 + 标题 + 说明，带描边和涟漪。 */

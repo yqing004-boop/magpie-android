@@ -513,35 +513,15 @@ final class MenuAllSheet {
                     ViewGroup.LayoutParams.MATCH_PARENT);
             w.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
         }
+        Ui.setupImmersiveDialog(dialog, ui);
         dialog.show();
         // 打开设置页时和 magpie 对一次局域网开关：
         // 用户可能在 magpie 网页里改过，以那边为准回写壳（和旧设置页的行为一致）。
         syncLanFromMagpie(act);
-        // 让内容从状态栏下面开始，而不是被状态栏压住
-        root.setPadding(ui.dp(16),
-                MainActivity.barHeightOf(act, "status_bar_height") + ui.dp(10),
-                ui.dp(16),
-                ui.dp(16) + MainActivity.barHeightOf(act, "navigation_bar_height"));
-        // 状态栏图标跟着页面底色翻黑白：浅色页用深色图标，深色页用浅色图标。
-        // 弹层铺满了整个屏幕（含状态栏区域），图标画在我们这层上面，所以必须按
-        // 我们的底色来定，而不是按后面那个页面的底色。
-        try {
-            int page = ui.pageBg();
-            int lum = (((page >> 16) & 0xFF) * 299 + ((page >> 8) & 0xFF) * 587
-                    + (page & 0xFF) * 114) / 1000;
-            boolean light = lum > 140;
-            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
-            if (light && android.os.Build.VERSION.SDK_INT >= 23) {
-                flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-            }
-            if (light && android.os.Build.VERSION.SDK_INT >= 26) {
-                flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-            }
-            act.getWindow().getDecorView().setSystemUiVisibility(flags);
-        } catch (Throwable ignored) {
-        }
+        // 系统栏图标/铺满由 Dialog 自己的 Window 处理（Ui.setupImmersiveDialog）；
+        // 内容用真实 WindowInsets 留白。旧代码写 act.getWindow().getDecorView()
+        // 是主 Activity 的 Window，管不到 Dialog，还会改坏主界面的系统栏状态。
+        Ui.installDialogInsets(root, ui, 16, 10, 16);
     }
 
     /** 读一份 /api/settings 快照；读不到返回 null。 */
