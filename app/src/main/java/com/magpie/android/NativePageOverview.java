@@ -1670,10 +1670,31 @@ final class NativePageOverview extends NativePage {
         head.addView(Pastel.sectionHeader(host, ui, R.drawable.ic_server,
                 "网关", Pastel.SKY, null), ui.weight(1));
         boolean ready = host.gatewayReady;
-        head.addView(ui.pill(ready ? "运行中" : "未就绪",
+        boolean dash = Prefs.dashboardActive(host);
+        head.addView(ui.pill(dash ? (ready ? "已连接" : "未连接") : (ready ? "运行中" : "未就绪"),
                 ready ? M3.TERTIARY_CONTAINER : M3.ERROR_CONTAINER,
                 ready ? M3.ON_TERTIARY_CONTAINER : M3.ON_ERROR_CONTAINER));
         card.addView(head);
+
+        if (dash) {
+            String remote = MagpieApi.base(host);
+            card.addView(kv("看板地址", remote, () -> {
+                android.content.ClipboardManager cm =
+                        (android.content.ClipboardManager) host.getSystemService(
+                                android.content.Context.CLIPBOARD_SERVICE);
+                if (cm != null) {
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("magpie", remote));
+                }
+                host.toastPublic("已复制 " + remote);
+            }));
+            card.addView(kv("模式", "看板（只读）", () -> DashboardSheet.show(host, ui,
+                    (g, i, t) -> host.runMenuAction(g, i, t))));
+            TextView note = ui.text("看板模式不启动手机上的网关，只读查看电脑上的 magpie 数据。",
+                    Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+            note.setLayoutParams(ui.matchWrap(10));
+            card.addView(note);
+            return card;
+        }
 
         String gw = "http://" + Prefs.browserHost(host) + ":"
                 + GatewayService.gatewayPort(host) + "/v1";

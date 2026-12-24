@@ -150,6 +150,8 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
     private LinearLayout tabBar;
     /** 极简模式：独立四页壳（概览/路由/用量/请求），本次进程内不再改变。 */
     private boolean minimal;
+    /** 看板模式：不启动本机网关，只读查看远端（电脑）magpie 的数据。 */
+    private boolean dashboard;
     /** 极简页头右上角的明暗切换按钮（重建时刷新图标）。 */
     private TextView minThemeBtn;
 
@@ -295,7 +297,8 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         super.onCreate(savedInstanceState);
         DiagServer.currentActivity = this; // 供诊断端口 /views 抓视图树
         ui = new Ui(this);
-        minimal = Prefs.minimalMode(this);
+        dashboard = Prefs.dashboardActive(this);
+        minimal = Prefs.minimalMode(this) && !dashboard;
         pages = new NativePage[minimal ? 4 : 5];
         // 先把窗口底色铺成本主题的页面底色：主题切换重建的瞬间露出的是它，
         // 不会闪白/闪黑（深色主题尤其明显）。
@@ -310,30 +313,40 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         setupImmersive();
         // 按设置决定是否从系统「最近任务」隐藏（防手滑划掉）
         applyHideFromRecents(this, Prefs.hideFromRecents(this));
-        startGateway();
+        if (dashboard) {
+            // 看板模式：不启动本机网关/内核，确保残留的前台服务停了
+            try {
+                GatewayService.stop(this);
+            } catch (Throwable ignored) {
+            }
+        } else {
+            startGateway();
+        }
         pollGateway();
-        // 定时自检默认开着：确保开机/更新后 JobScheduler 真的排上了
-        try {
-            AutoRevive.apply(this);
-        } catch (Throwable ignored) {
+        if (!dashboard) {
+            // 定时自检默认开着：确保开机/更新后 JobScheduler 真的排上了
+            try {
+                AutoRevive.apply(this);
+            } catch (Throwable ignored) {
+            }
+            // Android 13+ 通知是运行时权限：不申请的话前台服务的常驻通知直接被隐藏，
+            // 系统对没有可见通知的常驻服务更容易冻结（targetSdk 34 起这是硬要求）。
+            requestNotificationPermissionIfNeeded();
+            // 升级 App 后，把还在跑的旧版守护自动换成新脚本
+            try {
+                KeepAliveRoot.ensureCurrent(this);
+            } catch (Throwable ignored) {
+            }
+            // 进程被系统杀掉再重开时，悬浮球窗口跟着进程一起没了，
+            // 但 Prefs.ballEnabled 还是 true —— 不在这里恢复，开关显示「开」却看不到球。
+            try {
+                FloatingBall.sync(this);
+            } catch (Throwable ignored) {
+            }
+            // WorkBuddy 登录保活：token 剩不到 20 天时主动续期。
+            // 放在 startGateway 之后：先让网关起来，保活走后台线程不挡启动。
+            WbKeepalive.maybeRun(this);
         }
-        // Android 13+ 通知是运行时权限：不申请的话前台服务的常驻通知直接被隐藏，
-        // 系统对没有可见通知的常驻服务更容易冻结（targetSdk 34 起这是硬要求）。
-        requestNotificationPermissionIfNeeded();
-        // 升级 App 后，把还在跑的旧版守护自动换成新脚本
-        try {
-            KeepAliveRoot.ensureCurrent(this);
-        } catch (Throwable ignored) {
-        }
-        // 进程被系统杀掉再重开时，悬浮球窗口跟着进程一起没了，
-        // 但 Prefs.ballEnabled 还是 true —— 不在这里恢复，开关显示「开」却看不到球。
-        try {
-            FloatingBall.sync(this);
-        } catch (Throwable ignored) {
-        }
-        // WorkBuddy 登录保活：token 剩不到 20 天时主动续期。
-        // 放在 startGateway 之后：先让网关起来，保活走后台线程不挡启动。
-        WbKeepalive.maybeRun(this);
         if (savedInstanceState != null) {
             // 模式切换走冷重启（进程都换了），正常 recreate 时两边模式一致才恢复 tab；
             // 万一是同进程重建且模式不同，旧 tab 下标没有意义，直接回首 tab。
@@ -358,27 +371,29 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         // 版本更新弹窗 / 保活引导 / 两个自动检查：统一串行队列，一次只弹一个。
         // 之前 1-6 秒内分别调度，Dialog 不会 pause Activity，resumed 检查不能阻止
         // 后续弹窗盖上来。现在按优先级排队，等上一个 dismiss 再弹下一个。
-        try {
-            RunHealth.onLaunch(this);
-        } catch (Throwable ignored) {
-        }
-        LaunchQueue.enqueue(this, () -> InstallMismatch.maybeWarn(this), 1000);
-        LaunchQueue.enqueue(this, launchWhatsNew, 1200);
-        LaunchQueue.enqueue(this, launchBackgroundGuide, 2500);
-        LaunchQueue.enqueue(this, launchFreezeNudge, 3200);
-        LaunchQueue.enqueue(this, () -> FeatureGuide.maybeShowOnLaunch(this), 4200);
-        LaunchQueue.enqueue(this, () -> FeatureNudge.maybeShow(this), 5200);
-        LaunchQueue.enqueue(this, launchAutoCheck, 4000);
-        LaunchQueue.enqueue(this, launchShellCheck, 6000);
-        // 签到站自动执行：启动后检查一遍，缺什么补什么（仅在「自动」模式）
-        try {
-            uiHandler.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    WbAuto.onLaunch(NativeHome.this);
-                }
-            }, 6000);
-        } catch (Throwable ignored) {
+        if (!dashboard) {
+            try {
+                RunHealth.onLaunch(this);
+            } catch (Throwable ignored) {
+            }
+            LaunchQueue.enqueue(this, () -> InstallMismatch.maybeWarn(this), 1000);
+            LaunchQueue.enqueue(this, launchWhatsNew, 1200);
+            LaunchQueue.enqueue(this, launchBackgroundGuide, 2500);
+            LaunchQueue.enqueue(this, launchFreezeNudge, 3200);
+            LaunchQueue.enqueue(this, () -> FeatureGuide.maybeShowOnLaunch(this), 4200);
+            LaunchQueue.enqueue(this, () -> FeatureNudge.maybeShow(this), 5200);
+            LaunchQueue.enqueue(this, launchAutoCheck, 4000);
+            LaunchQueue.enqueue(this, launchShellCheck, 6000);
+            // 签到站自动执行：启动后检查一遍，缺什么补什么（仅在「自动」模式）
+            try {
+                uiHandler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        WbAuto.onLaunch(NativeHome.this);
+                    }
+                }, 6000);
+            } catch (Throwable ignored) {
+            }
         }
 
         // 若这次重建来自切主题：新内容从透明淡入，把重建卡顿藏成一次渐变
@@ -683,7 +698,9 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         }, 100);
         // 从后台回来：如果刚才后台待得够久（小米 greeze 约 40 秒就冻），
         // 补一条「为什么刚才卡」的提醒；时间戳为 0 时什么都不做。
-        FreezeGuard.checkAfterReturn(this, Prefs.freezeLeftAt(this));
+        if (!dashboard) {
+            FreezeGuard.checkAfterReturn(this, Prefs.freezeLeftAt(this));
+        }
         // 前台才起这两条定时器：顶栏状态点每 2 秒、页面数据每 40 秒。
         // 放在 onResume 里成对启停，后台就一次唤醒都没有。
         uiHandler.removeCallbacks(ticker);
@@ -691,7 +708,9 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         uiHandler.postDelayed(ticker, 400);
         uiHandler.postDelayed(autoRefresh, AUTO_REFRESH);
         uiHandler.removeCallbacks(loginRequestPoll);
-        uiHandler.postDelayed(loginRequestPoll, 500);
+        if (!dashboard) {
+            uiHandler.postDelayed(loginRequestPoll, 500);
+        }
         // 从设置页回来可能换了种子色/莫奈，令牌变了就整页重来
         int[] now = M3.current(this);
         if (!minimal && now[M3.SURFACE] != ui.col(M3.SURFACE)) {
@@ -713,20 +732,22 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
             p.refresh(false); // 切 Tab 走 TTL（30s 内不重复拉）
         }
         // 自动模式：回前台补一次检查（30 分钟内不重复）
-        try {
-            WbAuto.onResume(this);
-        } catch (Throwable ignored) {
-        }
-        // 隔了很久才回来：探一次网关，判断是否被冻结/被杀
-        try {
-            RunHealth.onForeground(this);
-        } catch (Throwable ignored) {
-        }
-        // 回前台再对一次悬浮球：个别 ROM 会在后台把 overlay 窗口收掉，
-        // sync 是幂等的（已经在显示就什么都不做）。
-        try {
-            FloatingBall.sync(this);
-        } catch (Throwable ignored) {
+        if (!dashboard) {
+            try {
+                WbAuto.onResume(this);
+            } catch (Throwable ignored) {
+            }
+            // 隔了很久才回来：探一次网关，判断是否被冻结/被杀
+            try {
+                RunHealth.onForeground(this);
+            } catch (Throwable ignored) {
+            }
+            // 回前台再对一次悬浮球：个别 ROM 会在后台把 overlay 窗口收掉，
+            // sync 是幂等的（已经在显示就什么都不做）。
+            try {
+                FloatingBall.sync(this);
+            } catch (Throwable ignored) {
+            }
         }
     }
 
@@ -1387,8 +1408,8 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
             bar.addPill(pluginPill, TopBarView.Priority.MEDIUM, null);
         }
 
-        lanPill = ui.textFixed(Prefs.lan(this) ? "局域网" : "本机", Ui.SP_CAPTION,
-                M3.ON_SURFACE_VARIANT, false);
+        lanPill = ui.textFixed(dashboard ? "看板" : (Prefs.lan(this) ? "局域网" : "本机"),
+                Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
         ui.pastelPill(lanPill, R.drawable.ic_radio, Pastel.MINT);
         lanPill.setPadding(ui.dp(10), ui.dp(5), ui.dp(10), ui.dp(5));
         lanPill.setGravity(Gravity.CENTER);
@@ -1437,6 +1458,12 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
 
     /** 返回用户选择的文案；临时精简由顶栏自行处理，不覆盖原文。 */
     private String gatewayLabel() {
+        if (dashboard) {
+            if (Prefs.topbarOn(this, Prefs.TOP_COMPACT)) {
+                return "看板";
+            }
+            return dashboardHostPort();
+        }
         if (Prefs.topbarOn(this, Prefs.TOP_COMPACT)) {
             return "网关";
         }
@@ -1723,6 +1750,46 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         }
         polling = true;
         final int myGen = ++pollGen;
+        if (dashboard) {
+            // 看板模式：探测远端 magpie 是否可达（GET /api/state?last=1）
+            bg(() -> {
+                for (int i = 0; i < 5; i++) {
+                    if (myGen != pollGen || isDestroyed() || isFinishing()
+                            || Thread.currentThread().isInterrupted()) {
+                        return;
+                    }
+                    MagpieApi.Result r = MagpieApi.get(this, "/api/state?last=1", 4000, 10000);
+                    if (r != null && r.ok()) {
+                        post(() -> {
+                            if (myGen != pollGen) {
+                                return;
+                            }
+                            polling = false;
+                            pollFailCount = 0;
+                            pollRetryAt = 0;
+                            gatewayReady = true;
+                            refreshHeader(true);
+                            currentPage().refresh(false);
+                        });
+                        return;
+                    }
+                    GatewayService.sleep(3000);
+                }
+                post(() -> {
+                    if (myGen != pollGen) {
+                        return;
+                    }
+                    polling = false;
+                    gatewayReady = false;
+                    pollFailCount++;
+                    long backoff = Math.min(60_000L, 3_000L * pollFailCount);
+                    pollRetryAt = System.currentTimeMillis() + backoff;
+                    refreshHeader(true);
+                    currentPage().showWaiting();
+                });
+            });
+            return;
+        }
         bg(() -> {
             String host = Prefs.browserHost(this);
             int port = GatewayService.webPort(this);
@@ -1902,16 +1969,20 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
             }
             return;
         }
-        boolean alive = GatewayService.isAlive() || gatewayReady;
+        boolean alive = dashboard ? gatewayReady : (GatewayService.isAlive() || gatewayReady);
         int state = gatewayReady ? 2 : alive ? 1 : 0;
 
         if (force || state != headerState) {
             headerState = state;
             stateDot.setBackgroundResource(gatewayReady
                     ? R.drawable.dot_ok : R.drawable.dot_off);
-            stateText.setText(state == 2 ? R.string.header_running
-                    : state == 1 ? R.string.header_starting
-                    : R.string.header_stopped);
+            if (dashboard) {
+                stateText.setText(state == 2 ? "已连接" : state == 1 ? "连接中" : "未连接");
+            } else {
+                stateText.setText(state == 2 ? R.string.header_running
+                        : state == 1 ? R.string.header_starting
+                        : R.string.header_stopped);
+            }
         }
         // 网关没起：只有前台、且过了失败退避时间才续扫，避免退后台还被每 2s 拉起来。
         if (state == 0 && !polling && resumed
@@ -1924,7 +1995,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
             headerGw = gwShow;
             topBar.setPillLabel(gwPill, gwShow);
         }
-        String lan = Prefs.lan(this) ? "局域网" : "本机";
+        String lan = dashboard ? "看板" : (Prefs.lan(this) ? "局域网" : "本机");
         if (force || !lan.equals(headerLan)) {
             headerLan = lan;
             topBar.setPillLabel(lanPill, lan);
@@ -1932,12 +2003,12 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
 
         // syncNotification 内部已按状态翻转去重（lastNotifAlive），
         // ticker 每 2 秒调它不会重发通知。
-        if (alive && gatewayReady) {
+        if (!dashboard && alive && gatewayReady) {
             GatewayService.syncNotification(this, true);
         }
 
         // 端口冲突：ticker 每 2s 调一次，冲突值变了就重建 banner + 首次 Toast（只提示不改端口）
-        int pc = GatewayService.portConflict;
+        int pc = dashboard ? 0 : GatewayService.portConflict;
         if (pc != shownConflictPort) {
             shownConflictPort = pc;
             if (headerSlot != null) {
@@ -1947,6 +2018,21 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         if (pc != 0 && !Prefs.portConflictToastShown(this)) {
             Prefs.setPortConflictToastShown(this, true);
             toast("端口 " + pc + " 被其他程序占用，magpie 可能连不上");
+        }
+    }
+
+    /** 看板模式远端地址的 host:port 文案；解析失败就返回原地址。 */
+    private String dashboardHostPort() {
+        try {
+            java.net.URI uri = java.net.URI.create(MagpieApi.base(this));
+            String host = uri.getHost();
+            if (host == null || host.isEmpty()) {
+                return MagpieApi.base(this);
+            }
+            int port = uri.getPort();
+            return host + (port > 0 ? ":" + port : "");
+        } catch (Throwable ignored) {
+            return Prefs.dashboardUrl(this);
         }
     }
 
@@ -1999,6 +2085,16 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
     }
 
     void runMenuAction(int group, int index, String title) {
+        if (dashboard) {
+            // 看板模式只读：只放行查看类动作（控制后台/赞赏/外观/布局/网页链接/关于/引导/自定义菜单）
+            boolean allow = (group == 0 && (index == 0 || index == 1 || index == 2 || index == 5))
+                    || (group == 4 && (index == 0 || index == 1 || index == 3 || index == 4))
+                    || (group == 6 && index == 0);
+            if (!allow) {
+                toast("看板模式只读，不能执行该操作");
+                return;
+            }
+        }
         switch (group) {
             case 0: // 控制台：赞赏 / 控制后台 / 界面主题 / 错误诊断 / AI 排查端口
                 switch (index) {
@@ -2204,8 +2300,21 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
      * 127.0.0.1 就够。绝不能把局域网地址用换行拼进去 —— 粘进地址栏后换行会
      * 污染 ?k= 参数，magpie 就报「this link's key is not this magpie web's」。
      */
+    /** 看板模式远端网页地址（带 k）；本机模式返回本机地址。 */
+    private String dashboardWebUrl() {
+        if (!dashboard) {
+            return GatewayService.webUrl(this);
+        }
+        String base = MagpieApi.base(this);
+        String key = Prefs.dashboardKey(this);
+        if (key == null || key.isEmpty()) {
+            return base + "/";
+        }
+        return base + "/?k=" + Uri.encode(key);
+    }
+
     private void copyWebLoginLink() {
-        String link = GatewayService.webUrl(this);
+        String link = dashboardWebUrl();
         ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         if (cm != null) {
             cm.setPrimaryClip(ClipData.newPlainText("magpie", link));
@@ -2301,7 +2410,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
     /** 用系统浏览器打开 magpie 网页（带 key，直接登进去）。 */
     private void openInBrowser() {
         try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(GatewayService.webUrl(this))));
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(dashboardWebUrl())));
         } catch (Exception e) {
             toast("打不开浏览器：" + e.getMessage());
         }
@@ -2361,6 +2470,21 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
     }
 
     private void openWebView(String view) {
+        if (dashboard) {
+            // 看板模式：远端网页后台交给系统浏览器打开（不启动本机 WebView / 网关）
+            try {
+                String u = dashboardWebUrl();
+                if (view != null && !view.isEmpty()) {
+                    String enc = java.net.URLEncoder.encode(
+                            MainActivity.sanitizeView(view), "UTF-8");
+                    u = u + "&view=" + enc + "#view=" + enc;
+                }
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)));
+            } catch (Exception e) {
+                toast("打不开网页界面：" + e.getMessage());
+            }
+            return;
+        }
         // 「控制后台跳转浏览器」开关：打开后所有打开后台的操作都交给系统浏览器。
         // 存在的理由：旧版系统 WebView 渲染这个页面会排版错乱（底部按钮挤成
         // 一行、文字截断），而同一地址用浏览器打开正常；壳里改 WebView 设置
@@ -2419,6 +2543,10 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
      * 三个按钮：复制密钥 / 关闭 / 复制网关。
      */
     private void showGatewayDialog() {
+        if (dashboard) {
+            DashboardSheet.show(this, ui, this::runMenuAction);
+            return;
+        }
         final String url = "http://" + Prefs.browserHost(this) + ":"
                 + GatewayService.gatewayPort(this) + "/v1";
         // 读局域网密钥是磁盘 IO：放后台读，回到主线程再弹窗（别在主线程读文件卡顿）。
@@ -2482,6 +2610,10 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
     }
 
     private void showLanDialog() {
+        if (dashboard) {
+            DashboardSheet.show(this, ui, this::runMenuAction);
+            return;
+        }
         // 网卡枚举 + 读密钥都是阻塞操作：都放后台，两块都回来后再回主线程拼弹窗。
         LanInfo.lanSecretAsync(this, secret ->
                 LanInfo.localIpsAsync(ips -> buildLanDialog(ips, secret)));

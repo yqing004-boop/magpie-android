@@ -36,6 +36,10 @@ public final class BootReceiver extends BroadcastReceiver {
 
         // 开机自启：真正把网关拉起来（原来只重排定时器，要等 15 分钟）
         try {
+            if (Prefs.dashboardActive(ctx)) {
+                GatewayService.appendLog("开机广播：看板模式不启动本机网关");
+                return;
+            }
             if (!Prefs.autostart(ctx)) {
                 GatewayService.appendLog("开机广播：开机自启已关闭，不拉起网关");
                 return;

@@ -153,11 +153,90 @@ final class MagpieApi {
     }
 
     static String base(Context ctx) {
+        if (Prefs.dashboardActive(ctx)) {
+            return normalizeBase(Prefs.dashboardUrl(ctx));
+        }
         return "http://" + Prefs.browserHost(ctx) + ":" + GatewayService.webPort(ctx);
     }
 
+    private static String normalizeBase(String url) {
+        String u = url == null ? "" : url.trim();
+        if (u.isEmpty()) {
+            return "";
+        }
+        if (!u.startsWith("http://") && !u.startsWith("https://")) {
+            u = "http://" + u;
+        }
+        while (u.endsWith("/")) {
+            u = u.substring(0, u.length() - 1);
+        }
+        return u;
+    }
+
+    /** 从看板地址里取端口（远端 magpie 的网页端口）；没写端口时按协议默认。 */
+    static int dashboardPort(Context ctx) {
+        try {
+            java.net.URI uri = java.net.URI.create(normalizeBase(Prefs.dashboardUrl(ctx)));
+            int p = uri.getPort();
+            if (p > 0) {
+                return p;
+            }
+            return "https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80;
+        } catch (Throwable ignored) {
+            return GatewayService.webPort(ctx);
+        }
+    }
+
     static String cookie(Context ctx) {
+        if (Prefs.dashboardActive(ctx)) {
+            return "magpie_web_" + dashboardPort(ctx) + "=" + Prefs.dashboardKey(ctx);
+        }
         return "magpie_web_" + GatewayService.webPort(ctx) + "=" + Prefs.webKey(ctx);
+    }
+
+    /** 页面缓存键：看板模式下带上远端地址，避免和本机缓存混用。 */
+    static String cacheKey(Context ctx, String path) {
+        if (Prefs.dashboardActive(ctx)) {
+            return "dash|" + base(ctx) + "|" + path;
+        }
+        return path;
+    }
+
+    /** 看板模式测试连接：直接探测远端 /api/state?last=1，返回 null=成功，否则错误文案。 */
+    static String testDashboard(String url, String key) {
+        String b = normalizeBase(url);
+        if (b.isEmpty()) {
+            return "请填写地址";
+        }
+        HttpURLConnection c = null;
+        try {
+            String withScheme = b;
+            java.net.URI uri = java.net.URI.create(withScheme);
+            int port = uri.getPort() > 0 ? uri.getPort()
+                    : ("https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80);
+            URL u = new URL(withScheme + "/api/state?last=1");
+            c = (HttpURLConnection) u.openConnection();
+            c.setRequestMethod("GET");
+            c.setRequestProperty("Cookie", "magpie_web_" + port + "=" + (key == null ? "" : key.trim()));
+            c.setRequestProperty("Accept", "application/json");
+            c.setConnectTimeout(6000);
+            c.setReadTimeout(10000);
+            int code = c.getResponseCode();
+            if (code == 200) {
+                return null;
+            }
+            if (code == 401 || code == 403) {
+                return "密钥不对或没填（HTTP " + code + "）";
+            }
+            return "远端返回 HTTP " + code;
+        } catch (Throwable t) {
+            String m = t.getMessage();
+            return "连不上：" + (m == null || m.isEmpty() ? t.getClass().getSimpleName() : m);
+        } finally {
+            if (c != null) {
+                c.disconnect();
+            }
+        }
     }
 
     // ------------------------------------------------------------------
@@ -289,7 +368,7 @@ final class MagpieApi {
         // 内容只填了一部分账号，原来会覆盖掉上一次的完整缓存。
         try {
             if (r != null && r.ok() && r.body != null && !r.reading) {
-                PageCache.put(ctx, path, r.body);
+                PageCache.put(ctx, cacheKey(ctx, path), r.body);
             }
         } catch (Throwable ignored) {
         }
@@ -309,6 +388,11 @@ final class MagpieApi {
             return fail;
         }
         if (r.code != 401) {
+            return r;
+        }
+        // 看板模式读的是远端 magpie：401 不能重启本机网关去「自愈」
+        if (Prefs.dashboardActive(ctx)) {
+            r.error = "远端 magpie 拒绝访问（密钥不对，HTTP 401）";
             return r;
         }
         // 端口被别人占着 → 重启自己的网关不可能成功，别再自愈循环
@@ -377,7 +461,7 @@ final class MagpieApi {
     /** 取某个 path 的缓存 Result（ok=true、body=缓存）；没有缓存返回 null。 */
     static Result cached(Context ctx, String path) {
         try {
-            String b = PageCache.get(ctx, path);
+            String b = PageCache.get(ctx, cacheKey(ctx, path));
             if (b == null || b.isEmpty()) {
                 return null;
             }
@@ -391,6 +475,13 @@ final class MagpieApi {
     }
 
     static Result post(Context ctx, String path, String json, int readMs) {
+        // 看板模式只读：不允许修改远端 magpie 的数据
+        if (Prefs.dashboardActive(ctx)) {
+            Result r = new Result();
+            r.code = 403;
+            r.error = "看板模式只读，不能修改远端数据";
+            return r;
+        }
         Result r = req(ctx, "POST", path, json, CONNECT_MS, readMs);
         if (r == null) {
             Result fail = new Result();

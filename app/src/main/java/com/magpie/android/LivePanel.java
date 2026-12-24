@@ -440,7 +440,7 @@ final class LivePanel {
         }
         row.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 3f));
 
-        LinearLayout mag = box(Prefs.browserHost(host) + ":" + GatewayService.gatewayPort(host),
+        LinearLayout mag = box(magpieNodeLabel(host),
                 "magpie", null, true, false);
         String routing = group == null ? "" : NativeData.str(group, "routing", "");
         TextView chip = badge(routingLabel(routing),
@@ -1170,7 +1170,7 @@ final class LivePanel {
 
         JSONObject g = newest == null ? null : NativeData.obj(newest.route, "group");
         String grpName = g == null ? "" : NativeData.str(g, "ref", NativeData.str(g, "name", ""));
-        LinearLayout magpie = box(Prefs.browserHost(host) + ":" + GatewayService.gatewayPort(host),
+        LinearLayout magpie = box(magpieNodeLabel(host),
                 "magpie", grpName.isEmpty() ? null : grpName, true, false);
         row.addView(magpie, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
@@ -1287,7 +1287,7 @@ final class LivePanel {
 
         String grpName = group == null ? "" : NativeData.str(group, "ref",
                 NativeData.str(group, "name", ""));
-        row.addView(box(Prefs.browserHost(host) + ":" + GatewayService.gatewayPort(host),
+        row.addView(box(magpieNodeLabel(host),
                         "magpie", grpName.isEmpty() ? null : grpName, true, false),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         return row;
@@ -1775,4 +1775,22 @@ final class LivePanel {
                 ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
+
+    /** 实时路由图里「magpie」节点显示的主机地址：看板模式显示远端地址。 */
+    private static String magpieNodeLabel(NativeHome host) {
+        if (Prefs.dashboardActive(host)) {
+            String b = MagpieApi.base(host);
+            try {
+                java.net.URI u = java.net.URI.create(b);
+                String h = u.getHost();
+                int p = u.getPort();
+                if (h != null && !h.isEmpty()) {
+                    return h + (p > 0 ? ":" + p : "");
+                }
+            } catch (Throwable ignored) {
+            }
+            return b;
+        }
+        return Prefs.browserHost(host) + ":" + GatewayService.gatewayPort(host);
+    }
 }

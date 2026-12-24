@@ -133,6 +133,8 @@ final class MenuAllSheet {
                 return "微信赞赏码 + 支付宝收款码；纯属自愿，不构成任何服务承诺";
             case "settings":
                 return "全部功能入口：网关、插件、更新、外观、诊断都在这里";
+            case "dashboard":
+                return "只读查看电脑上部署的 magpie 数据：填电脑 magpie 的网页地址和密钥即可，不启动本机网关";
             case "webaddr":
                 return "复制带 k= 的网页登录地址，或用系统浏览器打开";
             case "webaddr.copy":
@@ -222,6 +224,11 @@ final class MenuAllSheet {
     static Section[] sections(Activity act) {
         boolean hideOn = Prefs.hideFromRecents(act);
         return new Section[]{
+                new Section("看板模式",
+                        new Item("dashboard", R.drawable.ic_monitor_cog, "看板模式",
+                                Prefs.dashboardActive(act) ? "已开启" : "关闭",
+                                false, null, 0, 0, "看板模式", false)
+                                .withSub("只读查看电脑上部署的 magpie 数据：填电脑 magpie 网页地址和密钥")),
                 new Section("控制台",
                         Item.nav(KEY_CONSOLE, R.drawable.ic_monitor_cog, 0, 1, "打开控制后台"),
                         // 逃生口：旧版系统 WebView 渲染后台页会排版错乱，
@@ -386,6 +393,13 @@ final class MenuAllSheet {
 
     /** 执行一行：面板类开二级，其它直接分发。菜单卡片和设置页共用这一份。 */
     static void perform(Activity act, Ui ui, MenuSheet.Host host, Dialog parent, Item it) {
+        if ("dashboard".equals(it.key)) {
+            if (parent != null) {
+                parent.dismiss();
+            }
+            DashboardSheet.show(act, ui, host);
+            return;
+        }
         if (it.children != null) {
             if (parent != null) {
                 parent.dismiss();
@@ -684,7 +698,9 @@ final class MenuAllSheet {
         dialog.show();
         // 打开设置页时和 magpie 对一次局域网开关：
         // 用户可能在 magpie 网页里改过，以那边为准回写壳（和旧设置页的行为一致）。
-        syncLanFromMagpie(act);
+        if (!Prefs.dashboardActive(act)) {
+            syncLanFromMagpie(act);
+        }
         // 系统栏图标/铺满由 Dialog 自己的 Window 处理（Ui.setupImmersiveDialog）；
         // 内容用真实 WindowInsets 留白。旧代码写 act.getWindow().getDecorView()
         // 是主 Activity 的 Window，管不到 Dialog，还会改坏主界面的系统栏状态。
@@ -792,6 +808,12 @@ final class MenuAllSheet {
                     : Prefs.hideFromRecents(act));
             sw.setOnClickListener(v -> {
                 if (isLan) {
+                    if (Prefs.dashboardActive(act)) {
+                        sw.setChecked(Prefs.lan(act));
+                        Toast.makeText(act, "看板模式只读，不能修改网关设置",
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
                     // 局域网要两边一起写：壳决定下次启动的绑定地址（MAGPIE_ADDR），
                     // magpie 决定它自己的 settings.lan。
                     //

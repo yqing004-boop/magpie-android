@@ -404,6 +404,30 @@ abstract class NativePage {
         waiting = true;
         headerSpinner(false);
         target.removeAllViews();
+        if (Prefs.dashboardActive(host)) {
+            // 看板模式：等的是远端电脑上的 magpie，不是本机网关
+            LinearLayout dbox = ui.column();
+            dbox.setPadding(ui.dp(24), ui.dp(56), ui.dp(24), ui.dp(24));
+            dbox.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+            TextView dt = ui.text("正在连接电脑上的 magpie…", Ui.SP_SUBTITLE, M3.ON_SURFACE, true);
+            dt.setGravity(android.view.Gravity.CENTER);
+            dbox.addView(dt);
+            TextView ds = ui.text("看板模式不会启动本机网关。\n请确认电脑上的 magpie 已开启「局域网访问」，"
+                            + "手机和电脑在同一 Wi-Fi（或都连了 Tailscale），并且地址和密钥填写正确。",
+                    Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
+            ds.setGravity(android.view.Gravity.CENTER);
+            ds.setSingleLine(false);
+            ds.setLineSpacing(ui.dp(4), 1f);
+            ds.setLayoutParams(ui.matchWrap(10));
+            dbox.addView(ds);
+            TextView cfg = ui.pill("看板设置", M3.SECONDARY_CONTAINER, M3.ON_SECONDARY_CONTAINER);
+            cfg.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), ui.dp(8));
+            cfg.setOnClickListener(v -> DashboardSheet.show(host, ui,
+                    (g, i, t) -> host.runMenuAction(g, i, t)));
+            dbox.addView(cfg);
+            target.addView(dbox);
+            return;
+        }
         LinearLayout box = ui.column();
         box.setPadding(ui.dp(24), ui.dp(56), ui.dp(24), ui.dp(24));
         box.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
@@ -496,14 +520,17 @@ abstract class NativePage {
 
         // 密钥/拒绝一类的问题，多数是内核刚换代而壳里还存着旧凭据：
         // 走一次「菜单 → 控制后台」会重新对齐 key，再回来通常就好了。
-        TextView fix = ui.text("请尝试去 菜单 → 控制后台，然后返回主界面重试。",
+        boolean dash = Prefs.dashboardActive(host);
+        TextView fix = ui.text(dash
+                        ? "请到 设置 → 看板模式 检查电脑地址和密钥是否正确。"
+                        : "请尝试去 菜单 → 控制后台，然后返回主界面重试。",
                 Ui.SP_BODY, M3.PRIMARY, true);
         fix.setLineSpacing(ui.dp(4), 1f);
         fix.setLayoutParams(ui.matchWrap(10));
         box.addView(fix);
 
         // 密钥不对时：给一颗可直接点的「重启网关并重试」，比让用户自己去翻菜单快
-        if (why != null && why.contains("密钥")) {
+        if (!dash && why != null && why.contains("密钥")) {
             TextView heal = ui.pill("重启网关并重试", M3.PRIMARY_CONTAINER, M3.ON_PRIMARY_CONTAINER);
             heal.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(8));
             LinearLayout.LayoutParams hlp = ui.wrap();
@@ -523,6 +550,16 @@ abstract class NativePage {
         retry.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), ui.dp(8));
         retry.setOnClickListener(v -> refresh(true));
         actions.addView(retry);
+
+        if (dash) {
+            TextView cfg = ui.pill("看板设置", M3.SURFACE_CONTAINER_HIGH, M3.ON_SURFACE);
+            cfg.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), ui.dp(8));
+            LinearLayout.LayoutParams clp = ui.wrap();
+            clp.leftMargin = ui.dp(8);
+            cfg.setOnClickListener(v -> DashboardSheet.show(host, ui,
+                    (g, i, t) -> host.runMenuAction(g, i, t)));
+            actions.addView(cfg, clp);
+        }
 
         TextView web = ui.pill("打开网页", M3.SURFACE_CONTAINER_HIGH, M3.ON_SURFACE);
         web.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), ui.dp(8));

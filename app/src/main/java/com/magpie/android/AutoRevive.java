@@ -20,6 +20,12 @@ final class AutoRevive {
 
     /** 按当前 prefs 开关，调度或取消两种定时器。开关变化时调它。 */
     static void apply(Context ctx) {
+        // 看板模式不跑本机网关，也就没有「定时自检拉起」这回事
+        if (Prefs.dashboardActive(ctx)) {
+            cancelJob(ctx);
+            cancelAlarm(ctx);
+            return;
+        }
         try {
             if (Prefs.autoReviveJob(ctx)) {
                 scheduleJob(ctx);
@@ -57,6 +63,9 @@ final class AutoRevive {
      * @return true = 网关健康（或已恢复）；false = 没救回来
      */
     static boolean checkAndRevive(Context ctx) {
+        if (Prefs.dashboardActive(ctx)) {
+            return true;
+        }
         return checkAndRevive(ctx, 20);
     }
 
@@ -71,6 +80,9 @@ final class AutoRevive {
      * @return true = 探测时是健康的
      */
     static boolean quickCheckAndTrigger(Context ctx) {
+        if (Prefs.dashboardActive(ctx)) {
+            return false;
+        }
         if (stoppedByUser(ctx)) {
             return false;   // 用户主动停的，不自作聪明
         }
@@ -116,6 +128,9 @@ final class AutoRevive {
     }
 
     static boolean checkAndRevive(Context ctx, int waitSeconds) {
+        if (Prefs.dashboardActive(ctx)) {
+            return true;
+        }
         if (stoppedByUser(ctx)) {
             return false;   // 用户主动停的，不自作聪明
         }

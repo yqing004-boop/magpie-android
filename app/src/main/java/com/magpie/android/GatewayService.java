@@ -325,6 +325,12 @@ public class GatewayService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        // 看板模式：不启动本机网关（哪怕被开机广播 / 定时自检 / 误触 restart 拉起）
+        if (Prefs.dashboardActive(this)) {
+            stopForeground(true);
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         // startForeground 每次都要求带一个通知，但绝不能无脑写「正在启动网关…」：
         // 服务本来就活着、内核也在跑时，那样会把已经显示「运行中」的通知打回启动文案，
         // 而下面的纠正分支若因 process 引用过期 / starting 残留没执行，就永久卡在「正在启动」。

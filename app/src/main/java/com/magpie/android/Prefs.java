@@ -219,6 +219,41 @@ public final class Prefs {
         sp(ctx).edit().putBoolean(MINIMAL_MODE, on).apply();
     }
 
+    /** 看板模式：不启动本机网关，只读查看电脑上部署的 magpie 数据。 */
+    public static boolean dashboardMode(Context ctx) {
+        return sp(ctx).getBoolean("dashboard_mode", false);
+    }
+
+    public static void setDashboardMode(Context ctx, boolean on) {
+        // commit：切模式后马上冷重启进程，apply 异步落盘可能来不及
+        sp(ctx).edit().putBoolean("dashboard_mode", on).commit();
+    }
+
+    /** 看板模式远端地址（电脑 magpie 的网页地址，如 http://192.168.1.5:3430）。 */
+    public static String dashboardUrl(Context ctx) {
+        String u = sp(ctx).getString("dashboard_url", "");
+        return u == null ? "" : u.trim();
+    }
+
+    public static void setDashboardUrl(Context ctx, String url) {
+        sp(ctx).edit().putString("dashboard_url", url == null ? "" : url.trim()).commit();
+    }
+
+    /** 看板模式远端密钥（电脑 magpie 的网页密钥 k）。 */
+    public static String dashboardKey(Context ctx) {
+        String k = sp(ctx).getString("dashboard_key", "");
+        return k == null ? "" : k.trim();
+    }
+
+    public static void setDashboardKey(Context ctx, String key) {
+        sp(ctx).edit().putString("dashboard_key", key == null ? "" : key.trim()).commit();
+    }
+
+    /** 看板模式是否真正生效（已开启且填了地址）。 */
+    public static boolean dashboardActive(Context ctx) {
+        return dashboardMode(ctx) && !dashboardUrl(ctx).isEmpty();
+    }
+
     /** MCP 技能服务是否开启。 */
     public static boolean skillMcpEnabled(Context ctx) {
         return sp(ctx).getBoolean(SKILL_MCP_ENABLED, false);
