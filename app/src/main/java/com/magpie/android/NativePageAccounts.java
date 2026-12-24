@@ -1041,21 +1041,119 @@ final class NativePageAccounts extends NativePage {
 
         ScrollView scroll = new ScrollView(host);
         scroll.setVerticalScrollBarEnabled(false);
-        LinearLayout list = ui.column();
-        scroll.addView(list, new LinearLayout.LayoutParams(
+        LinearLayout scrollContent = ui.column();
+        scroll.addView(scrollContent, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        JSONArray providers = NativeData.arr(o, "providers");
-        for (int i = 0; i < providers.length(); i++) {
-            JSONObject p = NativeData.at(providers, i);
-            if (p == null) {
-                continue;
+        // 搜索框 + 搜索按钮：和设置页同一套逻辑（随列表滚动、黑白小按钮、输入即过滤、清空恢复全部）
+        LinearLayout searchRow = ui.row();
+        searchRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams srp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        srp.topMargin = ui.dp(4);
+        srp.bottomMargin = ui.dp(10);
+        searchRow.setLayoutParams(srp);
+
+        final android.widget.EditText searchIn = new android.widget.EditText(host);
+        searchIn.setHint("搜索模型名 / provider id / 模型 id…");
+        searchIn.setSingleLine(true);
+        searchIn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
+        searchIn.setTextColor(ui.col(M3.ON_SURFACE));
+        searchIn.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
+        searchIn.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOWEST), 999,
+                ui.col(M3.OUTLINE_VARIANT), 1f));
+        searchIn.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
+        searchRow.addView(searchIn, new LinearLayout.LayoutParams(
+                0, ui.dp(40), 1f));
+
+        final TextView searchBtn = ui.text("搜索", Ui.SP_BODY, M3.ON_SURFACE, true);
+        searchBtn.setGravity(Gravity.CENTER);
+        searchBtn.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
+        searchBtn.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGHEST), 999,
+                ui.col(M3.OUTLINE), 1f));
+        searchBtn.setClickable(true);
+        searchBtn.setFocusable(true);
+        Motion.press(searchBtn);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(36));
+        slp.leftMargin = ui.dp(8);
+        searchRow.addView(searchBtn, slp);
+        scrollContent.addView(searchRow);
+
+        LinearLayout list = ui.column();
+        scrollContent.addView(list, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final JSONArray providers = NativeData.arr(o, "providers");
+        renderAllModels(providers, list, "");
+
+        final String[] applied = {""};
+        final Runnable applySearch = new Runnable() {
+            @Override
+            public void run() {
+                String q = searchIn.getText().toString().trim();
+                if (q.equals(applied[0])) {
+                    return;
+                }
+                applied[0] = q;
+                renderAllModels(providers, list, q);
+                scroll.post(() -> scroll.scrollTo(0, 0));
             }
-            String pid = NativeData.str(p, "id", "");
-            String pname = NativeData.str(p, "name", pid);
-            JSONArray models = NativeData.arr(p, "models");
-            list.addView(providerBlock(pid, pname, models));
-        }
+        };
+        searchIn.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+                applySearch.run();
+            }
+        });
+        searchBtn.setOnClickListener(v -> {
+            applied[0] = null;
+            applySearch.run();
+        });
+        searchIn.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        searchIn.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) {
+                applied[0] = null;
+                applySearch.run();
+                return true;
+            }
+            return false;
+        });
+
+        // 返回键：搜索中先清空搜索回全部模型并收起键盘；否则关闭弹层
+        dialog.setOnKeyListener((d, keyCode, event) -> {
+            if (keyCode != android.view.KeyEvent.KEYCODE_BACK) {
+                return false;
+            }
+            if (event.getAction() == android.view.KeyEvent.ACTION_UP) {
+                android.view.inputmethod.InputMethodManager imm =
+                        (android.view.inputmethod.InputMethodManager)
+                                host.getSystemService(android.content.Context.INPUT_METHOD_SERVICE);
+                if (searchIn.getText().length() > 0) {
+                    searchIn.setText("");
+                    searchIn.clearFocus();
+                    if (imm != null) {
+                        imm.hideSoftInputFromWindow(searchIn.getWindowToken(), 0);
+                    }
+                } else if (searchIn.hasFocus()) {
+                    searchIn.clearFocus();
+                    if (imm != null) {
+                        imm.hideSoftInputFromWindow(searchIn.getWindowToken(), 0);
+                    }
+                } else {
+                    d.dismiss();
+                }
+            }
+            return true;
+        });
 
         root.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -1069,6 +1167,62 @@ final class NativePageAccounts extends NativePage {
             w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, (int) (screenH * 0.9f));
         }
         dialog.show();
+    }
+
+    /** 按关键词渲染「全部模型」：匹配供应商名/id/模型名/模型 id/完整引用 pid/mid。 */
+    private void renderAllModels(JSONArray providers, LinearLayout list, String query) {
+        list.removeAllViews();
+        String q = query == null ? "" : query.trim();
+        String ql = q.toLowerCase(java.util.Locale.US);
+        boolean any = false;
+        for (int i = 0; i < providers.length(); i++) {
+            JSONObject p = NativeData.at(providers, i);
+            if (p == null) {
+                continue;
+            }
+            String pid = NativeData.str(p, "id", "");
+            String pname = NativeData.str(p, "name", pid);
+            JSONArray models = NativeData.arr(p, "models");
+            boolean providerHit = !ql.isEmpty() && (
+                    pname.toLowerCase(java.util.Locale.US).contains(ql)
+                            || pid.toLowerCase(java.util.Locale.US).contains(ql));
+            JSONArray filtered = new JSONArray();
+            if (ql.isEmpty() || providerHit) {
+                for (int k = 0; k < models.length(); k++) {
+                    JSONObject m = NativeData.at(models, k);
+                    if (m != null) {
+                        filtered.put(m);
+                    }
+                }
+            } else {
+                for (int k = 0; k < models.length(); k++) {
+                    JSONObject m = NativeData.at(models, k);
+                    if (m == null) {
+                        continue;
+                    }
+                    String mid = NativeData.str(m, "id", "?");
+                    String mname = NativeData.str(m, "name", "");
+                    if (mname.isEmpty()) {
+                        mname = mid;
+                    }
+                    if (mname.toLowerCase(java.util.Locale.US).contains(ql)
+                            || mid.toLowerCase(java.util.Locale.US).contains(ql)
+                            || (pid + "/" + mid).toLowerCase(java.util.Locale.US).contains(ql)) {
+                        filtered.put(m);
+                    }
+                }
+            }
+            if (ql.isEmpty() || providerHit || filtered.length() > 0) {
+                any = true;
+                list.addView(providerBlock(pid, pname, filtered));
+            }
+        }
+        if (!any) {
+            TextView empty = ui.text("没有找到匹配「" + q + "」的模型", Ui.SP_BODY,
+                    M3.ON_SURFACE_VARIANT, false);
+            empty.setPadding(ui.dp(8), ui.dp(24), ui.dp(8), ui.dp(8));
+            list.addView(empty);
+        }
     }
 
     /** 一家供应商的模型块：标题行（显示名 + provider id + 全收写法）+ 模型行。 */
