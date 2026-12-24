@@ -504,10 +504,11 @@ final class MenuAllSheet {
         backHit.setClickable(true);
         backHit.setFocusable(true);
         backHit.addView(back, new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20)));
+        final Runnable[] onBack = new Runnable[1];
         backHit.setOnClickListener(v -> {
-            savedScrollY = scroll.getScrollY();
-            dialog.dismiss();
-            MenuSheet.show(act, ui, host);
+            if (onBack[0] != null) {
+                onBack[0].run();
+            }
         });
         bar.addView(backHit, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -611,7 +612,35 @@ final class MenuAllSheet {
         root.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        // 返回键：回菜单，而不是把整个流程关掉
+        // 返回逻辑（返回键 / 左上箭头共用）：
+        // 搜索中有内容 → 先清空搜索回到设置主页并收起键盘；
+        // 键盘开着（输入框为空）→ 只收起键盘；否则回菜单。
+        onBack[0] = () -> {
+            android.view.inputmethod.InputMethodManager imm =
+                    (android.view.inputmethod.InputMethodManager)
+                            act.getSystemService(android.content.Context.INPUT_METHOD_SERVICE);
+            boolean hasQuery = searchIn.getText().length() > 0;
+            if (hasQuery) {
+                searchIn.setText("");
+                searchIn.clearFocus();
+                if (imm != null) {
+                    imm.hideSoftInputFromWindow(searchIn.getWindowToken(), 0);
+                }
+                return;
+            }
+            if (searchIn.hasFocus()) {
+                searchIn.clearFocus();
+                if (imm != null) {
+                    imm.hideSoftInputFromWindow(searchIn.getWindowToken(), 0);
+                }
+                return;
+            }
+            savedScrollY = scroll.getScrollY();
+            dialog.dismiss();
+            MenuSheet.show(act, ui, host);
+        };
+
+        // 返回键：搜索中先回设置主页；否则回菜单
         dialog.setOnKeyListener((d, keyCode, event) -> {
             if (keyCode != android.view.KeyEvent.KEYCODE_BACK) {
                 return false;
@@ -619,9 +648,7 @@ final class MenuAllSheet {
             // DOWN 也要吃掉：只吃 UP 的话，DOWN 那一下会先走 Dialog 默认的 cancel()，
             // 弹层已经关了，UP 再来就没意义了。
             if (event.getAction() == android.view.KeyEvent.ACTION_UP) {
-                savedScrollY = scroll.getScrollY();
-                d.dismiss();
-                MenuSheet.show(act, ui, host);
+                onBack[0].run();
             }
             return true;
         });
