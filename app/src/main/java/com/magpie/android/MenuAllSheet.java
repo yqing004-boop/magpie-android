@@ -224,6 +224,8 @@ final class MenuAllSheet {
     static Section[] sections(Activity act) {
         boolean hideOn = Prefs.hideFromRecents(act);
         return new Section[]{
+                new Section("赞赏作者",
+                        Item.act(KEY_DONATE, R.drawable.ic_hand_heart, 0, 0, "赞赏作者")),
                 new Section("看板模式",
                         new Item("dashboard", R.drawable.ic_monitor_cog, "看板模式",
                                 Prefs.dashboardActive(act) ? "已开启" : "关闭",
@@ -240,7 +242,6 @@ final class MenuAllSheet {
                                 true, null, 6, 3, "控制后台跳转浏览器", false)
                                 .withSub("后台页面打不开时打开这个开关："
                                         + "软件里所有打开控制后台的操作都改用系统浏览器"),
-                        Item.act(KEY_DONATE, R.drawable.ic_hand_heart, 0, 0, "赞赏作者"),
                         Item.sub("webaddr", R.drawable.ic_link, "网页地址",
                                 Item.act("webaddr.copy", R.drawable.ic_copy, 4, 0, "复制网页登录链接"),
                                 Item.act("webaddr.browser", R.drawable.ic_external_link, 4, 1, "用浏览器打开")),
