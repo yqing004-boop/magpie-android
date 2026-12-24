@@ -180,6 +180,7 @@ public final class MenuSheet {
             case "haptic": return Prefs.hapticOn(act);
             case "webbrowser": return Prefs.backendInBrowser(act);
             case "hiderecent": return Prefs.hideFromRecents(act);
+            case "dashboard": return Prefs.dashboardActive(act);
             default: return false;
         }
     }
@@ -224,6 +225,21 @@ public final class MenuSheet {
             Prefs.setHideFromRecents(act, now);
             NativeHome.applyHideFromRecents(act, now);
             sw.setChecked(now);
+            return;
+        }
+        if ("dashboard".equals(key)) {
+            if (Prefs.dashboardActive(act)) {
+                sw.setChecked(false);
+                Prefs.setDashboardMode(act, false);
+                android.widget.Toast.makeText(act, "正在关闭看板模式，返回本机模式…",
+                        android.widget.Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+                AppRestart.restart(act);
+            } else {
+                sw.setChecked(false);
+                dialog.dismiss();
+                DashboardSheet.show(act, ui, host);
+            }
             return;
         }
         // 未知开关：回退到旧分发

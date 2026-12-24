@@ -229,7 +229,7 @@ final class MenuAllSheet {
                 new Section("看板模式",
                         new Item("dashboard", R.drawable.ic_monitor_cog, "看板模式",
                                 Prefs.dashboardActive(act) ? "已开启" : "关闭",
-                                false, null, 0, 0, "看板模式", false)
+                                true, null, 0, 0, "看板模式", false)
                                 .withSub("只读查看电脑上部署的 magpie 数据：填电脑 magpie 网页地址和密钥")),
                 new Section("控制台",
                         Item.nav(KEY_CONSOLE, R.drawable.ic_monitor_cog, 0, 1, "打开控制后台"),
@@ -800,14 +800,33 @@ final class MenuAllSheet {
 
         if (it.hasSwitch) {
             final boolean isLan = "lan".equals(it.key);
+            final boolean isDashboard = "dashboard".equals(it.key);
             Toggle sw = ui.toggle(false);
             final boolean isHaptic = "haptic".equals(it.key);
             final boolean isWebBrowser = "webbrowser".equals(it.key);
             sw.setChecked(isLan ? Prefs.lan(act)
                     : isHaptic ? Prefs.hapticOn(act)
                     : isWebBrowser ? Prefs.backendInBrowser(act)
+                    : isDashboard ? Prefs.dashboardActive(act)
                     : Prefs.hideFromRecents(act));
             sw.setOnClickListener(v -> {
+                if (isDashboard) {
+                    if (Prefs.dashboardActive(act)) {
+                        // 关闭看板模式：回到本机网关模式
+                        sw.setChecked(false);
+                        Prefs.setDashboardMode(act, false);
+                        Toast.makeText(act, "正在关闭看板模式，返回本机模式…",
+                                Toast.LENGTH_SHORT).show();
+                        parent.dismiss();
+                        AppRestart.restart(act);
+                    } else {
+                        // 开启前需要电脑地址 + 密钥：打开看板模式设置
+                        sw.setChecked(false);
+                        parent.dismiss();
+                        DashboardSheet.show(act, ui, host);
+                    }
+                    return;
+                }
                 if (isLan) {
                     if (Prefs.dashboardActive(act)) {
                         sw.setChecked(Prefs.lan(act));
@@ -869,7 +888,15 @@ final class MenuAllSheet {
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             slp.leftMargin = ui.dp(8);
             r.addView(sw, slp);
-            r.setOnClickListener(v -> sw.performClick());
+            if (isDashboard) {
+                // 行身点击 = 打开看板设置（改地址/密钥）；右侧开关 = 开关看板模式
+                r.setOnClickListener(v -> {
+                    parent.dismiss();
+                    DashboardSheet.show(act, ui, host);
+                });
+            } else {
+                r.setOnClickListener(v -> sw.performClick());
+            }
             return r;
         }
 
