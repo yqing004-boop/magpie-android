@@ -409,11 +409,11 @@ abstract class NativePage {
             LinearLayout dbox = ui.column();
             dbox.setPadding(ui.dp(24), ui.dp(56), ui.dp(24), ui.dp(24));
             dbox.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
-            TextView dt = ui.text("正在连接电脑上的 magpie…", Ui.SP_SUBTITLE, M3.ON_SURFACE, true);
+            TextView dt = ui.text("正在连接远端的 magpie…", Ui.SP_SUBTITLE, M3.ON_SURFACE, true);
             dt.setGravity(android.view.Gravity.CENTER);
             dbox.addView(dt);
-            TextView ds = ui.text("看板模式不会启动本机网关。\n请确认电脑上的 magpie 已开启「局域网访问」，"
-                            + "手机和电脑在同一 Wi-Fi（或都连了 Tailscale），并且地址和密钥填写正确。",
+            TextView ds = ui.text("看板模式不会启动本机网关。\n请确认部署 magpie 的设备已开启「局域网访问」，"
+                            + "手机和它网络互通（同一 Wi-Fi，或都连了 Tailscale 等），并且地址和密钥填写正确。",
                     Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
             ds.setGravity(android.view.Gravity.CENTER);
             ds.setSingleLine(false);
@@ -522,7 +522,7 @@ abstract class NativePage {
         // 走一次「菜单 → 控制后台」会重新对齐 key，再回来通常就好了。
         boolean dash = Prefs.dashboardActive(host);
         TextView fix = ui.text(dash
-                        ? "请到 设置 → 看板模式 检查电脑地址和密钥是否正确。"
+                        ? "请到 设置 → 看板模式 检查 magpie 地址和密钥是否正确。"
                         : "请尝试去 菜单 → 控制后台，然后返回主界面重试。",
                 Ui.SP_BODY, M3.PRIMARY, true);
         fix.setLineSpacing(ui.dp(4), 1f);

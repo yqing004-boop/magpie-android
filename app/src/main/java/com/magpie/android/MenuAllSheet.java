@@ -134,7 +134,7 @@ final class MenuAllSheet {
             case "settings":
                 return "全部功能入口：网关、插件、更新、外观、诊断都在这里";
             case "dashboard":
-                return "只读查看电脑上部署的 magpie 数据：填电脑 magpie 的网页地址和密钥即可，不启动本机网关";
+                return "只读查看电脑或别处部署的 magpie 数据：填那台设备 magpie 的网页地址和密钥即可，不启动本机网关";
             case "webaddr":
                 return "复制带 k= 的网页登录地址，或用系统浏览器打开";
             case "webaddr.copy":
@@ -230,7 +230,7 @@ final class MenuAllSheet {
                         new Item("dashboard", R.drawable.ic_monitor_cog, "看板模式",
                                 Prefs.dashboardActive(act) ? "已开启" : "关闭",
                                 true, null, 0, 0, "看板模式", false)
-                                .withSub("只读查看电脑上部署的 magpie 数据：填电脑 magpie 网页地址和密钥")),
+                                .withSub("只读查看电脑或别处部署的 magpie 数据：填那台设备 magpie 网页地址和密钥")),
                 new Section("控制台",
                         Item.nav(KEY_CONSOLE, R.drawable.ic_monitor_cog, 0, 1, "打开控制后台"),
                         // 逃生口：旧版系统 WebView 渲染后台页会排版错乱，

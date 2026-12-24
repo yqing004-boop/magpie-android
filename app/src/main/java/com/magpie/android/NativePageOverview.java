@@ -1689,7 +1689,7 @@ final class NativePageOverview extends NativePage {
             }));
             card.addView(kv("模式", "看板（只读）", () -> DashboardSheet.show(host, ui,
                     (g, i, t) -> host.runMenuAction(g, i, t))));
-            TextView note = ui.text("看板模式不启动手机上的网关，只读查看电脑上的 magpie 数据。",
+            TextView note = ui.text("看板模式不启动手机上的网关，只读查看电脑或别处部署的 magpie 数据。",
                     Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
             note.setLayoutParams(ui.matchWrap(10));
             card.addView(note);
