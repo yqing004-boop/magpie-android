@@ -226,16 +226,16 @@ final class FloatingBall {
         ImageView iv = new ImageView(ctx);
         int mode = Prefs.ballIconMode(ctx);
         boolean semi = mode == Prefs.BALL_ICON_SEMI;
-        // 自身图标只要喜鹊本体，四周全透明（不再画白色圆底）：以前是白圆 + PNG，
-        // 在壁纸上像贴了一块膏药。相册图片仍按圆形裁切，透明模式仍是空热区。
-        // 半透明：不显示白底（相册图片/自身图标都以半透明方式显示）。
+        // 自身图标：白底圆 + 喜鹊（清晰可见）。
+        // 相册图片仍按圆形裁切 + 白底。
+        // 半透明：不显示白底，图标半透明显示；透明模式仍是空热区。
         boolean birdOnly = mode == Prefs.BALL_ICON_DEFAULT;
         String customPath = Prefs.ballIconPath(ctx);
         boolean semiCustom = semi && customPath != null && !customPath.isEmpty();
         boolean customLike = mode == Prefs.BALL_ICON_CUSTOM || semiCustom;
         GradientDrawable bg = new GradientDrawable();
         bg.setShape(GradientDrawable.OVAL);
-        if (birdOnly || semi || mode == Prefs.BALL_ICON_TRANSPARENT) {
+        if (semi || mode == Prefs.BALL_ICON_TRANSPARENT) {
             bg.setColor(Color.TRANSPARENT);
         } else {
             bg.setColor(ctx.getResources().getColor(android.R.color.white));
