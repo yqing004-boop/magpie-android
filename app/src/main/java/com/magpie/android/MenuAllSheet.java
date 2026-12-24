@@ -537,17 +537,19 @@ final class MenuAllSheet {
                 ui.col(M3.OUTLINE_VARIANT), 1f));
         searchIn.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
         searchRow.addView(searchIn, new LinearLayout.LayoutParams(
-                0, ui.dp(44), 1f));
+                0, ui.dp(40), 1f));
 
-        final TextView searchBtn = ui.text("搜索", Ui.SP_BODY_LG, M3.ON_PRIMARY, true);
+        // 黑白中性按钮：不填充主色，尺寸收小一点
+        final TextView searchBtn = ui.text("搜索", Ui.SP_BODY, M3.ON_SURFACE, true);
         searchBtn.setGravity(Gravity.CENTER);
-        searchBtn.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
-        searchBtn.setBackground(ui.round(ui.col(M3.PRIMARY), 999));
+        searchBtn.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
+        searchBtn.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGHEST), 999,
+                ui.col(M3.OUTLINE), 1f));
         searchBtn.setClickable(true);
         searchBtn.setFocusable(true);
         Motion.press(searchBtn);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44));
+                ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(36));
         slp.leftMargin = ui.dp(8);
         searchRow.addView(searchBtn, slp);
         root.addView(searchRow);
@@ -556,18 +558,47 @@ final class MenuAllSheet {
         scroll.addView(list, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        // 已应用的搜索词：避免每次输入/点击重复重绘同一结果
+        final String[] applied = {""};
+        final Runnable applySearch = new Runnable() {
+            @Override
+            public void run() {
+                String q = searchIn.getText().toString().trim();
+                if (applied[0].equals(q)) {
+                    return;
+                }
+                applied[0] = q;
+                renderList(act, ui, dialog, host, list, q);
+                scroll.post(() -> scroll.scrollTo(0, 0));
+            }
+        };
         renderList(act, ui, dialog, host, list, "");
 
+        // 输入即实时过滤；清空输入自动恢复全部设置
+        searchIn.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+                applySearch.run();
+            }
+        });
         searchBtn.setOnClickListener(v -> {
-            renderList(act, ui, dialog, host, list, searchIn.getText().toString());
-            scroll.post(() -> scroll.scrollTo(0, 0));
+            applied[0] = null;
+            applySearch.run();
         });
         // 键盘上的「搜索」键同样触发
         searchIn.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
         searchIn.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) {
-                renderList(act, ui, dialog, host, list, searchIn.getText().toString());
-                scroll.post(() -> scroll.scrollTo(0, 0));
+                applied[0] = null;
+                applySearch.run();
                 return true;
             }
             return false;
