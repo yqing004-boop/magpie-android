@@ -569,7 +569,9 @@ final class MenuAllSheet {
             @Override
             public void run() {
                 String q = searchIn.getText().toString().trim();
-                if (applied[0].equals(q)) {
+                // 用 q.equals(applied[0]) 而不是 applied[0].equals(q)：
+                // 点搜索按钮时会先把 applied[0] 置空强制刷新，旧写法会 NPE 闪退
+                if (q.equals(applied[0])) {
                     return;
                 }
                 applied[0] = q;

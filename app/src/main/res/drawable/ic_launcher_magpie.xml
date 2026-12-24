@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 桌面图标：白底圆角方块 + 喜鹊，浅色/深色壁纸上都清晰可见。
-     用 layer-list 而不是自适应图标：manifest 的 icon 是 @drawable/，
-     minSdk 24 又要求 API 25 及以下也能用，自适应图标（mipmap-anydpi-v26）
-     在这条路径上不会被采用，还得配一套 PNG。矢量在这条链上全版本可用。 -->
+<!-- 桌面图标（API 24/25 回退用；API 26+ 走 drawable-anydpi-v26 的自适应图标）：
+     白底圆角方块 + 喜鹊。 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
@@ -11,9 +9,9 @@
         </shape>
     </item>
     <item
-        android:bottom="20dp"
+        android:bottom="12dp"
         android:drawable="@drawable/ic_magpie_mark"
-        android:left="20dp"
-        android:right="20dp"
-        android:top="20dp" />
+        android:left="12dp"
+        android:right="12dp"
+        android:top="12dp" />
 </layer-list>
