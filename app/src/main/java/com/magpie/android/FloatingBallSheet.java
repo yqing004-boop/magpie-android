@@ -74,10 +74,10 @@ final class FloatingBallSheet {
         ballCard.addView(ballSw);
 
         final TextView iconValue = valueText(act, ui,
-                Prefs.ballIconMode(act) == Prefs.BALL_ICON_DEFAULT ? "自身图标"
-                        : Prefs.ballIconMode(act) == Prefs.BALL_ICON_CUSTOM ? "自定义" : "透明");
+                modeLabel(Prefs.ballIconMode(act)));
         ballCard.addView(paramRow(act, ui, "图标",
-                "自身 logo / 相册图片 / 透明", iconValue, v -> pickIcon(act, ui, iconValue)));
+                "自身 logo / 相册图片 / 半透明 / 透明", iconValue,
+                v -> pickIcon(act, ui, iconValue)));
 
         final TextView sizeValue = valueText(act, ui, Prefs.ballSizeDp(act) + " dp");
         ballCard.addView(paramRow(act, ui, "大小",
@@ -272,8 +272,21 @@ final class FloatingBallSheet {
         return false;
     }
 
+    private static String modeLabel(int mode) {
+        switch (mode) {
+            case Prefs.BALL_ICON_CUSTOM:
+                return "自定义";
+            case Prefs.BALL_ICON_TRANSPARENT:
+                return "透明";
+            case Prefs.BALL_ICON_SEMI:
+                return "半透明";
+            default:
+                return "自身图标";
+        }
+    }
+
     private static void pickIcon(final Activity act, final Ui ui, final TextView value) {
-        String[] items = {"自身图标（默认）", "从相册选图片", "透明（只剩热区）"};
+        String[] items = {"自身图标（默认）", "从相册选图片", "半透明（不显示白底）", "透明（只剩热区）"};
         AlertDialog d = new AlertDialog.Builder(act)
                 .setTitle("悬浮球图标")
                 .setItems(items, (dl, which) -> {
@@ -287,9 +300,16 @@ final class FloatingBallSheet {
                             toast(act, "打不开相册");
                         }
                     } else {
-                        Prefs.setBallIconMode(act, which == 2
-                                ? Prefs.BALL_ICON_TRANSPARENT : Prefs.BALL_ICON_DEFAULT);
-                        value.setText(which == 2 ? "透明" : "自身图标");
+                        int mode;
+                        if (which == 2) {
+                            mode = Prefs.BALL_ICON_SEMI;
+                        } else if (which == 3) {
+                            mode = Prefs.BALL_ICON_TRANSPARENT;
+                        } else {
+                            mode = Prefs.BALL_ICON_DEFAULT;
+                        }
+                        Prefs.setBallIconMode(act, mode);
+                        value.setText(modeLabel(mode));
                         FloatingBall.refresh(act);
                     }
                 })

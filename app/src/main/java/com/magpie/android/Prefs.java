@@ -575,10 +575,11 @@ public final class Prefs {
     // 悬浮球（保活）
     // ------------------------------------------------------------------
 
-    /** 图标模式：0=自身图标 1=自定义图片 2=透明。 */
+    /** 图标模式：0=自身图标 1=自定义图片 2=透明 3=半透明（不显示白底）。 */
     public static final int BALL_ICON_DEFAULT = 0;
     public static final int BALL_ICON_CUSTOM = 1;
     public static final int BALL_ICON_TRANSPARENT = 2;
+    public static final int BALL_ICON_SEMI = 3;
 
     // ------------------------------------------------------------------
     // 运行健康（被杀 / 冻结检测）
@@ -769,7 +770,7 @@ public final class Prefs {
 
     public static int ballIconMode(Context ctx) {
         int m = sp(ctx).getInt("ball_icon_mode", BALL_ICON_DEFAULT);
-        return m >= 0 && m <= 2 ? m : BALL_ICON_DEFAULT;
+        return m >= 0 && m <= 3 ? m : BALL_ICON_DEFAULT;
     }
 
     public static void setBallIconMode(Context ctx, int mode) {

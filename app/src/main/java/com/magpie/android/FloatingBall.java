@@ -225,21 +225,26 @@ final class FloatingBall {
     private static View buildBall(final Context ctx, int sizeDp) {
         ImageView iv = new ImageView(ctx);
         int mode = Prefs.ballIconMode(ctx);
+        boolean semi = mode == Prefs.BALL_ICON_SEMI;
         // 自身图标只要喜鹊本体，四周全透明（不再画白色圆底）：以前是白圆 + PNG，
         // 在壁纸上像贴了一块膏药。相册图片仍按圆形裁切，透明模式仍是空热区。
+        // 半透明：不显示白底（相册图片/自身图标都以半透明方式显示）。
         boolean birdOnly = mode == Prefs.BALL_ICON_DEFAULT;
+        String customPath = Prefs.ballIconPath(ctx);
+        boolean semiCustom = semi && customPath != null && !customPath.isEmpty();
+        boolean customLike = mode == Prefs.BALL_ICON_CUSTOM || semiCustom;
         GradientDrawable bg = new GradientDrawable();
         bg.setShape(GradientDrawable.OVAL);
-        if (birdOnly || mode == Prefs.BALL_ICON_TRANSPARENT) {
+        if (birdOnly || semi || mode == Prefs.BALL_ICON_TRANSPARENT) {
             bg.setColor(Color.TRANSPARENT);
         } else {
             bg.setColor(ctx.getResources().getColor(android.R.color.white));
             bg.setAlpha(230);
         }
         iv.setBackground(bg);
-        iv.setScaleType(birdOnly ? ImageView.ScaleType.FIT_CENTER
-                : ImageView.ScaleType.CENTER_CROP);
-        if (!birdOnly) {
+        iv.setScaleType(customLike ? ImageView.ScaleType.CENTER_CROP
+                : ImageView.ScaleType.FIT_CENTER);
+        if (customLike) {
             // 只有需要圆形裁切（相册图片）时才设 outline；喜鹊要完整露出来
             iv.setClipToOutline(true);
             iv.setOutlineProvider(new android.view.ViewOutlineProvider() {
@@ -250,10 +255,9 @@ final class FloatingBall {
             });
         }
 
-        if (mode == Prefs.BALL_ICON_CUSTOM) {
-            String path = Prefs.ballIconPath(ctx);
+        if (customLike) {
             try {
-                iv.setImageURI(Uri.parse(path));
+                iv.setImageURI(Uri.parse(customPath));
             } catch (Exception e) {
                 iv.setImageResource(R.drawable.ic_magpie_mark);
             }
@@ -271,6 +275,9 @@ final class FloatingBall {
             int pad = Math.round(ctx.getResources().getDisplayMetrics().density
                     * sizeDp * 0.12f);
             iv.setPadding(pad, pad, pad, pad);
+        }
+        if (semi) {
+            iv.setAlpha(0.72f);
         }
 
         // 拖动 + 点击
