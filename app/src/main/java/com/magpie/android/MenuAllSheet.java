@@ -552,10 +552,14 @@ final class MenuAllSheet {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(36));
         slp.leftMargin = ui.dp(8);
         searchRow.addView(searchBtn, slp);
-        root.addView(searchRow);
 
+        // 搜索框跟设置列表放在同一个滚动容器里：往上滑时一起滚走，不再固定在顶部
         LinearLayout list = ui.column();
-        scroll.addView(list, new LinearLayout.LayoutParams(
+        LinearLayout scrollContent = ui.column();
+        scrollContent.addView(searchRow);
+        scrollContent.addView(list, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        scroll.addView(scrollContent, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // 已应用的搜索词：避免每次输入/点击重复重绘同一结果
