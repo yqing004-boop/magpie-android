@@ -403,6 +403,81 @@ final class MenuAllSheet {
     /** 保存设置页滚动位置：返回菜单再进来时恢复。 */
     private static int savedScrollY = 0;
 
+    /** 按关键词渲染设置列表（空关键词显示全部）。 */
+    private static void renderList(Activity act, Ui ui, Dialog dialog, MenuSheet.Host host,
+                                   LinearLayout list, String query) {
+        list.removeAllViews();
+        String q = query == null ? "" : query.trim();
+        boolean any = false;
+        boolean first = true;
+        for (Section s : sections(act)) {
+            java.util.List<Item> hits = new ArrayList<>();
+            for (Item it : s.items) {
+                if (q.isEmpty() || matches(it, q)) {
+                    hits.add(it);
+                }
+            }
+            if (hits.isEmpty()) {
+                continue;
+            }
+            any = true;
+            TextView gh = ui.text(s.title, Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, true);
+            gh.setLetterSpacing(0.06f);
+            LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            glp.setMargins(ui.dp(8), ui.dp(first ? 2 : 14), 0, ui.dp(8));
+            first = false;
+            list.addView(gh, glp);
+
+            LinearLayout card = ui.column();
+            card.setBackground(ui.card(18));
+            if (ui.style.elevationDp > 0) {
+                card.setElevation(ui.dp(ui.style.elevationDp));
+            }
+            for (int i = 0; i < hits.size(); i++) {
+                if (i > 0) {
+                    View line = new View(act);
+                    line.setBackgroundColor(ui.col(M3.OUTLINE_VARIANT));
+                    LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ui.dp(1)));
+                    llp.leftMargin = ui.dp(50);
+                    card.addView(line, llp);
+                }
+                card.addView(row(act, ui, dialog, host, hits.get(i)));
+            }
+            list.addView(card);
+        }
+        if (!any) {
+            TextView empty = ui.text("没有找到匹配「" + q + "」的设置项", Ui.SP_BODY,
+                    M3.ON_SURFACE_VARIANT, false);
+            empty.setPadding(ui.dp(8), ui.dp(24), ui.dp(8), ui.dp(8));
+            list.addView(empty);
+        }
+    }
+
+    /** 设置项是否匹配关键词：标题、副标题、说明、二级子项都参与匹配。 */
+    private static boolean matches(Item it, String q) {
+        String k = q.toLowerCase(java.util.Locale.US);
+        if (it.title != null && it.title.toLowerCase(java.util.Locale.US).contains(k)) {
+            return true;
+        }
+        if (it.subtitle != null && it.subtitle.toLowerCase(java.util.Locale.US).contains(k)) {
+            return true;
+        }
+        String d = desc(it.key);
+        if (d != null && d.toLowerCase(java.util.Locale.US).contains(k)) {
+            return true;
+        }
+        if (it.children != null) {
+            for (Item c : it.children) {
+                if (matches(c, q)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     static void show(final Activity act, final Ui ui, final MenuSheet.Host host) {
         final Dialog dialog = new Dialog(act, R.style.Theme_Magpie_Sheet);
         LinearLayout root = ui.column();
@@ -443,38 +518,60 @@ final class MenuAllSheet {
         bar.addView(title, tlp);
         root.addView(bar);
 
+        // 搜索框 + 搜索按钮：按关键词过滤设置项
+        LinearLayout searchRow = ui.row();
+        searchRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams srp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        srp.topMargin = ui.dp(4);
+        srp.bottomMargin = ui.dp(10);
+        searchRow.setLayoutParams(srp);
+
+        final android.widget.EditText searchIn = new android.widget.EditText(act);
+        searchIn.setHint("搜索设置选项…");
+        searchIn.setSingleLine(true);
+        searchIn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
+        searchIn.setTextColor(ui.col(M3.ON_SURFACE));
+        searchIn.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
+        searchIn.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOWEST), 999,
+                ui.col(M3.OUTLINE_VARIANT), 1f));
+        searchIn.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
+        searchRow.addView(searchIn, new LinearLayout.LayoutParams(
+                0, ui.dp(44), 1f));
+
+        final TextView searchBtn = ui.text("搜索", Ui.SP_BODY_LG, M3.ON_PRIMARY, true);
+        searchBtn.setGravity(Gravity.CENTER);
+        searchBtn.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
+        searchBtn.setBackground(ui.round(ui.col(M3.PRIMARY), 999));
+        searchBtn.setClickable(true);
+        searchBtn.setFocusable(true);
+        Motion.press(searchBtn);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44));
+        slp.leftMargin = ui.dp(8);
+        searchRow.addView(searchBtn, slp);
+        root.addView(searchRow);
+
         LinearLayout list = ui.column();
         scroll.addView(list, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        boolean first = true;
-        for (Section s : sections(act)) {
-            TextView gh = ui.text(s.title, Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, true);
-            gh.setLetterSpacing(0.06f);
-            LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            glp.setMargins(ui.dp(8), ui.dp(first ? 2 : 14), 0, ui.dp(8));
-            first = false;
-            list.addView(gh, glp);
+        renderList(act, ui, dialog, host, list, "");
 
-            LinearLayout card = ui.column();
-            card.setBackground(ui.card(18));
-            if (ui.style.elevationDp > 0) {
-                card.setElevation(ui.dp(ui.style.elevationDp));
+        searchBtn.setOnClickListener(v -> {
+            renderList(act, ui, dialog, host, list, searchIn.getText().toString());
+            scroll.post(() -> scroll.scrollTo(0, 0));
+        });
+        // 键盘上的「搜索」键同样触发
+        searchIn.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        searchIn.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) {
+                renderList(act, ui, dialog, host, list, searchIn.getText().toString());
+                scroll.post(() -> scroll.scrollTo(0, 0));
+                return true;
             }
-            for (int i = 0; i < s.items.length; i++) {
-                if (i > 0) {
-                    View line = new View(act);
-                    line.setBackgroundColor(ui.col(M3.OUTLINE_VARIANT));
-                    LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ui.dp(1)));
-                    llp.leftMargin = ui.dp(50);
-                    card.addView(line, llp);
-                }
-                card.addView(row(act, ui, dialog, host, s.items[i]));
-            }
-            list.addView(card);
-        }
+            return false;
+        });
 
         root.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
