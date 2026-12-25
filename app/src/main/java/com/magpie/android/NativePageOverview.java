@@ -1765,6 +1765,7 @@ final class NativePageOverview extends NativePage {
         String gw = "http://" + Prefs.browserHost(host) + ":"
                 + GatewayService.gatewayPort(host) + "/v1";
         card.addView(kv("OpenAI 兼容", gw, () -> copy(gw)));
+        card.addView(kv("本机密钥", "magpie", () -> copy("magpie")));
         card.addView(kv("网页界面", "http://127.0.0.1:"
                 + GatewayService.webPort(host) + "/", this::openWeb));
 
@@ -1772,7 +1773,7 @@ final class NativePageOverview extends NativePage {
         card.addView(kv("局域网", lan ? "已开启" : "仅本机", () -> host.startActivity(
                 new android.content.Intent(host, SettingsActivity.class))));
 
-        // 局域网 URL / 本机密钥 / 局域网密钥（地址和密钥点一下复制）
+        // 局域网 URL / 局域网密钥（地址和密钥点一下复制）
         gwLanUrlValue = kvValue("局域网 URL", lanUrlText(), () -> {
             String s = lanUrlText();
             if (s.startsWith("http")) {
@@ -1782,7 +1783,6 @@ final class NativePageOverview extends NativePage {
             }
         });
         card.addView((View) gwLanUrlValue.getParent());
-        card.addView(kv("本机密钥", "magpie", () -> copy("magpie")));
         gwLanKeyValue = kvValue("局域网密钥", lanKeyText(), () -> {
             String s = lanKeyText();
             if (lanSecret != null && !lanSecret.isEmpty()) {
