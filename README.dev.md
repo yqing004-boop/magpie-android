@@ -394,6 +394,45 @@ magpie 的日志会一直增长，所以 `service.sh` 和 `magpie.service` 都�
 
 阈值在 `service.sh` / `magpie.service` 里的 `LOG_MAX_BYTES=5242880`（5 MB），要改就同时改两处。
 
+## 插件网页登录协议（通用）
+
+插件在 `HOME/magpie-browser-login-request.json` 写一个 JSON，请求壳打开 App 内 WebView 登录：
+
+```json
+{
+  "provider": "my-plugin",
+  "url": "https://example.com/login",
+  "domains": ["example.com"],
+  "tokenFile": "magpie-browser-login-cookies.json"
+}
+```
+
+- `provider`：插件自己的 id（用于标识与写入结果）。
+- `url`：登录页地址（https）。
+- `domains`：要抓 Cookie 的域名数组（也接受单个 `domain` 字符串）；匹配该域及其子域。不写 domains 且 provider 不是旧三个（mclaw / e2sci / chatexcel）时，自动取 url 的主机名。
+- `tokenFile`：可选，写回的文件名（只允许纯文件名，不能带路径）；默认 `magpie-browser-login-cookies.json`。
+
+壳打开 WebView，用户完成人机验证 / 登录后，**手动点底部「保存登录态」**（不会自动检测登录完成，也不会自动关窗）。壳抓取 `domains` 下全部 Cookie（含 httpOnly；优先读 WebView 的 Cookies SQLite，CookieManager 兜底）和浏览器 UA，写回 `HOME/<tokenFile>`：
+
+```json
+{
+  "provider": "my-plugin",
+  "url": "https://example.com/login",
+  "savedAt": 1766000000000,
+  "domains": ["example.com"],
+  "cookies": [
+    {"domain": ".example.com", "name": "session", "value": "...", "path": "/", "expires": 0, "secure": true, "httpOnly": true}
+  ],
+  "cookieHeader": "session=...; other=...",
+  "byDomain": {"example.com": "session=...; other=..."},
+  "userAgent": "Mozilla/5.0 ..."
+}
+```
+
+- 只捕获声明域名及其子域的 Cookie；请求文件大小上限 64KB，读取后即删；http 明文登录页仍会拦截；顶栏始终显示当前主机名。
+- 插件拿到后自行删除该 token 文件。
+- 旧的 `mclaw` / `e2sci` / `chatexcel` 不带 `domains` 时保持原来的自动抓取逻辑（`magpie-browser-login-token.json` / `.txt`），不受影响。
+
 ## 版本号说明
 
 | 位置 | 值 | 含义 |

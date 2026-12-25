@@ -242,18 +242,20 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                 loginPollBusy = true;
                 final android.content.Context appCtx = NativeHome.this;
                 Thread t = new Thread(() -> {
-                    String[] r = null;
+                    WebLoginActivity.LoginRequest r = null;
                     try {
                         r = WebLoginActivity.takeLoginRequest(appCtx);
                     } catch (Throwable ignored) {
                     }
-                    final String[] res = r;
+                    final WebLoginActivity.LoginRequest res = r;
                     uiHandler.post(() -> {
                         loginPollBusy = false;
                         if (res != null && resumed && !isFinishing()) {
                             startActivity(new Intent(NativeHome.this, WebLoginActivity.class)
-                                    .putExtra(WebLoginActivity.EXTRA_PROVIDER, res[0])
-                                    .putExtra(WebLoginActivity.EXTRA_URL, res[1]));
+                                    .putExtra(WebLoginActivity.EXTRA_PROVIDER, res.provider)
+                                    .putExtra(WebLoginActivity.EXTRA_URL, res.url)
+                                    .putExtra(WebLoginActivity.EXTRA_DOMAINS, res.domains)
+                                    .putExtra(WebLoginActivity.EXTRA_TOKEN_FILE, res.tokenFile));
                         }
                     });
                 }, "login-req-poll");

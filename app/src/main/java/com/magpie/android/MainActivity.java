@@ -535,11 +535,13 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
             if (appInBackground) {
                 return;
             }
-            String[] r = WebLoginActivity.takeLoginRequest(MainActivity.this);
+            WebLoginActivity.LoginRequest r = WebLoginActivity.takeLoginRequest(MainActivity.this);
             if (r != null) {
                 startActivity(new Intent(MainActivity.this, WebLoginActivity.class)
-                        .putExtra(WebLoginActivity.EXTRA_PROVIDER, r[0])
-                        .putExtra(WebLoginActivity.EXTRA_URL, r[1]));
+                        .putExtra(WebLoginActivity.EXTRA_PROVIDER, r.provider)
+                        .putExtra(WebLoginActivity.EXTRA_URL, r.url)
+                        .putExtra(WebLoginActivity.EXTRA_DOMAINS, r.domains)
+                        .putExtra(WebLoginActivity.EXTRA_TOKEN_FILE, r.tokenFile));
             }
             ui.postDelayed(this, 1000);
         }

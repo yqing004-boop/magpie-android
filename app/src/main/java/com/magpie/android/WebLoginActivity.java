@@ -46,10 +46,24 @@ public final class WebLoginActivity extends Activity {
 
     public static final String EXTRA_URL = "url";
     public static final String EXTRA_PROVIDER = "provider";
+    /** 通用网页登录：请求文件里声明的要抓 Cookie 的域名（JSONArray 或单个 domain）。 */
+    public static final String EXTRA_DOMAINS = "domains";
+    /** 通用网页登录：可选输出文件名（只允许当前目录下的纯文件名）。 */
+    public static final String EXTRA_TOKEN_FILE = "token_file";
     public static final String URL_E2SCI = "https://www.e2sci.com/app";
     public static final String URL_CHATEXCEL = "https://www.chatexcel.com/login";
     /** 插件写这个文件请求壳打开网页登录（MClaw 自动用，不在菜单里出现）。 */
     public static final String REQUEST_FILE = "magpie-browser-login-request.json";
+    /** 通用网页登录默认写回的文件名。 */
+    public static final String GENERIC_TOKEN_FILE = "magpie-browser-login-cookies.json";
+
+    /** 从请求文件读到的网页登录请求。 */
+    static final class LoginRequest {
+        String provider = "mclaw";
+        String url = "";
+        String[] domains = new String[0];
+        String tokenFile = "";
+    }
 
     /** 桌面 Chrome UA：这些登录页嗅探手机 UA 会去拉 App，桌面 UA 才走网页登录（用户要求全部 provider 都用桌面 UA）。 */
     private static final String UA_DESKTOP_CHROME =
@@ -58,6 +72,11 @@ public final class WebLoginActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private WebView web;
     private boolean grabbed;
+    /** 通用网页登录（插件声明域名，手动点「保存登录态」抓 Cookie + UA）。 */
+    private boolean generic;
+    private String[] domains = new String[0];
+    private String tokenFile = "";
+    private boolean saveBusy;
 
     /**
      * 进入登录页时已经存在的凭据指纹。
@@ -261,7 +280,7 @@ public final class WebLoginActivity extends Activity {
      *
      * @return {provider, url}；没有请求返回 null
      */
-    static String[] takeLoginRequest(android.content.Context ctx) {
+    static LoginRequest takeLoginRequest(android.content.Context ctx) {
         try {
             File f = new File(GatewayService.homeDir(ctx), REQUEST_FILE);
             if (!f.isFile()) {
@@ -295,15 +314,98 @@ public final class WebLoginActivity extends Activity {
             }
             //noinspection ResultOfMethodCallIgnored
             f.delete();
-            String u = o.optString("url", "");
-            String pr = o.optString("provider", "mclaw");
-            if (u.isEmpty()) {
+            LoginRequest r = new LoginRequest();
+            r.url = o.optString("url", "").trim();
+            if (r.url.isEmpty()) {
                 return null;
             }
-            return new String[]{pr, u};
+            r.provider = o.optString("provider", "mclaw").trim();
+            if (r.provider.isEmpty()) {
+                r.provider = "mclaw";
+            }
+            JSONArray da = o.optJSONArray("domains");
+            java.util.List<String> ds = new java.util.ArrayList<>();
+            if (da != null) {
+                for (int i = 0; i < da.length(); i++) {
+                    String d = normalizeDomain(da.optString(i, ""));
+                    if (!d.isEmpty() && !ds.contains(d)) {
+                        ds.add(d);
+                    }
+                }
+            }
+            if (ds.isEmpty() && o.has("domain")) {
+                String d = normalizeDomain(o.optString("domain", ""));
+                if (!d.isEmpty()) {
+                    ds.add(d);
+                }
+            }
+            r.domains = ds.toArray(new String[0]);
+            r.tokenFile = sanitizeTokenFile(o.optString("tokenFile", ""));
+            return r;
         } catch (Exception e) {
             return null;
         }
+    }
+
+    /** 域名归一化：小写、去掉前导点/*. 和端口；非法返回空串。 */
+    static String normalizeDomain(String d) {
+        if (d == null) {
+            return "";
+        }
+        String s = d.trim().toLowerCase(Locale.ROOT);
+        while (s.startsWith("*.")) {
+            s = s.substring(2);
+        }
+        while (s.startsWith(".")) {
+            s = s.substring(1);
+        }
+        int colon = s.indexOf(':');
+        if (colon > 0) {
+            s = s.substring(0, colon);
+        }
+        if (s.isEmpty() || s.contains("/") || s.contains("\\") || s.contains(" ")
+                || s.contains("@")) {
+            return "";
+        }
+        return s;
+    }
+
+    private static String[] sanitizeDomains(String[] raw) {
+        if (raw == null || raw.length == 0) {
+            return new String[0];
+        }
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (String x : raw) {
+            String d = normalizeDomain(x);
+            if (!d.isEmpty() && !out.contains(d)) {
+                out.add(d);
+            }
+        }
+        return out.toArray(new String[0]);
+    }
+
+    /** 只接受当前目录下的纯文件名，防路径穿越。 */
+    static String sanitizeTokenFile(String name) {
+        if (name == null) {
+            return "";
+        }
+        String n = name.trim();
+        if (n.isEmpty() || n.length() > 100) {
+            return "";
+        }
+        if (n.startsWith(".") || n.contains("/") || n.contains("\\")
+                || n.contains("..") || n.contains(" ")) {
+            return "";
+        }
+        for (int i = 0; i < n.length(); i++) {
+            char c = n.charAt(i);
+            boolean ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
+                    || (c >= '0' && c <= '9') || c == '.' || c == '_' || c == '-';
+            if (!ok) {
+                return "";
+            }
+        }
+        return n;
     }
 
     @Override
@@ -320,7 +422,20 @@ public final class WebLoginActivity extends Activity {
             } else {
                 provider = url.contains("chatexcel") ? "chatexcel" : "e2sci";
             }
+            domains = sanitizeDomains(getIntent().getStringArrayExtra(EXTRA_DOMAINS));
+            tokenFile = sanitizeTokenFile(getIntent().getStringExtra(EXTRA_TOKEN_FILE));
         }
+        boolean legacyProvider = "mclaw".equals(provider) || "e2sci".equals(provider)
+                || "chatexcel".equals(provider);
+        // 通用协议：请求里声明了 domains，或者不是旧的三个写死 provider。
+        // 旧三个 provider 不带 domains 时保持原来的自动抓取逻辑。
+        if (domains.length == 0 && !legacyProvider) {
+            String dh = normalizeDomain(hostOf(url));
+            if (!dh.isEmpty()) {
+                domains = new String[]{dh};
+            }
+        }
+        generic = domains.length > 0 || !legacyProvider;
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -338,8 +453,22 @@ public final class WebLoginActivity extends Activity {
         root.addView(hostBar);
 
         TextView hint = new TextView(this);
-        hint.setText("登录完成后会自动完成授权，窗口随即关闭。\n"
-                + "请先在供应商页点『登录』（插件开始等待），再回到这里在 App 内登录。");
+        if (generic) {
+            StringBuilder dl = new StringBuilder();
+            for (String d : domains) {
+                if (dl.length() > 0) {
+                    dl.append("、");
+                }
+                dl.append(d);
+            }
+            hint.setText("完成人机验证并登录成功后，点最下方「保存登录态」。\n"
+                    + "将保存这些域名的全部 Cookie（含 httpOnly）："
+                    + (dl.length() == 0 ? "（请求未声明域名）" : dl)
+                    + "\n并连同浏览器 UA 一起写回给插件。");
+        } else {
+            hint.setText("登录完成后会自动完成授权，窗口随即关闭。\n"
+                    + "请先在供应商页点『登录』（插件开始等待），再回到这里在 App 内登录。");
+        }
         hint.setPadding(pad, pad, pad, pad);
         hint.setTextSize(12.5f);
         root.addView(hint);
@@ -416,6 +545,9 @@ public final class WebLoginActivity extends Activity {
         });
         root.addView(web, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        if (generic) {
+            root.addView(buildSaveBar(pad));
+        }
 
         setContentView(root);
         // mclaw：请求文件给的是 yun.139.com 根地址时，直接进 SPA 本体，少一次「进 App」诱导
@@ -427,9 +559,36 @@ public final class WebLoginActivity extends Activity {
             }
         }
         web.loadUrl(startUrl);
-        // 记录「进入时已有的凭据」，轮询只接受与它不同的新值
-        captureBaseline();
-        ui.postDelayed(poll, 1200);
+        if (!generic) {
+            // 旧 provider：记录「进入时已有的凭据」，轮询只接受与它不同的新值
+            captureBaseline();
+            ui.postDelayed(poll, 1200);
+        }
+    }
+
+    /** 通用网页登录底部操作条：手动点「保存登录态」才抓 Cookie。 */
+    private View buildSaveBar(int pad) {
+        float d = getResources().getDisplayMetrics().density;
+        LinearLayout foot = new LinearLayout(this);
+        foot.setOrientation(LinearLayout.VERTICAL);
+        foot.setPadding(pad, pad, pad, pad);
+        TextView save = new TextView(this);
+        save.setText("保存登录态");
+        save.setTextSize(15f);
+        save.setTextColor(0xFFFFFFFF);
+        save.setGravity(android.view.Gravity.CENTER);
+        save.setPadding(pad, (int) (d * 12), pad, (int) (d * 12));
+        android.graphics.drawable.GradientDrawable g =
+                new android.graphics.drawable.GradientDrawable();
+        g.setColor(0xFF1B6EF3);
+        g.setCornerRadius(999);
+        save.setBackground(g);
+        save.setClickable(true);
+        save.setFocusable(true);
+        save.setOnClickListener(v -> saveGenericLogin());
+        foot.addView(save, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return foot;
     }
 
     /** evaluateJavascript 返回的是「JSON 字符串的 JSON 表示」：先解一层再读 token。 */
@@ -463,9 +622,8 @@ public final class WebLoginActivity extends Activity {
         if (lower.startsWith("https://")) {
             String h = hostOf(u);
             updateHostBar(u);
-            if (!hostAllowed(h)) {
-                // 非已知供应商域：不直接拦死（有些登录会跳到临时域），
-                // 但必须让用户看清楚「这不在已知清单里」再决定。
+            if (!generic && !hostAllowed(h)) {
+                // 旧 provider：非已知域先让用户确认
                 confirmForeign(u, h);
                 return true;
             }
@@ -473,7 +631,9 @@ public final class WebLoginActivity extends Activity {
         }
         // 深链里常带 ticket/token，写轨迹前必须脱敏 —— 诊断包会被导出/外发（S21）
         AppTrace.add("weblogin", "拦截自定义 scheme: " + Redact.text(u));
-        tryExtractTokenFromDeepLink(u);
+        if (!generic) {
+            tryExtractTokenFromDeepLink(u);
+        }
         return true;
     }
 
@@ -760,6 +920,267 @@ public final class WebLoginActivity extends Activity {
             }
             // rename 是原子的：不先删目标（原来 delete 再 rename 有一个
             // 窗口期，插件在这期间读到「文件不存在」）
+            boolean ok = tmp.renameTo(f);
+            if (!ok) {
+                //noinspection ResultOfMethodCallIgnored
+                f.delete();
+                ok = tmp.renameTo(f);
+            }
+            if (!ok) {
+                //noinspection ResultOfMethodCallIgnored
+                tmp.delete();
+                return false;
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * 通用网页登录：用户点「保存登录态」后抓声明域名的全部 Cookie（含 httpOnly）+ UA，
+     * 写回 token 文件并关闭窗口。
+     */
+    private void saveGenericLogin() {
+        if (saveBusy) {
+            return;
+        }
+        if (domains.length == 0) {
+            Toast.makeText(this, "请求里没有声明要抓的域名", Toast.LENGTH_LONG).show();
+            return;
+        }
+        saveBusy = true;
+        final String ua = web == null ? UA_DESKTOP_CHROME
+                : web.getSettings().getUserAgentString();
+        final String[] ds = domains;
+        new Thread(() -> {
+            final JSONObject cap = captureCookiesForDomains(ds, ua);
+            ui.post(() -> {
+                saveBusy = false;
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                if (cap == null) {
+                    Toast.makeText(this, "读取 Cookie 失败，请重试", Toast.LENGTH_LONG).show();
+                    return;
+                }
+                JSONArray arr = cap.optJSONArray("cookies");
+                int n = arr == null ? 0 : arr.length();
+                if (n == 0) {
+                    Toast.makeText(this,
+                            "没抓到 Cookie：请确认已登录成功，或检查请求里声明的域名对不对",
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+                if (!writeGenericToken(cap)) {
+                    Toast.makeText(this, "登录态已获取，但写入本地失败，请重试",
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+                grabbed = true;
+                ui.removeCallbacks(poll);
+                Toast.makeText(this, "已保存登录态（" + n + " 个 Cookie）",
+                        Toast.LENGTH_SHORT).show();
+                destroyWeb();
+                finish();
+            });
+        }, "weblogin-save").start();
+    }
+
+    private static boolean hostMatches(String hostKey, String domain) {
+        if (hostKey == null || domain == null || domain.isEmpty()) {
+            return false;
+        }
+        String h = hostKey.toLowerCase(Locale.ROOT);
+        if (h.startsWith(".")) {
+            h = h.substring(1);
+        }
+        return h.equals(domain) || h.endsWith("." + domain);
+    }
+
+    /**
+     * 抓声明域名的 Cookie：优先读 WebView 的 Cookies SQLite（全量、含 httpOnly、带 domain/path/expires），
+     * 再用 CookieManager 兜底补漏。
+     */
+    private JSONObject captureCookiesForDomains(String[] ds, String ua) {
+        try {
+            CookieManager cm = CookieManager.getInstance();
+            try {
+                cm.flush();
+            } catch (Throwable ignored) {
+            }
+            java.util.LinkedHashMap<String, JSONObject> map = new java.util.LinkedHashMap<>();
+            File data = getFilesDir().getParentFile();
+            if (data != null) {
+                String[] cands = {"app_webview/Cookies", "app_webview/Default/Cookies",
+                        "app_webview/Default/Network/Cookies"};
+                for (String c : cands) {
+                    File db = new File(data, c);
+                    if (!db.isFile()) {
+                        continue;
+                    }
+                    SQLiteDatabase d = null;
+                    Cursor cu = null;
+                    try {
+                        d = SQLiteDatabase.openDatabase(db.getAbsolutePath(), null,
+                                SQLiteDatabase.OPEN_READONLY);
+                        cu = d.rawQuery("select host_key,name,value,path,expires_utc,"
+                                + "is_secure,is_httponly from cookies", null);
+                        while (cu.moveToNext()) {
+                            String host = cu.getString(0);
+                            boolean match = false;
+                            for (String dom : ds) {
+                                if (hostMatches(host, dom)) {
+                                    match = true;
+                                    break;
+                                }
+                            }
+                            if (!match) {
+                                continue;
+                            }
+                            String value = cu.getString(2);
+                            if (value == null || value.isEmpty()) {
+                                continue;   // 加密存的值读不出来，跳过
+                            }
+                            String name = cu.getString(1);
+                            String path = cu.getString(3);
+                            JSONObject ck = new JSONObject();
+                            ck.put("domain", host);
+                            ck.put("name", name);
+                            ck.put("value", value);
+                            ck.put("path", path == null ? "/" : path);
+                            long expUtc = cu.getLong(4);
+                            ck.put("expires", expUtc > 0
+                                    ? (expUtc / 1000L - 11644473600000L) : 0);
+                            ck.put("secure", cu.getInt(5) != 0);
+                            ck.put("httpOnly", cu.getInt(6) != 0);
+                            map.put(host + "|" + name + "|" + path, ck);
+                        }
+                    } catch (Throwable ignored) {
+                    } finally {
+                        if (cu != null) {
+                            cu.close();
+                        }
+                        if (d != null) {
+                            d.close();
+                        }
+                    }
+                }
+            }
+            // CookieManager 兜底/补漏（有些 WebView 版本拿得到非 httpOnly Cookie；
+            // SQLite 读不到时至少还有它）
+            for (String dom : ds) {
+                for (String urlStr : new String[]{"https://" + dom + "/",
+                        "https://www." + dom + "/"}) {
+                    String all = null;
+                    try {
+                        all = cm.getCookie(urlStr);
+                    } catch (Throwable ignored) {
+                    }
+                    if (all == null || all.isEmpty()) {
+                        continue;
+                    }
+                    for (String part : all.split(";")) {
+                        String p = part.trim();
+                        int eq = p.indexOf('=');
+                        if (eq <= 0) {
+                            continue;
+                        }
+                        String name = p.substring(0, eq).trim();
+                        String val = p.substring(eq + 1).trim();
+                        if (name.isEmpty()) {
+                            continue;
+                        }
+                        boolean exists = false;
+                        for (JSONObject ck : map.values()) {
+                            if (name.equals(ck.optString("name"))
+                                    && hostMatches(ck.optString("domain"), dom)) {
+                                exists = true;
+                                break;
+                            }
+                        }
+                        if (exists) {
+                            continue;
+                        }
+                        JSONObject ck = new JSONObject();
+                        ck.put("domain", "." + dom);
+                        ck.put("name", name);
+                        ck.put("value", val);
+                        ck.put("path", "/");
+                        ck.put("expires", 0);
+                        ck.put("secure", true);
+                        ck.put("httpOnly", false);
+                        map.put("." + dom + "|" + name + "|/", ck);
+                    }
+                }
+            }
+            JSONArray arr = new JSONArray();
+            StringBuilder header = new StringBuilder();
+            JSONObject byDomain = new JSONObject();
+            for (String dom : ds) {
+                StringBuilder sb = new StringBuilder();
+                for (JSONObject ck : map.values()) {
+                    if (!hostMatches(ck.optString("domain"), dom)) {
+                        continue;
+                    }
+                    if (sb.length() > 0) {
+                        sb.append("; ");
+                    }
+                    sb.append(ck.optString("name")).append("=").append(ck.optString("value"));
+                }
+                if (sb.length() > 0) {
+                    byDomain.put(dom, sb.toString());
+                }
+            }
+            java.util.LinkedHashSet<String> seen = new java.util.LinkedHashSet<>();
+            for (JSONObject ck : map.values()) {
+                String kv = ck.optString("name") + "=" + ck.optString("value");
+                if (seen.add(kv)) {
+                    arr.put(ck);
+                    if (header.length() > 0) {
+                        header.append("; ");
+                    }
+                    header.append(kv);
+                }
+            }
+            JSONObject out = new JSONObject();
+            out.put("cookies", arr);
+            out.put("cookieHeader", header.toString());
+            out.put("byDomain", byDomain);
+            out.put("userAgent", ua == null ? "" : ua);
+            return out;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 写通用 token 文件：{provider,url,savedAt,domains,cookies,cookieHeader,byDomain,userAgent}。 */
+    private boolean writeGenericToken(JSONObject cap) {
+        try {
+            File home = GatewayService.homeDir(this);
+            if (!home.isDirectory() && !home.mkdirs()) {
+                return false;
+            }
+            JSONObject o = new JSONObject();
+            o.put("provider", provider);
+            o.put("url", url);
+            o.put("savedAt", System.currentTimeMillis());
+            JSONArray ds = new JSONArray();
+            for (String d : domains) {
+                ds.put(d);
+            }
+            o.put("domains", ds);
+            o.put("cookies", cap.optJSONArray("cookies"));
+            o.put("cookieHeader", cap.optString("cookieHeader", ""));
+            o.put("byDomain", cap.optJSONObject("byDomain"));
+            o.put("userAgent", cap.optString("userAgent", ""));
+            String name = tokenFile.isEmpty() ? GENERIC_TOKEN_FILE : tokenFile;
+            File f = new File(home, name);
+            File tmp = new File(home, name + "." + System.nanoTime() + ".tmp");
+            try (FileOutputStream out = new FileOutputStream(tmp)) {
+                out.write(o.toString().getBytes("UTF-8"));
+                out.getFD().sync();
+            }
             boolean ok = tmp.renameTo(f);
             if (!ok) {
                 //noinspection ResultOfMethodCallIgnored
