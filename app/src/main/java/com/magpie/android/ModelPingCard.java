@@ -85,10 +85,12 @@ final class ModelPingCard {
     private static final class PingRes {
         boolean ok;
         boolean stream;
+        boolean rawText;   // true：text 是逐行账号结果（served/check），不套「模型返回："…"」
         long ttftMs;
         long totalMs;
         int chunks;
         long spanMs;
+        double tps;        // served/check 的平均输出速度
         String err = "";
         String text = "";
         String note = "";
@@ -177,6 +179,7 @@ final class ModelPingCard {
     private TextView resultStatus;
     private LinearLayout metricsRow;
     private TextView m1v, m2v, m3v;
+    private TextView m1l, m2l, m3l;
     private TextView previewView;
     private TextView noteView;
 
@@ -485,8 +488,8 @@ final class ModelPingCard {
 
         btnStream = makeBigButton(R.drawable.ic_activity, "流式探测", false);
         LinearLayout.LayoutParams bslp = new LinearLayout.LayoutParams(
-                0, ui.dp(48), 1f);
-        bslp.leftMargin = ui.dp(10);
+                0, ui.dp(38), 1f);
+        bslp.leftMargin = ui.dp(8);
         btnStream.setLayoutParams(bslp);
         btnStream.setOnClickListener(v -> onStreamClicked());
         actionsRow.addView(btnStream);
@@ -532,6 +535,9 @@ final class ModelPingCard {
         m1v = addMetric(metricsRow, "首字 TTFT");
         m2v = addMetric(metricsRow, "帧 / 秒");
         m3v = addMetric(metricsRow, "总耗时");
+        m1l = (TextView) ((LinearLayout) metricsRow.getChildAt(0)).getChildAt(1);
+        m2l = (TextView) ((LinearLayout) metricsRow.getChildAt(1)).getChildAt(1);
+        m3l = (TextView) ((LinearLayout) metricsRow.getChildAt(2)).getChildAt(1);
         resultBox.addView(metricsRow);
 
         previewView = ui.text("", 12.5f, M3.ON_SURFACE, false);
@@ -588,16 +594,16 @@ final class ModelPingCard {
     private LinearLayout makeBigButton(int iconRes, String label, boolean primary) {
         LinearLayout b = ui.row();
         b.setGravity(Gravity.CENTER);
-        b.setPadding(ui.dp(12), 0, ui.dp(12), 0);
-        b.setLayoutParams(new LinearLayout.LayoutParams(0, ui.dp(48), 1f));
+        b.setPadding(ui.dp(10), 0, ui.dp(10), 0);
+        b.setLayoutParams(new LinearLayout.LayoutParams(0, ui.dp(38), 1f));
         b.setBackground(primary
-                ? ui.round(ui.col(M3.PRIMARY), 16)
-                : ui.round(withAlpha(ui.col(M3.PRIMARY), 0x22), 16));
-        ImageView ic = ui.icon(iconRes, primary ? M3.ON_PRIMARY : M3.PRIMARY, 18);
-        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18));
-        ilp.rightMargin = ui.dp(6);
+                ? ui.round(ui.col(M3.PRIMARY), 13)
+                : ui.round(withAlpha(ui.col(M3.PRIMARY), 0x22), 13));
+        ImageView ic = ui.icon(iconRes, primary ? M3.ON_PRIMARY : M3.PRIMARY, 16);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16));
+        ilp.rightMargin = ui.dp(5);
         b.addView(ic, ilp);
-        TextView t = ui.text(label, 14.5f, primary ? M3.ON_PRIMARY : M3.PRIMARY, true);
+        TextView t = ui.text(label, 13.5f, primary ? M3.ON_PRIMARY : M3.PRIMARY, true);
         t.setSingleLine(true);
         b.addView(t);
         b.setClickable(true);
@@ -682,12 +688,7 @@ final class ModelPingCard {
     // ------------------------------------------------------------------
 
     void onShown() {
-        if (Prefs.dashboardActive(host)) {
-            disabledNote.setVisibility(View.VISIBLE);
-            bodyWrap.setVisibility(View.GONE);
-            stylePill("idle", "实时探测");
-            return;
-        }
+        // 看板模式也支持「连通测试 / 测本页」：走远端 /api/served/check（只读诊断 POST，不改远端配置）
         disabledNote.setVisibility(View.GONE);
         bodyWrap.setVisibility(View.VISIBLE);
         if (running || loading) {
@@ -742,6 +743,11 @@ final class ModelPingCard {
                 renderAll();
                 if (entries.isEmpty()) {
                     statusLine.setText("没有读到供应商或模型");
+                } else if (Prefs.dashboardActive(host)) {
+                    statusLine.setText("看板模式：支持「连通测试」和「测本页」；「流式探测」需本机网关");
+                } else {
+                    statusLine.setText("共 " + currentModelsAll().size()
+                            + " 个模型 · 点下方「连通测试」或「流式探测」开始");
                 }
             });
         }, "ping-models").start();
@@ -1415,8 +1421,9 @@ final class ModelPingCard {
     private void updateActions() {
         boolean can = !running && selectedModel != null && !selectedModel.isEmpty()
                 && selectedEntry != null && !currentModelsAll().isEmpty();
+        boolean canStream = can && !Prefs.dashboardActive(host);
         setBtnEnabled(btnQuick, can);
-        setBtnStreamEnabled(btnStream, can);
+        setBtnStreamEnabled(btnStream, canStream);
         btnPageTest.setAlpha(can ? 1f : 0.45f);
         btnPageTest.setClickable(can);
         btnPageTest.setFocusable(can);
@@ -1543,6 +1550,8 @@ final class ModelPingCard {
         renderAll();
         if (selectedModel.isEmpty()) {
             statusLine.setText("这个来源没有可测试的模型");
+        } else if (Prefs.dashboardActive(host)) {
+            statusLine.setText("看板模式：支持「连通测试」和「测本页」；「流式探测」需本机网关");
         } else {
             statusLine.setText("共 " + ms.size() + " 个模型 · 点下方「连通测试」或「流式探测」开始");
         }
@@ -1595,6 +1604,10 @@ final class ModelPingCard {
         if (running) {
             return;
         }
+        if (Prefs.dashboardActive(host)) {
+            Toast.makeText(host, "看板模式不支持流式探测，可用「连通测试」", Toast.LENGTH_SHORT).show();
+            return;
+        }
         if (selectedModel == null || selectedModel.isEmpty()) {
             Toast.makeText(host, "先选一个模型", Toast.LENGTH_SHORT).show();
             return;
@@ -1636,9 +1649,9 @@ final class ModelPingCard {
         Mdl m = findModel(ref);
         statusLine.setText("⏳ 正在测 " + ref + " …");
         showResultRunning(ref, m != null ? m.label : ref,
-                "⏳ 正在向 " + ref + " 发起端到端连通性测试…");
+                "⏳ 正在向 " + ref + " 发起端到端连通性测试…", false);
         new Thread(() -> {
-            PingRes r = doPing(ref, "hi", 8, false, null);
+            PingRes r = checkServed(ref);
             host.post(() -> {
                 if (seq != runSeq) {
                     return;
@@ -1652,6 +1665,10 @@ final class ModelPingCard {
         if (running || ref == null || ref.isEmpty()) {
             return;
         }
+        if (Prefs.dashboardActive(host)) {
+            Toast.makeText(host, "看板模式不支持流式探测，可用「连通测试」", Toast.LENGTH_SHORT).show();
+            return;
+        }
         running = true;
         streaming = true;
         batch = false;
@@ -1662,7 +1679,7 @@ final class ModelPingCard {
         Mdl m = findModel(ref);
         statusLine.setText("流式测试中：" + ref);
         showResultRunning(ref, m != null ? m.label : ref,
-                "正在以流式方式探测 " + ref + " …");
+                "正在以流式方式探测 " + ref + " …", true);
         final Progress cb = partial -> host.post(() -> {
             if (seq != runSeq || !running || !streaming) {
                 return;
@@ -1715,7 +1732,7 @@ final class ModelPingCard {
                         statusLine.setText("正在测 " + m.ref + "（" + idx + "/" + n + "）…");
                     }
                 });
-                PingRes r = doPing(m.ref, "hi", 8, false, null);
+                PingRes r = checkServed(m.ref);
                 if ("已停止".equals(r.err)) {
                     break;
                 }
@@ -1784,10 +1801,17 @@ final class ModelPingCard {
         applyResult(r, false);
         if (r.ok) {
             long ms = r.ttftMs > 0 ? r.ttftMs : r.totalMs;
-            stylePill("ok", "首字 " + ms + "ms");
-            statusLine.setText(r.stream
-                    ? "✅ " + r.modelRef + " 流式探测完成 · 总耗时 " + r.totalMs + " ms"
-                    : "✅ " + r.modelRef + " 连通正常 · " + r.totalMs + " ms");
+            if (r.tone == 1) {
+                stylePill("warn", "部分可用");
+                statusLine.setText("⚠️ " + r.modelRef + " 部分可用 · " + r.note);
+            } else {
+                stylePill("ok", "首字 " + ms + "ms");
+                statusLine.setText(r.stream
+                        ? "✅ " + r.modelRef + " 流式探测完成 · 总耗时 " + r.totalMs + " ms"
+                        : "✅ " + r.modelRef
+                        + (r.note != null && !r.note.isEmpty() ? " · " + r.note : " 连通正常")
+                        + " · 首字 " + ms + "ms");
+            }
         } else {
             stylePill("bad", stream ? "流式异常" : "探测异常");
             statusLine.setText("❌ " + r.modelRef + " · " + r.err);
@@ -1827,11 +1851,14 @@ final class ModelPingCard {
         resultBox.setVisibility(View.GONE);
     }
 
-    private void showResultRunning(String ref, String label, String text) {
+    private void showResultRunning(String ref, String label, String text, boolean stream) {
         resultBox.setVisibility(View.VISIBLE);
         resultHeader.setText(ref);
         resultStatus.setText("探测中…");
         metricsRow.setVisibility(View.VISIBLE);
+        m1l.setText("首字 TTFT");
+        m2l.setText(stream ? "帧 / 秒" : "输出 tok/s");
+        m3l.setText("总耗时");
         m1v.setText("—");
         m2v.setText("—");
         m3v.setText("—");
@@ -1870,6 +1897,9 @@ final class ModelPingCard {
         resultHeader.setText(r.modelRef);
         resultStatus.setText("逐字接收中…");
         metricsRow.setVisibility(View.VISIBLE);
+        m1l.setText("首字 TTFT");
+        m2l.setText("帧 / 秒");
+        m3l.setText("总耗时");
         m1v.setText(r.ttftMs > 0 ? r.ttftMs + "ms" : "—");
         double rate = r.chunks > 1 && r.spanMs >= 15
                 ? (r.chunks - 1) * 1000.0 / r.spanMs : 0;
@@ -1888,18 +1918,24 @@ final class ModelPingCard {
         resultStatus.setText(r.ok
                 ? (r.stream
                         ? (r.tone == 1 ? "SSE 完成（有提示）" : "SSE 完成")
-                        : "连通正常")
+                        : (r.tone == 1 ? "部分可用" : "连通正常"))
                 : (r.stream ? "流式失败" : "连通失败"));
         metricsRow.setVisibility(View.VISIBLE);
+        m1l.setText("首字 TTFT");
+        m2l.setText(r.stream ? "帧 / 秒" : "输出 tok/s");
+        m3l.setText("总耗时");
         m1v.setText(r.ttftMs > 0 ? r.ttftMs + "ms" : "—");
         double rate = r.chunks > 1 && r.spanMs >= 15
                 ? (r.chunks - 1) * 1000.0 / r.spanMs : 0;
+        if (!r.stream && r.tps > 0) {
+            rate = r.tps;
+        }
         m2v.setText(rate > 0 ? String.format(Locale.US, "%.1f", rate) : "—");
         m3v.setText(fmtMs(r.totalMs));
         boolean hasText = r.text != null && !r.text.isEmpty();
         if (hasText) {
             previewView.setVisibility(View.VISIBLE);
-            previewView.setText(r.stream ? r.text : "模型返回：\"" + r.text + "\"");
+            previewView.setText((r.stream || r.rawText) ? r.text : "模型返回：\"" + r.text + "\"");
         } else {
             previewView.setVisibility(View.GONE);
         }
@@ -2000,7 +2036,144 @@ final class ModelPingCard {
     }
 
     // ------------------------------------------------------------------
-    // 单次请求：流式 SSE，测首字 / 帧速 / 总耗时
+    // 连通测试：走 magpie 的 /api/served/check（逐账号真实请求；本机和看板都可用）
+    // ------------------------------------------------------------------
+
+    private PingRes checkServed(String ref) {
+        final PingRes r = new PingRes();
+        r.modelRef = ref;
+        r.stream = false;
+        r.rawText = true;
+        Mdl mm = findModel(ref);
+        r.modelLabel = mm != null ? mm.label : ref;
+        int slash = ref == null ? -1 : ref.indexOf('/');
+        if (slash <= 0 || slash >= ref.length() - 1) {
+            r.ok = false;
+            r.tone = 2;
+            r.err = "模型格式无法识别";
+            return r;
+        }
+        final String prov = ref.substring(0, slash);
+        final String mid = ref.substring(slash + 1);
+        final long t0 = System.nanoTime();
+        String body;
+        try {
+            JSONObject q = new JSONObject();
+            q.put("provider", prov);
+            q.put("model", mid);
+            body = q.toString();
+        } catch (Throwable t) {
+            r.ok = false;
+            r.tone = 2;
+            r.err = "请求构造失败";
+            return r;
+        }
+        MagpieApi.Result res = MagpieApi.postDiag(host, "/api/served/check", body, 60000);
+        r.totalMs = elapsed(t0);
+        if (res == null || res.code != 200) {
+            // 老内核没有 /api/served/check：本机模式退回网关短请求
+            if (!Prefs.dashboardActive(host) && res != null
+                    && (res.code == 404 || res.code == 405)) {
+                return doPing(ref, "hi", 8, false, null);
+            }
+            r.ok = false;
+            r.tone = 2;
+            String why = res == null ? "请求失败"
+                    : (res.error != null && !res.error.isEmpty() ? res.error
+                    : "HTTP " + res.code + (res.body != null && !res.body.isEmpty()
+                    ? "：" + cap(res.body, 120) : ""));
+            r.err = why;
+            return r;
+        }
+        try {
+            JSONObject o = res.json();
+            if (o == null) {
+                r.ok = false;
+                r.tone = 2;
+                r.err = "返回为空";
+                return r;
+            }
+            String err = errFromJson(o);
+            if (!err.isEmpty()) {
+                r.ok = false;
+                r.tone = 2;
+                r.err = err;
+                return r;
+            }
+            JSONArray acc = o.optJSONArray("accounts");
+            if (acc == null || acc.length() == 0) {
+                r.ok = false;
+                r.tone = 2;
+                r.err = "没有可测试的账号（该来源可能不支持连通测试）";
+                return r;
+            }
+            int okN = 0;
+            int failN = 0;
+            double ttftSum = 0;
+            double msSum = 0;
+            double tpsSum = 0;
+            int tpsN = 0;
+            String firstErr = "";
+            StringBuilder lines = new StringBuilder();
+            for (int i = 0; i < acc.length(); i++) {
+                JSONObject a = acc.optJSONObject(i);
+                if (a == null) {
+                    continue;
+                }
+                String acct = a.optString("account", "账号");
+                boolean ok = a.optBoolean("ok", false);
+                long ttft = a.optLong("ttft_ms", 0);
+                long ms = a.optLong("ms", 0);
+                double tps = a.optDouble("tps", 0);
+                String line;
+                if (ok) {
+                    okN++;
+                    ttftSum += ttft;
+                    msSum += ms;
+                    if (tps > 0) {
+                        tpsSum += tps;
+                        tpsN++;
+                    }
+                    line = acct + " · 首字 " + (ttft > 0 ? ttft + "ms" : "—")
+                            + " · " + fmtMs(ms)
+                            + (tps > 0 ? " · " + String.format(Locale.US, "%.0f", tps) + " tok/s" : "");
+                } else {
+                    failN++;
+                    String e = cap(a.optString("error", "失败"), 90);
+                    if (firstErr.isEmpty()) {
+                        firstErr = e;
+                    }
+                    line = acct + " · 失败：" + e;
+                }
+                if (lines.length() < 900) {
+                    if (lines.length() > 0) {
+                        lines.append("\n");
+                    }
+                    lines.append(line);
+                }
+            }
+            r.ok = okN > 0;
+            r.tone = okN == 0 ? 2 : (failN > 0 ? 1 : 0);
+            r.ttftMs = okN > 0 ? Math.round(ttftSum / okN) : 0;
+            r.totalMs = okN > 0 ? Math.round(msSum / okN) : r.totalMs;
+            r.tps = tpsN > 0 ? tpsSum / tpsN : 0;
+            r.text = lines.toString();
+            if (r.ok) {
+                r.note = okN + " / " + (okN + failN) + " 个账号连通正常";
+            } else {
+                r.err = firstErr.isEmpty() ? "全部账号失败" : firstErr;
+            }
+            return r;
+        } catch (Throwable t) {
+            r.ok = false;
+            r.tone = 2;
+            r.err = "返回解析失败";
+            return r;
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // 流式探测：本机网关 SSE，测首字 / 帧速 / 总耗时
     // ------------------------------------------------------------------
 
     private PingRes doPing(String ref, String prompt, int maxTokens,

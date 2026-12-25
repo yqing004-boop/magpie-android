@@ -474,6 +474,21 @@ final class MagpieApi {
         }
     }
 
+    /**
+     * 诊断类 POST（如 /api/served/check）：看板模式也允许，因为不改远端配置；
+     * 不做 401 自愈重启（远端 401 只会是密钥不对）。
+     */
+    static Result postDiag(Context ctx, String path, String json, int readMs) {
+        Result r = req(ctx, "POST", path, json, CONNECT_MS, readMs);
+        if (r == null) {
+            Result fail = new Result();
+            fail.code = -1;
+            fail.error = "连不上核心（网关可能没起）";
+            return fail;
+        }
+        return r;
+    }
+
     static Result post(Context ctx, String path, String json, int readMs) {
         // 看板模式只读：不允许修改远端 magpie 的数据
         if (Prefs.dashboardActive(ctx)) {
