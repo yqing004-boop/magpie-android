@@ -361,7 +361,14 @@ final class PolishedViews {
     /** 输出速度卡片（玻璃主题与天光主题共用）：两列并排 + 右上角计时信息。 */
     static LinearLayout speedCardInner(Ui ui, double actual, double median,
                                        String rightText, boolean outerMargin) {
-        LinearLayout card = card(ui, outerMargin);
+        LinearLayout card;
+        if (outerMargin) {
+            card = card(ui, true);
+        } else {
+            // 天光主题：只改卡片内部布局，外层仍用该主题原生卡片底/阴影材质
+            card = ui.card();
+            card.setPadding(ui.dp(20), ui.dp(16), ui.dp(20), ui.dp(16));
+        }
         card.addView(cardHead(ui, R.drawable.ic_gauge, "b", "输出速度",
                 ui.text(rightText == null ? "" : rightText, 11.5f,
                         M3.ON_SURFACE_VARIANT, false)));
