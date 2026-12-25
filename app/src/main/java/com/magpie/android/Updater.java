@@ -23,6 +23,9 @@ import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * 在 App 里把 magpie 本体更新掉。
@@ -561,6 +564,13 @@ public final class Updater {
     /** 最多自动重试几次（每次都是断点续传，不是从头下）。 */
     private static final int DOWNLOAD_RETRIES = 5;
 
+    /** 多连接分块下载的连接数：官方源走 Cloudflare，单连接实测 ~0.4–1 MB/s，4 条能到 3–4 MB/s。 */
+    private static final int PARALLEL_CONNECTIONS = 4;
+    /** 小于这个大小不值得切多连接。 */
+    private static final long PARALLEL_MIN_BYTES = 8L * 1024 * 1024;
+    /** 每个分块内部遇到网络抖动时最多续传几次。 */
+    private static final int SEGMENT_RETRIES = 8;
+
     /**
      * GET asset 到 part，支持断点续传；边下边报进度。
      *
@@ -573,6 +583,11 @@ public final class Updater {
         IOException last = null;
         for (int attempt = 1; attempt <= DOWNLOAD_RETRIES; attempt++) {
             try {
+                // 先试多连接分块下载：单连接被源限速时能快 3~4 倍；
+                // 源不支持 Range / 文件太小 / 已有断点 part 就返回 false 走单连接续传。
+                if (downloadParallel(ctx, rel, part, step)) {
+                    return;
+                }
                 downloadOnce(ctx, rel, part, step, false);
                 return;
             } catch (IOException e) {
@@ -580,7 +595,7 @@ public final class Updater {
                 if (attempt >= DOWNLOAD_RETRIES || !retryable(e)) {
                     throw e;
                 }
-                long have = part != null && part.exists() ? part.length() : 0;
+                long have = downloadedBytes(part);
                 long total = rel != null && rel.size > 0 ? rel.size : 0;
                 step.status("网络中断，正在续传重试（第 " + (attempt + 1) + "/"
                         + DOWNLOAD_RETRIES + " 次）");
@@ -597,6 +612,321 @@ public final class Updater {
             }
         }
         throw last == null ? new IOException("下载失败") : last;
+    }
+
+    /** 已下载的字节数：part（单连接）或分块文件之和。 */
+    private static long downloadedBytes(File part) {
+        if (part == null) {
+            return 0;
+        }
+        if (part.exists()) {
+            return part.length();
+        }
+        File dir = part.getParentFile();
+        if (dir == null) {
+            return 0;
+        }
+        long sum = 0;
+        File[] fs = dir.listFiles();
+        if (fs != null) {
+            String prefix = part.getName() + ".";
+            for (File f : fs) {
+                String n = f.getName();
+                if (n.startsWith(prefix) && n.contains(".seg")) {
+                    sum += f.length();
+                }
+            }
+        }
+        return sum;
+    }
+
+    /** 从 Content-Range: bytes 0-0/12345 里解析总大小；解析不到返回 -1。 */
+    private static long parseTotalFromContentRange(String cr) {
+        if (cr == null) {
+            return -1;
+        }
+        int slash = cr.lastIndexOf('/');
+        if (slash < 0 || slash + 1 >= cr.length()) {
+            return -1;
+        }
+        try {
+            return Long.parseLong(cr.substring(slash + 1).trim());
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
+    /**
+     * 多连接分块下载（Range 并行）。
+     *
+     * @return true = 已把完整文件写到 part；false = 这个源不适合并行（不支持 Range /
+     *         文件太小 / 已有单连接断点），调用方应走原来的 downloadOnce。
+     * @throws IOException 下载失败（分块文件会保留，下次从断点续传）
+     */
+    private static boolean downloadParallel(Context ctx, Release rel, File part, Step step)
+            throws IOException {
+        if (rel == null || rel.assetUrl == null || rel.assetUrl.isEmpty() || part == null) {
+            return false;
+        }
+        // 先探测是否支持 Range：Range: bytes=0-0 应返回 206 + Content-Range: bytes 0-0/<total>
+        long probeTotal = -1;
+        HttpURLConnection probe = open(rel.assetUrl);
+        probe.setRequestProperty("Range", "bytes=0-0");
+        int pcode;
+        try {
+            pcode = probe.getResponseCode();
+        } catch (IOException e) {
+            probe.disconnect();
+            throw new IOException("连不上下载地址：" + e.getMessage());
+        }
+        try {
+            if (pcode == 206) {
+                probeTotal = parseTotalFromContentRange(probe.getHeaderField("Content-Range"));
+            } else if (pcode != 200) {
+                return false;   // 交给单连接路径给出具体错误
+            }
+        } finally {
+            probe.disconnect();
+        }
+        if (pcode != 206 || probeTotal <= 0) {
+            return false;   // 源不支持 Range
+        }
+        long total = probeTotal;
+        if (rel.size > 0 && rel.size != total) {
+            return false;   // 清单大小和服务器不一致：交给单连接按原逻辑报错
+        }
+        if (total < PARALLEL_MIN_BYTES) {
+            return false;
+        }
+        if (part.exists()) {
+            if (part.length() == total) {
+                return true;    // 已经下完
+            }
+            if (part.length() > 0) {
+                return false;   // 有单连接留下的断点：继续用单连接续传，别丢进度
+            }
+            //noinspection ResultOfMethodCallIgnored
+            part.delete();
+        }
+        final File dir = part.getParentFile();
+        if (dir == null) {
+            return false;
+        }
+        // 清理其它版本遗留的分块文件，避免把旧版本字节拼进来
+        final String segPrefix = part.getName() + "." + rel.version + ".seg";
+        File[] old = dir.listFiles();
+        if (old != null) {
+            for (File f : old) {
+                String n = f.getName();
+                if (n.startsWith(part.getName() + ".") && n.contains(".seg")
+                        && !n.startsWith(segPrefix)) {
+                    //noinspection ResultOfMethodCallIgnored
+                    f.delete();
+                }
+            }
+        }
+        final int n = PARALLEL_CONNECTIONS;
+        final long[] segSize = new long[n];
+        final long[] segStart = new long[n];
+        final File[] segFiles = new File[n];
+        long base = total / n;
+        long rem = total % n;
+        long pos = 0;
+        for (int i = 0; i < n; i++) {
+            segSize[i] = base + (i < rem ? 1 : 0);
+            segStart[i] = pos;
+            pos += segSize[i];
+            segFiles[i] = new File(dir, segPrefix + i);
+        }
+        final long fTotal = total;
+        final AtomicLong done = new AtomicLong(0);
+        for (int i = 0; i < n; i++) {
+            long have = segFiles[i].exists() ? segFiles[i].length() : 0;
+            if (have > segSize[i]) {
+                //noinspection ResultOfMethodCallIgnored
+                segFiles[i].delete();
+                have = 0;
+            }
+            done.addAndGet(have);
+        }
+        final Object progLock = new Object();
+        final long[] lastReport = {done.get(), System.currentTimeMillis()};
+        final AtomicReference<IOException> firstErr = new AtomicReference<>();
+        final AtomicBoolean stop = new AtomicBoolean(false);
+        Thread[] workers = new Thread[n];
+        for (int i = 0; i < n; i++) {
+            final int idx = i;
+            Thread t = new Thread(() -> {
+                try {
+                    downloadSegment(rel.assetUrl, segFiles[idx], segStart[idx], segSize[idx],
+                            done, fTotal, progLock, lastReport, step, stop);
+                } catch (IOException e) {
+                    firstErr.compareAndSet(null, e);
+                    stop.set(true);
+                } catch (Throwable t2) {
+                    String m = t2.getMessage() == null ? t2.toString() : t2.getMessage();
+                    firstErr.compareAndSet(null, new IOException(m, t2));
+                    stop.set(true);
+                }
+            }, "magpie-dl-" + i);
+            t.setDaemon(true);
+            t.start();
+            workers[i] = t;
+        }
+        boolean interrupted = false;
+        for (Thread t : workers) {
+            try {
+                t.join();
+            } catch (InterruptedException ie) {
+                interrupted = true;
+                stop.set(true);
+            }
+        }
+        if (interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IOException("下载被中断（分块已保留，可续传）");
+        }
+        IOException err = firstErr.get();
+        if (err != null) {
+            throw err;
+        }
+        for (int i = 0; i < n; i++) {
+            if (!segFiles[i].isFile() || segFiles[i].length() != segSize[i]) {
+                throw new IOException("下载不完整（分块 " + i + " 大小不对，可重试续传）");
+            }
+        }
+        // 合并分块到 part
+        FileOutputStream out = null;
+        try {
+            out = new FileOutputStream(part);
+            byte[] buf = new byte[1 << 16];
+            for (int i = 0; i < n; i++) {
+                try (InputStream in = new FileInputStream(segFiles[i])) {
+                    int r;
+                    while ((r = in.read(buf)) > 0) {
+                        out.write(buf, 0, r);
+                    }
+                }
+            }
+            out.flush();
+            out.getFD().sync();
+        } catch (IOException e) {
+            //noinspection ResultOfMethodCallIgnored
+            part.delete();
+            throw new IOException("合并分块失败：" + e.getMessage());
+        } finally {
+            if (out != null) {
+                try {
+                    out.close();
+                } catch (IOException ignored) {
+                }
+            }
+        }
+        long got = part.length();
+        if (got != total) {
+            //noinspection ResultOfMethodCallIgnored
+            part.delete();
+            throw new IOException("下载不完整：" + got + " / " + total + "（可重试续传）");
+        }
+        for (int i = 0; i < n; i++) {
+            //noinspection ResultOfMethodCallIgnored
+            segFiles[i].delete();
+        }
+        step.progress(total, total);
+        AppTrace.add("update", "多连接下载完成（" + n + " 连接，"
+                + (total >> 20) + "MB）");
+        return true;
+    }
+
+    /** 单个分块的下载循环：从 seg 已有长度续传，内部对网络抖动自动续传重试。 */
+    private static void downloadSegment(String url, File seg, long start, long size,
+                                        AtomicLong done, long total, Object progLock,
+                                        long[] lastReport, Step step, AtomicBoolean stop)
+            throws IOException {
+        final long end = start + size - 1;
+        int attempt = 0;
+        while (true) {
+            if (stop.get()) {
+                throw new IOException("下载已中止");
+            }
+            long have = seg.exists() ? seg.length() : 0;
+            if (have > size) {
+                //noinspection ResultOfMethodCallIgnored
+                seg.delete();
+                have = 0;
+            }
+            if (have >= size) {
+                return;
+            }
+            attempt++;
+            HttpURLConnection c = open(url);
+            c.setRequestProperty("Range", "bytes=" + (start + have) + "-" + end);
+            try {
+                int code;
+                try {
+                    code = c.getResponseCode();
+                } catch (IOException e) {
+                    throw new IOException("连不上下载地址：" + e.getMessage());
+                }
+                if (code != 206) {
+                    if (code == 200) {
+                        throw new IOException("下载源不支持分块（返回 200）");
+                    }
+                    throw new IOException("下载失败：" + code);
+                }
+                long written = 0;
+                long limit = size - have;
+                try (InputStream in = new BufferedInputStream(c.getInputStream(), 1 << 16);
+                     OutputStream out = new BufferedOutputStream(
+                             new FileOutputStream(seg, true), 1 << 16)) {
+                    byte[] buf = new byte[1 << 16];
+                    int read;
+                    while ((read = in.read(buf)) > 0) {
+                        if (stop.get()) {
+                            throw new IOException("下载已中止");
+                        }
+                        if (written + read > limit) {
+                            read = (int) (limit - written);
+                            if (read <= 0) {
+                                break;
+                            }
+                        }
+                        out.write(buf, 0, read);
+                        written += read;
+                        long cur = done.addAndGet(read);
+                        long now = System.currentTimeMillis();
+                        synchronized (progLock) {
+                            if (cur - lastReport[0] > (1 << 20) || now - lastReport[1] > 400) {
+                                lastReport[0] = cur;
+                                lastReport[1] = now;
+                                step.progress(Math.min(cur, total), total);
+                            }
+                        }
+                    }
+                    out.flush();
+                }
+                if (seg.length() >= size) {
+                    return;
+                }
+            } catch (IOException e) {
+                if (stop.get() || attempt >= SEGMENT_RETRIES || !retryable(e)) {
+                    throw e;
+                }
+                synchronized (progLock) {
+                    step.status("网络中断，正在续传重试（第 " + (attempt + 1) + "/"
+                            + SEGMENT_RETRIES + " 次）");
+                }
+                AppTrace.add("update", "分块重试 " + attempt + "：" + e.getMessage());
+                try {
+                    Thread.sleep(Math.min(6000L, 1200L * attempt));
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    throw e;
+                }
+            } finally {
+                c.disconnect();
+            }
+        }
     }
 
     /** 这些失败值得重试（网络类）；416/404/磁盘满之类的直接抛。 */

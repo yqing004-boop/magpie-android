@@ -108,6 +108,8 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
 
     private volatile boolean loaded;
     private volatile boolean polling;
+    /** 等待网关就绪的轮次：Activity 销毁/重开时作废旧后台线程的回调，避免对已销毁页面调 loadPage。 */
+    private int pollGen;
     private volatile ValueCallback<Uri[]> fileCallback;
     /** 文件选择器是否已经在前台：防止同时弹出两个 chooser 抢同一个回调。 */
     private volatile boolean fileChooserActive;
@@ -598,6 +600,9 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
             DiagServer.currentActivity = null;
         }
         webReturnAt = System.currentTimeMillis();
+        // 作废还在等待的 poll 后台线程：它回来时不能再碰已销毁的 Activity / 已置空的 web
+        pollGen++;
+        polling = false;
         ui.removeCallbacks(releaseWebTask);
         ui.removeCallbacks(heartbeat);
         clearFileCallback();
@@ -1129,7 +1134,7 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
      * 直接重新加载首页最可靠。网关的数据不受影响。
      */
     private void rebuildWeb(final boolean crashed) {
-        if (webRebuilding) {
+        if (webRebuilding || isFinishing() || isDestroyed() || webCard == null || web == null) {
             return;
         }
         webRebuilding = true;
@@ -1678,9 +1683,14 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
             return;
         }
         polling = true;
+        final int myGen = ++pollGen;
         String host = Prefs.browserHost(this);
         int port = GatewayService.webPort(this);
-        ui.post(() -> statusTitle.setText(R.string.status_starting));
+        ui.post(() -> {
+            if (myGen == pollGen && !isFinishing() && !isDestroyed()) {
+                statusTitle.setText(R.string.status_starting);
+            }
+        });
         new Thread(() -> {
             // 不能只看「端口通了」就加载页面。
             //
@@ -1690,38 +1700,50 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
             // 而之后即使 syncKeyFromLine 把 key 对齐了，也没人叫 WebView 重载 ——
             // 用户就一直卡在登录框（除非切后台再回来触发 onResume）。
             //
-            // 所以这里等「端口通 + key 校验通过」两个条件都满足。
-            // gatewayIsOurs() 就是带 Cookie 打 /api/state 的鉴权校验，
-            // key 被 syncKeyFromLine 对齐后它自然会变成 true。
+            // 所以这里等「端口通 + key 校验通过」两个条件都满足；**等不到就不加载页面**，
+            // 显示状态页让用户重试，避免带旧 key / 半就绪状态把页面加载成白屏。
             boolean portUp = false;
+            boolean keyOk = false;
             int foreignUid = -1;
             int keyWaited = 0;
+            final boolean procNetOk = GatewayService.procNetReadable();
             for (int i = 0; i < 400; i++) {
+                if (myGen != pollGen || Thread.currentThread().isInterrupted()) {
+                    return;
+                }
                 if (GatewayService.portOpen(host, port)) {
                     portUp = true;
                     // 先确认「监听这个端口的是不是我们自己」，再决定要不要把 key 发过去。
                     // 顺序反了就等于把 webKey 递给抢占者：本机任何 App 抢先在 3430
                     // 上 listen，只要能回 200，这一步就会把密钥当 Cookie 发出去（S10）。
-                    int uid = GatewayService.listeningUid(port);
-                    int mine = android.os.Process.myUid();
-                    if (uid > 0 && uid != mine) {
-                        foreignUid = uid;
-                        break;
+                    if (procNetOk) {
+                        int uid = GatewayService.listeningUid(port);
+                        int mine = android.os.Process.myUid();
+                        if (uid > 0 && uid != mine) {
+                            foreignUid = uid;
+                            break;
+                        }
                     }
                     if (GatewayService.gatewayIsOursPublic(this, port)) {
+                        keyOk = true;
                         break;   // 端口通 + 是我们的 + key 对得上：加载
                     }
-                    // 端口是我们的但 key 还没对上（magpie 还没打印横幅）。
-                    // 等不到也不加载抢占页面 —— 只提示，由用户点重试。
-                    if (++keyWaited >= 20) {
+                    // 端口是我们的但 key / 状态还没对上（新内核刚起、key 还在同步）。
+                    // 多等一会儿；等不到也不硬加载，交给状态页 + 重试。
+                    if (++keyWaited >= 30) {
                         break;
                     }
                 }
                 GatewayService.sleep(300);
             }
-            final boolean go = portUp && foreignUid < 0;
+            final boolean go = portUp && foreignUid < 0 && keyOk;
+            final boolean fKeyOk = keyOk;
+            final boolean fPortUp = portUp;
             final int fUid = foreignUid;
             ui.post(() -> {
+                if (myGen != pollGen || isFinishing() || isDestroyed()) {
+                    return;
+                }
                 polling = false;
                 if (fUid > 0) {
                     // 端口被别人占着：绝不把 key 发过去，也不加载那一页。
@@ -1738,6 +1760,13 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
                     loadPage();
                 } else {
                     showStatus();
+                    if (fPortUp && !fKeyOk) {
+                        // 端口已开但还没通过鉴权 / 状态校验：别显示成「内核没运行」误导用户
+                        statusTitle.setText("网关还在启动…");
+                        statusBody.setText("网页端口已打开，但还没通过校验（密钥可能还在同步，"
+                                + "或内核刚更新完还在初始化）。\n请稍等几秒再点「重试」。");
+                        overlay.setVisibility(View.VISIBLE);
+                    }
                 }
             });
         }, "magpie-wait").start();
@@ -1774,15 +1803,22 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
     }
 
     private void loadPage() {
-        if (loaded) {
-            return;
+        WebView w = web;
+        if (loaded || w == null || isFinishing() || isDestroyed()) {
+            return;   // 已销毁/已释放 WebView：不能再 loadUrl，否则 NPE 闪退
         }
         loaded = true;
         hideOverlay();
         String view = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_VIEW);
         String url = withView(this, view);
         Log.i(TAG, "loading " + url);
-        web.loadUrl(url);
+        try {
+            w.loadUrl(url);
+        } catch (Throwable t) {
+            loaded = false;
+            Log.w(TAG, "loadUrl 失败", t);
+            showStatus();
+        }
     }
 
     /**

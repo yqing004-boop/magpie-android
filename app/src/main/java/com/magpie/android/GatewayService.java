@@ -1593,11 +1593,41 @@ public class GatewayService extends Service {
         }
     }
 
+    /** 缓存 /proc/net/tcp* 可读性：0=还没探过，1=可读，-1=不可读。 */
+    private static volatile int procNetState = 0;
+
+    /**
+     * 当前进程能不能读 /proc/net/tcp*。
+     *
+     * <p>Android 10+ 部分机型 / 系统 WebView 环境（untrusted_app_27 域）的 SELinux
+     * 明确拒绝 App 读 /proc/net/tcp、tcp6（logcat 里是 avc denied read tcp/tcp6），
+     * 此时 listeningUid / listeningPid 永远查不到 —— 调用方要按「读不到」降级，
+     * 不能把查不到当成「没人监听」。
+     */
+    static boolean procNetReadable() {
+        int st = procNetState;
+        if (st != 0) {
+            return st > 0;
+        }
+        boolean ok;
+        try (java.io.BufferedReader r = new java.io.BufferedReader(
+                new java.io.FileReader("/proc/net/tcp"))) {
+            ok = r.readLine() != null;
+        } catch (Throwable t) {
+            ok = false;
+        }
+        procNetState = ok ? 1 : -1;
+        return ok;
+    }
+
     /**
      * 谁在 listen 这个端口？返回 uid；查不到返回 -1。
      * 解析 /proc/net/tcp 与 /proc/net/tcp6（st=0A LISTEN，第 8 列是 uid）。
      */
     static int listeningUid(int port) {
+        if (!procNetReadable()) {
+            return -1;
+        }
         String hexPort = String.format("%04X", port);
         for (String f : new String[]{"/proc/net/tcp", "/proc/net/tcp6"}) {
             java.io.BufferedReader r = null;
@@ -1655,6 +1685,27 @@ public class GatewayService extends Service {
      */
     private void verifyGatewayOwnership() {
         int gw = gatewayPort(this);
+        if (!procNetReadable()) {
+            // /proc/net/tcp* 读不到（Android 10+ SELinux 限制）：不能按 pid/inode 判归属，
+            // 也不能据此报「没有监听者」—— 改用 HTTP 鉴权探测确认内核是否在服务。
+            boolean up = false;
+            for (int i = 0; i < 24; i++) {
+                if (portOpen(Prefs.browserHost(this), webPort(this))
+                        && gatewayIsOurs(this, webPort(this))) {
+                    up = true;
+                    break;
+                }
+                sleep(250);
+            }
+            if (up) {
+                portConflict = 0;
+                portConflictOwner = "";
+                appendLog("网关已由我们的内核应答（/proc/net 不可读，改用 HTTP 校验）");
+            } else {
+                appendLog("启动校验：/proc/net 不可读，网页端口暂未应答（稍后以端口探测为准）");
+            }
+            return;
+        }
         int mine = -1;
         int holder = -1;
         for (int i = 0; i < 24; i++) {
@@ -1890,6 +1941,9 @@ public class GatewayService extends Service {
      * 只在启动时调用一次，进程数量级可接受。
      */
     private static int listeningPid(int port) {
+        if (!procNetReadable()) {
+            return -1;
+        }
         String hexPort = String.format("%04X", port);
         java.util.Set<String> inodes = new java.util.HashSet<>();
         for (String f : new String[]{"/proc/net/tcp", "/proc/net/tcp6"}) {
