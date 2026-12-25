@@ -322,11 +322,7 @@ final class ModelPingCard {
         }
         box1.addView(btnSearch1, sblp);
 
-        col1.addView(box1);
-        if (polished) {
-            box1.setLayoutParams(ui.matchWrap(0));
-            node2Row.setLayoutParams(ui.matchWrap(8));
-        }
+        col1.addView(box1, ui.matchWrap(0));
         trigger1.setOnClickListener(v -> toggleProviderDrawer());
 
         drawer1 = ui.column();
@@ -371,7 +367,7 @@ final class ModelPingCard {
         // ===== 节点 2：目标模型 =====
         node2Row = ui.row();
         node2Row.setGravity(Gravity.TOP);
-        LinearLayout.LayoutParams n2lp = ui.matchWrap(polished ? 0 : 10);
+        LinearLayout.LayoutParams n2lp = ui.matchWrap(polished ? 8 : 10);
         nodes.addView(node2Row, n2lp);
         if (!polished) {
             node2Row.addView(rail(true), new LinearLayout.LayoutParams(ui.dp(20), ui.dp(24)));

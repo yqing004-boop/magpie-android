@@ -1361,14 +1361,8 @@ final class NativePageOverview extends NativePage {
 
     private View gatewayCard() {
         if (ui.polished) {
-            String lanUrl = !Prefs.lan(host) ? "未开启"
-                    : (lanIpsLoaded && (lanIps != null && !lanIps.isEmpty())
-                    ? "http://" + lanIps.get(0) + ":" + GatewayService.gatewayPort(host) + "/v1"
-                    : (lanIpsLoaded ? "未找到局域网地址" : "读取中…"));
-            String lanKey = lanSecretLoaded ? (lanSecret == null || lanSecret.isEmpty() ? "未设置" : lanSecret)
-                    : (lanSecret == null && Prefs.lan(host) ? "读取中…" : "未开启");
             TextView[] refs = new TextView[2];
-            View c = PolishedViews.gatewayCard(ui, host, lanUrl, lanKey, lanIpsLoaded && lanSecretLoaded,
+            View c = PolishedViews.gatewayCard(ui, host, lanUrlText(), lanKeyText(), true,
                     refs, this::openWeb,
                     () -> DashboardSheet.show(host, ui, (g, i, t) -> host.runMenuAction(g, i, t)),
                     () -> host.startActivity(new android.content.Intent(host, SettingsActivity.class)));

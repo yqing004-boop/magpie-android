@@ -372,7 +372,7 @@ final class PolishedViews {
         if (v > 0) {
             String unit = " tok/秒";
             android.text.SpannableString ss = new android.text.SpannableString(num + unit);
-            ss.setSpan(new android.text.style.AbsoluteSizeSpan(ui.dp(11), true),
+            ss.setSpan(new android.text.style.AbsoluteSizeSpan(Math.round(ui.spPx(11f)), false),
                     num.length(), num.length() + unit.length(), 0);
             ss.setSpan(new android.text.style.ForegroundColorSpan(ui.col(M3.ON_SURFACE_VARIANT)),
                     num.length(), num.length() + unit.length(), 0);
