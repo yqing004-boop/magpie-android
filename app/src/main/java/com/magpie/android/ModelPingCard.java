@@ -139,6 +139,8 @@ final class ModelPingCard {
     private TextView main1;
     private TextView sub1;
     private ImageView chev1;
+    private LinearLayout btnSearch1;
+    private ImageView searchIcon1;
     private LinearLayout drawer1;
     private ScrollView providerScroll;
     private LinearLayout providerList;
@@ -198,7 +200,7 @@ final class ModelPingCard {
         LinearLayout head = ui.row();
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.addView(Pastel.sectionHeader(host, ui, R.drawable.ic_activity,
-                "模型连通性", Pastel.SAND, null), ui.weight(1));
+                "模型连通性测试", Pastel.SAND, null), ui.weight(1));
 
         pillBox = ui.row();
         pillBox.setGravity(Gravity.CENTER_VERTICAL);
@@ -289,6 +291,20 @@ final class ModelPingCard {
         trigger1.addView(chev1, c1lp);
         box1.addView(trigger1, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        // 参考 All-in：节点 1 右侧独立的搜索小方按钮
+        btnSearch1 = ui.row();
+        btnSearch1.setGravity(Gravity.CENTER);
+        btnSearch1.setClickable(true);
+        btnSearch1.setFocusable(true);
+        Motion.press(btnSearch1);
+        searchIcon1 = ui.icon(R.drawable.ic_search, M3.ON_SURFACE_VARIANT, 15);
+        btnSearch1.addView(searchIcon1, new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16)));
+        btnSearch1.setOnClickListener(v -> toggleProviderDrawer());
+        LinearLayout.LayoutParams sblp = new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32));
+        sblp.leftMargin = ui.dp(6);
+        box1.addView(btnSearch1, sblp);
+
         col1.addView(box1);
         trigger1.setOnClickListener(v -> toggleProviderDrawer());
 
@@ -455,24 +471,25 @@ final class ModelPingCard {
         pagerRow.setVisibility(View.GONE);
         drawer2.addView(pagerRow);
 
+        // 把整条管线（上游来源 → 目标模型）挂进卡片主体
+        bodyWrap.addView(pipeWrap);
+
         // ---- 操作按钮 ----
         actionsRow = ui.row();
         actionsRow.setGravity(Gravity.CENTER_VERTICAL);
         actionsRow.setLayoutParams(ui.matchWrap(12));
 
-        btnQuick = ui.actionButton(R.drawable.ic_zap, "连通测试", 2);
-        btnQuick.setGravity(Gravity.CENTER);
+        btnQuick = makeBigButton(R.drawable.ic_zap, "连通测试", true);
         btnQuick.setOnClickListener(v -> onQuickClicked());
-        actionsRow.addView(btnQuick, new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        actionsRow.addView(btnQuick);
 
-        btnStream = ui.actionButton(R.drawable.ic_activity, "流式探测", 0, false, Pastel.SKY);
-        btnStream.setGravity(Gravity.CENTER);
+        btnStream = makeBigButton(R.drawable.ic_activity, "流式探测", false);
         LinearLayout.LayoutParams bslp = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        bslp.leftMargin = ui.dp(8);
+                0, ui.dp(48), 1f);
+        bslp.leftMargin = ui.dp(10);
+        btnStream.setLayoutParams(bslp);
         btnStream.setOnClickListener(v -> onStreamClicked());
-        actionsRow.addView(btnStream, bslp);
+        actionsRow.addView(btnStream);
         bodyWrap.addView(actionsRow);
 
         btnStop = makeChip("停止探测", false);
@@ -568,10 +585,31 @@ final class ModelPingCard {
                 open ? ui.col(M3.PRIMARY) : ui.col(M3.OUTLINE_VARIANT), 1f));
     }
 
-    private TextView makeChip(String label, boolean on) {
-        TextView b = ui.text(label, 11f, on ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE_VARIANT, true);
+    private LinearLayout makeBigButton(int iconRes, String label, boolean primary) {
+        LinearLayout b = ui.row();
         b.setGravity(Gravity.CENTER);
-        b.setPadding(ui.dp(10), ui.dp(5), ui.dp(10), ui.dp(5));
+        b.setPadding(ui.dp(12), 0, ui.dp(12), 0);
+        b.setLayoutParams(new LinearLayout.LayoutParams(0, ui.dp(48), 1f));
+        b.setBackground(primary
+                ? ui.round(ui.col(M3.PRIMARY), 16)
+                : ui.round(withAlpha(ui.col(M3.PRIMARY), 0x22), 16));
+        ImageView ic = ui.icon(iconRes, primary ? M3.ON_PRIMARY : M3.PRIMARY, 18);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18));
+        ilp.rightMargin = ui.dp(6);
+        b.addView(ic, ilp);
+        TextView t = ui.text(label, 14.5f, primary ? M3.ON_PRIMARY : M3.PRIMARY, true);
+        t.setSingleLine(true);
+        b.addView(t);
+        b.setClickable(true);
+        b.setFocusable(true);
+        Motion.press(b);
+        return b;
+    }
+
+    private TextView makeChip(String label, boolean on) {
+        TextView b = ui.text(label, 11.5f, on ? M3.PRIMARY : M3.ON_SURFACE, true);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(ui.dp(12), ui.dp(6), ui.dp(12), ui.dp(6));
         b.setClickable(true);
         b.setFocusable(true);
         Motion.press(b);
@@ -581,11 +619,10 @@ final class ModelPingCard {
 
     private void styleChip(TextView b, String label, boolean on) {
         b.setText(label);
-        b.setTextColor(ui.col(on ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE_VARIANT));
+        b.setTextColor(ui.col(on ? M3.PRIMARY : M3.ON_SURFACE));
         b.setBackground(on
-                ? ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 999, ui.col(M3.PRIMARY), 1f)
-                : ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGHEST), 999,
-                        ui.col(M3.OUTLINE_VARIANT), 1f));
+                ? ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 12, ui.col(M3.PRIMARY), 1f)
+                : ui.roundStroke(ui.col(M3.SURFACE), 12, ui.col(M3.OUTLINE_VARIANT), 1f));
     }
 
     private static final class SearchBox {
@@ -597,23 +634,30 @@ final class ModelPingCard {
         SearchBox sb = new SearchBox();
         LinearLayout bar = ui.row();
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(ui.dp(9), ui.dp(7), ui.dp(10), ui.dp(7));
-        bar.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER), 13,
-                ui.col(M3.OUTLINE_VARIANT), 1f));
-        ImageView ic = ui.icon(R.drawable.ic_search, M3.ON_SURFACE_VARIANT, 14);
-        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(14), ui.dp(14));
-        ilp.rightMargin = ui.dp(6);
+        bar.setPadding(ui.dp(2), 0, 0, 0);
+        ImageView ic = ui.icon(R.drawable.ic_search, M3.ON_SURFACE_VARIANT, 16);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16));
+        ilp.leftMargin = ui.dp(2);
+        ilp.rightMargin = ui.dp(8);
         bar.addView(ic, ilp);
+
+        LinearLayout field = ui.row();
+        field.setGravity(Gravity.CENTER_VERTICAL);
+        field.setPadding(ui.dp(12), ui.dp(9), ui.dp(12), ui.dp(9));
+        field.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOW), 13,
+                ui.col(M3.OUTLINE_VARIANT), 1f));
         EditText et = new EditText(host);
         et.setBackground(null);
         et.setHint(hint);
         et.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
         et.setTextColor(ui.col(M3.ON_SURFACE));
-        et.setTextSize(12.5f);
+        et.setTextSize(13f);
         et.setSingleLine(true);
         et.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         et.setPadding(0, 0, 0, 0);
-        bar.addView(et, new LinearLayout.LayoutParams(
+        field.addView(et, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        bar.addView(field, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         sb.bar = bar;
         sb.edit = et;
@@ -1107,6 +1151,14 @@ final class ModelPingCard {
         }
         styleNodeBox(box1, providersOpen);
         chev1.setRotation(providersOpen ? 180f : 0f);
+        if (btnSearch1 != null) {
+            btnSearch1.setBackground(providersOpen
+                    ? ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 12, ui.col(M3.PRIMARY), 1f)
+                    : ui.roundStroke(ui.col(M3.SURFACE), 12, ui.col(M3.OUTLINE_VARIANT), 1f));
+        }
+        if (searchIcon1 != null) {
+            searchIcon1.setColorFilter(ui.col(providersOpen ? M3.PRIMARY : M3.ON_SURFACE_VARIANT));
+        }
         drawer1.setVisibility(providersOpen ? View.VISIBLE : View.GONE);
     }
 
@@ -1187,10 +1239,10 @@ final class ModelPingCard {
             boolean sel = selectedEntry != null && selectedEntry.id.equals(e.id);
             LinearLayout row = ui.row();
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(8));
+            row.setPadding(ui.dp(10), ui.dp(9), ui.dp(10), ui.dp(9));
             row.setBackground(sel
                     ? ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 13, ui.col(M3.PRIMARY), 1f)
-                    : ui.round(ui.col(M3.SURFACE_CONTAINER), 13));
+                    : ui.round(ui.col(M3.SURFACE), 13));
             if (e.ready) {
                 row.setClickable(true);
                 row.setFocusable(true);
@@ -1200,10 +1252,12 @@ final class ModelPingCard {
                 row.setAlpha(0.55f);
             }
 
-            TextView av = ui.text(e.avatar, 12f,
+            TextView av = ui.text(e.avatar, 12.5f,
                     sel ? M3.ON_PRIMARY : M3.ON_SURFACE_VARIANT, true);
             av.setGravity(Gravity.CENTER);
-            av.setBackground(ui.round(ui.col(sel ? M3.PRIMARY : M3.SURFACE_CONTAINER_HIGHEST), 10));
+            av.setBackground(sel
+                    ? ui.round(ui.col(M3.PRIMARY), 10)
+                    : ui.roundStroke(ui.col(M3.SURFACE), 10, ui.col(M3.OUTLINE_VARIANT), 1f));
             row.addView(av, new LinearLayout.LayoutParams(ui.dp(30), ui.dp(30)));
 
             LinearLayout copy = ui.column();
@@ -1212,7 +1266,7 @@ final class ModelPingCard {
             clp.leftMargin = ui.dp(9);
             row.addView(copy, clp);
             TextView title = ui.text(e.name, 12.5f,
-                    sel ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE, true);
+                    sel ? M3.PRIMARY : M3.ON_SURFACE, true);
             title.setSingleLine(true);
             title.setEllipsize(android.text.TextUtils.TruncateAt.END);
             copy.addView(title);
@@ -1225,7 +1279,7 @@ final class ModelPingCard {
             LinearLayout right = ui.row();
             right.setGravity(Gravity.CENTER_VERTICAL);
             TextView note = ui.text(e.note, 10.5f,
-                    sel ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE_VARIANT, false);
+                    sel ? M3.PRIMARY : M3.ON_SURFACE_VARIANT, false);
             note.setSingleLine(true);
             right.addView(note);
             if (sel) {
@@ -1261,19 +1315,21 @@ final class ModelPingCard {
                 boolean sel = m.ref.equals(selectedModel);
                 LinearLayout row = ui.row();
                 row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(8));
+                row.setPadding(ui.dp(10), ui.dp(9), ui.dp(10), ui.dp(9));
                 row.setBackground(sel
                         ? ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 13, ui.col(M3.PRIMARY), 1f)
-                        : ui.round(ui.col(M3.SURFACE_CONTAINER), 13));
+                        : ui.round(ui.col(M3.SURFACE), 13));
                 row.setClickable(true);
                 row.setFocusable(true);
                 Motion.press(row);
                 row.setOnClickListener(v -> selectModel(m, true));
 
-                TextView av = ui.text(m.avatar, 12f,
+                TextView av = ui.text(m.avatar, 12.5f,
                         sel ? M3.ON_PRIMARY : M3.ON_SURFACE_VARIANT, true);
                 av.setGravity(Gravity.CENTER);
-                av.setBackground(ui.round(ui.col(sel ? M3.PRIMARY : M3.SURFACE_CONTAINER_HIGHEST), 10));
+                av.setBackground(sel
+                        ? ui.round(ui.col(M3.PRIMARY), 10)
+                        : ui.roundStroke(ui.col(M3.SURFACE), 10, ui.col(M3.OUTLINE_VARIANT), 1f));
                 row.addView(av, new LinearLayout.LayoutParams(ui.dp(30), ui.dp(30)));
 
                 LinearLayout copy = ui.column();
@@ -1282,7 +1338,7 @@ final class ModelPingCard {
                 clp.leftMargin = ui.dp(9);
                 row.addView(copy, clp);
                 TextView title = ui.text(m.label, 12.5f,
-                        sel ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE, true);
+                        sel ? M3.PRIMARY : M3.ON_SURFACE, true);
                 title.setSingleLine(true);
                 title.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 copy.addView(title);
@@ -1729,7 +1785,9 @@ final class ModelPingCard {
         if (r.ok) {
             long ms = r.ttftMs > 0 ? r.ttftMs : r.totalMs;
             stylePill("ok", "首字 " + ms + "ms");
-            statusLine.setText("✅ " + r.modelRef + " 连通正常 · " + r.totalMs + " ms");
+            statusLine.setText(r.stream
+                    ? "✅ " + r.modelRef + " 流式探测完成 · 总耗时 " + r.totalMs + " ms"
+                    : "✅ " + r.modelRef + " 连通正常 · " + r.totalMs + " ms");
         } else {
             stylePill("bad", stream ? "流式异常" : "探测异常");
             statusLine.setText("❌ " + r.modelRef + " · " + r.err);

@@ -1418,14 +1418,6 @@ final class NativePageOverview extends NativePage {
                 Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
         note.setLayoutParams(ui.matchWrap(10));
         card.addView(note);
-
-        // 测速与健康检查入口（模型首字延迟 / 总耗时 / 可用性）
-        TextView speedBtn = ui.pill("测速与健康", M3.SECONDARY_CONTAINER, M3.ON_SECONDARY_CONTAINER);
-        Motion.press(speedBtn);
-        speedBtn.setOnClickListener(v -> SpeedTestSheet.show(host, ui));
-        LinearLayout.LayoutParams slp = ui.wrap();
-        slp.topMargin = ui.dp(12);
-        card.addView(speedBtn, slp);
         return card;
     }
 
