@@ -135,6 +135,8 @@ final class MenuAllSheet {
                 return "全部功能入口：网关、插件、更新、外观、诊断都在这里";
             case "dashboard":
                 return "只读查看电脑或别处部署的 magpie 数据：填那台设备 magpie 的网页地址和密钥即可，不启动本机网关";
+            case "speedtest":
+                return "测模型首字延迟、总耗时和可用性，辅助选择路由（会发极短请求，可能产生少量费用）";
             case "webaddr":
                 return "复制带 k= 的网页登录地址，或用系统浏览器打开";
             case "webaddr.copy":
@@ -261,6 +263,7 @@ final class MenuAllSheet {
 
                 new Section("网关",
                         Item.act("runcond2", R.drawable.ic_battery, 8, 0, "运行条件"),
+                        Item.act("speedtest", R.drawable.ic_gauge, 1, 10, "测速与健康"),
                         Item.act("restart", R.drawable.ic_rotate_cw, 1, 0, "重启网关"),
                         new Item("lan", R.drawable.ic_external_link, act.getString(R.string.settings_lan),
                                 Prefs.lan(act) ? "已开启" : "关闭", true, null, 0, 0,
@@ -399,6 +402,13 @@ final class MenuAllSheet {
                 parent.dismiss();
             }
             DashboardSheet.show(act, ui, host);
+            return;
+        }
+        if ("speedtest".equals(it.key)) {
+            if (parent != null) {
+                parent.dismiss();
+            }
+            SpeedTestSheet.show(act, ui);
             return;
         }
         if (it.children != null) {

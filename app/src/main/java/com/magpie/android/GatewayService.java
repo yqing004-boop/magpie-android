@@ -60,6 +60,8 @@ public class GatewayService extends Service {
     /** 前台通知上一次真正展示的状态；用于去重，也用于自愈对账。 */
     private static final int ST_UNKNOWN = 0, ST_STARTING = 1, ST_RUNNING = 2, ST_DOWN = 3;
     private static volatile int lastPostedState = ST_UNKNOWN;
+    /** 上次真正发出的通知文案签名（状态+网关地址+今日摘要）：变了才重发，避免 7 秒一次空 notify。 */
+    private static volatile String lastPostedKey = "";
     /** 后台「通知对账」线程：每几秒按真实端口状态校正通知，兜住各种卡在「正在启动」。 */
     private Thread notifThread;
     /** 对账线程的存活标志：与 stopping 解耦，restart（stopping 会短暂 true→false）
@@ -338,6 +340,7 @@ public class GatewayService extends Service {
         int st = startState();
         startForegroundCompat(stateNotification(this, st));
         lastPostedState = st;
+        lastPostedKey = notifKey(this, st);
         startNotifTicker();
 
         // 独立守护（root）拉起时带 ACTION_WATCHER：
@@ -419,6 +422,7 @@ public class GatewayService extends Service {
             ctx.stopService(new Intent(ctx, GatewayService.class));
         } catch (Exception ignored) {
         }
+        MagpieWidgetProvider.refresh(ctx);
     }
 
     /** Stops magpie and starts it again in one go. */
@@ -1206,6 +1210,7 @@ public class GatewayService extends Service {
         LocalProxy.stop();
         SilentAudio.stop(this);
         stopWakeSleeper(this);
+        MagpieWidgetProvider.refresh(this);
         releaseWakeLock();
     }
 
@@ -3152,6 +3157,11 @@ public class GatewayService extends Service {
     }
 
     private static Notification notification(Context ctx, String title, String body, int flags) {
+        return notification(ctx, title, body, null, flags);
+    }
+
+    private static Notification notification(Context ctx, String title, String body,
+                                             String bigText, int flags) {
         Intent open = new Intent(ctx, NativeHome.class)
                 .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pi = PendingIntent.getActivity(ctx, 1, open,
@@ -3162,14 +3172,18 @@ public class GatewayService extends Service {
         } else {
             b = new Notification.Builder(ctx);
         }
-        return b
-                .setContentTitle(title)
+        b.setContentTitle(title)
                 .setContentText(body)
                 .setSmallIcon(android.R.drawable.stat_sys_download)
                 .setContentIntent(pi)
                 .setOngoing((flags & Notification.FLAG_ONGOING_EVENT) != 0)
-                .setWhen(System.currentTimeMillis())
-                .getNotification();
+                .setWhen(System.currentTimeMillis());
+        String big = (bigText != null && !bigText.isEmpty()) ? bigText : body;
+        try {
+            b.setStyle(new Notification.BigTextStyle().bigText(big));
+        } catch (Throwable ignored) {
+        }
+        return b.getNotification();
     }
 
     private void notifyReady(Context ctx) {
@@ -3180,12 +3194,22 @@ public class GatewayService extends Service {
         postState(ctx, ST_DOWN);
     }
 
-    /** 按状态生成前台通知。 */
+    /** 运行中通知的网关地址一行。 */
+    private static String gatewayLine(Context ctx) {
+        return "网关 http://" + Prefs.browserHost(ctx) + ":" + gatewayPort(ctx)
+                + (Prefs.lan(ctx) ? " · 局域网共享已开" : "");
+    }
+
+    /** 按状态生成前台通知。运行中带今日用量摘要（token 用量 / 输出速度 / 缓存命中率）。 */
     private static Notification stateNotification(Context ctx, int st) {
         if (st == ST_RUNNING) {
-            return notification(ctx, "Magpie 运行中",
-                    "网关 http://" + Prefs.browserHost(ctx) + ":" + gatewayPort(ctx)
-                            + (Prefs.lan(ctx) ? " · 局域网共享已开" : ""), FOREGROUND_FLAGS);
+            String gw = gatewayLine(ctx);
+            String summary = TodayStats.notifLine(ctx);
+            if (!summary.isEmpty()) {
+                String big = TodayStats.notifBigText(ctx) + "\n" + gw;
+                return notification(ctx, "Magpie 运行中", summary, big, FOREGROUND_FLAGS);
+            }
+            return notification(ctx, "Magpie 运行中", gw, FOREGROUND_FLAGS);
         }
         if (st == ST_DOWN) {
             return notification(ctx, "Magpie 正在确认网关状态", "网关进程未运行", FOREGROUND_FLAGS);
@@ -3193,16 +3217,27 @@ public class GatewayService extends Service {
         return notification(ctx, "Magpie 正在启动网关…", "正在拉起内核，请稍候", FOREGROUND_FLAGS);
     }
 
-    /** 去重地更新前台通知。状态没变就不重发（notify 有系统频控）。 */
+    /** 通知内容签名：状态、网关地址、今日摘要任一变化都要重发通知。 */
+    private static String notifKey(Context ctx, int st) {
+        if (st == ST_RUNNING) {
+            return st + "|" + gatewayLine(ctx) + "|" + TodayStats.notifLine(ctx);
+        }
+        return String.valueOf(st);
+    }
+
+    /** 去重地更新前台通知：内容没变就不重发（notify 有系统频控）。 */
     private static void postState(Context ctx, int st) {
-        if (st == lastPostedState) {
+        String key = notifKey(ctx, st);
+        if (st == lastPostedState && key.equals(lastPostedKey)) {
             return;
         }
         lastPostedState = st;
+        lastPostedKey = key;
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm != null) {
             nm.notify(NOTIF_ID, stateNotification(ctx, st));
         }
+        MagpieWidgetProvider.refresh(ctx);
     }
 
     /**
@@ -3260,9 +3295,20 @@ public class GatewayService extends Service {
         }
         notifTickerRunning = true;
         Thread t = new Thread(() -> {
+            long lastSummaryAt = 0;
             while (notifTickerRunning) {
                 try {
-                    postState(GatewayService.this, effectiveState());
+                    int st = effectiveState();
+                    postState(GatewayService.this, st);
+                    // 约每 56 秒刷新一次今日用量摘要（通知栏和小部件共用）；
+                    // 刚进入运行态时也立即刷新一次，不用等下一轮。
+                    if (st == ST_RUNNING
+                            && System.currentTimeMillis() - lastSummaryAt >= 56_000L) {
+                        lastSummaryAt = System.currentTimeMillis();
+                        if (TodayStats.refresh(GatewayService.this)) {
+                            postState(GatewayService.this, effectiveState());
+                        }
+                    }
                 } catch (Exception ignored) {
                 }
                 sleep(7000);

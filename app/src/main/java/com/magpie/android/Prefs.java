@@ -309,6 +309,11 @@ public final class Prefs {
         return ctx.getApplicationContext().getSharedPreferences(NAME, Context.MODE_PRIVATE);
     }
 
+    /** 给 TodayStats 等同包工具用的 SharedPreferences 入口（同一个 magpie_prefs 文件）。 */
+    static SharedPreferences shared(Context ctx) {
+        return sp(ctx);
+    }
+
     /** 账号页供应商卡片的自定义顺序（逗号分隔的 provider id）。空=按默认顺序。 */
     public static String providerOrder(Context ctx) {
         return sp(ctx).getString("providerOrder", "");

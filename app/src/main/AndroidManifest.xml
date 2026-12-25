@@ -180,5 +180,18 @@
             </intent-filter>
         </receiver>
 
+        <!-- 桌面小部件：网关状态 + 今日请求数 / 花费 / 错误数 -->
+        <receiver
+            android:name=".MagpieWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_magpie_info" />
+        </receiver>
+
     </application>
 </manifest>
