@@ -1791,6 +1791,9 @@ final class NativePageOverview extends NativePage {
                 host.toastPublic(s);
             }
         });
+        // 密钥可能较长：允许换行完整显示，不截断
+        gwLanKeyValue.setSingleLine(false);
+        gwLanKeyValue.setEllipsize(null);
         card.addView((View) gwLanKeyValue.getParent());
 
         TextView note = ui.text("点地址复制。长按顶栏地址也能进网页界面。",
