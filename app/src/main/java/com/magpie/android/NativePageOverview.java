@@ -84,6 +84,14 @@ final class NativePageOverview extends NativePage {
     private String cachedQuotaWhy;
     private long quotaAt;
 
+    /** 网关卡片里的局域网地址与密钥（异步读，读到后更新对应文字）。 */
+    private java.util.List<String> lanIps;
+    private boolean lanIpsLoaded;
+    private String lanSecret;
+    private boolean lanSecretLoaded;
+    private TextView gwLanUrlValue;
+    private TextView gwLanKeyValue;
+
     NativePageOverview(NativeHome host) {
         super(host);
     }
@@ -95,6 +103,8 @@ final class NativePageOverview extends NativePage {
 
     @Override
     void load() {
+        // 网关卡里的局域网地址 / 密钥：枚举网卡、读 caller-keys.json 都是阻塞的，放后台
+        loadLanInfo();
         // 用量是本地日志算的，很快就回来；额度要问供应商，可能十几秒。
         // 所以分两步画：先把数字摆上去，额度那块慢慢补，别让整页空着等。
         final String p = period;
@@ -1664,6 +1674,62 @@ final class NativePageOverview extends NativePage {
     // 网关
     // ------------------------------------------------------------------
 
+    private void loadLanInfo() {
+        LanInfo.localIpsAsync(ips -> host.post(() -> {
+            lanIps = ips == null ? new java.util.ArrayList<>() : ips;
+            lanIpsLoaded = true;
+            updateLanViews();
+        }));
+        LanInfo.lanSecretAsync(host, secret -> host.post(() -> {
+            lanSecret = secret == null ? "" : secret;
+            lanSecretLoaded = true;
+            updateLanViews();
+        }));
+    }
+
+    private void updateLanViews() {
+        if (gwLanUrlValue != null) {
+            gwLanUrlValue.setText(lanUrlText());
+        }
+        if (gwLanKeyValue != null) {
+            gwLanKeyValue.setText(lanKeyText());
+        }
+    }
+
+    /** 局域网网关地址（首选网卡）；未开启 / 还没读到 / 没网卡都有对应文案。 */
+    private String lanUrlText() {
+        if (!Prefs.lan(host)) {
+            return "未开启";
+        }
+        if (!lanIpsLoaded) {
+            return "读取中…";
+        }
+        if (lanIps == null || lanIps.isEmpty()) {
+            return "未找到局域网地址";
+        }
+        return "http://" + lanIps.get(0) + ":" + GatewayService.gatewayPort(host) + "/v1";
+    }
+
+    /** 局域网密钥；未开共享为空。 */
+    private String lanKeyText() {
+        if (!Prefs.lan(host)) {
+            return "未开启";
+        }
+        if (!lanSecretLoaded) {
+            return "读取中…";
+        }
+        return lanSecret == null || lanSecret.isEmpty() ? "未设置" : lanSecret;
+    }
+
+    private void copySensitive(String s) {
+        if (s == null || s.isEmpty()) {
+            return;
+        }
+        Clip.sensitive(host, "magpie", s);
+        android.widget.Toast.makeText(host, "已复制密钥",
+                android.widget.Toast.LENGTH_SHORT).show();
+    }
+
     private View gatewayCard() {
         LinearLayout card = ui.cardWithMargin();
         LinearLayout head = ui.row();
@@ -1706,6 +1772,27 @@ final class NativePageOverview extends NativePage {
         card.addView(kv("局域网", lan ? "已开启" : "仅本机", () -> host.startActivity(
                 new android.content.Intent(host, SettingsActivity.class))));
 
+        // 局域网 URL / 本机密钥 / 局域网密钥（地址和密钥点一下复制）
+        gwLanUrlValue = kvValue("局域网 URL", lanUrlText(), () -> {
+            String s = lanUrlText();
+            if (s.startsWith("http")) {
+                copy(s);
+            } else {
+                host.toastPublic(s);
+            }
+        });
+        card.addView((View) gwLanUrlValue.getParent());
+        card.addView(kv("本机密钥", "magpie", () -> copy("magpie")));
+        gwLanKeyValue = kvValue("局域网密钥", lanKeyText(), () -> {
+            String s = lanKeyText();
+            if (lanSecret != null && !lanSecret.isEmpty()) {
+                copySensitive(s);
+            } else {
+                host.toastPublic(s);
+            }
+        });
+        card.addView((View) gwLanKeyValue.getParent());
+
         TextView note = ui.text("点地址复制。长按顶栏地址也能进网页界面。",
                 Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
         note.setLayoutParams(ui.matchWrap(10));
@@ -1714,6 +1801,11 @@ final class NativePageOverview extends NativePage {
     }
 
     private View kv(String key, String value, Runnable tap) {
+        return (View) kvValue(key, value, tap).getParent();
+    }
+
+    /** 同 kv，但返回右侧的值 TextView（异步刷新时直接 setText 用）。 */
+    private TextView kvValue(String key, String value, Runnable tap) {
         LinearLayout row = ui.row();
         row.setLayoutParams(ui.matchWrap(7));
         row.setClickable(true);
@@ -1730,7 +1822,7 @@ final class NativePageOverview extends NativePage {
         v.setSingleLine(true);
         v.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
         row.addView(v, ui.weight(1));
-        return row;
+        return v;
     }
 
     private void copy(String s) {
