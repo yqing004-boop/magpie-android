@@ -511,205 +511,32 @@ final class NativePageMasking extends NativePage {
 
     private View summaryCard(JSONObject sum, boolean on, String why,
                              JSONObject maskSettings) {
-        if (ui.polished) {
-            View pc = PolishedMasking.summaryCard(ui, host, sum, on, why, maskSettings,
-                    next -> {
-                        if (maskSettings == null) {
-                            return;
-                        }
-                        host.bg(() -> {
-                            String err = applyMaskMaster(maskSettings, next);
-                            host.post(() -> {
-                                if (err == null) {
-                                    Prefs.setMaskMaster(host, next);
-                                    host.toastPublic(next
-                                            ? "脱敏已开启，下一个请求生效"
-                                            : "脱敏已整体关闭，下一个请求生效");
-                                    refresh(true);
-                                } else {
-                                    host.toastPublic("保存失败：" + err);
-                                }
-                            });
+        View pc = PolishedMasking.summaryCard(ui, host, sum, on, why, maskSettings,
+                next -> {
+                    if (maskSettings == null) {
+                        return;
+                    }
+                    host.bg(() -> {
+                        String err = applyMaskMaster(maskSettings, next);
+                        host.post(() -> {
+                            if (err == null) {
+                                Prefs.setMaskMaster(host, next);
+                                host.toastPublic(next
+                                        ? "脱敏已开启，下一个请求生效"
+                                        : "脱敏已整体关闭，下一个请求生效");
+                                refresh(true);
+                            } else {
+                                host.toastPublic("保存失败：" + err);
+                            }
                         });
-                    },
-                    d -> {
-                        days = d;
-                        refresh(true);
-                    }, days);
-            PolishedMasking.attachActions(pc, ui, this::showMaskSettings, null);
-            return pc;
-        }
-        LinearLayout card = ui.cardWithMargin();
-        LinearLayout body = ui.column();
-        card.addView(body);
-        summaryBody = body;
-
-        if (why != null && sum == null) {
-            TextView e = ui.text("读不到脱敏汇总：" + why, Ui.SP_BODY, M3.ERROR, false);
-            e.setPadding(0, ui.dp(8), 0, 0);
-            body.addView(e);
-            return card;
-        }
-
-        long n = sum == null ? 0 : NativeData.lng(sum, "n");
-        long distinct = sum == null ? 0 : NativeData.lng(sum, "distinct");
-        long requests = sum == null ? 0 : NativeData.lng(sum, "requests");
-
-        LinearLayout head = ui.row();
-        LinearLayout titles = ui.column();
-        titles.addView(Pastel.sectionHeader(host, ui, R.drawable.ic_shield_check,
-                "没让厂商看到的", Pastel.MINT, null));
-        TextView sub = ui.text(on
-                        ? "每个请求离开这台手机前在本机脱敏，回复里再换回原样"
-                        : "脱敏现在是关的：请求原样发往厂商",
-                Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
-        sub.setLayoutParams(ui.matchWrap(4));
-        titles.addView(sub);
-        head.addView(titles, ui.weight(1));
-        // 脱敏总闸（方案 B）：一个大滑动开关，控制整个脱敏功能。
-        //
-        // 上游没有独立的总开关字段——脱敏是否生效由 Wanted() 决定：
-        //   redact || redactPersonal || redactWords 非空
-        // 所以「整体关」只能是：把子开关全写 false，词表先快照到壳里再清掉；
-        // 「开」则把快照写回去。总闸状态记在壳的 Prefs.maskMaster，
-        // 关着的时候子开关在设置面板里一律灰掉（防止单开一个又被总闸盖掉）。
-        View toggle = ui.toggleSwitch(on);
-        toggle.setContentDescription(on ? "脱敏已开启，点按关闭" : "脱敏已关闭，点按开启");
-        if (maskSettings != null) {
-            toggle.setOnClickListener(v -> {
-                toggle.setEnabled(false);
-                boolean next = !on;
-                host.bg(() -> {
-                    String err = applyMaskMaster(maskSettings, next);
-                    host.post(() -> {
-                        toggle.setEnabled(true);
-                        if (err == null) {
-                            Prefs.setMaskMaster(host, next);
-                            host.toastPublic(next
-                                    ? "脱敏已开启，下一个请求生效"
-                                    : "脱敏已整体关闭，下一个请求生效");
-                            refresh(true);
-                        } else {
-                            host.toastPublic("保存失败：" + err);
-                        }
                     });
-                });
-            });
-        }
-        head.addView(toggle);
-        body.addView(head);
-
-        // 标题旁的「脱敏设置」入口：点开设置面板（开关 + 脱敏词）
-        TextView settingsBtn = ui.text("脱敏设置 >", Ui.SP_BODY, M3.PRIMARY, true);
-        settingsBtn.setPadding(0, ui.dp(2), 0, 0);
-        settingsBtn.setOnClickListener(v -> showMaskSettings());
-        // 放在 head 下面一行右对齐，紧贴标题区
-        LinearLayout settingsRow = ui.row();
-        LinearLayout.LayoutParams srlp = ui.matchWrap(2);
-        settingsRow.setLayoutParams(srlp);
-        settingsRow.addView(ui.text("", 1, M3.ON_SURFACE, false), ui.weight(1));
-        settingsRow.addView(settingsBtn);
-        body.addView(settingsRow);
-
-        // 周期切换：7 天 / 30 天
-        LinearLayout dayRow = ui.row();
-        dayRow.setLayoutParams(ui.matchWrap(10));
-        dayRow.addView(ui.text("统计范围", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false), ui.weight(1));
-        for (int i = 0; i < DAYS.length; i++) {
-            final int idx = i;
-            TextView b = ui.text(DAYS[i] + " 天", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
-            b.setGravity(Gravity.CENTER);
-            b.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(8));
-            if (days == DAYS[idx]) {
-                b.setBackground(ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 999,
-                        ui.col(M3.PRIMARY), 1));
-                b.setTextColor(ui.col(M3.PRIMARY));
-                b.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-            } else {
-                b.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 999));
-            }
-            b.setOnClickListener(v -> {
-                days = DAYS[idx];
-                refresh(true);
-            });
-            dayBtns[idx] = b;
-            LinearLayout.LayoutParams blp = ui.wrap();
-            if (i > 0) {
-                blp.leftMargin = ui.dp(8);
-            }
-            dayRow.addView(b, blp);
-        }
-        body.addView(dayRow);
-
-        // 大数字
-        TextView big = ui.text(NativeData.count(n), 40, M3.ON_SURFACE, true);
-        big.setTypeface(Typeface.MONOSPACE);
-        body.addView(big);
-        TextView cap = ui.text("处已脱敏", Ui.SP_BODY_LG, M3.ON_SURFACE_VARIANT, false);
-        cap.setPadding(0, 0, 0, ui.dp(2));
-        body.addView(cap);
-        LinearLayout meta = ui.row();
-        meta.addView(ui.text(NativeData.count(distinct) + " 不同的值", 12.5f,
-                M3.ON_SURFACE_VARIANT, false), ui.weight(1));
-        meta.addView(ui.text(NativeData.count(requests) + " 请求", 12.5f,
-                M3.ON_SURFACE_VARIANT, false));
-        body.addView(meta);
-
-        // 按天柱图
-        JSONArray dayArr = sum == null ? null : NativeData.arr(sum, "days");
-        if (dayArr != null && dayArr.length() > 0) {
-            body.addView(barRow(dayArr));
-            LinearLayout lbl = ui.row();
-            TextView a = ui.text(firstDayLabel(dayArr), 10.5f, M3.ON_SURFACE_VARIANT, false);
-            a.setPadding(0, ui.dp(4), 0, 0);
-            lbl.addView(a, ui.weight(1));
-            TextView b = ui.text("今天", Ui.SP_TINY, M3.PRIMARY, true);
-            b.setPadding(0, ui.dp(4), 0, 0);
-            lbl.addView(b);
-            body.addView(lbl);
-        }
-
-        // 流向图（简化桑基）：左 agent → 右 provider，连线粗细按量比例
-        JSONArray agents = sum == null ? null : NativeData.arr(sum, "agents");
-        JSONArray providers = sum == null ? null : NativeData.arr(sum, "providers");
-        if (agents != null && agents.length() > 0 && providers != null
-                && providers.length() > 0) {
-            body.addView(ui.divider());
-            body.addView(flowGraph(agents, providers));
-            TextView flowCap = ui.text(pairs == null || pairs.isEmpty()
-                            ? "magpie 在这台手机上脱敏（配对明细暂不可用，仅显示总量）"
-                            : "magpie 在这台手机上脱敏",
-                    Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
-            flowCap.setGravity(Gravity.CENTER);
-            flowCap.setPadding(0, ui.dp(8), 0, ui.dp(2));
-            body.addView(flowCap);
-        }
-
-        // 各 agent 检查统计
-        JSONObject by = sum == null ? null : sum.optJSONObject("by");
-        if (by != null) {
-            LinearLayout checks = ui.column();
-            for (int i = 0; i < agents.length() && i < 4; i++) {
-                JSONObject a = NativeData.at(agents, i);
-                if (a == null) {
-                    continue;
-                }
-                String name = NativeData.str(a, "name",
-                        NativeData.str(a, "id", "?"));
-                LinearLayout row = ui.row();
-                row.addView(ui.text(NativeData.pretty(name), 12.5f,
-                        M3.ON_SURFACE, false), ui.weight(1));
-                row.addView(ui.text("检查了 " + NativeData.count(NativeData.lng(a, "requests"))
-                                + " 个 · " + NativeData.count(NativeData.lng(a, "n"))
-                                + " 个有脱敏", 11, M3.ON_SURFACE_VARIANT, false));
-                checks.addView(row);
-            }
-            if (checks.getChildCount() > 0) {
-                body.addView(ui.divider());
-                body.addView(checks);
-            }
-        }
-        return card;
+                },
+                d -> {
+                    days = d;
+                    refresh(true);
+                }, days);
+        PolishedMasking.attachActions(pc, ui, this::showMaskSettings, null);
+        return pc;
     }
 
     /**

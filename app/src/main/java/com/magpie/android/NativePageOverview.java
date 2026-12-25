@@ -899,41 +899,10 @@ final class NativePageOverview extends NativePage {
      * 用户读不出来是两个口径。这里两行同权，各自都是可读的大字。
      */
     private LinearLayout designSpeedCard(double actual, double median, CharSequence sub) {
-        LinearLayout box = ui.card();
-        box.setPadding(ui.dp(20), ui.dp(16), ui.dp(20), ui.dp(16));
-        box.setGravity(Gravity.START);
-
-        TextView title = ui.text("输出速度", Ui.SP_BODY_LG, M3.ON_SURFACE_VARIANT, false);
-        title.setSingleLine(true);
-        box.addView(title);
-
-        // ---- 第一组：实际平均峰值 ----
-        box.addView(speedNumberRow(actual));
-        TextView lab1 = ui.text("实际平均峰值", Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
-        lab1.setLayoutParams(ui.matchWrap(1));
-        box.addView(lab1);
-
-        // ---- 第二组：理论峰值 ----
-        LinearLayout.LayoutParams n2lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        n2lp.topMargin = ui.dp(12);
-        TextView num2 = speedNumberRow(median);
-        num2.setLayoutParams(n2lp);
-        box.addView(num2);
-        TextView lab2 = ui.text("理论峰值", Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
-        lab2.setLayoutParams(ui.matchWrap(1));
-        box.addView(lab2);
-
-        // ---- 底部说明（首字 / 计时次数）----
-        if (sub != null && sub.length() > 0) {
-            TextView s = ui.text(sub.toString(), 11.5f, M3.ON_SURFACE_VARIANT, false);
-            s.setLineSpacing(ui.dp(2), 1f);
-            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            slp.topMargin = ui.dp(12);
-            box.addView(s, slp);
-        }
-        return box;
+        // 与玻璃主题同一个输出速度卡片：两列并排（实际平均峰值 / 理论峰值），
+        // 右上角显示「首字平均 X · N 次计时」。
+        return PolishedViews.speedCardInner(ui, actual, median,
+                sub == null ? "" : sub.toString(), false);
     }
 
     /**

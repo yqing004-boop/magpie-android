@@ -278,10 +278,12 @@ final class Ui {
      *
      * @param radiusDp 圆角，卡片建议 22、大面板 28
      */
-    /** 精修版通用色：卡片底、内嵌面板底、极淡描边。 */
-    int polishedCardFill() { return M3.dark(ctx) ? 0xFF1A2130 : 0xFFFFFFFF; }
-    int polishedInset() { return M3.dark(ctx) ? 0xFF232C3D : 0xFFF7F9FC; }
-    int polishedLine() { return M3.dark(ctx) ? 0xFF2A3448 : 0xFFDFE5EE; }
+    /** 精修版通用色：卡片底、内嵌面板底、极淡描边（跟随当前主题色板）。 */
+    int polishedCardFill() {
+        return M3.dark(ctx) ? c[M3.SURFACE_CONTAINER_HIGH] : c[M3.SURFACE_CONTAINER_LOWEST];
+    }
+    int polishedInset() { return c[M3.SURFACE_CONTAINER]; }
+    int polishedLine() { return c[M3.OUTLINE_VARIANT]; }
 
     GradientDrawable card(float radiusDp) {
         if (polished) {

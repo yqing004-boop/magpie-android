@@ -38,8 +38,12 @@ final class PolishedViews {
     // 基础部件
     // ------------------------------------------------------------------
 
-    /** 一张标准外边距（左右 16dp、上下 6dp）的纯白精修卡片。 */
+    /** 一张标准外边距（左右 16dp、上下 6dp）的精修卡片。 */
     static LinearLayout card(Ui ui) {
+        return card(ui, true);
+    }
+
+    static LinearLayout card(Ui ui, boolean outerMargin) {
         LinearLayout c = new LinearLayout(ui.ctx);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setBackground(ui.round(ui.polishedCardFill(), 22f));
@@ -47,7 +51,9 @@ final class PolishedViews {
         c.setPadding(p, p, p, p);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(ui.dp(16), ui.dp(6), ui.dp(16), ui.dp(6));
+        if (outerMargin) {
+            lp.setMargins(ui.dp(16), ui.dp(6), ui.dp(16), ui.dp(6));
+        }
         c.setLayoutParams(lp);
         return c;
     }
@@ -82,12 +88,8 @@ final class PolishedViews {
             bg = ui.col(M3.TERTIARY_CONTAINER);
             fg = ui.col(M3.TERTIARY);
         } else if ("a".equals(kind)) {
-            bg = 0xFFFDF2DF;
-            fg = 0xFFD98A1B;
-            if (M3.dark(ui.ctx)) {
-                bg = 0xFF3A2E18;
-                fg = 0xFFF0B44C;
-            }
+            fg = ui.col(M3.QUOTA_WARN);
+            bg = Ui.blend(fg, ui.polishedCardFill(), 0.84f);
         } else if ("s".equals(kind)) {
             bg = ui.col(M3.SECONDARY_CONTAINER);
             fg = ui.col(M3.PRIMARY);
@@ -158,7 +160,9 @@ final class PolishedViews {
     static View bar(Ui ui, double ratio, int colorRole) {
         LinearLayout track = new LinearLayout(ui.ctx);
         track.setOrientation(LinearLayout.HORIZONTAL);
-        track.setBackground(ui.round(M3.dark(ui.ctx) ? 0xFF2A3448 : 0xFFEDF1F7, 999f));
+        track.setBackground(ui.round(M3.dark(ui.ctx)
+                ? ui.col(M3.SURFACE_CONTAINER_HIGHEST)
+                : ui.col(M3.SURFACE_CONTAINER_HIGH), 999f));
         float r = (float) Math.max(0, Math.min(1, ratio));
         View fill = new View(ui.ctx);
         fill.setBackground(ui.round(ui.col(colorRole), 999f));
@@ -335,14 +339,32 @@ final class PolishedViews {
     }
 
     static View speedCard(Ui ui, JSONObject usage) {
-        LinearLayout card = card(ui);
         long decodeMs = NativeData.num(usage, "decode_ms");
         long decodeOut = NativeData.lng(usage, "decode_out");
         long decodeN = NativeData.lng(usage, "decode_n");
+        long timed = NativeData.num(usage, "timed");
+        long ttftMs = NativeData.num(usage, "ttft_ms");
         double actual = decodeMs > 0 ? decodeOut * 1000.0 / decodeMs : 0;
         double median = NativePageOverview.medianSpeed(usage);
+        String rightText;
+        if (timed > 0) {
+            rightText = "首字平均 " + NativeData.ms(ttftMs / Math.max(1, timed))
+                    + " · " + timed + " 次计时";
+        } else if (decodeN > 0) {
+            rightText = decodeN + " 次计时";
+        } else {
+            rightText = "没有计时数据";
+        }
+        return speedCardInner(ui, actual, median, rightText, true);
+    }
+
+    /** 输出速度卡片（玻璃主题与天光主题共用）：两列并排 + 右上角计时信息。 */
+    static LinearLayout speedCardInner(Ui ui, double actual, double median,
+                                       String rightText, boolean outerMargin) {
+        LinearLayout card = card(ui, outerMargin);
         card.addView(cardHead(ui, R.drawable.ic_gauge, "b", "输出速度",
-                ui.text(decodeN + " 次计时", 11.5f, M3.ON_SURFACE_VARIANT, false)));
+                ui.text(rightText == null ? "" : rightText, 11.5f,
+                        M3.ON_SURFACE_VARIANT, false)));
         LinearLayout row = ui.row();
         LinearLayout.LayoutParams lp = ui.matchWrap(12);
         row.setLayoutParams(lp);
@@ -539,7 +561,7 @@ final class PolishedViews {
         if (copyable) {
             btnWrap.setBackground(ui.roundStroke(ui.polishedCardFill(), 8f, ui.polishedLine(), 1f));
             ImageView ic = ui.icon(R.drawable.ic_copy, M3.ON_SURFACE_VARIANT, 13f);
-            ic.setColorFilter(M3.dark(ui.ctx) ? 0xFFAAB4C8 : 0xFF8B98AB);
+            ic.setColorFilter(ui.col(M3.OUTLINE));
             btnWrap.addView(ic, new FrameLayout.LayoutParams(ui.dp(13), ui.dp(13), Gravity.CENTER));
         } else {
             btnWrap.setBackground(null);

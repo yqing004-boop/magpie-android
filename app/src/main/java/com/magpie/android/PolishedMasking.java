@@ -104,7 +104,7 @@ final class PolishedMasking {
         dayRow.addView(ui.text("统计范围", 12.5f, M3.ON_SURFACE_VARIANT, false), PolishedViews.lpW(1f));
         LinearLayout seg = ui.row();
         seg.setPadding(ui.dp(3), ui.dp(3), ui.dp(3), ui.dp(3));
-        seg.setBackground(ui.round(M3.dark(ui.ctx) ? 0xFF232C3D : 0xFFE7EBF2, 999f));
+        seg.setBackground(ui.round(ui.col(M3.SURFACE_VARIANT), 999f));
         int[] opts = {7, 30};
         for (int i = 0; i < opts.length; i++) {
             final int d = opts[i];
@@ -206,7 +206,7 @@ final class PolishedMasking {
 
     private static View makeSwitch(Ui ui, boolean on) {
         FrameLayout track = new FrameLayout(ui.ctx);
-        track.setBackground(ui.round(on ? ui.col(M3.TERTIARY) : 0xFFD6DCE6, 999f));
+        track.setBackground(ui.round(on ? ui.col(M3.TERTIARY) : ui.col(M3.OUTLINE_VARIANT), 999f));
         View knob = new View(ui.ctx);
         knob.setBackground(ui.round(0xFFFFFFFF, 999f));
         FrameLayout.LayoutParams klp = new FrameLayout.LayoutParams(ui.dp(20), ui.dp(20), Gravity.CENTER_VERTICAL);
@@ -278,13 +278,8 @@ final class PolishedMasking {
                 float left = step * i + (step - barW) / 2f;
                 float right = left + barW;
                 boolean hi = (i == peak || i == vals.length - 1) && vals[i] > 0;
-                p.setColor(hi ? ui.col(M3.PRIMARY) : ui.col(M3.INVERSE_PRIMARY));
-                if (i != peak && i != vals.length - 1) {
-                    p.setColor(0xFF9CC0FF);
-                    if (M3.dark(ui.ctx)) {
-                        p.setColor(0xFF3D6AB8);
-                    }
-                }
+                p.setColor(hi ? ui.col(M3.PRIMARY)
+                        : Ui.blend(ui.col(M3.PRIMARY), ui.polishedCardFill(), 0.45f));
                 canvas.drawRoundRect(new android.graphics.RectF(left, bottom - bh, right, bottom),
                         ui.dp(6), ui.dp(6), p);
                 textP.setColor(i == vals.length - 1 ? ui.col(M3.PRIMARY) : ui.col(M3.ON_SURFACE_VARIANT));
@@ -312,7 +307,7 @@ final class PolishedMasking {
             this.providers = p;
             lineP.setStyle(Paint.Style.STROKE);
             lineP.setStrokeCap(Paint.Cap.ROUND);
-            nameP.setColor(ui.polishedCardFill() == 0xFFFFFFFF ? 0xFF0D1526 : 0xFFEEF3FD);
+            nameP.setColor(ui.col(M3.ON_SURFACE));
             nameP.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
             numP.setColor(ui.col(M3.PRIMARY));
             numP.setTypeface(Typeface.MONOSPACE);
