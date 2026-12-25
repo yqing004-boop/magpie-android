@@ -73,7 +73,15 @@ final class NativePageRoutes extends NativePage {
         box.setOrientation(LinearLayout.VERTICAL);
 
         live = new LivePanel(host, ui);
-        box.addView(live.view(), wrapLp());
+        if (ui.polished) {
+            LinearLayout liveWrap = ui.column();
+            liveWrap.addView(live.view(), wrapLp());
+            LinearLayout.LayoutParams wlp = wrapLp();
+            wlp.setMargins(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(6));
+            box.addView(liveWrap, wlp);
+        } else {
+            box.addView(live.view(), wrapLp());
+        }
 
         log = new TraceLog(host, ui);
         box.addView(log.view(), wrapLp());

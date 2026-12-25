@@ -211,7 +211,7 @@ final class M3 {
     // borderWidth=0 让 cardBg 走发丝边分支（不再是主色发光描边）。
     // 两者必须分开：之前为了改描边把 accentBorder 一起设成 false，
     // 结果玻璃主题退化成「一整张大卡」，和原版主题长得一样。
-    static final Style STYLE_GLASS = new Style(22f, 16f, 0f, true, 2, 30f, false, false, false, true, false);
+    static final Style STYLE_GLASS = new Style(22f, 14f, 0f, true, 0, 34f, true, false, true, false, false);
     /** 原版：一整张大卡 + 分割线，就是最早那版的样子。 */
     static final Style STYLE_ORIGINAL = new Style(20f, 14f, 1f, false, 0, 28f, true, true, false, true, false);
     /**
@@ -248,8 +248,8 @@ final class M3 {
      * 「原版」是更早那版一整张大卡的布局，摆在第二位方便对比。
      */
     static final Theme[] THEMES = {
-            new Theme("glass", "玻璃", "四张独立卡 · 主色发光描边 · 大圆角 · 柔和阴影",
-                    LIGHT[0], DARK[0], STYLE_GLASS, false),
+            new Theme("glass", "玻璃", "亮蓝精修 · 纯白圆角卡 · 等分凹槽分段 · 干净内嵌面板",
+                    LIGHT[4], DARK[4], STYLE_GLASS, false),
             new Theme("original", "原版", "一整张大卡 · 分割线分组 · 等宽数字 · 无阴影",
                     LIGHT[1], DARK[1], STYLE_ORIGINAL, false),
             new Theme("instrument", "仪器", "近黑画布 · 炭灰发丝面板 · 等宽读数 · 薄荷绿只作状态色",

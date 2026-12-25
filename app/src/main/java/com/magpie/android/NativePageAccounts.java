@@ -545,6 +545,12 @@ final class NativePageAccounts extends NativePage {
     }
 
     private View summaryBar(JSONArray accounts, int providers) {
+        if (ui.polished) {
+            QuotaAgg.Total tot = QuotaAgg.total(accounts);
+            boolean anyOn = checkinState != null && anyCheckinOn(checkinState);
+            return PolishedViews.accountSummary(ui, accounts, providers, tot.value, tot.note, anyOn,
+                    () -> WbCenter.show(host, ui), this::showCheckinSheet);
+        }
         // 宽度必须和下面的供应商卡一致（用户实测「上宽下小不好看」）。
         //
         // 之前用 cardWithMargin()，它把 16dp 边距设在**卡片自己**身上 —— 但
@@ -856,6 +862,10 @@ final class NativePageAccounts extends NativePage {
 
     /** 工具栏一行：刷新模型 / 全部模型 / 添加供应商（横向可滑动）。 */
     private View expandAllBar() {
+        if (ui.polished) {
+            return PolishedViews.accountToolbar(ui, this::refreshModels, this::showAllModels,
+                    () -> host.startActivity(new android.content.Intent(host, AddProviderActivity.class)));
+        }
         // 天光这类「只有一个亮蓝作强调」的主题：三颗马卡龙色胶囊会跳出去，
         // 改成和概览页筛选条同一套语言——一条白条、三格、竖分割线。
         if (ui.style.segTrack) {
@@ -1656,6 +1666,9 @@ final class NativePageAccounts extends NativePage {
     }
 
     private View providerGroup(String providerId, List<JSONObject> list) {
+        if (ui.polished) {
+            return providerGroupPolished(providerId, list);
+        }
         LinearLayout wrap = ui.column();
         // 上下各留 8dp：卡片背景底部有约 4dp 的内缩投影带，不留白的话
         // 投影正好落在下一张卡的白色区域里被盖住，看起来「没有阴影」。
@@ -1828,6 +1841,109 @@ final class NativePageAccounts extends NativePage {
      * （插件型 /api/usage/plugin-checkin）。结果 toast：成功带签到结果条数，
      * 失败带原因（captcha/own-app 这些特殊情况上游在 msg 里说）。
      */
+    /** 「玻璃」精修版供应商卡：统一 40x40 图标框 + 标题/额度两行 + 右侧签到胶囊与手柄 + 细进度条。 */
+    private View providerGroupPolished(String providerId, List<JSONObject> list) {
+        LinearLayout wrap = ui.column();
+        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        wlp.setMargins(ui.dp(16), ui.dp(6), ui.dp(16), ui.dp(6));
+        wrap.setLayoutParams(wlp);
+        wrap.setTag("prov:" + providerId);
+
+        final String key = "prov:" + providerId;
+        boolean expanded = Collapse.expanded(host, key, false);
+
+        String name = NativeData.pretty(providerId);
+        for (JSONObject q : list) {
+            String n = NativeData.str(q, "name", "");
+            if (!n.isEmpty()) {
+                name = n;
+                break;
+            }
+        }
+
+        LinearLayout card = ui.column();
+        card.setBackground(ui.round(ui.polishedCardFill(), 22f));
+
+        LinearLayout headerInner = ui.column();
+        LinearLayout headerRow = ui.row();
+        headerRow.setGravity(Gravity.CENTER_VERTICAL);
+        headerRow.setPadding(ui.dp(16), ui.dp(14), ui.dp(12), ui.dp(0));
+
+        // 折叠箭头保留给 Collapse 用，但视觉隐藏（点卡片头部任意位置展开）
+        final TextView arrow = ui.text("", 1, M3.ON_SURFACE_VARIANT, false);
+        arrow.setVisibility(View.GONE);
+        headerRow.addView(arrow, new LinearLayout.LayoutParams(0, 1));
+
+        // 40x40 统一外框，内部图标固定 28x28 居中（不再一个大一个小）
+        android.widget.FrameLayout iconBox = new android.widget.FrameLayout(host);
+        iconBox.setBackground(ui.roundStroke(ui.polishedCardFill(), 11f, ui.polishedLine(), 1f));
+        View pv = providerIcon(providerId, list, 28);
+        iconBox.addView(pv, new android.widget.FrameLayout.LayoutParams(
+                ui.dp(28), ui.dp(28), Gravity.CENTER));
+        LinearLayout.LayoutParams iblp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40));
+        headerRow.addView(iconBox, iblp);
+
+        LinearLayout titleBox = ui.column();
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        tlp.leftMargin = ui.dp(11);
+        titleBox.addView(tvPol(name, 14.5f, true, M3.ON_SURFACE));
+        TextView total = tvPol(QuotaAgg.totalLine(list), 11.5f, false, M3.ON_SURFACE_VARIANT);
+        total.setMaxLines(1);
+        total.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        titleBox.addView(total, ui.matchWrap(4));
+        headerRow.addView(titleBox, tlp);
+
+        if (offProviders.containsKey(providerId)) {
+            TextView off = ui.pill("已关闭", M3.ERROR_CONTAINER, M3.ON_ERROR_CONTAINER);
+            LinearLayout.LayoutParams olp = ui.wrap();
+            olp.leftMargin = ui.dp(4);
+            headerRow.addView(off, olp);
+        }
+
+        addCheckinButton(headerRow, providerId, list);
+        LinearLayout.LayoutParams hdlp = handleLp();
+        hdlp.leftMargin = ui.dp(2);
+        headerRow.addView(dragHandle(providerId), hdlp);
+        headerInner.addView(headerRow, ui.matchWrap(0));
+
+        double leftPct = QuotaAgg.headlineLeft(list);
+        if (leftPct >= 0) {
+            LinearLayout barWrap = ui.column();
+            barWrap.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(14));
+            barWrap.addView(PolishedViews.bar(ui, leftPct / 100.0,
+                    leftPct < 20 ? M3.QUOTA_WARN : (leftPct < 45 ? M3.PRIMARY : M3.TERTIARY)));
+            headerInner.addView(barWrap, ui.matchWrap(0));
+        } else {
+            View sp = new View(host);
+            headerInner.addView(sp, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(14)));
+        }
+
+        card.addView(headerInner, ui.matchWrap(0));
+
+        LinearLayout body = ui.column();
+        for (final JSONObject q : list) {
+            addSafe(body, "accounts-row " + accountKey(q), () -> accountRow(q));
+        }
+        Collapse.wire(host, headerInner, new Collapse.Unit(arrow, body, null, expanded), key);
+        wrap.addView(card, ui.matchWrap(0));
+
+        LinearLayout.LayoutParams bodyLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bodyLp.setMargins(ui.dp(6), ui.dp(4), 0, ui.dp(2));
+        wrap.addView(body, bodyLp);
+        return wrap;
+    }
+
+    private TextView tvPol(String s, float sp, boolean bold, int role) {
+        TextView t = ui.text(s, sp, role, bold);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        return t;
+    }
+
     private void addCheckinButton(LinearLayout header, String providerId,
                                   List<JSONObject> list) {
         if (checkinState == null) {

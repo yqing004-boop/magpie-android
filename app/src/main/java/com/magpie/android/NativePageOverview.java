@@ -214,17 +214,32 @@ final class NativePageOverview extends NativePage {
                         modelFilter = v;
                         refresh(true);
                     }));
-            content.addView(heroCard(u));
-            content.addView(trendCard(u));
-            // 原来的「账号额度」换成「模型连通性」：上游来源 → 目标模型 + 连通测试 / 流式探测
-            content.addView(pingCard().view());
-            pingCard().onShown();
-            content.addView(gatewayCard());
+            addOverviewBlocks(u);
             // 首次装配时卡片依次淡入上移（Motion 内部按 tag 只跑一次，
             // 40 秒那轮 refresh 不会重放）
             Motion.staggerIn(content);
             done();
         }));
+    }
+
+    /** 装配概览页主体卡片：天光保持原顺序原组件；玻璃（polished）走精修组件与顺序。 */
+    private void addOverviewBlocks(JSONObject u) {
+        if (!ui.polished) {
+            content.addView(heroCard(u));
+            content.addView(trendCard(u));
+            content.addView(pingCard().view());
+            pingCard().onShown();
+            content.addView(gatewayCard());
+            return;
+        }
+        content.addView(PolishedViews.overviewHero(ui, u));
+        content.addView(PolishedViews.trendCard(ui, host, u, i -> buildTrendRows(i, trendSeries)));
+        View lv = liveCard();
+        content.addView(lv);
+        content.addView(PolishedViews.speedCard(ui, u));
+        content.addView(pingCard().view());
+        pingCard().onShown();
+        content.addView(gatewayCard());
     }
 
     /** 概览页「模型连通性」卡片（懒创建，页面重建时复用同一份，选择与结果不丢）。 */
@@ -269,11 +284,7 @@ final class NativePageOverview extends NativePage {
                     modelFilter = v;
                     refresh(true);
                 }));
-        content.addView(heroCard(u));
-        content.addView(trendCard(u));
-        content.addView(pingCard().view());
-        pingCard().onShown();
-        content.addView(gatewayCard());
+        addOverviewBlocks(u);
             });
     }
 
@@ -1349,6 +1360,22 @@ final class NativePageOverview extends NativePage {
     }
 
     private View gatewayCard() {
+        if (ui.polished) {
+            String lanUrl = !Prefs.lan(host) ? "未开启"
+                    : (lanIpsLoaded && (lanIps != null && !lanIps.isEmpty())
+                    ? "http://" + lanIps.get(0) + ":" + GatewayService.gatewayPort(host) + "/v1"
+                    : (lanIpsLoaded ? "未找到局域网地址" : "读取中…"));
+            String lanKey = lanSecretLoaded ? (lanSecret == null || lanSecret.isEmpty() ? "未设置" : lanSecret)
+                    : (lanSecret == null && Prefs.lan(host) ? "读取中…" : "未开启");
+            TextView[] refs = new TextView[2];
+            View c = PolishedViews.gatewayCard(ui, host, lanUrl, lanKey, lanIpsLoaded && lanSecretLoaded,
+                    refs, this::openWeb,
+                    () -> DashboardSheet.show(host, ui, (g, i, t) -> host.runMenuAction(g, i, t)),
+                    () -> host.startActivity(new android.content.Intent(host, SettingsActivity.class)));
+            gwLanUrlValue = refs[0];
+            gwLanKeyValue = refs[1];
+            return c;
+        }
         LinearLayout card = ui.cardWithMargin();
         LinearLayout head = ui.row();
         head.addView(Pastel.sectionHeader(host, ui, R.drawable.ic_server,

@@ -62,6 +62,7 @@ final class ModelPingCard {
     private final NativeHome host;
     private final Ui ui;
     private final LinearLayout root;
+    private boolean polished;
 
     // ---- 数据 ----
     private static final class Mdl {
@@ -187,6 +188,7 @@ final class ModelPingCard {
         this.host = host;
         this.ui = ui;
         this.root = ui.cardWithMargin();
+        this.polished = M3.themeIndex(host) == 0;
         build();
     }
 
@@ -202,8 +204,12 @@ final class ModelPingCard {
         // 卡片头：标题 + 状态胶囊
         LinearLayout head = ui.row();
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.addView(Pastel.sectionHeader(host, ui, R.drawable.ic_activity,
-                "模型连通性测试", Pastel.SAND, null), ui.weight(1));
+        if (polished) {
+            head.addView(PolishedViews.headLeft(ui, R.drawable.ic_route, "a", "模型连通性测试"), ui.weight(1));
+        } else {
+            head.addView(Pastel.sectionHeader(host, ui, R.drawable.ic_activity,
+                    "模型连通性测试", Pastel.SAND, null), ui.weight(1));
+        }
 
         pillBox = ui.row();
         pillBox.setGravity(Gravity.CENTER_VERTICAL);
@@ -245,6 +251,9 @@ final class ModelPingCard {
         llp.leftMargin = ui.dp(9);
         llp.topMargin = ui.dp(22);
         llp.bottomMargin = ui.dp(22);
+        if (polished) {
+            line.setVisibility(View.GONE);
+        }
         pipeWrap.addView(line, llp);
 
         LinearLayout nodes = ui.column();
@@ -256,7 +265,9 @@ final class ModelPingCard {
         LinearLayout row1 = ui.row();
         row1.setGravity(Gravity.TOP);
         nodes.addView(row1);
-        row1.addView(rail(false), new LinearLayout.LayoutParams(ui.dp(20), ui.dp(24)));
+        if (!polished) {
+            row1.addView(rail(false), new LinearLayout.LayoutParams(ui.dp(20), ui.dp(24)));
+        }
 
         LinearLayout col1 = ui.column();
         col1.setLayoutParams(new LinearLayout.LayoutParams(
@@ -306,9 +317,16 @@ final class ModelPingCard {
         btnSearch1.setOnClickListener(v -> toggleProviderDrawer());
         LinearLayout.LayoutParams sblp = new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32));
         sblp.leftMargin = ui.dp(6);
+        if (polished) {
+            btnSearch1.setVisibility(View.GONE);
+        }
         box1.addView(btnSearch1, sblp);
 
         col1.addView(box1);
+        if (polished) {
+            box1.setLayoutParams(ui.matchWrap(0));
+            node2Row.setLayoutParams(ui.matchWrap(8));
+        }
         trigger1.setOnClickListener(v -> toggleProviderDrawer());
 
         drawer1 = ui.column();
@@ -353,9 +371,11 @@ final class ModelPingCard {
         // ===== 节点 2：目标模型 =====
         node2Row = ui.row();
         node2Row.setGravity(Gravity.TOP);
-        LinearLayout.LayoutParams n2lp = ui.matchWrap(10);
+        LinearLayout.LayoutParams n2lp = ui.matchWrap(polished ? 0 : 10);
         nodes.addView(node2Row, n2lp);
-        node2Row.addView(rail(true), new LinearLayout.LayoutParams(ui.dp(20), ui.dp(24)));
+        if (!polished) {
+            node2Row.addView(rail(true), new LinearLayout.LayoutParams(ui.dp(20), ui.dp(24)));
+        }
 
         LinearLayout col2 = ui.column();
         col2.setLayoutParams(new LinearLayout.LayoutParams(
@@ -410,7 +430,9 @@ final class ModelPingCard {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         ptlp.leftMargin = ui.dp(6);
         btnPageTest.setOnClickListener(v -> startBatchTest());
-        box2.addView(btnPageTest, ptlp);
+        if (!polished) {
+            box2.addView(btnPageTest, ptlp);
+        }
         col2.addView(box2);
         trigger2.setOnClickListener(v -> toggleModelDrawer());
 
@@ -430,6 +452,14 @@ final class ModelPingCard {
         chipShowAll2 = makeChip("+ 含未暴露", false);
         chipShowAll2.setOnClickListener(v -> toggleShowAll());
         tools2.addView(chipShowAll2);
+        if (polished) {
+            btnPageTest.setLayoutParams(new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            LinearLayout.LayoutParams bptlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            bptlp.leftMargin = ui.dp(6);
+            tools2.addView(btnPageTest, bptlp);
+        }
         drawer2.addView(tools2);
 
         SearchBox sb2 = makeSearchField("按名称或 ID 过滤模型");
@@ -587,6 +617,12 @@ final class ModelPingCard {
     }
 
     private void styleNodeBox(LinearLayout box, boolean open) {
+        if (polished) {
+            box.setPadding(ui.dp(12), ui.dp(10), ui.dp(10), ui.dp(10));
+            box.setBackground(ui.roundStroke(ui.polishedInset(), 14,
+                    open ? ui.col(M3.PRIMARY) : ui.polishedLine(), 1f));
+            return;
+        }
         box.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOW), 18,
                 open ? ui.col(M3.PRIMARY) : ui.col(M3.OUTLINE_VARIANT), 1f));
     }
@@ -595,15 +631,22 @@ final class ModelPingCard {
         LinearLayout b = ui.row();
         b.setGravity(Gravity.CENTER);
         b.setPadding(ui.dp(10), 0, ui.dp(10), 0);
-        b.setLayoutParams(new LinearLayout.LayoutParams(0, ui.dp(38), 1f));
-        b.setBackground(primary
-                ? ui.round(ui.col(M3.PRIMARY), 13)
-                : ui.round(withAlpha(ui.col(M3.PRIMARY), 0x22), 13));
-        ImageView ic = ui.icon(iconRes, primary ? M3.ON_PRIMARY : M3.PRIMARY, 16);
-        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16));
+        b.setLayoutParams(new LinearLayout.LayoutParams(0, ui.dp(polished ? 38 : 38), 1f));
+        if (polished) {
+            b.setBackground(primary
+                    ? ui.round(ui.col(M3.PRIMARY), 12)
+                    : ui.round(ui.col(M3.PRIMARY_CONTAINER), 12));
+        } else {
+            b.setBackground(primary
+                    ? ui.round(ui.col(M3.PRIMARY), 13)
+                    : ui.round(withAlpha(ui.col(M3.PRIMARY), 0x22), 13));
+        }
+        int fgRole = primary ? M3.ON_PRIMARY : (polished ? M3.ON_PRIMARY_CONTAINER : M3.PRIMARY);
+        ImageView ic = ui.icon(iconRes, fgRole, polished ? 15 : 16);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(15), ui.dp(15));
         ilp.rightMargin = ui.dp(5);
         b.addView(ic, ilp);
-        TextView t = ui.text(label, 13.5f, primary ? M3.ON_PRIMARY : M3.PRIMARY, true);
+        TextView t = ui.text(label, polished ? 12.5f : 13.5f, fgRole, true);
         t.setSingleLine(true);
         b.addView(t);
         b.setClickable(true);
@@ -1647,7 +1690,7 @@ final class ModelPingCard {
         updateActions();
         stylePill("running", "连通探测中");
         Mdl m = findModel(ref);
-        statusLine.setText("⏳ 正在测 " + ref + " …");
+        statusLine.setText((polished ? "正在测 " : "⏳ 正在测 ") + ref + (polished ? "…" : " …"));
         showResultRunning(ref, m != null ? m.label : ref,
                 "⏳ 正在向 " + ref + " 发起端到端连通性测试…", false);
         new Thread(() -> {
@@ -1803,18 +1846,19 @@ final class ModelPingCard {
             long ms = r.ttftMs > 0 ? r.ttftMs : r.totalMs;
             if (r.tone == 1) {
                 stylePill("warn", "部分可用");
-                statusLine.setText("⚠️ " + r.modelRef + " 部分可用 · " + r.note);
+                statusLine.setText((polished ? "" : "⚠️ ") + r.modelRef + " 部分可用 · " + r.note);
             } else {
                 stylePill("ok", "首字 " + ms + "ms");
+                String okPrefix = polished ? "" : "✅ ";
                 statusLine.setText(r.stream
-                        ? "✅ " + r.modelRef + " 流式探测完成 · 总耗时 " + r.totalMs + " ms"
-                        : "✅ " + r.modelRef
+                        ? okPrefix + r.modelRef + " 流式探测完成 · 总耗时 " + r.totalMs + " ms"
+                        : okPrefix + r.modelRef
                         + (r.note != null && !r.note.isEmpty() ? " · " + r.note : " 连通正常")
                         + " · 首字 " + ms + "ms");
             }
         } else {
             stylePill("bad", stream ? "流式异常" : "探测异常");
-            statusLine.setText("❌ " + r.modelRef + " · " + r.err);
+            statusLine.setText((polished ? "失败：" : "❌ ") + r.modelRef + " · " + r.err);
         }
     }
 
@@ -2018,11 +2062,12 @@ final class ModelPingCard {
             border = ui.col(M3.ERROR);
             fg = ui.col(M3.ON_ERROR_CONTAINER);
         } else {
-            bg = ui.col(M3.SURFACE_CONTAINER_HIGH);
-            border = ui.col(M3.OUTLINE_VARIANT);
+            bg = polished ? ui.polishedInset() : ui.col(M3.SURFACE_CONTAINER_HIGH);
+            border = polished ? ui.polishedLine() : ui.col(M3.OUTLINE_VARIANT);
             fg = ui.col(M3.ON_SURFACE_VARIANT);
         }
-        pillBox.setBackground(ui.roundStroke(bg, 999, border, 1f));
+        pillBox.setBackground(polished
+                ? ui.round(bg, 999) : ui.roundStroke(bg, 999, border, 1f));
         GradientDrawable dg = new GradientDrawable();
         dg.setShape(GradientDrawable.OVAL);
         dg.setColor(fg);

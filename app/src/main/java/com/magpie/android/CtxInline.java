@@ -36,9 +36,19 @@ final class CtxInline {
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
-        GradientDrawable hbg = ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOW), 12,
-                ui.col(M3.OUTLINE_VARIANT), 1f);
-        ui.clickable(header, hbg);
+        if (ui.polished) {
+            box.setBackground(ui.round(ui.polishedInset(), 12f));
+            LinearLayout.LayoutParams boxLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            boxLp.topMargin = ui.dp(8);
+            box.setLayoutParams(boxLp);
+            header.setPadding(ui.dp(11), ui.dp(9), ui.dp(11), ui.dp(8));
+            header.setBackground(null);
+        } else {
+            GradientDrawable hbg = ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOW), 12,
+                    ui.col(M3.OUTLINE_VARIANT), 1f);
+            ui.clickable(header, hbg);
+        }
 
         final TextView arrow = ui.text(exp ? "\u25BE" : "\u25B8", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
         arrow.setPadding(0, 0, ui.dp(8), 0);
@@ -62,24 +72,48 @@ final class CtxInline {
         slp.leftMargin = ui.dp(8);
         header.addView(sum, slp);
 
-        if (has) {
-            header.addView(miniBar(ui, window > 0 ? Math.max(0, Math.min(100,
-                    Math.round(tokens * 100f / window))) : 0),
-                    new LinearLayout.LayoutParams(ui.dp(56), ui.dp(6)));
+        View barView = null;
+        if (ui.polished) {
+            if (has) {
+                LinearLayout track = new LinearLayout(act);
+                track.setOrientation(LinearLayout.HORIZONTAL);
+                track.setBackground(ui.round(M3.dark(act) ? 0xFF2A3448 : 0xFFEDF1F7, 999f));
+                int pct = Math.max(0, Math.min(100, Math.round(tokens * 100f / window)));
+                View fill = new View(act);
+                fill.setBackground(ui.round(ui.col(M3.PRIMARY), 999f));
+                track.addView(fill, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, pct / 100f));
+                View rest = new View(act);
+                track.addView(rest, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, (100 - pct) / 100f));
+                LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(5));
+                blp.leftMargin = ui.dp(11);
+                blp.rightMargin = ui.dp(11);
+                blp.bottomMargin = ui.dp(10);
+                track.setLayoutParams(blp);
+                barView = track;
+            }
+        } else {
+            if (has) {
+                header.addView(miniBar(ui, window > 0 ? Math.max(0, Math.min(100,
+                        Math.round(tokens * 100f / window))) : 0),
+                        new LinearLayout.LayoutParams(ui.dp(56), ui.dp(6)));
+            }
+            boolean live = !NativeData.flag(route, "done") && has;
+            View dot = new View(act);
+            GradientDrawable dd = new GradientDrawable();
+            dd.setShape(GradientDrawable.OVAL);
+            dd.setColor(ui.col(live ? M3.TERTIARY : M3.OUTLINE_VARIANT));
+            dot.setBackground(dd);
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ui.dp(8), ui.dp(8));
+            dlp.leftMargin = ui.dp(8);
+            header.addView(dot, dlp);
         }
-        // 状态圆点：实时=青，已结束/无记录=灰
-        boolean live = !NativeData.flag(route, "done") && has;
-        View dot = new View(act);
-        GradientDrawable dd = new GradientDrawable();
-        dd.setShape(GradientDrawable.OVAL);
-        dd.setColor(ui.col(live ? M3.TERTIARY : M3.OUTLINE_VARIANT));
-        dot.setBackground(dd);
-        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ui.dp(8), ui.dp(8));
-        dlp.leftMargin = ui.dp(8);
-        header.addView(dot, dlp);
 
         box.addView(header, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (barView != null) {
+            box.addView(barView);
+        }
 
         final LinearLayout body = ui.column();
         body.setLayoutParams(new LinearLayout.LayoutParams(
@@ -93,7 +127,7 @@ final class CtxInline {
                 fillBody(act, ui, route, body,lp0(act,ui));
             }
             final JSONObject routeRef = route;
-            header.setOnClickListener(v -> {
+            View.OnClickListener toggleClick = v -> {
                 boolean now = body.getVisibility() != View.VISIBLE;
                 if (now) {
                     fillBody(act, ui, routeRef, body, 0);
@@ -104,7 +138,11 @@ final class CtxInline {
                     arrow.setText("\u25B8");
                 }
                 Collapse.setExpanded(act, key, now);
-            });
+            };
+            header.setOnClickListener(toggleClick);
+            if (barView != null) {
+                barView.setOnClickListener(toggleClick);
+            }
         }
         // 长按标题 → 弹窗看全文（弹窗版保留）
         header.setOnLongClickListener(v -> {

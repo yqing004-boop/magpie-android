@@ -1671,16 +1671,17 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                 continue;
             }
             int hue = Pastel.tabHue(i);
+            boolean pol = ui.polished;
+            int activeColor = pol ? ui.col(M3.PRIMARY) : Pastel.fg(this, hue);
             TextView t = tabViews.get(i);
-            t.setTextColor(on ? Pastel.fg(this, hue) : ui.col(M3.ON_SURFACE_VARIANT));
+            t.setTextColor(on ? activeColor : ui.col(M3.ON_SURFACE_VARIANT));
             if (i < tabGlyphs.size()) {
                 tabGlyphs.get(i).setColorFilter(on
-                        ? Pastel.fg(this, hue) : ui.col(M3.ON_SURFACE_VARIANT));
-                tabGlyphs.get(i).setAlpha(on ? 1f : 0.72f);
+                        ? activeColor : (pol ? 0xFF7B879C : ui.col(M3.ON_SURFACE_VARIANT)));
+                tabGlyphs.get(i).setAlpha(on ? 1f : (pol ? 1f : 0.72f));
             }
             if (i < tabItems.size()) {
-                // 选中：该 tab 色相的 18% 淡底胶囊；未选中：透明
-                tabItems.get(i).setBackground(on
+                tabItems.get(i).setBackground((on && !pol)
                         ? ui.round(Pastel.fill(this, hue, 0x4A), 999) : null);
             }
         }

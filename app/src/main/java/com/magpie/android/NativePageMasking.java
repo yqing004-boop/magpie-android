@@ -511,6 +511,34 @@ final class NativePageMasking extends NativePage {
 
     private View summaryCard(JSONObject sum, boolean on, String why,
                              JSONObject maskSettings) {
+        if (ui.polished) {
+            View pc = PolishedMasking.summaryCard(ui, host, sum, on, why, maskSettings,
+                    next -> {
+                        if (maskSettings == null) {
+                            return;
+                        }
+                        host.bg(() -> {
+                            String err = applyMaskMaster(maskSettings, next);
+                            host.post(() -> {
+                                if (err == null) {
+                                    Prefs.setMaskMaster(host, next);
+                                    host.toastPublic(next
+                                            ? "脱敏已开启，下一个请求生效"
+                                            : "脱敏已整体关闭，下一个请求生效");
+                                    refresh(true);
+                                } else {
+                                    host.toastPublic("保存失败：" + err);
+                                }
+                            });
+                        });
+                    },
+                    d -> {
+                        days = d;
+                        refresh(true);
+                    }, days);
+            PolishedMasking.attachActions(pc, ui, this::showMaskSettings, null);
+            return pc;
+        }
         LinearLayout card = ui.cardWithMargin();
         LinearLayout body = ui.column();
         card.addView(body);

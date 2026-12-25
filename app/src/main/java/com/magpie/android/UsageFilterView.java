@@ -122,6 +122,9 @@ final class UsageFilterView {
      */
     private static View trackPeriodBar(Activity host, Ui ui, String current,
                                        Consumer<String> onPick) {
+        if (ui.polished) {
+            return polishedPeriodBar(host, ui, current, onPick);
+        }
         LinearLayout track = new LinearLayout(host);
         track.setOrientation(LinearLayout.HORIZONTAL);
         track.setGravity(Gravity.CENTER_VERTICAL);
@@ -260,6 +263,10 @@ final class UsageFilterView {
                                          List<String> provOptions, final Consumer<String> onProvider,
                                          final String modelAllLabel, String curModel,
                                          List<String> modelOptions, final Consumer<String> onModel) {
+        if (ui.polished) {
+            return polishedDropdownRow(host, ui, provAllLabel, curProvider, provOptions, onProvider,
+                    modelAllLabel, curModel, modelOptions, onModel);
+        }
         LinearLayout row = new LinearLayout(host);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setPadding(ui.dp(16), ui.dp(2), ui.dp(16), ui.dp(4));
@@ -557,4 +564,131 @@ final class UsageFilterView {
         }
         return out;
     }
+
+    // ==================================================================
+    // 「玻璃」精修版专用：5 段纯文字等分凹槽轨道 + 白底细边双下拉
+    // ==================================================================
+
+    private static View polishedPeriodBar(final Activity host, final Ui ui, String current,
+                                          final Consumer<String> onPick) {
+        LinearLayout track = ui.row();
+        track.setGravity(Gravity.CENTER_VERTICAL);
+        track.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
+        track.setBackground(ui.round(M3.dark(host) ? 0xFF232C3D : 0xFFE7EBF2, 999f));
+
+        final java.util.List<LinearLayout> items = new java.util.ArrayList<>();
+        final java.util.List<TextView> labels = new java.util.ArrayList<>();
+        final java.util.List<String> vals = new java.util.ArrayList<>();
+        final String[] sel = {current == null ? "today" : current};
+
+        final Runnable restyle = () -> {
+            for (int i = 0; i < items.size(); i++) {
+                boolean on = vals.get(i).equals(sel[0]);
+                TextView l = labels.get(i);
+                l.setTextColor(ui.col(on ? M3.PRIMARY : M3.ON_SURFACE_VARIANT));
+                l.setTypeface(android.graphics.Typeface.create("sans-serif",
+                        on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
+                LinearLayout item = items.get(i);
+                if (on) {
+                    item.setBackground(ui.round(ui.polishedCardFill(), 999f));
+                    item.setElevation(0);
+                } else {
+                    item.setBackground(null);
+                }
+            }
+        };
+
+        for (String[] opt : PERIODS) {
+            final String value = opt[0];
+            LinearLayout item = new LinearLayout(host);
+            item.setGravity(Gravity.CENTER);
+            TextView label = ui.text(periodTrackLabel(value), 12.5f, M3.ON_SURFACE_VARIANT, false);
+            label.setSingleLine(true);
+            item.addView(label);
+            item.setOnClickListener(v -> {
+                if (value.equals(sel[0])) {
+                    return;
+                }
+                sel[0] = value;
+                restyle.run();
+                if (onPick != null) {
+                    onPick.accept(value);
+                }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(32), 1f);
+            if (!items.isEmpty()) {
+                lp.leftMargin = ui.dp(2);
+            }
+            track.addView(item, lp);
+            items.add(item);
+            labels.add(label);
+            vals.add(value);
+        }
+        restyle.run();
+
+        LinearLayout holder = ui.column();
+        holder.setPadding(ui.dp(16), ui.dp(2), ui.dp(16), ui.dp(5));
+        holder.addView(track, ui.matchWrap(0));
+        return holder;
+    }
+
+    private static View polishedDropdownRow(final Activity host, final Ui ui,
+                                            final String provAllLabel, String curProvider,
+                                            List<String> provOptions, final Consumer<String> onProvider,
+                                            final String modelAllLabel, String curModel,
+                                            List<String> modelOptions, final Consumer<String> onModel) {
+        LinearLayout holder = ui.column();
+        holder.setPadding(ui.dp(16), ui.dp(2), ui.dp(16), ui.dp(8));
+
+        LinearLayout bar = ui.row();
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(ui.dp(6), 0, ui.dp(6), 0);
+        bar.setBackground(ui.roundStroke(ui.polishedCardFill(), 16f, ui.polishedLine(), 1f));
+        bar.setLayoutParams(ui.matchWrap(0));
+
+        View prov = polishedDropItem(host, ui, "选择供应商", provAllLabel, curProvider,
+                R.drawable.ic_circle_user_round, provOptions, onProvider);
+        View model = polishedDropItem(host, ui, "选择模型", modelAllLabel, curModel,
+                R.drawable.ic_package, modelOptions, onModel);
+
+        bar.addView(prov, new LinearLayout.LayoutParams(0, ui.dp(40), 1f));
+        View sep = new View(host);
+        sep.setBackgroundColor(ui.polishedLine());
+        bar.addView(sep, new LinearLayout.LayoutParams(Math.max(1, ui.dp(1)), ui.dp(18)));
+        bar.addView(model, new LinearLayout.LayoutParams(0, ui.dp(40), 1f));
+        holder.addView(bar);
+        return holder;
+    }
+
+    private static View polishedDropItem(final Activity host, final Ui ui, final String title,
+                                         final String allLabel, String currentValue, int iconRes,
+                                         final List<String> options, final Consumer<String> onPick) {
+        String display = (currentValue == null || currentValue.isEmpty()) ? allLabel : currentValue;
+        boolean picked = currentValue != null && !currentValue.isEmpty();
+        LinearLayout b = ui.row();
+        b.setGravity(Gravity.CENTER_VERTICAL);
+        b.setPadding(ui.dp(8), 0, ui.dp(8), 0);
+
+        android.widget.ImageView ic = ui.icon(iconRes, M3.PRIMARY, 14f);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(14), ui.dp(14));
+        ilp.rightMargin = ui.dp(6);
+        b.addView(ic, ilp);
+
+        TextView label = ui.text(display, 12.5f, picked ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE, false);
+        label.setTypeface(android.graphics.Typeface.create("sans-serif-medium",
+                android.graphics.Typeface.NORMAL));
+        label.setSingleLine(true);
+        label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        b.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        android.widget.ImageView chev = ui.icon(R.drawable.ic_chevron_down, M3.OUTLINE, 13f);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ui.dp(13), ui.dp(13));
+        clp.leftMargin = ui.dp(4);
+        b.addView(chev, clp);
+
+        final String curVal = currentValue == null ? "" : currentValue;
+        b.setOnClickListener(v -> showOptions(host, ui, title, allLabel, options, curVal, onPick));
+        return b;
+    }
 }
+

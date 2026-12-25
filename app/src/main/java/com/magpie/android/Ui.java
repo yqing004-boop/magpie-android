@@ -141,6 +141,8 @@ final class Ui {
     final M3.Style style;
     /** 是不是「带主色描边」的主题：卡片换发光描边、大圆角、独立 2×2 网格。 */
     final boolean design;
+    /** 「玻璃」主题专属的新版精修外观（用户 2026-12-26 指定：玻璃换成预览精修版，天光不动）。 */
+    final boolean polished;
 
     Ui(Context ctx) {
         this.ctx = ctx;
@@ -169,7 +171,8 @@ final class Ui {
             this.textScale = clampText(fontScale * Prefs.textScaleMul(ctx));
         }
         this.style = M3.style(ctx);
-        this.design = this.style.accentBorder;
+        this.polished = M3.themeIndex(ctx) == 0;
+        this.design = !this.polished && this.style.accentBorder;
     }
 
     // ------------------------------------------------------------------
@@ -255,6 +258,9 @@ final class Ui {
      * 深色主题相反：{@code SURFACE} 已经够暗，卡片用 {@code SURFACE_CONTAINER_HIGH} 提亮。
      */
     int pageBg() {
+        if (polished) {
+            return M3.dark(ctx) ? 0xFF0F131C : 0xFFF2F4F8;
+        }
         if (M3.dark(ctx)) {
             return c[M3.SURFACE];   // 深色方向正确，保持
         }
@@ -272,7 +278,15 @@ final class Ui {
      *
      * @param radiusDp 圆角，卡片建议 22、大面板 28
      */
+    /** 精修版通用色：卡片底、内嵌面板底、极淡描边。 */
+    int polishedCardFill() { return M3.dark(ctx) ? 0xFF1A2130 : 0xFFFFFFFF; }
+    int polishedInset() { return M3.dark(ctx) ? 0xFF232C3D : 0xFFF7F9FC; }
+    int polishedLine() { return M3.dark(ctx) ? 0xFF2A3448 : 0xFFDFE5EE; }
+
     GradientDrawable card(float radiusDp) {
+        if (polished) {
+            return roundStroke(polishedCardFill(), radiusDp, polishedLine(), 1f);
+        }
         int fill = M3.dark(ctx) ? c[M3.SURFACE_CONTAINER_HIGH]
                 : c[M3.SURFACE_CONTAINER_LOWEST];
         // 仪器盘：面板是一块「机加工过的边」——上下渐变 #222322→#191A19，
@@ -936,6 +950,9 @@ final class Ui {
      * 不关心具体类型。
      */
     Drawable cardBg() {
+        if (polished) {
+            return round(polishedCardFill(), 22f);
+        }
         // 卡片填充：浅色主题比页面亮一档（页面 SURFACE_CONTAINER_LOW、卡片 LOWEST
         // = 纯白），深色主题比页面亮一档（页面 SURFACE、卡片 CONTAINER_HIGH）。
         // 这样层次来自明度而不是描边，一屏十几张卡片也不会糊成一片线框。
@@ -1225,6 +1242,11 @@ final class Ui {
         LinearLayout box = new LinearLayout(ctx);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setBackground(cardBg());
+        if (polished) {
+            box.setPadding(dp(18), dp(18), dp(18), dp(18));
+            box.setElevation(0);
+            return box;
+        }
         // 设计稿 panel-padding 是 18pt；其它主题维持 16。
         // 内容内边距 = 设计值 + 背景内缩量（背景主体比 View 小一圈，
         // 内容得跟着往里让，不然会压到阴影区显得贴边）。
@@ -1243,7 +1265,11 @@ final class Ui {
         LinearLayout box = card();
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(dp(GAP_16), dp(8), dp(GAP_16), dp(8));
+        if (polished) {
+            lp.setMargins(dp(16), dp(7), dp(16), dp(7));
+        } else {
+            lp.setMargins(dp(GAP_16), dp(8), dp(GAP_16), dp(8));
+        }
         box.setLayoutParams(lp);
         return box;
     }
@@ -1510,9 +1536,16 @@ final class Ui {
         // setTypeface(null, BOLD) 在部分 ROM（含 MIUI）上不会真的加粗，
         // 表现就是「同一行里一个大数字粗、另一个细」（用户实测反馈）。
         // 显式用 DEFAULT_BOLD，保证所有粗体字重一致。
-        t.setTypeface(bold
-                ? android.graphics.Typeface.DEFAULT_BOLD
-                : android.graphics.Typeface.DEFAULT);
+        if (polished) {
+            // 精修版强制无衬线（避免系统全局字体被换成宋体后 UI 变衬线），数字等宽对齐
+            t.setTypeface(android.graphics.Typeface.create("sans-serif",
+                    bold ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
+            t.setFontFeatureSettings("tnum");
+        } else {
+            t.setTypeface(bold
+                    ? android.graphics.Typeface.DEFAULT_BOLD
+                    : android.graphics.Typeface.DEFAULT);
+        }
         t.setIncludeFontPadding(false);
         return t;
     }

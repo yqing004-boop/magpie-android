@@ -298,6 +298,15 @@ final class NativePageUsage extends NativePage {
     }
 
     private void render(JSONObject usage, JSONObject req, String reqWhy) {
+        if (ui.polished) {
+            body.addView(PolishedViews.usageSummary(ui,
+                    NativeData.periodName(period), NativeData.str(usage, "since", "").isEmpty() ? "" : NativeData.stamp(NativeData.str(usage, "since", "")), usage));
+            body.addView(PolishedViews.trendCard(ui, host, usage, null));
+            body.addView(PolishedViews.modelsRank(ui, usage));
+            body.addView(agentsCard(usage));
+            body.addView(requestsCard(req, reqWhy));
+            return;
+        }
         body.addView(summaryCard(usage));
         body.addView(modelsCard(usage));
         body.addView(agentsCard(usage));
