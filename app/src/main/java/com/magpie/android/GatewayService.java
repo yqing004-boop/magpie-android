@@ -246,6 +246,24 @@ public class GatewayService extends Service {
         return bin.exists() && bin.length() >= 4 && looksLikeElf(bin);
     }
 
+    /**
+     * 轻量包（SKIP_KERNEL=1）首次安装：APK 里没有内核资产，手机上也还没有已装内核。
+     * 需要引导用户下载内核和 bun 运行时。
+     */
+    static boolean needsKernelDownload(Context ctx) {
+        if (isBundledBun(ctx)) {
+            return false;
+        }
+        if (kernelInstalled(ctx)) {
+            return false;
+        }
+        try (java.io.InputStream in = ctx.getAssets().open(ASSET)) {
+            return false; // 完整包自带内核，首次启动会自动释放
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
     static File dataDir(Context ctx) {
         return new File(rootDir(ctx), "data");
     }

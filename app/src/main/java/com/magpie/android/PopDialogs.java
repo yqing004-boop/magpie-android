@@ -285,6 +285,15 @@ final class PopDialogs {
     static Dialog centerCard(final Activity act, final Ui ui, String title, String tagText,
                              String sub, String btnLabel, final Body bodyBuilder,
                              final Runnable onPrimary) {
+        return centerCard(act, ui, title, tagText, sub, btnLabel, bodyBuilder, onPrimary,
+                null, null);
+    }
+
+    /** 同上，但多一颗次要文字按钮（如「取消」）。 */
+    static Dialog centerCard(final Activity act, final Ui ui, String title, String tagText,
+                             String sub, String btnLabel, final Body bodyBuilder,
+                             final Runnable onPrimary, String secondaryLabel,
+                             final Runnable onSecondary) {
         final Dialog dlg = new Dialog(act);
         dlg.setCancelable(true);
         dlg.setCanceledOnTouchOutside(true);
@@ -355,6 +364,26 @@ final class PopDialogs {
                     ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44));
             btnLp.topMargin = ui.dp(16);
             root.addView(btn, btnLp);
+        }
+
+        if (secondaryLabel != null && !secondaryLabel.isEmpty()) {
+            TextView sec = ui.text(secondaryLabel, 13f, M3.ON_SURFACE_VARIANT, false);
+            sec.setGravity(Gravity.CENTER);
+            sec.setPadding(ui.dp(8), ui.dp(12), ui.dp(8), ui.dp(6));
+            sec.setClickable(true);
+            sec.setFocusable(true);
+            Motion.press(sec);
+            sec.setOnClickListener(v -> {
+                try {
+                    if (onSecondary != null) {
+                        onSecondary.run();
+                    }
+                } finally {
+                    dlg.dismiss();
+                }
+            });
+            root.addView(sec, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
 
         Window w = dlg.getWindow();

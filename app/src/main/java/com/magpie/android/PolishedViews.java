@@ -495,7 +495,9 @@ final class PolishedViews {
     /** 概览网关卡：OpenAI 兼容 / 本机密钥 / 网页界面 / 局域网 / 局域网 URL / 局域网密钥。 */
     static View gatewayCard(Ui ui, NativeHome host, String lanUrl, String lanKey,
                             boolean lanLoaded, TextView[] outRefs, Runnable onOpenWeb,
-                            Runnable onOpenDashboard, Runnable onOpenSettings) {
+                            Runnable onOpenDashboard, Runnable onOpenSettings,
+                            String dashGatewayUrl, boolean dashLanOn,
+                            boolean dashInfoLoaded, String dashLanSecret) {
         LinearLayout card = card(ui);
         boolean ready = host.gatewayReady;
         boolean dash = Prefs.dashboardActive(host);
@@ -505,10 +507,38 @@ final class PolishedViews {
 
         if (dash) {
             String remote = MagpieApi.base(host);
+            String gw = dashGatewayUrl == null || dashGatewayUrl.isEmpty()
+                    ? "读取中…" : dashGatewayUrl;
+            String web = remote.endsWith("/") ? remote : remote + "/";
+            String lanUrlText = !dashInfoLoaded ? "读取中…"
+                    : (dashLanOn ? gw : "未开启");
+            String lanKeyText = !dashInfoLoaded ? "读取中…"
+                    : (dashLanOn ? (dashLanSecret == null || dashLanSecret.isEmpty()
+                    ? "未设置" : dashLanSecret) : "未开启");
             LinearLayout panel = inset(ui);
             panel.setLayoutParams(ui.matchWrap(10));
             panel.addView(kvRow(ui, "看板地址", remote, true, () -> copyText(ui.ctx, remote)));
             panel.addView(kvRow(ui, "模式", "看板（只读）", false, onOpenDashboard));
+            panel.addView(kvRow(ui, "OpenAI 兼容", gw, true, () -> copyText(ui.ctx, gw)));
+            panel.addView(kvRow(ui, "本机密钥", "magpie", true, () -> copyText(ui.ctx, "magpie")));
+            panel.addView(kvRow(ui, "网页界面", web, true, onOpenWeb));
+            panel.addView(kvRow(ui, "局域网",
+                    !dashInfoLoaded ? "读取中…" : (dashLanOn ? "已开启" : "仅本机"),
+                    false, onOpenDashboard));
+            panel.addView(kvRow(ui, "局域网 URL", lanUrlText, true, () -> {
+                if (lanUrlText.startsWith("http")) {
+                    copyText(ui.ctx, lanUrlText);
+                } else {
+                    Toast.makeText(ui.ctx, lanUrlText, Toast.LENGTH_SHORT).show();
+                }
+            }));
+            panel.addView(kvRow(ui, "局域网密钥", lanKeyText, true, () -> {
+                if (lanKeyText.startsWith("sk-")) {
+                    Clip.clipSensitive(ui.ctx, lanKeyText);
+                } else {
+                    Toast.makeText(ui.ctx, lanKeyText, Toast.LENGTH_SHORT).show();
+                }
+            }));
             card.addView(panel);
             return card;
         }

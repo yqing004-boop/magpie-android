@@ -77,6 +77,12 @@ final class NativePageOverview extends NativePage {
     private TextView gwLanUrlValue;
     private TextView gwLanKeyValue;
 
+    /** 看板模式：远端网关地址 / 局域网开关 / 局域网密钥（load 时同步读，供网关卡展示）。 */
+    private String dashGatewayUrl = "";
+    private boolean dashLanOn;
+    private boolean dashInfoLoaded;
+    private String dashLanSecret = "";
+
     NativePageOverview(NativeHome host) {
         super(host);
     }
@@ -1276,6 +1282,10 @@ final class NativePageOverview extends NativePage {
     // ------------------------------------------------------------------
 
     private void loadLanInfo() {
+        if (Prefs.dashboardActive(host)) {
+            loadDashInfo();
+            return;
+        }
         LanInfo.localIpsAsync(ips -> host.post(() -> {
             lanIps = ips == null ? new java.util.ArrayList<>() : ips;
             lanIpsLoaded = true;
@@ -1286,6 +1296,62 @@ final class NativePageOverview extends NativePage {
             lanSecretLoaded = true;
             updateLanViews();
         }));
+    }
+
+    /** 看板模式：从远端 /api/state 与 /api/caller-keys 读网关卡要显示的完整信息。 */
+    private void loadDashInfo() {
+        dashInfoLoaded = false;
+        try {
+            String base = MagpieApi.base(host);
+            String remoteHost = "";
+            int remotePort = 0;
+            try {
+                java.net.URI u = java.net.URI.create(base);
+                remoteHost = u.getHost() == null ? "" : u.getHost();
+                remotePort = u.getPort();
+            } catch (Throwable ignored) {
+            }
+            MagpieApi.Result st = MagpieApi.stateLast(host, 5000);
+            JSONObject s = st != null && st.ok() ? st.json() : null;
+            JSONObject settings = s == null ? null : s.optJSONObject("settings");
+            dashLanOn = settings != null && settings.optBoolean("lan", false);
+            String lanKeyId = settings == null ? "" : settings.optString("lanKeyId", "");
+            String gw = s == null ? "" : s.optString("gateway", "");
+            int gwPort = 0;
+            try {
+                gwPort = java.net.URI.create(gw).getPort();
+            } catch (Throwable ignored) {
+            }
+            if (gwPort <= 0) {
+                gwPort = remotePort > 0 ? Math.max(1, remotePort - 5) : 3425;
+            }
+            dashGatewayUrl = remoteHost.isEmpty() ? "" : ("http://" + remoteHost + ":" + gwPort + "/v1");
+            dashLanSecret = "";
+            if (dashLanOn) {
+                MagpieApi.Result ck = MagpieApi.get(host, "/api/caller-keys", 3000, 6000);
+                JSONArray arr = ck != null && ck.ok() ? ck.array() : null;
+                if (arr != null) {
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject k = arr.optJSONObject(i);
+                        if (k == null) {
+                            continue;
+                        }
+                        boolean def = (lanKeyId != null && !lanKeyId.isEmpty()
+                                && lanKeyId.equals(k.optString("id", "")))
+                                || k.optBoolean("lan", false);
+                        if (def && !k.optBoolean("off", false)) {
+                            String sec = k.optString("secret", "");
+                            if (!sec.isEmpty() && !sec.startsWith("sk-magpie-revoked-")) {
+                                dashLanSecret = sec;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            dashInfoLoaded = true;
+        } catch (Throwable ignored) {
+        }
     }
 
     private void updateLanViews() {
@@ -1337,7 +1403,8 @@ final class NativePageOverview extends NativePage {
             View c = PolishedViews.gatewayCard(ui, host, lanUrlText(), lanKeyText(), true,
                     refs, this::openWeb,
                     () -> DashboardSheet.show(host, ui, (g, i, t) -> host.runMenuAction(g, i, t)),
-                    () -> host.startActivity(new android.content.Intent(host, SettingsActivity.class)));
+                    () -> host.startActivity(new android.content.Intent(host, SettingsActivity.class)),
+                    dashGatewayUrl, dashLanOn, dashInfoLoaded, dashLanSecret);
             gwLanUrlValue = refs[0];
             gwLanKeyValue = refs[1];
             return c;
@@ -1355,17 +1422,30 @@ final class NativePageOverview extends NativePage {
 
         if (dash) {
             String remote = MagpieApi.base(host);
-            card.addView(kv("看板地址", remote, () -> {
-                android.content.ClipboardManager cm =
-                        (android.content.ClipboardManager) host.getSystemService(
-                                android.content.Context.CLIPBOARD_SERVICE);
-                if (cm != null) {
-                    cm.setPrimaryClip(android.content.ClipData.newPlainText("magpie", remote));
-                }
-                host.toastPublic("已复制 " + remote);
-            }));
+            card.addView(kv("看板地址", remote, () -> copy(remote)));
             card.addView(kv("模式", "看板（只读）", () -> DashboardSheet.show(host, ui,
                     (g, i, t) -> host.runMenuAction(g, i, t))));
+            final String gw = dashGatewayUrl == null || dashGatewayUrl.isEmpty()
+                    ? "读取中…" : dashGatewayUrl;
+            card.addView(kv("OpenAI 兼容", gw, () -> copy(gw)));
+            card.addView(kv("本机密钥", "magpie", () -> copy("magpie")));
+            String web = remote.endsWith("/") ? remote : remote + "/";
+            card.addView(kv("网页界面", web, this::openWeb));
+            card.addView(kv("局域网", !dashInfoLoaded ? "读取中…" : (dashLanOn ? "已开启" : "仅本机"),
+                    () -> DashboardSheet.show(host, ui, (g, i, t) -> host.runMenuAction(g, i, t))));
+            final String lanUrl = !dashInfoLoaded ? "读取中…" : (dashLanOn ? gw : "未开启");
+            card.addView(kv("局域网 URL", lanUrl, () -> {
+                if (lanUrl.startsWith("http")) {
+                    copy(lanUrl);
+                }
+            }));
+            final String lanKey = !dashInfoLoaded ? "读取中…"
+                    : (dashLanOn ? (dashLanSecret.isEmpty() ? "未设置" : dashLanSecret) : "未开启");
+            card.addView(kv("局域网密钥", lanKey, () -> {
+                if (lanKey.startsWith("sk-")) {
+                    copySensitive(lanKey);
+                }
+            }));
             TextView note = ui.text("看板模式不启动手机上的网关，只读查看电脑或别处部署的 magpie 数据。",
                     Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
             note.setLayoutParams(ui.matchWrap(10));

@@ -378,6 +378,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                 RunHealth.onLaunch(this);
             } catch (Throwable ignored) {
             }
+            LaunchQueue.enqueue(this, () -> LightweightPrompt.maybeShow(this, ui), 700);
             LaunchQueue.enqueue(this, () -> InstallMismatch.maybeWarn(this), 1000);
             LaunchQueue.enqueue(this, launchWhatsNew, 1200);
             LaunchQueue.enqueue(this, launchBackgroundGuide, 2500);
@@ -3223,52 +3224,68 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
             code = pi.versionCode;
         } catch (Exception ignored) {
         }
+        final String verLine = "Magpie for Android " + ver
+                + " (code " + code + ")"
+                + (GatewayService.isBundledBun(this) ? " bun版" : "");
 
-        LinearLayout box = ui.column();
-        int pad = ui.dp(20);
-        box.setPadding(pad, ui.dp(4), pad, 0);
+        PopDialogs.centerCard(this, ui, "关于", null, null, "知道了",
+                new PopDialogs.Body() {
+                    @Override
+                    public void build(LinearLayout into) {
+                        LinearLayout box = ui.column();
 
-        TextView verView = ui.mono("Magpie for Android " + ver
-                + " (code " + code + ")", 12, M3.ON_SURFACE_VARIANT);
-        verView.setLayoutParams(ui.matchWrap(2));
-        box.addView(verView);
+                        TextView verView = ui.mono(verLine, 12, M3.ON_SURFACE_VARIANT);
+                        verView.setLayoutParams(ui.matchWrap(2));
+                        box.addView(verView);
 
-        // ---- 软件开源链接（可点）----
-        box.addView(linkRow("软件开源", "github.com/yqing004-boop/magpie-android",
-                "https://github.com/yqing004-boop/magpie-android"));
+                        box.addView(linkRow("软件开源", "github.com/yqing004-boop/magpie-android",
+                                "https://github.com/yqing004-boop/magpie-android"));
+                        box.addView(linkRow("APK 移植制作者", "酷安 @图图没耳朵",
+                                "https://www.coolapk.com/u/1642567"));
+                        box.addView(linkRow("交流群", "QQ 群：magpie手机移植版（1053848850）",
+                                DiagnosticsPack.QQ_GROUP_URL));
 
-        // ---- 作者（酷安，可点）----
-        box.addView(linkRow("APK 移植制作者", "酷安 @图图没耳朵",
-                "https://www.coolapk.com/u/1642567"));
+                        TextView lic = ui.text("magpie 核心：Copyright © 2026 yetone · MIT License",
+                                Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+                        lic.setLayoutParams(ui.matchWrap(14));
+                        box.addView(lic);
 
-        // ---- 交流群（QQ 群，可点加入）----
-        box.addView(linkRow("交流群", "QQ 群：magpie手机移植版（1053848850）",
-                DiagnosticsPack.QQ_GROUP_URL));
+                        TextView note = ui.text("非官方移植，与 yetone 无关。\n"
+                                        + "四页界面由软件直接调本机 magpie 的 HTTP 接口绘制；"
+                                        + "插件安装、隐私脱敏、同步备份等深度功能在「⋮ → 打开控制后台」的网页里。\n"
+                                        + "所有数据都来自本机 127.0.0.1，不出手机。",
+                                Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+                        note.setLayoutParams(ui.matchWrap(8));
+                        note.setLineSpacing(ui.dp(2), 1f);
+                        box.addView(note);
 
-        TextView lic = ui.text("magpie 核心：Copyright © 2026 yetone · MIT License",
-                Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
-        lic.setLayoutParams(ui.matchWrap(14));
-        box.addView(lic);
-
-        TextView note = ui.text("非官方移植，与 yetone 无关。\n"
-                        + "四页界面由软件直接调本机 magpie 的 HTTP 接口绘制；"
-                        + "插件安装、隐私脱敏、同步备份等深度功能在「⋮ → 打开控制后台」的网页里。\n"
-                        + "所有数据都来自本机 127.0.0.1，不出手机。",
-                Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
-        note.setLayoutParams(ui.matchWrap(8));
-        note.setLineSpacing(ui.dp(2), 1f);
-        box.addView(note);
-
-        ScrollView sc = new ScrollView(this);
-        sc.addView(box);
-
-        AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle("关于")
-                .setView(sc)
-                .setPositiveButton("知道了", null)
-                .create();
-        styleDialog(dlg);
-        dlg.show();
+                        final ScrollView sc = new ScrollView(NativeHome.this);
+                        sc.setVerticalScrollBarEnabled(false);
+                        sc.addView(box, new android.widget.ScrollView.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT));
+                        final int maxH = (int) (getResources().getDisplayMetrics().heightPixels * 0.52f);
+                        sc.getViewTreeObserver().addOnGlobalLayoutListener(
+                                new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                                    boolean capped;
+                                    @Override
+                                    public void onGlobalLayout() {
+                                        if (capped) {
+                                            return;
+                                        }
+                                        if (sc.getHeight() > maxH) {
+                                            capped = true;
+                                            ViewGroup.LayoutParams lp = sc.getLayoutParams();
+                                            lp.height = maxH;
+                                            sc.setLayoutParams(lp);
+                                        }
+                                    }
+                                });
+                        into.addView(sc, new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT));
+                    }
+                }, null);
     }
 
     /** 关于里的一行：左边标签，下面一行可点的地址。 */
