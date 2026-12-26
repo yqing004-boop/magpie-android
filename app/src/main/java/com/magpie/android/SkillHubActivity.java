@@ -204,6 +204,12 @@ public class SkillHubActivity extends Activity {
         segLp.bottomMargin = ui.dp(10);
         root.addView(seg, segLp);
 
+        // ---- 滚动区：搜索框 + 两个导入卡 + 列表，一起上下滚动 ----
+        scroll = new ScrollView(this);
+        scroll.setVerticalScrollBarEnabled(false);
+        LinearLayout scrollContent = ui.column();
+        listBox = ui.column();
+
         // ---- 搜索框（白卡底 + 清晰描边，和页面底色拉开对比） ----
         searchIn = new EditText(this);
         searchIn.setSingleLine(true);
@@ -238,7 +244,7 @@ public class SkillHubActivity extends Activity {
         LinearLayout.LayoutParams sinLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(46));
         sinLp.bottomMargin = ui.dp(12);
-        root.addView(searchIn, sinLp);
+        scrollContent.addView(searchIn, sinLp);
 
         // ---- 两个导入快捷卡 ----
         LinearLayout impRow = ui.row();
@@ -250,13 +256,12 @@ public class SkillHubActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         irlp.bottomMargin = ui.dp(12);
         impRow.setLayoutParams(irlp);
-        root.addView(impRow);
+        scrollContent.addView(impRow);
 
         // ---- 列表区 ----
-        scroll = new ScrollView(this);
-        scroll.setVerticalScrollBarEnabled(false);
-        listBox = ui.column();
-        scroll.addView(listBox, new ScrollView.LayoutParams(
+        scrollContent.addView(listBox, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        scroll.addView(scrollContent, new ScrollView.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
