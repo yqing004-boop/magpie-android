@@ -43,6 +43,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.URI;
+import java.net.URL;
+import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -98,6 +100,7 @@ public class SkillHubActivity extends Activity {
 
     private static final class Mkt {
         String id = "", source = "", skillId = "", name = "", desc = "", have = "";
+        long installs;
         boolean official, featured;
     }
 
@@ -116,27 +119,63 @@ public class SkillHubActivity extends Activity {
         root.setPadding(ui.dp(14), Ui.statusBarHeight(this) + ui.dp(8), ui.dp(14),
                 MainActivity.barHeightOf(this, "navigation_bar_height") + ui.dp(16));
 
-        // ---- 标题栏 ----
+        // ---- 标题栏：返回 + SKILL技能 + 自动翻译开关 + 翻译模型 + 刷新 ----
         LinearLayout topBar = ui.row();
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout backBox = ui.row();
         backBox.setGravity(Gravity.CENTER);
         backBox.setClickable(true);
-        ImageView backIc = ui.icon(R.drawable.ic_chevron_right, M3.ON_SURFACE, 22);
+        ImageView backIc = ui.icon(R.drawable.ic_chevron_right, M3.ON_SURFACE, 20);
         backIc.setRotation(180f);
-        backBox.addView(backIc, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
+        backBox.addView(backIc, new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20)));
         backBox.setOnClickListener(v -> finish());
-        LinearLayout.LayoutParams bblp = new LinearLayout.LayoutParams(ui.dp(36), ui.dp(40));
+        LinearLayout.LayoutParams bblp = new LinearLayout.LayoutParams(ui.dp(30), ui.dp(38));
         topBar.addView(backBox, bblp);
 
-        TextView title = ui.text("SKILL技能", 19f, M3.ON_SURFACE, true);
+        TextView title = ui.text("SKILL技能", 17.5f, M3.ON_SURFACE, true);
+        title.setTypeface(Ui.sansTypeface(true));
+        title.setSingleLine(true);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        tlp.leftMargin = ui.dp(4);
+        tlp.leftMargin = ui.dp(2);
+        tlp.rightMargin = ui.dp(4);
         topBar.addView(title, tlp);
 
-        TextView refresh = ui.text("刷新", 13.5f, M3.PRIMARY, true);
-        refresh.setPadding(ui.dp(10), ui.dp(8), ui.dp(6), ui.dp(8));
+        TextView autoLabel = ui.text("自动翻译", 11f, M3.ON_SURFACE_VARIANT, false);
+        autoLabel.setSingleLine(true);
+        topBar.addView(autoLabel);
+
+        transSw = ui.toggle(isAutoTransOn());
+        transSw.setOnClickListener(v -> {
+            boolean on = transSw.isChecked();
+            Prefs.shared(this).edit().putBoolean("skill_trans_on", on).apply();
+            if (on) {
+                toast("自动翻译已开启 · 模型：" + shortModelLabel());
+                reapplyTranslationsToVisibleRows();
+            } else {
+                restoreOriginalVisibleRows();
+                toast("自动翻译已关闭");
+            }
+        });
+        LinearLayout.LayoutParams swLp = new LinearLayout.LayoutParams(ui.dp(46), ui.dp(27));
+        swLp.leftMargin = ui.dp(4);
+        swLp.rightMargin = ui.dp(6);
+        topBar.addView(transSw, swLp);
+
+        transModelBtn = ui.text(modelChipText(), 10f, M3.PRIMARY, true);
+        transModelBtn.setSingleLine(true);
+        transModelBtn.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        transModelBtn.setGravity(Gravity.CENTER);
+        transModelBtn.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), 10f));
+        transModelBtn.setClickable(true);
+        transModelBtn.setOnClickListener(v -> showTransModelPicker());
+        LinearLayout.LayoutParams mlLp = new LinearLayout.LayoutParams(ui.dp(54), ui.dp(30));
+        mlLp.rightMargin = ui.dp(4);
+        topBar.addView(transModelBtn, mlLp);
+
+        TextView refresh = ui.text("刷新", 12.5f, M3.PRIMARY, true);
+        refresh.setSingleLine(true);
+        refresh.setPadding(ui.dp(4), ui.dp(8), ui.dp(2), ui.dp(8));
         refresh.setClickable(true);
         refresh.setOnClickListener(v -> refreshCurrent());
         topBar.addView(refresh);
@@ -165,23 +204,25 @@ public class SkillHubActivity extends Activity {
         segLp.bottomMargin = ui.dp(10);
         root.addView(seg, segLp);
 
-        // ---- 搜索框 ----
+        // ---- 搜索框（白卡底 + 清晰描边，和页面底色拉开对比） ----
         searchIn = new EditText(this);
         searchIn.setSingleLine(true);
+        searchIn.setGravity(Gravity.CENTER_VERTICAL);
         searchIn.setInputType(InputType.TYPE_CLASS_TEXT);
         searchIn.setTextSize(13.5f);
-        searchIn.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
+        searchIn.setTypeface(Ui.sansTypeface(false));
         searchIn.setTextColor(ui.col(M3.ON_SURFACE));
         searchIn.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
-        searchIn.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 14f));
-        searchIn.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+        searchIn.setBackground(ui.roundStroke(ui.col(M3.SURFACE), 14f,
+                ui.col(M3.OUTLINE), 1.2f));
         Drawable sIc = getResources().getDrawable(R.drawable.ic_search, null);
         if (sIc != null) {
-            sIc.setBounds(0, 0, ui.dp(15), ui.dp(15));
+            sIc.setBounds(0, 0, ui.dp(17), ui.dp(17));
             sIc.setTint(ui.col(M3.ON_SURFACE_VARIANT));
             searchIn.setCompoundDrawables(sIc, null, null, null);
-            searchIn.setCompoundDrawablePadding(ui.dp(8));
         }
+        searchIn.setCompoundDrawablePadding(ui.dp(9));
+        searchIn.setPadding(ui.dp(12), 0, ui.dp(12), 0);
         searchIn.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
@@ -195,7 +236,7 @@ public class SkillHubActivity extends Activity {
             }
         });
         LinearLayout.LayoutParams sinLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44));
+                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(46));
         sinLp.bottomMargin = ui.dp(12);
         root.addView(searchIn, sinLp);
 
@@ -357,6 +398,7 @@ public class SkillHubActivity extends Activity {
                             m.official = j.optBoolean("official", false);
                             m.featured = j.optBoolean("featured", false);
                             m.have = j.optString("have", "");
+                            m.installs = j.optLong("installs", 0);
                             if (m.name.isEmpty() || m.source.isEmpty()) {
                                 continue;
                             }
@@ -457,6 +499,8 @@ public class SkillHubActivity extends Activity {
             return;
         }
         listBox.removeAllViews();
+        rowDescViews.clear();
+        rowOriginal.clear();
 
         if (marketLoading && marketItems.isEmpty()) {
             addStatusCard("正在加载技能商店…");
@@ -476,6 +520,11 @@ public class SkillHubActivity extends Activity {
         int end = Math.min(marketShown, marketItems.size());
         for (int i = 0; i < end; i++) {
             addMarketRow(marketItems.get(i));
+        }
+        if (isAutoTransOn()) {
+            for (int i = 0; i < end; i++) {
+                enqueueTrans(marketItems.get(i).desc);
+            }
         }
 
         if (marketItems.size() > marketShown) {
@@ -537,11 +586,14 @@ public class SkillHubActivity extends Activity {
         }
         row.addView(top);
 
+        String rowKey = "m:" + m.id;
+        rowOriginal.put(rowKey, m.desc == null ? "" : m.desc);
         if (m.desc != null && !m.desc.isEmpty()) {
-            TextView d = ui.text(m.desc, 12.5f, M3.ON_SURFACE_VARIANT, false);
+            TextView d = ui.text(displayDesc(m.desc), 12.5f, M3.ON_SURFACE_VARIANT, false);
             d.setMaxLines(2);
             d.setEllipsize(android.text.TextUtils.TruncateAt.END);
             d.setLineSpacing(ui.dp(2), 1f);
+            rowDescViews.put(rowKey, d);
             row.addView(d, marginLp(0, 8, 0, 0, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
 
@@ -575,6 +627,11 @@ public class SkillHubActivity extends Activity {
         }
 
         row.addView(foot, ui.matchWrap(10));
+        row.setClickable(true);
+        row.setFocusable(true);
+        Motion.press(row, 0.99f, false);
+        row.setOnClickListener(v -> showSkillDetail(m.name, m.desc, m.source,
+                m.installs, isInstalled(m), m));
         listBox.addView(row, ui.matchWrap(10));
     }
 
@@ -736,6 +793,8 @@ public class SkillHubActivity extends Activity {
             return;
         }
         listBox.removeAllViews();
+        rowDescViews.clear();
+        rowOriginal.clear();
         String q = searchIn.getText().toString().trim().toLowerCase(Locale.US);
 
         if (installedLoading && installedItems.isEmpty()) {
@@ -793,10 +852,13 @@ public class SkillHubActivity extends Activity {
             top.addView(tagPill(kindLabel, 0xFFE2ECFF, 0xFF1F5FD0));
             row.addView(top);
 
+            String rowKey = "i:" + it.name;
+            rowOriginal.put(rowKey, it.desc == null ? "" : it.desc);
             if (it.desc != null && !it.desc.isEmpty()) {
-                TextView d = ui.text(it.desc, 12f, M3.ON_SURFACE_VARIANT, false);
+                TextView d = ui.text(displayDesc(it.desc), 12f, M3.ON_SURFACE_VARIANT, false);
                 d.setMaxLines(2);
                 d.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                rowDescViews.put(rowKey, d);
                 row.addView(d, marginLp(0, 7, 0, 0, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
 
@@ -807,7 +869,18 @@ public class SkillHubActivity extends Activity {
                 s.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
                 row.addView(s, ui.matchWrap(6));
             }
+            row.setClickable(true);
+            row.setFocusable(true);
+            Motion.press(row, 0.99f, false);
+            final Inst fit = it;
+            row.setOnClickListener(v -> showSkillDetail(fit.name, fit.desc, fit.source,
+                    -1, true, null));
             listBox.addView(row, ui.matchWrap(10));
+        }
+        if (isAutoTransOn()) {
+            for (Inst it : shown) {
+                enqueueTrans(it.desc);
+            }
         }
     }
 
@@ -1688,4 +1761,788 @@ public class SkillHubActivity extends Activity {
         } catch (Throwable ignored) {
         }
     }
+
+    // ==================================================================
+    // 自动翻译（走网关 /v1/chat/completions 指定模型）与详情弹窗
+    // ==================================================================
+
+    private Toggle transSw;
+    private TextView transModelBtn;
+    private final java.util.Map<String, String> transCache = new java.util.HashMap<>();
+    private final Set<String> transPending = new java.util.HashSet<>();
+    private final java.util.concurrent.ConcurrentLinkedQueue<String> transQueue =
+            new java.util.concurrent.ConcurrentLinkedQueue<>();
+    private int transWorkers = 0;
+    private volatile String recentModelCache = "";
+    private volatile long recentModelAt = 0L;
+    private volatile String kernelTransModelCache = "";
+    private final java.util.Map<String, TextView> rowDescViews = new java.util.HashMap<>();
+    private final java.util.Map<String, String> rowOriginal = new java.util.HashMap<>();
+
+    private TextView detailDescView;
+    private TextView detailTransBtn;
+    private String detailRawDesc = "";
+    private boolean detailShowTrans = true;
+
+    private boolean isAutoTransOn() {
+        return Prefs.shared(this).getBoolean("skill_trans_on", false);
+    }
+
+    private String transMode() {
+        return Prefs.shared(this).getString("skill_trans_mode", "recent");
+    }
+
+    private String transCustomModel() {
+        return Prefs.shared(this).getString("skill_trans_model", "");
+    }
+
+    private String modelChipText() {
+        if ("custom".equals(transMode())) {
+            String m = transCustomModel();
+            if (!m.isEmpty()) {
+                int slash = m.lastIndexOf('/');
+                return slash >= 0 ? m.substring(slash + 1) : m;
+            }
+        }
+        return "最近调用";
+    }
+
+    private String shortModelLabel() {
+        return modelChipText().equals("最近调用") ? "最近调用模型" : modelChipText();
+    }
+
+    private String displayDesc(String raw) {
+        if (raw == null) return "";
+        String tr = transCache.get(raw);
+        if (isAutoTransOn() && tr != null && !tr.isEmpty()) {
+            return tr;
+        }
+        return raw;
+    }
+
+    private static boolean containsCjk(String s) {
+        if (s == null) return false;
+        int cjk = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c >= 0x4E00 && c <= 0x9FFF) cjk++;
+        }
+        return cjk >= 3;
+    }
+
+    private void reapplyTranslationsToVisibleRows() {
+        for (java.util.Map.Entry<String, String> e : rowOriginal.entrySet()) {
+            TextView tv = rowDescViews.get(e.getKey());
+            if (tv != null) {
+                tv.setText(displayDesc(e.getValue()));
+            }
+            enqueueTrans(e.getValue());
+        }
+        if (tab == 0) {
+            int end = Math.min(40, marketItems.size());
+            for (int i = 0; i < end; i++) enqueueTrans(marketItems.get(i).desc);
+        } else {
+            for (int i = 0; i < Math.min(40, installedItems.size()); i++) {
+                enqueueTrans(installedItems.get(i).desc);
+            }
+        }
+        startTransWorkers();
+    }
+
+    private void restoreOriginalVisibleRows() {
+        for (java.util.Map.Entry<String, String> e : rowOriginal.entrySet()) {
+            TextView tv = rowDescViews.get(e.getKey());
+            if (tv != null) {
+                tv.setText(e.getValue());
+            }
+        }
+    }
+
+    private void enqueueTrans(final String text) {
+        if (text == null || text.trim().isEmpty() || containsCjk(text)) {
+            return;
+        }
+        synchronized (this) {
+            String key = text.trim();
+            if (transCache.containsKey(key) || transPending.contains(key)) {
+                return;
+            }
+            transPending.add(key);
+            transQueue.offer(key);
+            startTransWorkers();
+        }
+    }
+
+    private synchronized void startTransWorkers() {
+        while (transWorkers < 2 && !transQueue.isEmpty()) {
+            transWorkers++;
+            Thread t = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        while (true) {
+                            String text = transQueue.poll();
+                            if (text == null) {
+                                break;
+                            }
+                            String model = resolveTransModel();
+                            final String originalText = text;
+                            String translated = null;
+                            if (!model.isEmpty()) {
+                                translated = callGatewayTranslate(model, text);
+                            }
+                            if (translated != null && !translated.isEmpty()) {
+                                transCache.put(text, translated);
+                            }
+                            final String result = translated;
+                            handler.post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    applyTransResult(originalText, result);
+                                }
+                            });
+                            synchronized (SkillHubActivity.this) {
+                                transPending.remove(text);
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                    } finally {
+                        synchronized (SkillHubActivity.this) {
+                            transWorkers--;
+                            if (!transQueue.isEmpty()) {
+                                startTransWorkers();
+                            }
+                        }
+                    }
+                }
+            }, "skillhub-trans");
+            t.setDaemon(true);
+            t.start();
+        }
+    }
+
+    private void applyTransResult(String text, String result) {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        if (result != null && !result.isEmpty() && isAutoTransOn()) {
+            for (java.util.Map.Entry<String, String> e : rowOriginal.entrySet()) {
+                if (text.equals(e.getValue())) {
+                    TextView tv = rowDescViews.get(e.getKey());
+                    if (tv != null) {
+                        tv.setText(result);
+                    }
+                }
+            }
+        }
+        if (detailDescView != null && text.equals(detailRawDesc)) {
+            String cached = transCache.get(detailRawDesc);
+            if (detailShowTrans && cached != null && !cached.isEmpty()) {
+                detailDescView.setText(cached);
+            }
+            refreshDetailTransBtn();
+        }
+    }
+
+    private String resolveTransModel() {
+        String mode = transMode();
+        if ("custom".equals(mode)) {
+            String m = transCustomModel();
+            if (m != null && !m.isEmpty()) {
+                return m;
+            }
+        }
+        long now = System.currentTimeMillis();
+        if (!recentModelCache.isEmpty() && now - recentModelAt < 60_000L) {
+            return recentModelCache;
+        }
+        try {
+            MagpieApi.Result r = MagpieApi.get(this,
+                    "/api/usage/requests?period=today&limit=10", 5000, 8000);
+            JSONObject o = r != null && r.ok() ? r.json() : null;
+            JSONArray rows = o == null ? null : o.optJSONArray("rows");
+            if (rows != null) {
+                for (int i = 0; i < rows.length(); i++) {
+                    JSONObject row = rows.optJSONObject(i);
+                    if (row == null) continue;
+                    String req = row.optString("req", "");
+                    if (req.isEmpty()) {
+                        String p = row.optString("provider", "");
+                        String m = row.optString("model", "");
+                        if (!m.isEmpty()) {
+                            req = p.isEmpty() ? m : (p + "/" + m);
+                        }
+                    }
+                    if (!req.isEmpty()) {
+                        recentModelCache = req;
+                        recentModelAt = now;
+                        return req;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        if (kernelTransModelCache.isEmpty()) {
+            try {
+                MagpieApi.Result r = MagpieApi.get(this, "/api/settings", 5000, 8000);
+                JSONObject s = r != null && r.ok() ? r.json() : null;
+                String t = s == null ? "" : s.optString("translate", "");
+                if (!t.isEmpty() && !"off".equals(t)) {
+                    kernelTransModelCache = t;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (!recentModelCache.isEmpty()) {
+            return recentModelCache;
+        }
+        return kernelTransModelCache;
+    }
+
+    private String callGatewayTranslate(String model, String text) {
+        HttpURLConnection conn = null;
+        try {
+            String body = buildChatBody(model, text);
+            URL u = new URL("http://127.0.0.1:" + GatewayService.gatewayPort(this)
+                    + "/v1/chat/completions");
+            conn = (HttpURLConnection) u.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setDoOutput(true);
+            conn.setConnectTimeout(8000);
+            conn.setReadTimeout(90000);
+            conn.setRequestProperty("Authorization", "Bearer magpie");
+            conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+            try (OutputStream out = conn.getOutputStream()) {
+                out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
+            int code = conn.getResponseCode();
+            InputStream in = code >= 400 ? conn.getErrorStream() : conn.getInputStream();
+            StringBuilder sb = new StringBuilder();
+            if (in != null) {
+                try (InputStream rin = in) {
+                    byte[] buf = new byte[8192];
+                    int n;
+                    while ((n = rin.read(buf)) != -1) {
+                        sb.append(new String(buf, 0, n, java.nio.charset.StandardCharsets.UTF_8));
+                        if (sb.length() > 512 * 1024) break;
+                    }
+                }
+            }
+            if (code != 200) {
+                return null;
+            }
+            JSONObject o = new JSONObject(sb.toString());
+            JSONArray choices = o.optJSONArray("choices");
+            if (choices == null || choices.length() == 0) return null;
+            JSONObject first = choices.optJSONObject(0);
+            JSONObject msg = first == null ? null : first.optJSONObject("message");
+            String content = msg == null ? "" : msg.optString("content", "").trim();
+            if (content.length() >= 2 && content.startsWith("\"") && content.endsWith("\"")) {
+                content = content.substring(1, content.length() - 1).trim();
+            }
+            return content.isEmpty() ? null : content;
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    private static String buildChatBody(String model, String text) throws Exception {
+        JSONObject b = new JSONObject();
+        b.put("model", model);
+        b.put("temperature", 0.2);
+        b.put("max_tokens", 700);
+        b.put("stream", false);
+        JSONArray msgs = new JSONArray();
+        JSONObject m1 = new JSONObject();
+        m1.put("role", "user");
+        m1.put("content", "你是专业的软件技能介绍翻译。请把下面这段英文介绍翻译成简洁、自然、准确的中文。"
+                + "只输出译文本身，不要加引号、解释、编号或任何前后缀。\n\n原文：\n" + text);
+        msgs.put(m1);
+        b.put("messages", msgs);
+        return b.toString();
+    }
+
+    private void showTransModelPicker() {
+        final Dialog dlg = new Dialog(this, R.style.Theme_Magpie_Sheet);
+        LinearLayout root = ui.column();
+        root.setPadding(ui.dp(18), ui.dp(16), ui.dp(18), ui.dp(18));
+        root.setBackground(ui.round(ui.col(M3.SURFACE), 24f));
+
+        LinearLayout head = ui.row();
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        TextView t = ui.text("选择翻译模型", 17f, M3.ON_SURFACE, true);
+        head.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView x = ui.text("×", 22f, M3.ON_SURFACE_VARIANT, false);
+        x.setPadding(ui.dp(10), 0, 0, 0);
+        x.setOnClickListener(v -> dlg.dismiss());
+        head.addView(x);
+        root.addView(head);
+
+        TextView sub = ui.text("自动翻译开启后，将用所选模型把英文技能介绍翻译成中文。",
+                12f, M3.ON_SURFACE_VARIANT, false);
+        root.addView(sub, ui.matchWrap(10));
+
+        final TextView recentOpt = optionSelectRow("跟随最近调用的模型",
+                "recent".equals(transMode()) ? "当前已选中 · 正在读取最近模型…" : "自动读取你最近一次请求的模型");
+        root.addView(recentOpt, ui.matchWrap(10));
+
+        TextView pickLabel = ui.text("自选模型" + ("custom".equals(transMode())
+                ? "（当前：" + transCustomModel() + "）" : ""), 12.5f, M3.PRIMARY, true);
+        root.addView(pickLabel, ui.matchWrap(8));
+
+        final EditText filter = new EditText(this);
+        filter.setSingleLine(true);
+        filter.setHint("搜索模型名（如 deepseek、claude、gemini）");
+        filter.setTextSize(13f);
+        filter.setTypeface(Ui.sansTypeface(false));
+        filter.setBackground(ui.roundStroke(ui.col(M3.SURFACE), 12f,
+                ui.col(M3.OUTLINE_VARIANT), 1f));
+        filter.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
+        root.addView(filter, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final ScrollView listScroll = new ScrollView(this);
+        listScroll.setVerticalScrollBarEnabled(false);
+        final LinearLayout listCol = ui.column();
+        listScroll.addView(listCol);
+        LinearLayout.LayoutParams lslp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(260));
+        lslp.topMargin = ui.dp(8);
+        root.addView(listScroll, lslp);
+
+        LinearLayout bottomBar = ui.row();
+        bottomBar.setGravity(Gravity.CENTER);
+        TextView close = framedBtn("关闭", false);
+        close.setOnClickListener(v -> dlg.dismiss());
+        bottomBar.addView(close, new LinearLayout.LayoutParams(ui.dp(150), ui.dp(40)));
+        root.addView(bottomBar, ui.matchWrap(14));
+
+        dlg.setContentView(root);
+        Window w = dlg.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawableResource(android.R.color.transparent);
+            w.setGravity(Gravity.BOTTOM);
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        Ui.clearSystemBarContrast(w);
+        dlg.show();
+
+        new Thread(new Runnable() {
+            @Override public void run() {
+                final String m = resolveTransModel();
+                handler.post(new Runnable() {
+                    @Override public void run() {
+                        if (dlg.isShowing()) {
+                            recentOpt.setText("跟随最近调用的模型\n当前最近调用：" +
+                                    (m.isEmpty() ? "暂无记录" : m));
+                        }
+                    }
+                });
+            }
+        }, "skillhub-recent-label").start();
+
+        final List<String> allModels = new ArrayList<>();
+        final Runnable[] drawModels = new Runnable[1];
+        drawModels[0] = new Runnable() {
+            @Override public void run() {
+                listCol.removeAllViews();
+                String q = filter.getText().toString().trim().toLowerCase(Locale.US);
+                int count = 0;
+                for (final String id : allModels) {
+                    if (!q.isEmpty() && !id.toLowerCase(Locale.US).contains(q)) continue;
+                    if (count >= 80) break;
+                    count++;
+                    boolean sel = "custom".equals(transMode()) && id.equals(transCustomModel());
+                    TextView row = ui.text((sel ? "● " : "") + id, 13f,
+                            sel ? M3.PRIMARY : M3.ON_SURFACE, sel);
+                    row.setTypeface(Ui.sansTypeface(sel));
+                    row.setPadding(ui.dp(10), ui.dp(11), ui.dp(10), ui.dp(11));
+                    row.setBackground(ui.round(sel ? ui.col(M3.PRIMARY_CONTAINER)
+                            : 0x00000000, 10f));
+                    row.setClickable(true);
+                    row.setOnClickListener(v -> {
+                        Prefs.shared(SkillHubActivity.this).edit()
+                                .putString("skill_trans_mode", "custom")
+                                .putString("skill_trans_model", id).apply();
+                        if (transModelBtn != null) {
+                            transModelBtn.setText(modelChipText());
+                        }
+                        if (transSw != null && !transSw.isChecked()) {
+                            transSw.setChecked(true);
+                            Prefs.shared(SkillHubActivity.this).edit()
+                                    .putBoolean("skill_trans_on", true).apply();
+                        }
+                        reapplyTranslationsToVisibleRows();
+                        toast("翻译模型已设为：" + id);
+                        dlg.dismiss();
+                    });
+                    listCol.addView(row);
+                }
+                if (allModels.isEmpty()) {
+                    listCol.addView(ui.text("正在读取模型列表…", 12.5f, M3.ON_SURFACE_VARIANT, false));
+                } else if (count == 0) {
+                    listCol.addView(ui.text("没有匹配的模型", 12.5f, M3.ON_SURFACE_VARIANT, false));
+                }
+            }
+        };
+        drawModels[0].run();
+
+        filter.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int st, int c, int a) {}
+            @Override public void onTextChanged(CharSequence s, int st, int b, int c) {}
+            @Override public void afterTextChanged(Editable s) { drawModels[0].run(); }
+        });
+
+        recentOpt.setOnClickListener(v -> {
+            Prefs.shared(SkillHubActivity.this).edit()
+                    .putString("skill_trans_mode", "recent").apply();
+            recentModelAt = 0L;
+            if (transModelBtn != null) transModelBtn.setText(modelChipText());
+            if (transSw != null && !transSw.isChecked()) {
+                transSw.setChecked(true);
+                Prefs.shared(SkillHubActivity.this).edit()
+                        .putBoolean("skill_trans_on", true).apply();
+            }
+            reapplyTranslationsToVisibleRows();
+            toast("已设为跟随最近调用的模型");
+            dlg.dismiss();
+        });
+
+        new Thread(new Runnable() {
+            @Override public void run() {
+                final List<String> ids = fetchGatewayModels();
+                handler.post(new Runnable() {
+                    @Override public void run() {
+                        if (!dlg.isShowing()) return;
+                        allModels.clear();
+                        allModels.addAll(ids);
+                        drawModels[0].run();
+                    }
+                });
+            }
+        }, "skillhub-models").start();
+    }
+
+    private TextView optionSelectRow(String title, String sub) {
+        TextView t = ui.text(title + "\n" + sub, 13f, M3.ON_SURFACE, false);
+        t.setTypeface(Ui.sansTypeface(false));
+        t.setLineSpacing(ui.dp(3), 1f);
+        t.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        t.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGH), 12f,
+                ui.col(M3.OUTLINE_VARIANT), 1f));
+        t.setClickable(true);
+        return t;
+    }
+
+    private List<String> fetchGatewayModels() {
+        List<String> out = new ArrayList<>();
+        HttpURLConnection conn = null;
+        try {
+            URL u = new URL("http://127.0.0.1:" + GatewayService.gatewayPort(this) + "/v1/models");
+            conn = (HttpURLConnection) u.openConnection();
+            conn.setConnectTimeout(6000);
+            conn.setReadTimeout(15000);
+            conn.setRequestProperty("Authorization", "Bearer magpie");
+            if (conn.getResponseCode() == 200) {
+                StringBuilder sb = new StringBuilder();
+                try (InputStream in = conn.getInputStream()) {
+                    byte[] buf = new byte[8192];
+                    int n;
+                    while ((n = in.read(buf)) != -1) {
+                        sb.append(new String(buf, 0, n, java.nio.charset.StandardCharsets.UTF_8));
+                    }
+                }
+                JSONObject o = new JSONObject(sb.toString());
+                JSONArray arr = o.optJSONArray("data");
+                if (arr != null) {
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject m = arr.optJSONObject(i);
+                        if (m != null) {
+                            String id = m.optString("id", "");
+                            if (!id.isEmpty()) out.add(id);
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+        return out;
+    }
+
+    private void showSkillDetail(final String name, final String desc, final String source,
+                                 final long installs, final boolean installed,
+                                 final Mkt mktRef) {
+        final Dialog dlg = new Dialog(this, R.style.Theme_Magpie_Sheet);
+        LinearLayout card = ui.column();
+        card.setBackground(ui.round(ui.col(M3.SURFACE), 24f));
+
+        final ScrollView outerSc = new ScrollView(this);
+        outerSc.setVerticalScrollBarEnabled(false);
+        LinearLayout body = ui.column();
+        body.setPadding(ui.dp(20), ui.dp(18), ui.dp(20), ui.dp(8));
+        outerSc.addView(body);
+        final int maxH = (int) (getResources().getDisplayMetrics().heightPixels * 0.74f);
+        outerSc.getViewTreeObserver().addOnGlobalLayoutListener(
+                new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                    boolean capped;
+                    @Override public void onGlobalLayout() {
+                        if (!capped && outerSc.getHeight() > maxH) {
+                            capped = true;
+                            ViewGroup.LayoutParams lp = outerSc.getLayoutParams();
+                            lp.height = maxH;
+                            outerSc.setLayoutParams(lp);
+                        }
+                    }
+                });
+
+        LinearLayout head = ui.row();
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout ib = new LinearLayout(this);
+        ib.setGravity(Gravity.CENTER);
+        ib.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), 12f));
+        ib.addView(ui.text(name.isEmpty() ? "S" : name.substring(0, 1).toUpperCase(Locale.US),
+                18f, M3.ON_PRIMARY_CONTAINER, true));
+        LinearLayout.LayoutParams iblp = new LinearLayout.LayoutParams(ui.dp(42), ui.dp(42));
+        iblp.rightMargin = ui.dp(12);
+        head.addView(ib, iblp);
+
+        TextView title = ui.text(name, 17f, M3.ON_SURFACE, true);
+        title.setTypeface(Ui.sansTypeface(true));
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        head.addView(title, tlp);
+
+        TextView closeX = ui.text("×", 24f, M3.ON_SURFACE_VARIANT, false);
+        closeX.setPadding(ui.dp(10), 0, 0, 0);
+        closeX.setOnClickListener(v -> dlg.dismiss());
+        head.addView(closeX);
+        body.addView(head);
+
+        StringBuilder meta = new StringBuilder();
+        if (installed) meta.append("已安装 · ");
+        if (installs >= 0 && mktRef != null) {
+            meta.append("安装量 ").append(formatCount(installs)).append(" · ");
+        }
+        meta.append("来源：").append(source == null || source.isEmpty() ? "未知" : source);
+        TextView metaTv = ui.text(meta.toString(), 11.5f, M3.ON_SURFACE_VARIANT, false);
+        metaTv.setTypeface(Ui.sansTypeface(false));
+        metaTv.setLineSpacing(ui.dp(2), 1f);
+        body.addView(metaTv, ui.matchWrap(12));
+
+        LinearLayout dHead = ui.row();
+        dHead.setGravity(Gravity.CENTER_VERTICAL);
+        TextView dLabel = ui.text("详细介绍", 13f, M3.ON_SURFACE, true);
+        dHead.addView(dLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        detailRawDesc = desc == null ? "" : desc;
+        detailShowTrans = true;
+        detailTransBtn = framedBtn("翻译", true);
+        detailTransBtn.setPadding(ui.dp(12), 0, ui.dp(12), 0);
+        LinearLayout.LayoutParams dtlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(30));
+        dHead.addView(detailTransBtn, dtlp);
+        body.addView(dHead, ui.matchWrap(8));
+
+        detailDescView = ui.text(displayDesc(detailRawDesc), 13.5f, M3.ON_SURFACE, false);
+        detailDescView.setTypeface(Ui.sansTypeface(false));
+        detailDescView.setLineSpacing(ui.dp(4), 1f);
+        detailDescView.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        detailDescView.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGH), 12f,
+                ui.col(M3.OUTLINE_VARIANT), 1f));
+        body.addView(detailDescView, ui.matchWrap(0));
+
+        detailTransBtn.setOnClickListener(v -> {
+            String cached = transCache.get(detailRawDesc);
+            if (cached != null && !cached.isEmpty()) {
+                detailShowTrans = !detailShowTrans;
+                detailDescView.setText(detailShowTrans ? cached : detailRawDesc);
+                refreshDetailTransBtn();
+            } else {
+                detailShowTrans = true;
+                detailTransBtn.setText("翻译中…");
+                detailTransBtn.setEnabled(false);
+                final TextView btn = detailTransBtn;
+                new Thread(new Runnable() {
+                    @Override public void run() {
+                        String model = resolveTransModel();
+                        final String tr = model.isEmpty() ? null
+                                : callGatewayTranslate(model, detailRawDesc);
+                        if (tr != null && !tr.isEmpty()) {
+                            transCache.put(detailRawDesc, tr);
+                        }
+                        handler.post(new Runnable() {
+                            @Override public void run() {
+                                btn.setEnabled(true);
+                                if (tr != null && !tr.isEmpty() && detailDescView != null) {
+                                    detailShowTrans = true;
+                                    detailDescView.setText(tr);
+                                } else {
+                                    toast("翻译失败：模型未响应，可点上方「模型」换一个试试");
+                                }
+                                refreshDetailTransBtn();
+                            }
+                        });
+                    }
+                }, "skillhub-manual-trans").start();
+            }
+        });
+
+        if (installed) {
+            final LinearLayout mdBoxWrap = ui.column();
+            body.addView(mdBoxWrap, ui.matchWrap(12));
+            mdBoxWrap.addView(ui.text("SKILL.md 内容读取中…", 12f, M3.ON_SURFACE_VARIANT, false));
+
+            new Thread(new Runnable() {
+                @Override public void run() {
+                    MagpieApi.Result r = MagpieApi.get(SkillHubActivity.this,
+                            "/api/library/skill?name=" + Uri.encode(name), 8000, 20000);
+                    JSONObject o = r != null && r.ok() ? r.json() : null;
+                    final String text = o == null ? "" : o.optString("text", "");
+                    handler.post(new Runnable() {
+                        @Override public void run() {
+                            if (!dlg.isShowing()) return;
+                            mdBoxWrap.removeAllViews();
+                            LinearLayout mh = ui.row();
+                            mh.setGravity(Gravity.CENTER_VERTICAL);
+                            mh.addView(ui.text("SKILL.md 原文", 12.5f, M3.ON_SURFACE, true),
+                                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                            if (!text.isEmpty()) {
+                                TextView copy = ui.text("复制全文", 12f, M3.PRIMARY, true);
+                                copy.setPadding(ui.dp(8), ui.dp(4), 0, ui.dp(4));
+                                copy.setOnClickListener(v -> {
+                                    ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                                    if (cm != null) {
+                                        cm.setPrimaryClip(ClipData.newPlainText(name, text));
+                                    }
+                                    toast("已复制 SKILL.md 全文");
+                                });
+                                mh.addView(copy);
+                            }
+                            mdBoxWrap.addView(mh);
+
+                            if (text.isEmpty()) {
+                                mdBoxWrap.addView(ui.text("未能读取到该技能的 SKILL.md 文件",
+                                        12f, M3.ON_SURFACE_VARIANT, false), ui.matchWrap(8));
+                            } else {
+                                ScrollView sc = new ScrollView(SkillHubActivity.this);
+                                sc.setVerticalScrollBarEnabled(true);
+                                TextView md = ui.text(text, 11f, M3.ON_SURFACE_VARIANT, false);
+                                md.setTypeface(android.graphics.Typeface.MONOSPACE);
+                                md.setLineSpacing(ui.dp(2), 1f);
+                                md.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
+                                md.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGH), 10f,
+                                        ui.col(M3.OUTLINE_VARIANT), 1f));
+                                sc.addView(md);
+                                mdBoxWrap.addView(sc, new LinearLayout.LayoutParams(
+                                        ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(220)));
+                            }
+                        }
+                    });
+                }
+            }, "skillhub-skillmd").start();
+        }
+
+        card.addView(outerSc, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        LinearLayout btnRow = ui.row();
+        btnRow.setGravity(Gravity.CENTER_VERTICAL);
+        btnRow.setPadding(ui.dp(20), ui.dp(10), ui.dp(20), ui.dp(16));
+
+        String repoUrl = buildRepoUrl(source);
+        TextView openSrc = framedBtn(repoUrl.isEmpty() ? "复制来源" : "打开来源", false);
+        openSrc.setOnClickListener(v -> {
+            try {
+                if (!repoUrl.isEmpty()) {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(repoUrl)));
+                } else if (source != null && !source.isEmpty()) {
+                    ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                    if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("source", source));
+                    toast("已复制来源：" + source);
+                }
+            } catch (Throwable t) {
+                toast("无法打开浏览器");
+            }
+        });
+        btnRow.addView(openSrc, weightBtnLp(1f, 10));
+
+        if (!installed && mktRef != null) {
+            if (isInstalled(mktRef)) {
+                TextView done = framedBtn("已安装", true);
+                done.setAlpha(0.6f);
+                done.setOnClickListener(v -> dlg.dismiss());
+                btnRow.addView(done, weightBtnLp(1.2f, 0));
+            } else {
+                TextView instBtn = framedBtn("安装", true);
+                final Dialog fDlg = dlg;
+                instBtn.setOnClickListener(v -> {
+                    fDlg.dismiss();
+                    installMarketItem(mktRef, instBtn);
+                });
+                btnRow.addView(instBtn, weightBtnLp(1.2f, 0));
+            }
+        } else {
+            TextView closeBtn = framedBtn("完成", true);
+            closeBtn.setOnClickListener(v -> dlg.dismiss());
+            btnRow.addView(closeBtn, weightBtnLp(1f, 0));
+        }
+        card.addView(btnRow);
+
+        dlg.setContentView(card);
+        dlg.setOnDismissListener(d -> {
+            detailDescView = null;
+            detailTransBtn = null;
+            detailRawDesc = "";
+        });
+        Window w = dlg.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawableResource(android.R.color.transparent);
+            w.setGravity(Gravity.BOTTOM);
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        Ui.clearSystemBarContrast(w);
+        dlg.show();
+        refreshDetailTransBtn();
+
+        if (!detailRawDesc.isEmpty() && !containsCjk(detailRawDesc)
+                && (isAutoTransOn() || transCache.containsKey(detailRawDesc))) {
+            enqueueTrans(detailRawDesc);
+        }
+    }
+
+    private void refreshDetailTransBtn() {
+        if (detailTransBtn == null) return;
+        String cached = transCache.get(detailRawDesc);
+        if (cached != null && !cached.isEmpty()) {
+            detailTransBtn.setEnabled(true);
+            detailTransBtn.setText(detailShowTrans ? "查看原文" : "查看译文");
+        } else if (!"翻译中…".equals(detailTransBtn.getText())) {
+            detailTransBtn.setEnabled(true);
+            detailTransBtn.setText("翻译");
+        }
+    }
+
+    private static String buildRepoUrl(String source) {
+        if (source == null || source.isEmpty()) return "";
+        if (source.startsWith("http://") || source.startsWith("https://")) {
+            return source;
+        }
+        if (source.matches("^[^\\s/]+/[^\\s/]+$") || source.startsWith("github.com/")) {
+            String s = source.startsWith("github.com/") ? source.substring(11) : source;
+            return "https://github.com/" + s;
+        }
+        return "https://github.com/" + source;
+    }
+
+    private static String formatCount(long n) {
+        if (n < 1000) return String.valueOf(n);
+        if (n < 10000) return String.format(Locale.US, "%.1fk", n / 1000.0);
+        return (n / 1000) + "k";
+    }
+
+
 }

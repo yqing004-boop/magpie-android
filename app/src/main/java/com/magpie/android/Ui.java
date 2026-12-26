@@ -1539,13 +1539,35 @@ final class Ui {
         // setTypeface(null, BOLD) 在部分 ROM（含 MIUI）上不会真的加粗，
         // 表现就是「同一行里一个大数字粗、另一个细」（用户实测反馈）。
         // 显式用 DEFAULT_BOLD，保证所有粗体字重一致。
-        // 全站 UI 文字统一无衬线（部分 ROM 把 Typeface.DEFAULT 映射成宋体/衬线体，
-        // 导致天光等非玻璃主题出现衬线中文）；数字用 tnum 等宽，不把中文套进 monospace。
-        t.setTypeface(android.graphics.Typeface.create("sans-serif",
-                bold ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
+        // 全站 UI 文字统一无衬线：MIUI 主题会把 /data/system/theme/fonts/Roboto-*.ttf
+        // 软链替换成主题字体（含衬线西文），因此优先直接读 /system/fonts/ 下的原版 Roboto，
+        // 中文缺字自动回退系统无衬线 CJK；数字用 tnum 等宽。
+        t.setTypeface(sansTypeface(bold));
         t.setFontFeatureSettings("tnum");
         t.setIncludeFontPadding(false);
         return t;
+    }
+
+    private static android.graphics.Typeface sSystemSansBase;
+
+    /** 不受 MIUI 主题字体替换影响的无衬线字体（中文自动回退系统 CJK）。 */
+    static android.graphics.Typeface sansTypeface(boolean bold) {
+        try {
+            if (sSystemSansBase == null) {
+                java.io.File f = new java.io.File("/system/fonts/RobotoStatic-Regular.ttf");
+                if (!f.isFile() || f.length() > 5 * 1024 * 1024) {
+                    f = new java.io.File("/system/fonts/Roboto-Regular.ttf");
+                }
+                sSystemSansBase = android.graphics.Typeface.createFromFile(f);
+            }
+            if (sSystemSansBase != null) {
+                return android.graphics.Typeface.create(sSystemSansBase,
+                        bold ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+            }
+        } catch (Throwable ignored) {
+        }
+        return android.graphics.Typeface.create("sans-serif",
+                bold ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
     }
 
     /**

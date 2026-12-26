@@ -572,7 +572,8 @@ final class MenuAllSheet {
         searchIn.setTextColor(ui.col(M3.ON_SURFACE));
         searchIn.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
         // 14dp 圆角浅灰底、无描边；输入即搜已生效，去掉多余厚重的「搜索」按钮
-        searchIn.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 14f));
+        searchIn.setBackground(ui.roundStroke(ui.col(M3.SURFACE), 14f,
+                ui.col(M3.OUTLINE), 1f));
         android.graphics.drawable.Drawable sIc = act.getResources().getDrawable(R.drawable.ic_search, null);
         if (sIc != null) {
             sIc.setBounds(0, 0, ui.dp(16), ui.dp(16));
