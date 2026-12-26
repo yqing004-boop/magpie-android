@@ -218,6 +218,27 @@ final class PolishedViews {
         return b;
     }
 
+    /** 小号等宽按钮（账号页「签到站 / 设置」这种）：固定宽高、文字居中。 */
+    static LinearLayout btnFixed(Ui ui, String label, int widthDp, int heightDp,
+                                 View.OnClickListener click) {
+        LinearLayout b = ui.row();
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(0, 0, 0, 0);
+        b.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(widthDp), ui.dp(heightDp)));
+        b.setBackground(ui.roundStroke(ui.polishedCardFill(), 10f, ui.polishedLine(), 1f));
+        TextView t = ui.text(label, 12f, M3.ON_SURFACE_VARIANT, false);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setSingleLine(true);
+        b.addView(t);
+        b.setClickable(true);
+        b.setFocusable(true);
+        Motion.press(b, 0.97f, false);
+        if (click != null) {
+            b.setOnClickListener(click);
+        }
+        return b;
+    }
+
     static LinearLayout.LayoutParams lpW(float weight) {
         return new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, weight);
     }
@@ -843,15 +864,11 @@ final class PolishedViews {
         stlp.leftMargin = ui.dp(7);
         barRow.addView(st, stlp);
 
-        LinearLayout wb = btn(ui, "签到站", 0, "w", v -> onWbCenter.run());
-        wb.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(30)));
+        LinearLayout wb = btnFixed(ui, "签到站", 68, 30, v -> onWbCenter.run());
         barRow.addView(wb);
-        LinearLayout set = btn(ui, "设置", 0, "w", v -> onCheckinSettings.run());
+        LinearLayout set = btnFixed(ui, "设置", 68, 30, v -> onCheckinSettings.run());
         LinearLayout.LayoutParams slp = ui.wrap();
-        slp.leftMargin = ui.dp(6);
-        set.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(30)));
+        slp.leftMargin = ui.dp(8);
         barRow.addView(set, slp);
 
         View div = new View(ui.ctx);
@@ -864,14 +881,149 @@ final class PolishedViews {
         return card;
     }
 
-    private static boolean showNoteDialog(Ui ui, String text) {
+    /** 账户余额汇总弹窗：主题底部卡片弹层（不再用系统白框 AlertDialog）。 */
+    private static boolean showNoteDialog(final Ui ui, final String text) {
         try {
-            new android.app.AlertDialog.Builder(ui.ctx)
-                    .setTitle("账户余额汇总")
-                    .setMessage(text)
-                    .setPositiveButton("知道了", null)
-                    .show();
-        } catch (Throwable ignored) {
+            if (!(ui.ctx instanceof android.app.Activity)) {
+                new android.app.AlertDialog.Builder(ui.ctx)
+                        .setTitle("账户余额汇总").setMessage(text)
+                        .setPositiveButton("知道了", null).show();
+                return true;
+            }
+            final android.app.Activity act = (android.app.Activity) ui.ctx;
+            SheetPanel.show(act, ui, "账户余额汇总", "各币种与积分分开统计，不混合相加",
+                    new SheetPanel.Body() {
+                        @Override
+                        public void build(LinearLayout list, final android.app.Dialog dlg) {
+                            String clean = text == null ? "" : text.trim();
+                            if (clean.startsWith("剩余：")) {
+                                clean = clean.substring(3).trim();
+                            } else if (clean.startsWith("剩余:")) {
+                                clean = clean.substring(3).trim();
+                            }
+                            java.util.List<String[]> rows = new java.util.ArrayList<>();
+                            String otherNote = "";
+                            String[] parts = clean.split("\\s*·\\s*");
+                            boolean first = true;
+                            for (String p : parts) {
+                                String v = p == null ? "" : p.trim();
+                                if (v.isEmpty()) {
+                                    continue;
+                                }
+                                if (v.contains("另有")) {
+                                    otherNote = v;
+                                    continue;
+                                }
+                                String name;
+                                int colorRole;
+                                if (first) {
+                                    name = "积分合计";
+                                    colorRole = M3.PRIMARY;
+                                    first = false;
+                                } else if (v.startsWith("$")) {
+                                    name = "美元余额";
+                                    colorRole = M3.TERTIARY;
+                                } else if (v.startsWith("¥")) {
+                                    name = "人民币余额";
+                                    colorRole = M3.QUOTA_WARN;
+                                } else if (v.startsWith("€")) {
+                                    name = "欧元余额";
+                                    colorRole = M3.PRIMARY;
+                                } else if (v.startsWith("£")) {
+                                    name = "英镑余额";
+                                    colorRole = M3.OUTLINE;
+                                } else if (v.startsWith("USD") || v.startsWith("usd")) {
+                                    name = "USD 额度";
+                                    colorRole = M3.OUTLINE;
+                                } else {
+                                    name = "其它额度";
+                                    colorRole = M3.OUTLINE;
+                                }
+                                rows.add(new String[]{name, v, String.valueOf(colorRole)});
+                            }
+                            if (rows.isEmpty()) {
+                                TextView t = ui.text(text == null ? "" : text, 12.5f,
+                                        M3.ON_SURFACE_VARIANT, false);
+                                t.setLineSpacing(ui.dp(2), 1f);
+                                list.addView(t);
+                            } else {
+                                LinearLayout box = ui.column();
+                                box.setBackground(ui.round(ui.polishedCardFill(), 18f));
+                                for (int i = 0; i < rows.size(); i++) {
+                                    String[] r = rows.get(i);
+                                    LinearLayout row = ui.row();
+                                    row.setGravity(Gravity.CENTER_VERTICAL);
+                                    row.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
+                                    if (i < rows.size() - 1) {
+                                        GradientDrawable bg = new GradientDrawable();
+                                        bg.setColor(ui.polishedCardFill());
+                                        bg.setCornerRadii(new float[]{
+                                                0, 0, 0, 0, 0, 0, 0, 0});
+                                        row.setBackground(bg);
+                                    }
+                                    View dot = new View(ui.ctx);
+                                    GradientDrawable dd = new GradientDrawable();
+                                    dd.setShape(GradientDrawable.OVAL);
+                                    dd.setColor(ui.col(Integer.parseInt(r[2])));
+                                    dot.setBackground(dd);
+                                    LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ui.dp(8), ui.dp(8));
+                                    dlp.rightMargin = ui.dp(8);
+                                    row.addView(dot, dlp);
+                                    TextView k = ui.text(r[0], 13f, M3.ON_SURFACE_VARIANT, false);
+                                    row.addView(k, lpW(1f));
+                                    TextView val = ui.text(r[1], 15f, M3.ON_SURFACE, true);
+                                    val.setTypeface(Typeface.MONOSPACE);
+                                    val.setSingleLine(true);
+                                    row.addView(val);
+                                    box.addView(row);
+                                    if (i < rows.size() - 1) {
+                                        View line = new View(ui.ctx);
+                                        line.setBackgroundColor(Ui.blend(ui.polishedLine(),
+                                                ui.polishedCardFill(), 0.5f));
+                                        box.addView(line, new LinearLayout.LayoutParams(
+                                                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ui.dp(1))));
+                                    }
+                                }
+                                list.addView(box, ui.matchWrap(0));
+                            }
+                            if (!otherNote.isEmpty()) {
+                                LinearLayout note = ui.row();
+                                note.setGravity(Gravity.CENTER_VERTICAL);
+                                note.setPadding(ui.dp(14), ui.dp(11), ui.dp(14), ui.dp(11));
+                                note.setBackground(ui.round(ui.polishedInset(), 14f));
+                                note.setLayoutParams(ui.matchWrap(10));
+                                ImageView info = ui.icon(R.drawable.ic_info, M3.ON_SURFACE_VARIANT, 15f);
+                                LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(15), ui.dp(15));
+                                ilp.rightMargin = ui.dp(8);
+                                note.addView(info, ilp);
+                                TextView nt = ui.text(otherNote, 12f, M3.ON_SURFACE_VARIANT, false);
+                                nt.setLineSpacing(ui.dp(1), 1f);
+                                note.addView(nt, lpW(1f));
+                                list.addView(note);
+                            }
+                            LinearLayout ok = ui.row();
+                            ok.setGravity(Gravity.CENTER);
+                            LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(
+                                    ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44));
+                            olp.topMargin = ui.dp(16);
+                            ok.setLayoutParams(olp);
+                            ok.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), 14f));
+                            TextView okt = ui.text("知道了", 14f, M3.ON_PRIMARY_CONTAINER, true);
+                            ok.addView(okt);
+                            ok.setClickable(true);
+                            ok.setFocusable(true);
+                            Motion.press(ok);
+                            ok.setOnClickListener(v -> dlg.dismiss());
+                            list.addView(ok);
+                        }
+                    });
+        } catch (Throwable t) {
+            try {
+                new android.app.AlertDialog.Builder(ui.ctx)
+                        .setTitle("账户余额汇总").setMessage(text)
+                        .setPositiveButton("知道了", null).show();
+            } catch (Throwable ignored) {
+            }
         }
         return true;
     }

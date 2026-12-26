@@ -1853,7 +1853,17 @@ final class NativePageMasking extends NativePage {
                 M3.ON_SURFACE_VARIANT, false);
         wt.addView(wh);
         wordsHead.addView(wt, ui.weight(1));
-        LinearLayout add = ui.actionButton(0, "添加", 0, true);
+        LinearLayout add = ui.row();
+        add.setGravity(Gravity.CENTER);
+        add.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(64), ui.dp(30)));
+        add.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), 10f));
+        TextView addT = ui.text("添加", 12f, M3.ON_PRIMARY_CONTAINER, true);
+        addT.setTypeface(android.graphics.Typeface.create("sans-serif-medium",
+                android.graphics.Typeface.NORMAL));
+        add.addView(addT);
+        add.setClickable(true);
+        add.setFocusable(true);
+        Motion.press(add, 0.97f, false);
         wordsHead.addView(add);
         rows.addView(wordsHead);
 
@@ -1893,9 +1903,10 @@ final class NativePageMasking extends NativePage {
                     continue;
                 }
                 LinearLayout row = ui.row();
-                GradientDrawable rb = ui.round(ui.col(M3.SURFACE_CONTAINER), 12);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                GradientDrawable rb = ui.round(ui.polishedCardFill(), 13);
                 row.setBackground(rb);
-                row.setPadding(ui.dp(12), ui.dp(8), ui.dp(8), ui.dp(8));
+                row.setPadding(ui.dp(14), ui.dp(12), ui.dp(10), ui.dp(12));
                 LinearLayout.LayoutParams rlp = ui.matchWrap(4);
                 row.setLayoutParams(rlp);
                 TextView tv = ui.text(word, Ui.SP_BODY, M3.ON_SURFACE, false);
@@ -1961,12 +1972,11 @@ final class NativePageMasking extends NativePage {
     }
 
     /** 一个开关行：标题 + 说明 + 右侧开关胶囊。 */
-    private View toggleRow(String title, String sub, boolean on,
-                           java.util.function.Consumer<Boolean> onChange) {
+    private View toggleRow(String title, String sub, final boolean on,
+                           final java.util.function.Consumer<Boolean> onChange) {
         LinearLayout row = ui.row();
-        GradientDrawable rb = ui.glowStroke(ui.pageBg(), 16,
-                ui.col(M3.OUTLINE_VARIANT), 1);
-        ui.glowCard(row, rb);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setBackground(ui.roundStroke(ui.polishedCardFill(), 16f, ui.polishedLine(), 1f));
         row.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
         LinearLayout.LayoutParams lp = ui.matchWrap(8);
         row.setLayoutParams(lp);
@@ -1979,10 +1989,45 @@ final class NativePageMasking extends NativePage {
         texts.addView(s);
         row.addView(texts, ui.weight(1));
 
-        LinearLayout t = ui.actionButton(0, on ? "开" : "关", on ? 2 : 1);
-        t.setOnClickListener(v -> onChange.accept(!on));
-        row.addView(t);
+        // on/off 滑动开关（替换原来的「开/关」胶囊按钮）
+        final LinearLayout sw = new LinearLayout(host);
+        sw.setOrientation(LinearLayout.HORIZONTAL);
+        sw.setGravity(on ? Gravity.END : Gravity.START);
+        sw.setPadding(ui.dp(2), ui.dp(2), ui.dp(2), ui.dp(2));
+        sw.setBackground(ui.round(ui.col(on ? M3.TERTIARY : M3.OUTLINE_VARIANT), 999f));
+        View knob = new View(host);
+        GradientDrawable kd = new GradientDrawable();
+        kd.setShape(GradientDrawable.OVAL);
+        kd.setColor(0xFFFFFFFF);
+        knob.setBackground(kd);
+        sw.addView(knob, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
+        LinearLayout.LayoutParams swlp = new LinearLayout.LayoutParams(ui.dp(44), ui.dp(26));
+        swlp.leftMargin = ui.dp(10);
+        sw.setLayoutParams(swlp);
+        sw.setClickable(true);
+        sw.setFocusable(true);
+        sw.setContentDescription(on ? title + "已开启，点按关闭" : title + "已关闭，点按开启");
+        sw.setTag(on);
+        sw.setOnClickListener(v -> {
+            // 立即翻转外观，再保存
+            final boolean next = !isToggleOn(sw);
+            setToggleVisual(ui, sw, next);
+            sw.setContentDescription(next ? title + "已开启，点按关闭" : title + "已关闭，点按开启");
+            onChange.accept(next);
+        });
+        row.addView(sw);
         return row;
+    }
+
+    private static boolean isToggleOn(View sw) {
+        Object tag = sw.getTag();
+        return tag instanceof Boolean && (Boolean) tag;
+    }
+
+    private static void setToggleVisual(Ui ui, LinearLayout sw, boolean on) {
+        sw.setTag(on);
+        sw.setGravity(on ? Gravity.END : Gravity.START);
+        sw.setBackground(ui.round(ui.col(on ? M3.TERTIARY : M3.OUTLINE_VARIANT), 999f));
     }
 
     /**
