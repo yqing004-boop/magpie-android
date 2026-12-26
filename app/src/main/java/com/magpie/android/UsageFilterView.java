@@ -328,6 +328,7 @@ final class UsageFilterView {
         final Runnable collapse = new Runnable() {
             @Override public void run() {
                 openKind[0] = "";
+                OutsideTapGuard.detach(host);
                 panel.removeAllViews();
                 panel.setVisibility(View.GONE);
                 setInlineBtnOpen(fProv, false, ui);
@@ -345,6 +346,7 @@ final class UsageFilterView {
             setInlineBtnOpen(fModel, false, ui);
             fillInlinePanel(host, ui, panel, "选择供应商", provAllLabel, provOptions,
                     fCurProv, onProvider, collapse);
+            OutsideTapGuard.attach(host, bar, panel, collapse);
         });
 
         model.setOnClickListener(v -> {
@@ -357,6 +359,7 @@ final class UsageFilterView {
             setInlineBtnOpen(fProv, false, ui);
             fillInlinePanel(host, ui, panel, "选择模型", modelAllLabel, modelOptions,
                     fCurModel, onModel, collapse);
+            OutsideTapGuard.attach(host, bar, panel, collapse);
         });
 
         return row;
@@ -675,6 +678,7 @@ final class UsageFilterView {
         final Runnable collapse = new Runnable() {
             @Override public void run() {
                 openKind[0] = "";
+                OutsideTapGuard.detach(host);
                 panel.removeAllViews();
                 panel.setVisibility(View.GONE);
                 setInlineBtnOpen(fProv, false, ui);
@@ -692,6 +696,7 @@ final class UsageFilterView {
             setInlineBtnOpen(fModel, false, ui);
             fillInlinePanel(host, ui, panel, "选择供应商", provAllLabel, provOptions,
                     fCurProv, onProvider, collapse);
+            OutsideTapGuard.attach(host, bar, panel, collapse);
         });
 
         model.setOnClickListener(v -> {
@@ -704,6 +709,7 @@ final class UsageFilterView {
             setInlineBtnOpen(fProv, false, ui);
             fillInlinePanel(host, ui, panel, "选择模型", modelAllLabel, modelOptions,
                     fCurModel, onModel, collapse);
+            OutsideTapGuard.attach(host, bar, panel, collapse);
         });
 
         return holder;
