@@ -96,29 +96,6 @@ public class SettingsActivity extends I18nActivity {
                     recreate();
                 }));
 
-        // 语言：跟随系统 / 简体中文 / English。切换后整页重建，其它页面回前台时也会重建。
-        LinearLayout languageSlot = findViewById(R.id.language_slot);
-        languageSlot.addView(lui.segmented(
-                new String[]{getString(R.string.language_system),
-                        getString(R.string.language_zh), getString(R.string.language_en)},
-                Prefs.languageMode(this),
-                idx -> {
-                    if (idx == Prefs.languageMode(SettingsActivity.this)) {
-                        return;
-                    }
-                    Prefs.setLanguageMode(SettingsActivity.this, idx);
-                    I18n.refresh(SettingsActivity.this);
-                    try {
-                        GatewayService.createChannel(SettingsActivity.this);
-                    } catch (Throwable ignored) {
-                    }
-                    try {
-                        MagpieWidgetProvider.refresh(SettingsActivity.this);
-                    } catch (Throwable ignored) {
-                    }
-                    recreate();
-                }));
-
         // 数字单位：英文 K/M/B ↔ 中文 万/亿，选了立刻生效
         // 数字单位：分段控件（K/M/B ↔ 万/亿），选了立刻生效。
         LinearLayout unitsSlot = findViewById(R.id.units_slot);
@@ -384,7 +361,7 @@ public class SettingsActivity extends I18nActivity {
         applySansToTree(findViewById(R.id.settings_root));
 
         int[] cards = {R.id.card_port, R.id.card_background,
-                R.id.card_background_guide, R.id.card_appearance, R.id.card_language,
+                R.id.card_background_guide, R.id.card_appearance,
                 R.id.card_units,
                 R.id.card_currency, R.id.card_shell_update};
         for (int id : cards) {
@@ -400,13 +377,13 @@ public class SettingsActivity extends I18nActivity {
         }
 
         int[] labels = {R.id.label_port, R.id.label_web_memory, R.id.label_background_guide,
-                R.id.label_appearance, R.id.label_language, R.id.label_units, R.id.label_currency,
+                R.id.label_appearance, R.id.label_units, R.id.label_currency,
                 R.id.label_shell_update};
         for (int id : labels) {
             ((TextView) findViewById(id)).setTextColor(c[M3.ON_SURFACE]);
         }
         int[] hints = {R.id.hint_port, R.id.hint_web_memory,
-                R.id.hint_background_guide, R.id.hint_appearance, R.id.hint_language,
+                R.id.hint_background_guide, R.id.hint_appearance,
                 R.id.hint_units,
                 R.id.hint_currency, R.id.hint_shell_auto_check,
                 R.id.hint_shell_lanzou};

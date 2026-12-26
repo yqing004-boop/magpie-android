@@ -189,38 +189,6 @@
                 android:orientation="vertical" />
         </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/card_language"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:id="@+id/label_language"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/settings_language"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/hint_language"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="@string/settings_language_hint"
-                android:textSize="12sp" />
-
-            <!-- 语言：三段分段控件，由 SettingsActivity 动态填 -->
-            <LinearLayout
-                android:id="@+id/language_slot"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="vertical" />
-        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/card_units"

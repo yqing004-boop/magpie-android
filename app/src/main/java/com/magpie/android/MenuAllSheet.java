@@ -217,6 +217,8 @@ final class MenuAllSheet {
                 return "内核与 App 各自的稳定/测试渠道和更新源";
             case "appsettings":
                 return "端口、局域网访问、后台释放与开机启动";
+            case "language":
+                return I18n.s(R.string.settings_language_sub);
             case "about":
                 return "官方仓库、移植作者与许可证";
             case "guide":
@@ -305,6 +307,149 @@ final class MenuAllSheet {
         };
     }
 
+    private static String langModeLabel(Activity act, int mode) {
+        if (mode == Prefs.LANG_ZH) {
+            return act.getString(R.string.language_zh);
+        }
+        if (mode == Prefs.LANG_EN) {
+            return act.getString(R.string.language_en);
+        }
+        return act.getString(R.string.language_system);
+    }
+
+    private static Item languageItem(Activity act) {
+        int mode = Prefs.languageMode(act);
+        return new Item("language", R.drawable.ic_globe,
+                act.getString(R.string.settings_language),
+                langModeLabel(act, mode), false, null, 0, 0,
+                act.getString(R.string.settings_language), true)
+                .withSub(act.getString(R.string.settings_language_sub));
+    }
+
+    /** 语言选择：居中卡片三选一，点选项立即生效并重建界面（关闭设置弹层）。 */
+    private static void showLanguagePicker(final Activity act, final Ui ui,
+                                           final Dialog parentDialog) {
+        final Dialog[] holder = new Dialog[1];
+        final int cur = Prefs.languageMode(act);
+        final int[] modes = {Prefs.LANG_SYSTEM, Prefs.LANG_ZH, Prefs.LANG_EN};
+        final String[] labels = {
+                act.getString(R.string.language_system),
+                act.getString(R.string.language_zh),
+                act.getString(R.string.language_en),
+        };
+        final String[] hints = {
+                act.getString(R.string.language_system_sub),
+                "",
+                "",
+        };
+        holder[0] = PopDialogs.centerCard(act, ui,
+                act.getString(R.string.settings_language), null,
+                act.getString(R.string.settings_language_hint),
+                null, new PopDialogs.Body() {
+                    @Override
+                    public void build(LinearLayout into) {
+                        for (int i = 0; i < modes.length; i++) {
+                            final int mode = modes[i];
+                            final boolean on = mode == cur;
+                            LinearLayout row = ui.row();
+                            row.setGravity(Gravity.CENTER_VERTICAL);
+                            row.setPadding(ui.dp(14), ui.dp(13), ui.dp(14), ui.dp(13));
+                            row.setClickable(true);
+                            row.setFocusable(true);
+                            Motion.press(row);
+                            if (on) {
+                                row.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), 16f));
+                            }
+
+                            LinearLayout col = ui.column();
+                            TextView label = ui.text(labels[i], 15f,
+                                    on ? M3.PRIMARY : M3.ON_SURFACE, on);
+                            col.addView(label);
+                            if (hints[i] != null && !hints[i].isEmpty()) {
+                                TextView h = ui.text(hints[i], 11.5f, M3.ON_SURFACE_VARIANT, false);
+                                LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
+                                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                                        ViewGroup.LayoutParams.WRAP_CONTENT);
+                                hlp.topMargin = ui.dp(3);
+                                col.addView(h, hlp);
+                            }
+                            row.addView(col, new LinearLayout.LayoutParams(
+                                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+                            // 单选圆环（选中时外圈主色 + 实心内点）
+                            android.widget.FrameLayout ring = new android.widget.FrameLayout(act);
+                            GradientDrawable ringBg = new GradientDrawable();
+                            ringBg.setShape(GradientDrawable.OVAL);
+                            ringBg.setStroke(ui.dp(2), on ? ui.col(M3.PRIMARY) : ui.col(M3.OUTLINE));
+                            ring.setBackground(ringBg);
+                            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                                    ui.dp(20), ui.dp(20));
+                            rlp.leftMargin = ui.dp(10);
+                            row.addView(ring, rlp);
+                            if (on) {
+                                android.view.View dot = new android.view.View(act);
+                                dot.setBackground(ui.round(ui.col(M3.PRIMARY), 999f));
+                                android.widget.FrameLayout.LayoutParams dlp =
+                                        new android.widget.FrameLayout.LayoutParams(
+                                                ui.dp(10), ui.dp(10));
+                                dlp.gravity = Gravity.CENTER;
+                                ring.addView(dot, dlp);
+                            }
+
+                            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                                    ViewGroup.LayoutParams.MATCH_PARENT,
+                                    ViewGroup.LayoutParams.WRAP_CONTENT);
+                            if (i > 0) {
+                                lp.topMargin = ui.dp(8);
+                            }
+                            row.setLayoutParams(lp);
+                            row.setOnClickListener(v -> {
+                                if (holder[0] != null) {
+                                    holder[0].dismiss();
+                                }
+                                if (mode != Prefs.languageMode(act)) {
+                                    applyLanguageNow(act, parentDialog, mode);
+                                }
+                            });
+                            into.addView(row, lp);
+                        }
+
+                        TextView foot = ui.text(act.getString(R.string.settings_language_pick_hint),
+                                11.5f, M3.ON_SURFACE_VARIANT, false);
+                        foot.setGravity(Gravity.CENTER);
+                        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT);
+                        flp.topMargin = ui.dp(14);
+                        into.addView(foot, flp);
+                    }
+                }, null);
+    }
+
+    private static void applyLanguageNow(Activity act, Dialog parentDialog, int mode) {
+        if (mode != Prefs.languageMode(act)) {
+            Prefs.setLanguageMode(act, mode);
+            I18n.refresh(act);
+            try {
+                GatewayService.createChannel(act);
+            } catch (Throwable ignored) {
+            }
+            try {
+                MagpieWidgetProvider.refresh(act);
+            } catch (Throwable ignored) {
+            }
+        }
+        if (parentDialog != null) {
+            try {
+                parentDialog.dismiss();
+            } catch (Throwable ignored) {
+            }
+        }
+        if (!act.isFinishing() && !act.isDestroyed()) {
+            act.recreate();
+        }
+    }
+
     /** 「更新与系统」分组：内置 bun 版内核随包更新，不显示「检查内核更新」。 */
     private static Section updateSystemSection(Activity act) {
         // 又拆回两行了：合并那次点一次会同时弹两个窗口（一个 App、
@@ -315,6 +460,7 @@ final class MenuAllSheet {
                     Item.nav("update", R.drawable.ic_download, 5, 0, "检查 App 更新"),
                     Item.nav("updatesettings", R.drawable.ic_settings_2, 3, 2, "更新设置"),
                     Item.nav("appsettings", R.drawable.ic_settings, 4, 2, "App 设置"),
+                    languageItem(act),
                     Item.act("about", R.drawable.ic_info, 4, 3, "关于"),
                     Item.act("guide", R.drawable.ic_hand_heart, 4, 4, "新手引导"));
         }
@@ -323,6 +469,7 @@ final class MenuAllSheet {
                 Item.nav("kernelupdate", R.drawable.ic_download, 5, 1, "检查内核更新"),
                 Item.nav("updatesettings", R.drawable.ic_settings_2, 3, 2, "更新设置"),
                 Item.nav("appsettings", R.drawable.ic_settings, 4, 2, "App 设置"),
+                    languageItem(act),
                 Item.act("about", R.drawable.ic_info, 4, 3, "关于"),
                 Item.act("guide", R.drawable.ic_hand_heart, 4, 4, "新手引导"));
     }
@@ -402,6 +549,11 @@ final class MenuAllSheet {
 
     /** 执行一行：面板类开二级，其它直接分发。菜单卡片和设置页共用这一份。 */
     static void perform(Activity act, Ui ui, MenuSheet.Host host, Dialog parent, Item it) {
+        if ("language".equals(it.key)) {
+            // 不关设置弹层，直接叠在设置页上弹语言选择卡
+            showLanguagePicker(act, ui, parent);
+            return;
+        }
         if ("dashboard".equals(it.key)) {
             if (parent != null) {
                 parent.dismiss();

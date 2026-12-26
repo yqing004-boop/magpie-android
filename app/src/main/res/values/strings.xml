@@ -54,7 +54,10 @@
     <string name="settings_theme_light">浅色</string>
     <string name="settings_language">语言</string>
     <string name="settings_language_hint">界面语言，切换后立即生效</string>
+    <string name="settings_language_sub">跟随系统、简体中文或 English</string>
+    <string name="settings_language_pick_hint">点选项立即切换，点外部或返回键取消</string>
     <string name="language_system">跟随系统</string>
+    <string name="language_system_sub">由手机系统语言自动决定</string>
     <string name="language_zh">简体中文</string>
     <string name="language_en">English</string>
     <string name="settings_currency">货币符号</string>

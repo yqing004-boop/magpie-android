@@ -43,7 +43,10 @@
     <string name="settings_theme_light">"Light"</string>
     <string name="settings_language">"Language"</string>
     <string name="settings_language_hint">"App language. Takes effect immediately."</string>
+    <string name="settings_language_sub">System default, Simplified Chinese, or English</string>
+    <string name="settings_language_pick_hint">Tap an option to switch. Tap outside or press Back to cancel.</string>
     <string name="language_system">"System"</string>
+    <string name="language_system_sub">Follow the phone system language</string>
     <string name="language_zh">"简体中文"</string>
     <string name="settings_currency">"Currency symbol"</string>
     <string name="settings_currency_hint">"Changes only the displayed symbol; no exchange-rate conversion (kernel prices are in USD)."</string>
