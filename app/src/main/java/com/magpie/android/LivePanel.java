@@ -351,10 +351,8 @@ final class LivePanel {
         main.addView(decisionTree(route));
         // 底部决策解释
         main.addView(bottomExplain(route));
-        // 这条请求的上下文窗口：页面内展开（精修版账号卡里已有，不重复渲染底部那条）
-        if (!ui.polished) {
-            main.addView(CtxInline.inline((android.app.Activity) host, ui, route));
-        }
+        // 这条请求的上下文窗口已经在账号卡里内联展示（CtxInline），
+        // 这里不再重复渲染底部那一条（所有主题同此处理）。
         // 底部计数：请求 / 改道 / 错误
         main.addView(bottomCounters());
 

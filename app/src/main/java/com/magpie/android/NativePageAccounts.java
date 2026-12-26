@@ -545,7 +545,7 @@ final class NativePageAccounts extends NativePage {
     }
 
     private View summaryBar(JSONArray accounts, int providers) {
-        if (ui.polished) {
+        if (true) {
             QuotaAgg.Total tot = QuotaAgg.total(accounts);
             boolean anyOn = checkinState != null && anyCheckinOn(checkinState);
             return PolishedViews.accountSummary(ui, accounts, providers, tot.value, tot.note, anyOn,
@@ -862,7 +862,7 @@ final class NativePageAccounts extends NativePage {
 
     /** 工具栏一行：刷新模型 / 全部模型 / 添加供应商（横向可滑动）。 */
     private View expandAllBar() {
-        if (ui.polished) {
+        if (true) {
             return PolishedViews.accountToolbar(ui, this::refreshModels, this::showAllModels,
                     () -> host.startActivity(new android.content.Intent(host, AddProviderActivity.class)));
         }
