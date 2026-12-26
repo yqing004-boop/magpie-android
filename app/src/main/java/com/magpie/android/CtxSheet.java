@@ -109,19 +109,68 @@ final class CtxSheet {
             dlg.show();
             return;
         }
-        ScrollView scroll = new ScrollView(act);
-        scroll.addView(content(act, ui, route), new ViewGroup.LayoutParams(
+        final android.app.Dialog dlg = new android.app.Dialog(act, R.style.Theme_Magpie_Sheet);
+        LinearLayout cardRoot = new LinearLayout(act);
+        cardRoot.setOrientation(LinearLayout.VERTICAL);
+        cardRoot.setBackground(ui.round(ui.col(M3.SURFACE), 24f));
+
+        final ScrollView scroll = new ScrollView(act);
+        scroll.setVerticalScrollBarEnabled(false);
+        final int maxScrollH = (int) (act.getResources().getDisplayMetrics().heightPixels * 0.72f);
+        scroll.getViewTreeObserver().addOnGlobalLayoutListener(
+                new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                    boolean capped;
+                    @Override
+                    public void onGlobalLayout() {
+                        if (!capped && scroll.getHeight() > maxScrollH) {
+                            capped = true;
+                            ViewGroup.LayoutParams lp = scroll.getLayoutParams();
+                            lp.height = maxScrollH;
+                            scroll.setLayoutParams(lp);
+                        }
+                    }
+                });
+        scroll.addView(content(act, ui, route, new Runnable() {
+            @Override
+            public void run() {
+                dlg.dismiss();
+            }
+        }), new ScrollView.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        AlertDialog dlg = new AlertDialog.Builder(act)
-                .setView(scroll)
-                .setPositiveButton("关闭", null)
-                .create();
-        styleDialog(act, ui, dlg);
+        cardRoot.addView(scroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView closeBtn = ui.text("关闭", 14.5f, M3.ON_SURFACE, true);
+        closeBtn.setGravity(Gravity.CENTER);
+        closeBtn.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGH), 14f,
+                ui.col(M3.OUTLINE_VARIANT), 1f));
+        closeBtn.setClickable(true);
+        closeBtn.setFocusable(true);
+        closeBtn.setOnClickListener(v -> dlg.dismiss());
+        LinearLayout.LayoutParams cblp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44));
+        cblp.setMargins(ui.dp(18), ui.dp(2), ui.dp(18), ui.dp(16));
+        cardRoot.addView(closeBtn, cblp);
+
+        dlg.setContentView(cardRoot);
+        android.view.Window w = dlg.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawableResource(android.R.color.transparent);
+            w.setGravity(Gravity.CENTER);
+            int width = (int) (act.getResources().getDisplayMetrics().widthPixels * 0.92f);
+            w.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        Ui.clearSystemBarContrast(dlg.getWindow());
         dlg.show();
     }
 
-    /** 纯内容（不含 ScrollView / Dialog / 标题栏），弹窗与内联展开共用。 */
+    /** 纯内容（不含 ScrollView / Dialog），弹窗与内联展开共用。 */
     static LinearLayout content(final Activity act, final Ui ui, final JSONObject route) {
+        return content(act, ui, route, null);
+    }
+
+    static LinearLayout content(final Activity act, final Ui ui, final JSONObject route,
+                                final Runnable onClose) {
         JSONObject prompt = NativeData.obj(route, "prompt");
         final int window = NativeData.num(prompt, "window");
         final int tokens = NativeData.num(prompt, "tokens");
@@ -156,6 +205,14 @@ final class CtxSheet {
         if (counted) {
             TextView ok = ui.pill("已计数", M3.TERTIARY_CONTAINER, M3.ON_TERTIARY_CONTAINER);
             head.addView(ok);
+        }
+        if (onClose != null) {
+            TextView x = ui.text("×", 22f, M3.ON_SURFACE_VARIANT, false);
+            x.setGravity(Gravity.CENTER);
+            x.setPadding(ui.dp(10), 0, 0, 0);
+            x.setClickable(true);
+            x.setOnClickListener(v -> onClose.run());
+            head.addView(x);
         }
         root.addView(head);
 
@@ -297,80 +354,144 @@ final class CtxSheet {
             // ---- 方块占比图（网页那张：左两块 + 右侧大片「剩余空间」斜线）----
             root.addView(treemap(act, ui, route, kinds, Math.max(total, tokens), tokens));
 
-            // 图例：每 kind 一颗点 + 名字 + 数
-            LinearLayout legend = new LinearLayout(act);
-            legend.setOrientation(LinearLayout.VERTICAL);
-            legend.setLayoutParams(mlp(ui, 10));
+            // 图例：紧凑 3 列网格（替代原竖排 8 行，省一半以上高度）
+            List<LinearLayout> legendCells = new ArrayList<>();
             for (JSONObject p : kinds) {
-                legend.addView(legendRow(ui, kindColorOf(ui, NativeData.str(p, "kind", "")),
+                legendCells.add(legendCell(ui, kindColorOf(ui, NativeData.str(p, "kind", "")),
                         kindNameOf(NativeData.str(p, "kind", "")),
                         NativeData.tokens(NativeData.num(p, "tokens"))));
             }
             if (window > 0) {
-                legend.addView(legendRow(ui, ui.col(M3.SURFACE_CONTAINER_HIGHEST),
+                legendCells.add(legendCell(ui, ui.col(M3.SURFACE_CONTAINER_HIGHEST),
                         "剩余空间", NativeData.tokens(Math.max(0, window - tokens))));
             }
-            root.addView(legend);
+            LinearLayout legend = new LinearLayout(act);
+            legend.setOrientation(LinearLayout.VERTICAL);
+            for (int i = 0; i < legendCells.size(); i += 3) {
+                LinearLayout rowL = ui.row();
+                for (int j = 0; j < 3; j++) {
+                    int idx = i + j;
+                    LinearLayout cell = idx < legendCells.size() ? legendCells.get(idx) : ui.row();
+                    LinearLayout.LayoutParams lgp = new LinearLayout.LayoutParams(
+                            0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                    if (j > 0) {
+                        lgp.leftMargin = ui.dp(4);
+                    }
+                    rowL.addView(cell, lgp);
+                }
+                legend.addView(rowL, ui.matchWrap(6));
+            }
+            root.addView(legend, mlp(ui, 10));
         }
 
-        // ---- 内容：按 kind 分组的明细 ----
+        // ---- 内容：分类筛选胶囊 + 按占用从大到小 + 默认前 8 项 ----
         if (!kinds.isEmpty()) {
-            TextView contentTitle = ui.text("内容", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
-            contentTitle.setLayoutParams(mlp(ui, 16));
-            root.addView(contentTitle);
+            LinearLayout cHead = ui.row();
+            cHead.setGravity(Gravity.CENTER_VERTICAL);
+            TextView contentTitle = ui.text("内容", 13.5f, M3.ON_SURFACE, true);
+            cHead.addView(contentTitle, new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView hintR = ui.text("按占用排序 · 点看原文", 11f, M3.ON_SURFACE_VARIANT, false);
+            cHead.addView(hintR);
+            cHead.setLayoutParams(mlp(ui, 16));
+            root.addView(cHead);
 
-            for (JSONObject p : kinds) {
-                String kind = NativeData.str(p, "kind", "");
-                JSONArray items = NativeData.arr(p, "items");
+            final String[] selKind = {null};
+            final boolean[] expanded = {false};
+            final LinearLayout listBox = ui.column();
 
-                LinearLayout group2 = new LinearLayout(act);
-                group2.setOrientation(LinearLayout.VERTICAL);
-                group2.setLayoutParams(mlp(ui, 10));
+            final android.widget.HorizontalScrollView tabsScroll =
+                    new android.widget.HorizontalScrollView(act);
+            tabsScroll.setHorizontalScrollBarEnabled(false);
+            final LinearLayout tabsRow = ui.row();
+            tabsScroll.addView(tabsRow, new android.widget.HorizontalScrollView.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            LinearLayout.LayoutParams tsl = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            tsl.topMargin = ui.dp(10);
+            tabsScroll.setLayoutParams(tsl);
+            root.addView(tabsScroll);
 
-                LinearLayout gh = new LinearLayout(act);
-                gh.setOrientation(LinearLayout.HORIZONTAL);
-                gh.setGravity(Gravity.CENTER_VERTICAL);
-                View dot = new View(act);
-                GradientDrawable dd = new GradientDrawable();
-                dd.setShape(GradientDrawable.OVAL);
-                dd.setColor(kindColorOf(ui, kind));
-                dot.setBackground(dd);
-                gh.addView(dot, new LinearLayout.LayoutParams(ui.dp(8), ui.dp(8)));
-                TextView gt = ui.text(kindNameOf(kind), 13, M3.ON_SURFACE, true);
-                LinearLayout.LayoutParams gtlp = new LinearLayout.LayoutParams(
-                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                gtlp.leftMargin = ui.dp(8);
-                gh.addView(gt, gtlp);
-                gh.addView(ui.text(NativeData.tokens(NativeData.num(p, "tokens")),
-                        12.5f, M3.ON_SURFACE, true));
-                group2.addView(gh);
+            root.addView(listBox, ui.matchWrap(10));
 
-                // prompt.go 对 chat 的轮次按编号升序给出（oldest first）；
-                // 列表需要最新一轮在最上面。其他类型按 token 多少排名，
-                // 没有时间语义，保持上游原顺序，避免把工具等误标成新旧。
-                boolean newestFirst = "chat".equals(kind);
-                for (int index = 0; index < items.length(); index++) {
-                    int i = newestFirst ? items.length() - 1 - index : index;
-                    JSONObject it = items.optJSONObject(i);
-                    if (it == null) {
-                        continue;
+            final Runnable[] renderTabs = new Runnable[1];
+            final Runnable[] renderList = new Runnable[1];
+
+            renderList[0] = new Runnable() {
+                @Override
+                public void run() {
+                    listBox.removeAllViews();
+                    List<RowItem> rows = collectRows(kinds, selKind[0]);
+                    int total = rows.size();
+                    int limit = expanded[0] ? total : Math.min(8, total);
+
+                    if (expanded[0]) {
+                        final ScrollView inner = new ScrollView(act);
+                        inner.setVerticalScrollBarEnabled(false);
+                        LinearLayout col = ui.column();
+                        inner.addView(col, new ScrollView.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                        for (int i = 0; i < limit; i++) {
+                            col.addView(itemRow2(act, ui, route, rows.get(i)));
+                        }
+                        final int maxH = ui.dp(270);
+                        inner.getViewTreeObserver().addOnGlobalLayoutListener(
+                                new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                                    boolean capped;
+                                    @Override
+                                    public void onGlobalLayout() {
+                                        if (!capped && inner.getHeight() > maxH) {
+                                            capped = true;
+                                            ViewGroup.LayoutParams lp = inner.getLayoutParams();
+                                            lp.height = maxH;
+                                            inner.setLayoutParams(lp);
+                                        }
+                                    }
+                                });
+                        listBox.addView(inner, new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    } else {
+                        for (int i = 0; i < limit; i++) {
+                            listBox.addView(itemRow2(act, ui, route, rows.get(i)));
+                        }
                     }
-                    String name = NativeData.str(it, "name", "?");
-                    int n = NativeData.num(it, "n");
-                    if (n > 1) {
-                        name += "（" + n + "）";
+
+                    if (total > 8) {
+                        TextView more = ui.text(
+                                expanded[0] ? "收起 ⌃" : "显示全部 " + total + " 项 ⌄",
+                                12.5f, M3.ON_SURFACE, true);
+                        more.setGravity(Gravity.CENTER);
+                        more.setPadding(ui.dp(20), ui.dp(9), ui.dp(20), ui.dp(9));
+                        more.setBackground(ui.round(
+                                ui.col(M3.SURFACE_CONTAINER_HIGH), 12f));
+                        more.setClickable(true);
+                        more.setOnClickListener(v -> {
+                            expanded[0] = !expanded[0];
+                            renderList[0].run();
+                        });
+                        LinearLayout wrapRow = ui.row();
+                        wrapRow.setGravity(Gravity.CENTER_HORIZONTAL);
+                        wrapRow.addView(more);
+                        listBox.addView(wrapRow, ui.matchWrap(10));
                     }
-                    final String fName = name;
-                    final String fKind = kind;
-                    final int fTokens = NativeData.num(it, "tokens");
-                    View row = itemRow(ui, kindColorOf(ui, kind), name, fTokens);
-                    row.setClickable(true);
-                    row.setFocusable(true);
-                    row.setOnClickListener(v -> PartSheet.show(act, ui, route, fKind, fName, fTokens));
-                    group2.addView(row);
                 }
-                root.addView(group2);
-            }
+            };
+
+            renderTabs[0] = new Runnable() {
+                @Override
+                public void run() {
+                    tabsRow.removeAllViews();
+                    addTab(act, ui, tabsRow, "全部", null, selKind, renderTabs[0], renderList[0], expanded);
+                    for (JSONObject p : kinds) {
+                        String k = NativeData.str(p, "kind", "");
+                        addTab(act, ui, tabsRow, kindNameOf(k), k, selKind,
+                                renderTabs[0], renderList[0], expanded);
+                    }
+                }
+            };
+
+            renderTabs[0].run();
+            renderList[0].run();
         }
 
         return root;
@@ -764,6 +885,149 @@ final class CtxSheet {
 
         row.addView(ui.mono(value, Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT));
         return row;
+    }
+
+    private static final class RowItem {
+        String kind;
+        String nameRaw;
+        int n;
+        int tokens;
+        RowItem(String kind, String nameRaw, int n, int tokens) {
+            this.kind = kind;
+            this.nameRaw = nameRaw;
+            this.n = n;
+            this.tokens = tokens;
+        }
+    }
+
+    private static List<RowItem> collectRows(List<JSONObject> kinds, String onlyKind) {
+        List<RowItem> out = new ArrayList<>();
+        for (JSONObject p : kinds) {
+            String kind = NativeData.str(p, "kind", "");
+            if (onlyKind != null && !onlyKind.equals(kind)) {
+                continue;
+            }
+            JSONArray items = NativeData.arr(p, "items");
+            for (int i = 0; i < items.length(); i++) {
+                JSONObject it = items.optJSONObject(i);
+                if (it == null) {
+                    continue;
+                }
+                out.add(new RowItem(kind, NativeData.str(it, "name", "?"),
+                        NativeData.num(it, "n"), NativeData.num(it, "tokens")));
+            }
+        }
+        // 按 token 占用从大到小排（不再一次性把所有条目建 View，只排轻量数据对象）
+        java.util.Collections.sort(out, new java.util.Comparator<RowItem>() {
+            @Override
+            public int compare(RowItem a, RowItem b) {
+                return Long.compare(b.tokens, a.tokens);
+            }
+        });
+        return out;
+    }
+
+    private static void addTab(final Activity act, final Ui ui, LinearLayout tabsRow,
+                               String label, final String kind, final String[] selKind,
+                               final Runnable renderTabs, final Runnable renderList,
+                               final boolean[] expanded) {
+        boolean selected = kind == null ? selKind[0] == null : kind.equals(selKind[0]);
+        TextView t = ui.text(label, 12.5f,
+                selected ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE, selected);
+        t.setSingleLine(true);
+        t.setPadding(ui.dp(12), ui.dp(7), ui.dp(12), ui.dp(7));
+        t.setBackground(ui.round(selected ? ui.col(M3.PRIMARY_CONTAINER)
+                : ui.col(M3.SURFACE_CONTAINER_HIGH), 10f));
+        t.setClickable(true);
+        t.setOnClickListener(v -> {
+            selKind[0] = kind;
+            expanded[0] = false;
+            renderTabs.run();
+            renderList.run();
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.rightMargin = ui.dp(8);
+        tabsRow.addView(t, lp);
+    }
+
+    /** 新版明细行：色点 + 名称 + ×n 次数徽标 + token 数；点击传纯 nameRaw 供原文精确匹配。 */
+    private static View itemRow2(Activity act, final Ui ui, final JSONObject route, final RowItem it) {
+        LinearLayout row = new LinearLayout(act);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = ui.dp(4);
+        row.setLayoutParams(lp);
+        row.setBackground(ui.round(0x00000000, 10f));
+        Motion.press(row, 0.99f, false);
+
+        View dot = new View(act);
+        GradientDrawable d = new GradientDrawable();
+        d.setShape(GradientDrawable.OVAL);
+        d.setColor(kindColorOf(ui, it.kind));
+        dot.setBackground(d);
+        row.addView(dot, new LinearLayout.LayoutParams(ui.dp(8), ui.dp(8)));
+
+        TextView t = ui.text(it.nameRaw, 13.5f, M3.ON_SURFACE, false);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        tlp.leftMargin = ui.dp(9);
+        row.addView(t, tlp);
+
+        if (it.n > 1) {
+            TextView cnt = ui.text("×" + it.n, 10.5f, M3.ON_SURFACE_VARIANT, false);
+            cnt.setSingleLine(true);
+            cnt.setPadding(ui.dp(7), ui.dp(2), ui.dp(7), ui.dp(2));
+            cnt.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 6f));
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            clp.leftMargin = ui.dp(8);
+            row.addView(cnt, clp);
+        }
+
+        TextView tok = ui.text(NativeData.tokens(it.tokens), 12.5f, M3.ON_SURFACE, true);
+        tok.setSingleLine(true);
+        LinearLayout.LayoutParams klp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        klp.leftMargin = ui.dp(10);
+        row.addView(tok, klp);
+
+        final String rawName = it.nameRaw;
+        final String kind = it.kind;
+        final int tk = it.tokens;
+        row.setClickable(true);
+        row.setFocusable(true);
+        row.setOnClickListener(v -> PartSheet.show(act, ui, route, kind, rawName, tk));
+        return row;
+    }
+
+    /** 图例单格：小色点 + 名称 + 数值（横向紧凑排）。 */
+    private static LinearLayout legendCell(Ui ui, int color, String name, String val) {
+        LinearLayout cell = ui.row();
+        cell.setGravity(Gravity.CENTER_VERTICAL);
+        View dot = new View(ui.ctx);
+        GradientDrawable d = new GradientDrawable();
+        d.setShape(GradientDrawable.OVAL);
+        d.setColor(color);
+        dot.setBackground(d);
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ui.dp(8), ui.dp(8));
+        dlp.rightMargin = ui.dp(6);
+        cell.addView(dot, dlp);
+
+        TextView n = ui.text(name, 11f, M3.ON_SURFACE_VARIANT, false);
+        n.setSingleLine(true);
+        n.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        cell.addView(n);
+
+        TextView v = ui.text(" " + val, 11f, M3.ON_SURFACE, true);
+        v.setSingleLine(true);
+        cell.addView(v);
+        return cell;
     }
 
     private static View itemRow(Ui ui, int color, String name, int tokens) {

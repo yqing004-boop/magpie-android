@@ -601,6 +601,19 @@ public final class Prefs {
                 .apply();
     }
 
+    /** 主菜单自定义布局（JSON：[{k:key, on:bool}, ...]），赞赏固定置顶不在其中。 */
+    public static String menuLayoutV2(Context ctx) {
+        return sp(ctx).getString("menu_layout_v2", "");
+    }
+
+    public static void setMenuLayoutV2(Context ctx, String json) {
+        sp(ctx).edit().putString("menu_layout_v2", json == null ? "" : json).apply();
+    }
+
+    public static void clearMenuLayoutV2(Context ctx) {
+        sp(ctx).edit().remove("menu_layout_v2").apply();
+    }
+
     /** 是否已经把 magpie 自带的自动更新关掉（只做一次）。 */
     public static boolean updatesManaged(Context ctx) {
         return sp(ctx).getBoolean("updates_managed", false);
