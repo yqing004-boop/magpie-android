@@ -137,6 +137,8 @@ final class MenuAllSheet {
                 return "只读查看电脑或别处部署的 magpie 数据：填那台设备 magpie 的网页地址和密钥即可，不启动本机网关";
             case "toolbox":
                 return "magpie 侧边栏「插件」分组里的工具页面（如模型指纹检测等），点开直接用";
+            case "skillhub":
+                return "浏览技能商店，支持导入本地 zip/文件夹与 GitHub 链接";
             case "haptic":
                 return "按压缩放时提供轻微震动反馈";
             case "webaddr":
@@ -285,7 +287,8 @@ final class MenuAllSheet {
                         new Item("skillmcp", R.drawable.ic_package, "MCP 技能服务",
                                 Prefs.skillMcpEnabled(act) ? "已开启" : "关闭",
                                 false, null, 10, 0, "MCP 技能服务", false)
-                                .withSub("把资源库里的技能开放为 MCP 工具，支持 MCP 的 Agent 连接本机或同一局域网后可按需读取，无需复制技能文件")),
+                                .withSub("把资源库里的技能开放为 MCP 工具，支持 MCP 的 Agent 连接本机或同一局域网后可按需读取，无需复制技能文件"),
+                        Item.act("skillhub", R.drawable.ic_star, 2, 5, "SKILL技能")),
 
                 new Section("插件",
                         Item.act("toolbox", R.drawable.ic_package, 2, 4, "工具箱"),
@@ -404,6 +407,13 @@ final class MenuAllSheet {
                 parent.dismiss();
             }
             DashboardSheet.show(act, ui, host);
+            return;
+        }
+        if ("skillhub".equals(it.key)) {
+            if (parent != null) {
+                parent.dismiss();
+            }
+            act.startActivity(new android.content.Intent(act, SkillHubActivity.class));
             return;
         }
         if ("toolbox".equals(it.key)) {
