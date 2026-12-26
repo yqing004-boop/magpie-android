@@ -366,9 +366,9 @@ public final class MenuSheet {
         donate.addView(dIcBox, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
 
         LinearLayout dt = ui.column();
-        TextView dTitle = ui.text("赞赏作者", 16f, dark ? 0xFFF9A8C9 : 0xFF9B2C50, true);
+        TextView dTitle = ui.textColor("赞赏作者", 16f, dark ? 0xFFF9A8C9 : 0xFF9B2C50, true);
         dt.addView(dTitle);
-        TextView dSub = ui.text("感谢支持移植与持续更新", 11.5f,
+        TextView dSub = ui.textColor("感谢支持移植与持续更新", 11.5f,
                 dark ? 0xFFD4A0B2 : 0xFFB4536E, false);
         dSub.setLayoutParams(ui.matchWrap(2));
         dt.addView(dSub);
@@ -639,8 +639,8 @@ public final class MenuSheet {
         locked.addView(lIc, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
 
         LinearLayout ltx = ui.column();
-        ltx.addView(ui.text("赞赏作者", 14.5f, dark ? 0xFFF9A8C9 : 0xFF9B2C50, true));
-        TextView lsub = ui.text("固定在菜单最上方 · 不可移动", 11f,
+        ltx.addView(ui.textColor("赞赏作者", 14.5f, dark ? 0xFFF9A8C9 : 0xFF9B2C50, true));
+        TextView lsub = ui.textColor("固定在菜单最上方 · 不可移动", 11f,
                 dark ? 0xFFD4A0B2 : 0xFFB4536E, false);
         lsub.setLayoutParams(ui.matchWrap(2));
         ltx.addView(lsub);
@@ -681,8 +681,8 @@ public final class MenuSheet {
 
             int idx = i;
             String tagStr = !e.on ? "隐藏" : (visRank[idx] < 4 ? "格" + (visRank[idx] + 1) : "列表");
-            TextView tag = ui.text(tagStr, 10.5f,
-                    (e.on && visRank[idx] < 4) ? 0xFF3A66D4 : M3.ON_SURFACE_VARIANT, true);
+            TextView tag = ui.textColor(tagStr, 10.5f,
+                    (e.on && visRank[idx] < 4) ? (dark ? 0xFF93C5FD : 0xFF3A66D4) : ui.col(M3.ON_SURFACE_VARIANT), true);
             tag.setGravity(Gravity.CENTER);
             tag.setPadding(ui.dp(6), ui.dp(3), ui.dp(6), ui.dp(3));
             tag.setBackground(ui.round((e.on && visRank[idx] < 4)

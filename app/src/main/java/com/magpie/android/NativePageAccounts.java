@@ -2472,7 +2472,7 @@ final class NativePageAccounts extends NativePage {
         LinearLayout top = ui.row();
         top.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView badge = ui.text("!", 11f, 0xFFFFFFFF, true);
+        TextView badge = ui.textColor("!", 11f, 0xFFFFFFFF, true);
         badge.setGravity(Gravity.CENTER);
         badge.setBackground(ui.round(auth ? 0xFFDC3B30 : 0xFFD97706, 999f));
         top.addView(badge, new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18)));
@@ -2486,7 +2486,7 @@ final class NativePageAccounts extends NativePage {
         top.addView(tv, tlp);
 
         // 主行动按钮：401 给重新登录；网络/其它错误给重试
-        TextView actBtn = ui.text(auth ? "重新登录" : "重试", 11.5f,
+        TextView actBtn = ui.textColor(auth ? "重新登录" : "重试", 11.5f,
                 auth ? 0xFFFFFFFF : ui.col(M3.ON_SURFACE), true);
         actBtn.setGravity(Gravity.CENTER);
         actBtn.setPadding(ui.dp(11), ui.dp(6), ui.dp(11), ui.dp(6));
