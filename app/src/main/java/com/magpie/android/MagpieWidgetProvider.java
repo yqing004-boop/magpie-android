@@ -71,28 +71,36 @@ public class MagpieWidgetProvider extends AppWidgetProvider {
 
     private static RemoteViews build(Context ctx) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_magpie);
+        // Widget layouts are inflated by the launcher with the system locale; set the
+        // labels from the in-app language preference explicitly so they stay in sync.
+        v.setTextViewText(R.id.widget_lbl_tokens, I18n.s(R.string.widget_today_tokens));
+        v.setTextViewText(R.id.widget_lbl_total, I18n.s(R.string.widget_token_total));
+        v.setTextViewText(R.id.widget_lbl_speed, I18n.s(R.string.widget_output_speed));
+        v.setTextViewText(R.id.widget_lbl_unit, I18n.s(R.string.widget_speed_unit));
+        v.setTextViewText(R.id.widget_lbl_cache, I18n.s(R.string.widget_cache_hit));
+        v.setTextViewText(R.id.widget_lbl_open, I18n.s(R.string.widget_open_hint));
         boolean running = GatewayService.isAlive() || GatewayService.isReady();
-        v.setTextViewText(R.id.widget_status, running ? "● 运行中" : "○ 未运行");
+        v.setTextViewText(R.id.widget_status, I18n.t(running ? "● 运行中" : "○ 未运行"));
         v.setTextColor(R.id.widget_status, running ? 0xFF0B6B4A : 0xFF6B7688);
         v.setInt(R.id.widget_status, "setBackgroundResource",
                 running ? R.drawable.widget_status_bg : R.drawable.widget_status_off_bg);
 
         TodayStats.Snapshot s = TodayStats.get(ctx);
         if (s.valid()) {
-            v.setTextViewText(R.id.widget_tokens, TodayStats.tokensText(ctx));
-            v.setTextViewText(R.id.widget_speed, TodayStats.speedText(ctx));
-            v.setTextViewText(R.id.widget_cache, TodayStats.cacheText(ctx));
+            v.setTextViewText(R.id.widget_tokens, I18n.t(TodayStats.tokensText(ctx)));
+            v.setTextViewText(R.id.widget_speed, I18n.t(TodayStats.speedText(ctx)));
+            v.setTextViewText(R.id.widget_cache, I18n.t(TodayStats.cacheText(ctx)));
             int prog = (int) Math.round(Math.max(0, Math.min(100, s.cacheHit)) * 10);
             v.setProgressBar(R.id.widget_cache_bar, 1000, prog, false);
             String time = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(s.at));
-            v.setTextViewText(R.id.widget_updated, "今日统计 · 更新 " + time);
+            v.setTextViewText(R.id.widget_updated, I18n.t("今日统计 · 更新 " + time));
         } else {
-            v.setTextViewText(R.id.widget_tokens, "—");
-            v.setTextViewText(R.id.widget_speed, "—");
-            v.setTextViewText(R.id.widget_cache, "—");
+            v.setTextViewText(R.id.widget_tokens, I18n.t("—"));
+            v.setTextViewText(R.id.widget_speed, I18n.t("—"));
+            v.setTextViewText(R.id.widget_cache, I18n.t("—"));
             v.setProgressBar(R.id.widget_cache_bar, 1000, 0, false);
             v.setTextViewText(R.id.widget_updated,
-                    running ? "等待网关同步数据…" : "网关未运行 · 点按查看");
+                    I18n.t(running ? "等待网关同步数据…" : "网关未运行 · 点按查看"));
         }
 
         Intent open = new Intent(ctx, NativeHome.class);

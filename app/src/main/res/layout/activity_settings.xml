@@ -190,6 +190,39 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/card_language"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/label_language"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_language"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/hint_language"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/settings_language_hint"
+                android:textSize="12sp" />
+
+            <!-- 语言：三段分段控件，由 SettingsActivity 动态填 -->
+            <LinearLayout
+                android:id="@+id/language_slot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/card_units"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -234,7 +267,7 @@
                 android:id="@+id/label_currency"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="货币符号"
+                android:text="@string/settings_currency"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -243,7 +276,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="只换显示的符号，不做汇率换算（内核计价本身是美元）"
+                android:text="@string/settings_currency_hint"
                 android:textSize="12sp" />
 
             <!-- 币种：两段分段控件 -->

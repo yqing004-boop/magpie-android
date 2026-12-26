@@ -101,9 +101,9 @@ final class CtxSheet {
         JSONObject prompt = NativeData.obj(route, "prompt");
         if (prompt == null) {
             AlertDialog dlg = new AlertDialog.Builder(act)
-                    .setTitle("上下文窗口")
-                    .setMessage("这条请求没有留下上下文记录（magpie 只在能读到请求体时才统计）。")
-                    .setPositiveButton("知道了", null)
+                    .setTitle(I18n.t("上下文窗口"))
+                    .setMessage(I18n.t("这条请求没有留下上下文记录（magpie 只在能读到请求体时才统计）。"))
+                    .setPositiveButton(I18n.t("知道了"), null)
                     .create();
             styleDialog(act, ui, dlg);
             dlg.show();
@@ -557,7 +557,7 @@ final class CtxSheet {
             this.window = window;
             this.used = used;
             setClickable(true);
-            setContentDescription("上下文地图，点不同颜色的块查看原文");
+            setContentDescription(I18n.t("上下文地图，点不同颜色的块查看原文"));
         }
 
         @Override
@@ -618,8 +618,8 @@ final class CtxSheet {
                         : mix(color, ui.col(M3.ON_SURFACE), 0.62f));
                 canvas.save();
                 canvas.clipRect(l + inset, top + ui.dp(4), r - inset, b - ui.dp(2));
-                String name = shorten(t.title, paint, r - l - inset * 2);
-                canvas.drawText(name, l + inset, top + ui.dp(16), paint);
+                String name = shorten(I18n.t(t.title), paint, r - l - inset * 2);
+                canvas.drawText(I18n.t(name), l + inset, top + ui.dp(16), paint);
                 if (t.h >= ui.dp(50)) {
                     paint.setTypeface(android.graphics.Typeface.DEFAULT);
                     paint.setTextSize(Ui.spPxOf(act, 10f));
@@ -628,7 +628,7 @@ final class CtxSheet {
                     if (t.free && window > 0) {
                         value += " · " + NativeData.percent(t.tokens * 100.0 / window);
                     }
-                    canvas.drawText(shorten(value, paint, r - l - inset * 2),
+                    canvas.drawText(I18n.t(shorten(value, paint, r - l - inset * 2)),
                             l + inset, top + ui.dp(33), paint);
                 }
                 canvas.restore();

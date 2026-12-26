@@ -66,6 +66,10 @@ final class FeatureNudge {
                     "设置 → 网关 → 后台保活中心：静音音频/无障碍/悬浮球一键开，Root 三档白名单与独立守护，"
                             + "还会实测通知、电池白名单、后台流量、精确闹钟还差哪个。",
                     NativeHome::guideMenu),
+            new Nudge(18490,
+                    "新增语言切换",
+                    "设置页新增「语言」：可以跟随系统、简体中文或 English。切换后原生界面立即生效；控制后台网页仍由内核网页决定语言。",
+                    NativeHome::guideMenu),
     };
 
     private FeatureNudge() {

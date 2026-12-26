@@ -493,7 +493,7 @@ final class NativePageOverview extends NativePage {
             reqNotes.append("\n").append(retried).append(" 次重试后成功");
         }
         if (canceled > 0) {
-            reqNotes.append("\n").append(canceled).append(" 次已取消");
+            reqNotes.append("\n").append(canceled).append(I18n.t(" 次已取消"));
         }
         LinearLayout reqCell = cell("请求", NativeData.count(calls),
                 reqNotes.toString(), null, M3.ON_SURFACE);
@@ -752,7 +752,7 @@ final class NativePageOverview extends NativePage {
             return "—";
         }
         return v >= 100 ? String.valueOf(Math.round(v))
-                : String.format(java.util.Locale.US, "%.0f", v);
+                : I18n.format(java.util.Locale.US, "%.0f", v);
     }
 
     private LinearLayout consoleReadoutRow(View left, View right) {
@@ -955,7 +955,7 @@ final class NativePageOverview extends NativePage {
         TextView s = new TextView(host);
         s.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(11.5f));
         s.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
-        s.setText(sub);
+        s.setText(sub instanceof android.text.Spanned ? sub : I18n.t(sub));
         s.setLineSpacing(ui.dp(2), 1f);
         // 副文三行（失败/重试/取消各一行），放不下才省略
         s.setMaxLines(3);
@@ -986,14 +986,14 @@ final class NativePageOverview extends NativePage {
         // 第一行：失败 / 成功率
         int st = sb.length();
         if (errors == 0) {
-            sb.append("没有失败");
+            sb.append(I18n.t("没有失败"));
             sb.setSpan(okStyle, st, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         } else {
-            String fail = errors + " 次失败";
+            String fail = errors + I18n.t(" 次失败");
             sb.append(fail);
             sb.setSpan(errStyle, st, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             st = sb.length();
-            String ok = " · 成功 " + NativeData.percent(
+            String ok = I18n.t(" · 成功 ") + NativeData.percent(
                     calls > 0 ? (calls - errors) * 100.0 / calls : 100);
             sb.append(ok);
             sb.setSpan(okStyle, st, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -1003,7 +1003,7 @@ final class NativePageOverview extends NativePage {
         if (retried > 0) {
             sep.run();
             st = sb.length();
-            sb.append(String.valueOf(retried)).append(" 次重试成功");
+            sb.append(String.valueOf(retried)).append(I18n.t(" 次重试成功"));
             sb.setSpan(okStyle, st, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
 
@@ -1011,7 +1011,7 @@ final class NativePageOverview extends NativePage {
         if (canceled > 0) {
             sep.run();
             st = sb.length();
-            sb.append(String.valueOf(canceled)).append(" 次已取消");
+            sb.append(String.valueOf(canceled)).append(I18n.t(" 次已取消"));
             sb.setSpan(warnStyle, st, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
 
@@ -1254,9 +1254,9 @@ final class NativePageOverview extends NativePage {
         chart.setLayoutParams(ui.matchWrap(12));
         chart.setData(values, labels);
         // 无障碍：读屏用户能听到总量和峰值
-        chart.setContentDescription("用量趋势图：共 " + NativeData.tokens(sum) + " token"
+        chart.setContentDescription(I18n.t("用量趋势图：共 " + NativeData.tokens(sum) + " token"
                 + (peak > 0 ? "，峰值 " + NativeData.tokens(peak)
-                + (peakLabel.isEmpty() ? "" : "（" + peakLabel + "）") : ""));
+                + (peakLabel.isEmpty() ? "" : "（" + peakLabel + "）") : "")));
         final org.json.JSONArray ds = trendSeries;
         chart.setTooltipSource(i -> buildTrendRows(i, ds));
         chart.setHeaderText(i -> (i >= 0 && i < labels.length) ? labels[i] : "");
@@ -1358,10 +1358,10 @@ final class NativePageOverview extends NativePage {
 
     private void updateLanViews() {
         if (gwLanUrlValue != null) {
-            gwLanUrlValue.setText(lanUrlText());
+            gwLanUrlValue.setText(I18n.t(lanUrlText()));
         }
         if (gwLanKeyValue != null) {
-            gwLanKeyValue.setText(lanKeyDisplayText());
+            gwLanKeyValue.setText(I18n.t(lanKeyDisplayText()));
         }
         if (gwLanEyeView != null) {
             gwLanEyeView.setAlpha(gwLanKeyShown ? 1f : 0.55f);
@@ -1395,8 +1395,9 @@ final class NativePageOverview extends NativePage {
             return null;
         }
         android.view.ViewGroup g = (android.view.ViewGroup) vg;
+        String shown = I18n.t(label);
         if (g.getChildCount() >= 2 && g.getChildAt(0) instanceof TextView
-                && label.contentEquals(((TextView) g.getChildAt(0)).getText())) {
+                && shown.contentEquals(((TextView) g.getChildAt(0)).getText())) {
             return (LinearLayout) g;
         }
         for (int i = 0; i < g.getChildCount(); i++) {
@@ -1438,7 +1439,7 @@ final class NativePageOverview extends NativePage {
             return;
         }
         Clip.sensitive(host, "magpie", s);
-        android.widget.Toast.makeText(host, "已复制密钥",
+        I18n.toast(host, "已复制密钥",
                 android.widget.Toast.LENGTH_SHORT).show();
     }
 
@@ -1474,7 +1475,7 @@ final class NativePageOverview extends NativePage {
                     gwLanEyeView = eye;
                 }
                 if (gwLanKeyValue != null) {
-                    gwLanKeyValue.setText(lanKeyDisplayText());
+                    gwLanKeyValue.setText(I18n.t(lanKeyDisplayText()));
                 }
             }
             return c;
@@ -1600,7 +1601,7 @@ final class NativePageOverview extends NativePage {
         if (cm != null) {
             cm.setPrimaryClip(android.content.ClipData.newPlainText("magpie", s));
         }
-        android.widget.Toast.makeText(host, "已复制 " + s,
+        I18n.toast(host, "已复制 " + s,
                 android.widget.Toast.LENGTH_SHORT).show();
     }
 

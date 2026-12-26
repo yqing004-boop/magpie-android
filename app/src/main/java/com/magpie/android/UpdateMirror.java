@@ -92,7 +92,7 @@ final class UpdateMirror {
             textWrap.setOrientation(LinearLayout.VERTICAL);
             boolean isCur = (curRef[0] == null ? "" : curRef[0]).equals(prefix);
             TextView nameView = new TextView(act);
-            nameView.setText(isCur ? (name + "  ✓") : name);
+            nameView.setText(I18n.t(isCur ? (name + "  ✓") : name));
             nameView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.spPxOf(act, 15));
             nameView.setTextColor(c[M3.ON_SURFACE]);
             textWrap.addView(nameView);
@@ -121,7 +121,7 @@ final class UpdateMirror {
                 resultView.setText(R.string.update_testing);
                 test.setEnabled(false);
                 probeAsync(act, prefix, res -> {
-                    resultView.setText(res);
+                    resultView.setText(I18n.t(res));
                     test.setEnabled(true);
                 });
             });
@@ -131,7 +131,7 @@ final class UpdateMirror {
             row.setOnClickListener(v -> {
                 dlg.dismiss();
                 Prefs.setShellMirror(act, prefix);
-                Toast.makeText(act, act.getString(R.string.update_mirror_switched, name),
+                I18n.toast(act, act.getString(R.string.update_mirror_switched, name),
                         Toast.LENGTH_SHORT).show();
                 if (onPicked != null) {
                     onPicked.run();
@@ -155,13 +155,13 @@ final class UpdateMirror {
         customRow.setBackground(cbg);
         customRow.setPadding(dp(act, 12), dp(act, 11), dp(act, 10), dp(act, 11));
         final TextView customLabel = new TextView(act);
-        customLabel.setText("自定义…");
+        customLabel.setText(I18n.t("自定义…"));
         customLabel.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.spPxOf(act, 15));
         customLabel.setTextColor(c[M3.ON_SURFACE]);
         customRow.addView(customLabel, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView customArrow = new TextView(act);
-        customArrow.setText("\u203A");
+        customArrow.setText(I18n.t("\u203A"));
         customArrow.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.spPxOf(act, 18));
         customArrow.setTextColor(c[M3.PRIMARY]);
         customArrow.setPadding(dp(act, 10), 0, dp(act, 6), 0);
@@ -180,12 +180,12 @@ final class UpdateMirror {
                 if (on) {
                     isStd = true;
                 }
-                nameViews.get(i).setText(on ? (baseNames.get(i) + "  ✓") : baseNames.get(i));
+                nameViews.get(i).setText(I18n.t(on ? (baseNames.get(i) + "  ✓") : baseNames.get(i)));
             }
             if (!cur2.isEmpty() && !isStd) {
-                customLabel.setText("自定义：" + cur2 + "  ✓");
+                customLabel.setText(I18n.t("自定义：" + cur2 + "  ✓"));
             } else {
-                customLabel.setText("自定义…");
+                customLabel.setText(I18n.t("自定义…"));
             }
         };
         refreshSel.run();
@@ -218,7 +218,7 @@ final class UpdateMirror {
         input.setInputType(android.text.InputType.TYPE_CLASS_TEXT
                 | android.text.InputType.TYPE_TEXT_VARIATION_URI);
         input.setText(current == null ? "" : current);
-        input.setHint(customHint());
+        input.setHint(I18n.t(customHint()));
         input.setTextColor(ui.col(M3.ON_SURFACE));
         input.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
         input.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 12));
@@ -232,12 +232,12 @@ final class UpdateMirror {
                 () -> {
                     String p = normalizePrefix(input.getText().toString());
                     if (p == null) {
-                        Toast.makeText(act, "无效的更新源：需为空或 http(s):// 前缀",
+                        I18n.toast(act, "无效的更新源：需为空或 http(s):// 前缀",
                                 Toast.LENGTH_SHORT).show();
                         return;
                     }
                     Prefs.setShellMirror(act, p);
-                    Toast.makeText(act, p.isEmpty() ? "已恢复官方源" : "已设置：" + p,
+                    I18n.toast(act, p.isEmpty() ? "已恢复官方源" : "已设置：" + p,
                             Toast.LENGTH_SHORT).show();
                     if (onSaved != null) {
                         onSaved.accept(p);
@@ -313,7 +313,7 @@ final class UpdateMirror {
             con.setRequestProperty("Range", "bytes=0-0");
             int code = con.getResponseCode();
             long ms = System.currentTimeMillis() - t0;
-            String secs = String.format(java.util.Locale.US, "%.1fs", ms / 1000.0);
+            String secs = I18n.format(java.util.Locale.US, "%.1fs", ms / 1000.0);
             if (code >= 200 && code < 400) {
                 return code + " · " + secs;
             }

@@ -55,7 +55,7 @@ final class PolishedMasking {
         LinearLayout right = ui.row();
         right.setGravity(Gravity.CENTER_VERTICAL);
         View sw = makeSwitch(ui, on);
-        sw.setContentDescription(on ? "脱敏已开启，点按关闭" : "脱敏已关闭，点按开启");
+        sw.setContentDescription(I18n.t(on ? "脱敏已开启，点按关闭" : "脱敏已关闭，点按开启"));
         if (maskSettings != null) {
             sw.setOnClickListener(v -> {
                 sw.setEnabled(false);
@@ -285,7 +285,7 @@ final class PolishedMasking {
                 textP.setColor(i == vals.length - 1 ? ui.col(M3.PRIMARY) : ui.col(M3.ON_SURFACE_VARIANT));
                 textP.setTypeface(Typeface.create("sans-serif",
                         i == vals.length - 1 ? Typeface.BOLD : Typeface.NORMAL));
-                canvas.drawText(labels[i], left + barW / 2f, h - ui.dp(4), textP);
+                canvas.drawText(I18n.t(labels[i]), left + barW / 2f, h - ui.dp(4), textP);
             }
         }
     }
@@ -370,8 +370,8 @@ final class PolishedMasking {
                 Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
                 dot.setColor(HUES[i % HUES.length]);
                 canvas.drawCircle(ui.dp(5), y - ui.dp(4), ui.dp(3.2f), dot);
-                canvas.drawText(fitText(nameP, name, ui.dp(60)), ui.dp(13), y - ui.dp(1), nameP);
-                canvas.drawText(NativeData.tokens(n), ui.dp(13), y + ui.dp(12), numP);
+                canvas.drawText(I18n.t(fitText(nameP, name, ui.dp(60))), ui.dp(13), y - ui.dp(1), nameP);
+                canvas.drawText(I18n.t(NativeData.tokens(n)), ui.dp(13), y + ui.dp(12), numP);
             }
 
             // 右标签（色点在左、名称在右）
@@ -384,8 +384,8 @@ final class PolishedMasking {
                 float y = py[i];
                 dot.setColor(HUES[(i + 1) % HUES.length]);
                 canvas.drawCircle(w - ui.dp(106), y - ui.dp(4), ui.dp(3.2f), dot);
-                canvas.drawText(fitText(nameP, name, w - ui.dp(100)), w - ui.dp(97), y - ui.dp(1), nameP);
-                canvas.drawText(NativeData.tokens(n), w - ui.dp(97), y + ui.dp(12), numP);
+                canvas.drawText(I18n.t(fitText(nameP, name, w - ui.dp(100))), w - ui.dp(97), y - ui.dp(1), nameP);
+                canvas.drawText(I18n.t(NativeData.tokens(n)), w - ui.dp(97), y + ui.dp(12), numP);
             }
 
             // 中间脱敏胶囊（最后画，盖住线头）
@@ -404,7 +404,7 @@ final class PolishedMasking {
             capTxt.setTextSize(Ui.spPxOf(ui.ctx, 11f));
             capTxt.setTextAlign(Paint.Align.CENTER);
             capTxt.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-            canvas.drawText("脱敏", midX, midY + ui.dp(4), capTxt);
+        canvas.drawText(I18n.t("脱敏"), midX, midY + ui.dp(4), capTxt);
         }
 
         private String fitText(Paint paint, String s, float maxW) {

@@ -42,7 +42,7 @@ import java.io.InputStream;
  * </ul>
  * 抓到后**立即 destroy WebView 并 finish**（用户关心内存，抓完即释放，不留后台）。
  */
-public final class WebLoginActivity extends Activity {
+public final class WebLoginActivity extends I18nActivity {
 
     public static final String EXTRA_URL = "url";
     public static final String EXTRA_PROVIDER = "provider";
@@ -449,7 +449,7 @@ public final class WebLoginActivity extends Activity {
         hostBar.setTextSize(11.5f);
         hostBar.setTextColor(0xFF8A8A8E);
         hostBar.setSingleLine(true);
-        hostBar.setText(hostLine(url));
+        hostBar.setText(I18n.t(hostLine(url)));
         root.addView(hostBar);
 
         TextView hint = new TextView(this);
@@ -461,13 +461,13 @@ public final class WebLoginActivity extends Activity {
                 }
                 dl.append(d);
             }
-            hint.setText("完成人机验证并登录成功后，点最下方「保存登录态」。\n"
+            hint.setText(I18n.t("完成人机验证并登录成功后，点最下方「保存登录态」。\n"
                     + "将保存这些域名的全部 Cookie（含 httpOnly）："
                     + (dl.length() == 0 ? "（请求未声明域名）" : dl)
-                    + "\n并连同浏览器 UA 一起写回给插件。");
+                    + "\n并连同浏览器 UA 一起写回给插件。"));
         } else {
-            hint.setText("登录完成后会自动完成授权，窗口随即关闭。\n"
-                    + "请先在供应商页点『登录』（插件开始等待），再回到这里在 App 内登录。");
+            hint.setText(I18n.t("登录完成后会自动完成授权，窗口随即关闭。\n"
+                    + "请先在供应商页点『登录』（插件开始等待），再回到这里在 App 内登录。"));
         }
         hint.setPadding(pad, pad, pad, pad);
         hint.setTextSize(12.5f);
@@ -512,7 +512,7 @@ public final class WebLoginActivity extends Activity {
             @Override
             public void onPageStarted(WebView view, String u, android.graphics.Bitmap favicon) {
                 super.onPageStarted(view, u, favicon);
-                statusBar.setText("正在加载页面…");
+                statusBar.setText(I18n.t("正在加载页面…"));
                 statusBar.setTextColor(0xFF8A8A8E);
                 statusBar.setOnClickListener(null);
                 statusBar.setVisibility(View.VISIBLE);
@@ -532,7 +532,7 @@ public final class WebLoginActivity extends Activity {
                     return;
                 }
                 String desc = err == null ? "" : String.valueOf(err.getDescription());
-                statusBar.setText("加载失败：" + desc + "（点此重试）");
+                statusBar.setText(I18n.t("加载失败：" + desc + "（点此重试）"));
                 statusBar.setTextColor(0xFFC62828);
                 statusBar.setOnClickListener(v -> {
                     statusBar.setVisibility(View.GONE);
@@ -573,7 +573,7 @@ public final class WebLoginActivity extends Activity {
         foot.setOrientation(LinearLayout.VERTICAL);
         foot.setPadding(pad, pad, pad, pad);
         TextView save = new TextView(this);
-        save.setText("保存登录态");
+        save.setText(I18n.t("保存登录态"));
         save.setTextSize(15f);
         save.setTextColor(0xFFFFFFFF);
         save.setGravity(android.view.Gravity.CENTER);
@@ -615,7 +615,7 @@ public final class WebLoginActivity extends Activity {
         if (lower.startsWith("http://")) {
             // 明文登录页一律拦下：同网段任何人都能改内容，而这里正是输
             // 账号密码的地方。
-            Toast.makeText(this, "这个登录页是 http 明文，已拦截", Toast.LENGTH_LONG).show();
+            I18n.toast(this, "这个登录页是 http 明文，已拦截", Toast.LENGTH_LONG).show();
             AppTrace.add("weblogin", "拦截 http 登录页: " + Redact.text(u));
             return true;
         }
@@ -640,7 +640,7 @@ public final class WebLoginActivity extends Activity {
     private void updateHostBar(String u) {
         try {
             if (hostBar != null) {
-                hostBar.setText(hostLine(u));
+                hostBar.setText(I18n.t(hostLine(u)));
             }
         } catch (Throwable ignored) {
         }
@@ -652,18 +652,18 @@ public final class WebLoginActivity extends Activity {
     private void confirmForeign(final String u, String host) {
         final String h = host == null || host.isEmpty() ? "（无法解析）" : host;
         new android.app.AlertDialog.Builder(this)
-                .setTitle("这不是已知的登录页")
-                .setMessage("当前地址的域名是 " + h
+                .setTitle(I18n.t("这不是已知的登录页"))
+                .setMessage(I18n.t("当前地址的域名是 " + h
                         + "，不在本应用已知的供应商名单里。\n\n"
                         + "如果这不是你自己打开的页面，可能是插件把登录窗指到了别的地方 —— "
-                        + "在这种页面上输入账号密码有泄露风险。\n\n要继续吗？")
-                .setPositiveButton("继续", (d, w) -> {
+                        + "在这种页面上输入账号密码有泄露风险。\n\n要继续吗？"))
+                .setPositiveButton(I18n.t("继续"), (d, w) -> {
                     pendingForeignUrl = u;
                     if (web != null) {
                         web.loadUrl(u);
                     }
                 })
-                .setNegativeButton("关掉窗口", (d, w) -> finish())
+                .setNegativeButton(I18n.t("关掉窗口"), (d, w) -> finish())
                 .setCancelable(false)
                 .show();
     }
@@ -851,7 +851,7 @@ public final class WebLoginActivity extends Activity {
         // 先写文件，写成功才算成功。原来不看返回值就关窗报成功 ——
         // 插件那边会一直干等 10 分钟
         if (!writeToken(tok, expiresMs)) {
-            Toast.makeText(this, "登录态已获取，但写入本地失败，请重试",
+            I18n.toast(this, "登录态已获取，但写入本地失败，请重试",
                     Toast.LENGTH_LONG).show();
             return;
         }
@@ -860,7 +860,7 @@ public final class WebLoginActivity extends Activity {
         // 抓完立刻清掉这个 origin 的凭据：否则下次打开直接抓到旧 token，
         // 登出不彻底，共用设备上尤其明显（S11）。
         scrubOrigin();
-        Toast.makeText(this, "已获取登录态，浏览器已关闭", Toast.LENGTH_SHORT).show();
+        I18n.toast(this, "已获取登录态，浏览器已关闭", Toast.LENGTH_SHORT).show();
         destroyWeb();
         finish();
     }
@@ -946,7 +946,7 @@ public final class WebLoginActivity extends Activity {
             return;
         }
         if (domains.length == 0) {
-            Toast.makeText(this, "请求里没有声明要抓的域名", Toast.LENGTH_LONG).show();
+            I18n.toast(this, "请求里没有声明要抓的域名", Toast.LENGTH_LONG).show();
             return;
         }
         saveBusy = true;
@@ -961,25 +961,25 @@ public final class WebLoginActivity extends Activity {
                     return;
                 }
                 if (cap == null) {
-                    Toast.makeText(this, "读取 Cookie 失败，请重试", Toast.LENGTH_LONG).show();
+                    I18n.toast(this, "读取 Cookie 失败，请重试", Toast.LENGTH_LONG).show();
                     return;
                 }
                 JSONArray arr = cap.optJSONArray("cookies");
                 int n = arr == null ? 0 : arr.length();
                 if (n == 0) {
-                    Toast.makeText(this,
+                    I18n.toast(this,
                             "没抓到 Cookie：请确认已登录成功，或检查请求里声明的域名对不对",
                             Toast.LENGTH_LONG).show();
                     return;
                 }
                 if (!writeGenericToken(cap)) {
-                    Toast.makeText(this, "登录态已获取，但写入本地失败，请重试",
+                    I18n.toast(this, "登录态已获取，但写入本地失败，请重试",
                             Toast.LENGTH_LONG).show();
                     return;
                 }
                 grabbed = true;
                 ui.removeCallbacks(poll);
-                Toast.makeText(this, "已保存登录态（" + n + " 个 Cookie）",
+                I18n.toast(this, "已保存登录态（" + n + " 个 Cookie）",
                         Toast.LENGTH_SHORT).show();
                 destroyWeb();
                 finish();

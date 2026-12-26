@@ -96,7 +96,7 @@ final class PartSheet {
         Ui.capScrollHeight(act, scroll, 0.62f);
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
-                .setPositiveButton("关闭", null)
+                .setPositiveButton(I18n.t("关闭"), null)
                 .create();
         dlg.setOnDismissListener(d -> cancelled[0] = true);
         try {
@@ -143,10 +143,10 @@ final class PartSheet {
                                 (android.content.ClipboardManager) act.getSystemService(
                                         android.content.Context.CLIPBOARD_SERVICE);
                         cm.setPrimaryClip(android.content.ClipData.newPlainText("magpie-part", full));
-                        android.widget.Toast.makeText(act, "已复制全文（" + full.length() + " 字符）",
+                        I18n.toast(act, "已复制全文（" + full.length() + " 字符）",
                                 android.widget.Toast.LENGTH_SHORT).show();
                     } catch (Throwable err) {
-                        android.widget.Toast.makeText(act, "复制失败",
+                        I18n.toast(act, "复制失败",
                                 android.widget.Toast.LENGTH_SHORT).show();
                     }
                 });
@@ -166,9 +166,9 @@ final class PartSheet {
                 }
                 next[0] = first;
                 if (next[0] >= chunks.size()) {
-                    footer.setText("已全部显示 · 共 " + totalLines + " 行");
+                    footer.setText(I18n.t("已全部显示 · 共 " + totalLines + " 行"));
                 } else {
-                    footer.setText("继续下滑加载更多…");
+                    footer.setText(I18n.t("继续下滑加载更多…"));
                 }
                 body.addView(footer);
 
@@ -194,9 +194,9 @@ final class PartSheet {
                                 next[0]++;
                             }
                             if (next[0] >= chunks.size()) {
-                                footer.setText("已全部显示 · 共 " + totalLines + " 行");
+                                footer.setText(I18n.t("已全部显示 · 共 " + totalLines + " 行"));
                             } else {
-                                footer.setText("继续下滑加载更多…");
+                                footer.setText(I18n.t("继续下滑加载更多…"));
                             }
                         } catch (Throwable ignored) {
                         }

@@ -133,7 +133,7 @@ final class TodayStats {
         if (!s.valid() || s.speed <= 0) {
             return "—";
         }
-        return String.format(Locale.US, s.speed >= 100 ? "%.0f" : "%.1f", s.speed);
+        return I18n.format(Locale.US, s.speed >= 100 ? "%.0f" : "%.1f", s.speed);
     }
 
     /** 小部件：缓存命中率（如 99.9%）。 */
@@ -155,7 +155,7 @@ final class TodayStats {
         applyFormats(ctx);
         String tok = NativeData.tokens(s.tokens);
         String speed = s.speed > 0
-                ? String.format(Locale.US, "%.0f", s.speed) + " token/秒"
+                ? I18n.format(Locale.US, "%.0f", s.speed) + " token/秒"
                 : "—";
         String hit = NativeData.percent(s.cacheHit);
         return "今日 " + tok + " token · " + speed + " · 缓存 " + hit;
@@ -170,7 +170,7 @@ final class TodayStats {
         applyFormats(ctx);
         String tok = NativeData.tokens(s.tokens);
         String speed = s.speed > 0
-                ? String.format(Locale.US, "%.0f", s.speed) + " token/秒"
+                ? I18n.format(Locale.US, "%.0f", s.speed) + " token/秒"
                 : "—";
         String hit = NativeData.percent(s.cacheHit);
         return "今日 token 用量 " + tok + "\n输出速度 " + speed + " · 缓存命中率 " + hit;

@@ -462,7 +462,7 @@ public final class Updater {
         StatFs fs = new StatFs(root.getAbsolutePath());
         long free = fs.getAvailableBytes();
         if (free < need) {
-            throw new IOException(String.format(Locale.ROOT,
+            throw new IOException(I18n.format(Locale.ROOT,
                     "存储空间不够：要 %s，只剩 %s", mb(need), mb(free)));
         }
 
@@ -1142,7 +1142,7 @@ public final class Updater {
             }
             StringBuilder sb = new StringBuilder();
             for (byte b : md.digest()) {
-                sb.append(String.format(Locale.ROOT, "%02x", b));
+                sb.append(I18n.format(Locale.ROOT, "%02x", b));
             }
             return sb.toString();
         } catch (java.security.NoSuchAlgorithmException e) {
@@ -1174,9 +1174,9 @@ public final class Updater {
             return "未知";
         }
         if (n < 1024 * 1024) {
-            return String.format(Locale.ROOT, "%.0f KB", n / 1024.0);
+            return I18n.format(Locale.ROOT, "%.0f KB", n / 1024.0);
         }
-        return String.format(Locale.ROOT, "%.1f MB", n / (1024.0 * 1024.0));
+        return I18n.format(Locale.ROOT, "%.1f MB", n / (1024.0 * 1024.0));
     }
 
     private static String shorten(String s, int n) {

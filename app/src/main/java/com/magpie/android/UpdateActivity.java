@@ -29,7 +29,7 @@ import java.util.Locale;
  * <p>magpie 本体是那个 ELF，不是这个 APK，所以更新完 Web UI 也跟着变新 ——
  * 重启网关就位。APK 里的 UI 只有这一页和设置页。
  */
-public class UpdateActivity extends Activity {
+public class UpdateActivity extends I18nActivity {
 
     private static final String TAG = "MagpieUpdate";
 
@@ -150,7 +150,7 @@ public class UpdateActivity extends Activity {
                 v -> {
                     boolean now = !Prefs.kernelUpdateTip(this);
                     Prefs.setKernelUpdateTip(this, now);
-                    tipLabel.setText(tipText());
+                    tipLabel.setText(I18n.t(tipText()));
                 });
         // tipLabel 从 row 里取第二个子 View（TextView），用于更新文字
         tipLabel = (TextView) tipRow.getChildAt(1);
@@ -259,7 +259,7 @@ public class UpdateActivity extends Activity {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
         } catch (Exception e) {
-            Toast.makeText(this, url, Toast.LENGTH_LONG).show();
+            I18n.toast(this, url, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -312,14 +312,14 @@ public class UpdateActivity extends Activity {
     private void showLocalVersion() {
         String cached = Prefs.installedVersion(this);
         if (cached.length() > 0) {
-            curVersion.setText(cached);
+            curVersion.setText(I18n.t(cached));
         }
         new Thread(() -> {
             String v = Updater.localVersion(this);
             if (v.length() == 0) {
                 return;
             }
-            ui.post(() -> curVersion.setText(v));
+            ui.post(() -> curVersion.setText(I18n.t(v)));
         }, "magpie-version").start();
     }
 
@@ -344,7 +344,7 @@ public class UpdateActivity extends Activity {
                 ui.post(() -> {
                     busy = false;
                     showRelease(rel);
-                    curVersion.setText(localFinal.length() > 0 ? localFinal : "?");
+                    curVersion.setText(I18n.t(localFinal.length() > 0 ? localFinal : "?"));
                     setUpdateEnabled(rel.hasAsset());
                     boolean localNewer = Updater.newer(localFinal, rel.version);
                     if (newer) {
@@ -355,7 +355,7 @@ public class UpdateActivity extends Activity {
                         status.setText(R.string.update_up_to_date);
                     }
                     if (!rel.hasAsset() && newer) {
-                        status.setText("这一版没有 " + Updater.assetName());
+                        status.setText(I18n.t("这一版没有 " + Updater.assetName()));
                     }
                     paint();
                 });
@@ -365,10 +365,10 @@ public class UpdateActivity extends Activity {
                 final String why = e.getMessage() == null ? e.toString() : e.getMessage();
                 ui.post(() -> {
                     busy = false;
-                    status.setText("检查失败：" + why + "\n可点「更换更新源」换镜像后重试。");
+                    status.setText(I18n.t("检查失败：" + why + "\n可点「更换更新源」换镜像后重试。"));
                     paint();
                     if (loud) {
-                        Toast.makeText(this, why, Toast.LENGTH_LONG).show();
+                        I18n.toast(this, why, Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -376,7 +376,7 @@ public class UpdateActivity extends Activity {
     }
 
     private void showRelease(Updater.Release rel) {
-        latestVersion.setText(rel.version);
+        latestVersion.setText(I18n.t(rel.version));
         if (rel.notes != null && rel.notes.trim().length() > 0) {
             setNotes(rel.notes.trim());
         } else {
@@ -403,7 +403,7 @@ public class UpdateActivity extends Activity {
 
     private void installNow() {
         if (busy || Updater.isRunning()) {
-            Toast.makeText(this, R.string.update_working, Toast.LENGTH_SHORT).show();
+            I18n.toast(this, R.string.update_working, Toast.LENGTH_SHORT).show();
             return;
         }
         Updater.Release rel = Updater.lastChecked();
@@ -449,18 +449,18 @@ public class UpdateActivity extends Activity {
                 rowCheck.setAlpha(1f);
                 if (ok != null) {
                     Updater.markDone();
-                    curVersion.setText(ok);
-                    latestVersion.setText(ok);
+                    curVersion.setText(I18n.t(ok));
+                    latestVersion.setText(I18n.t(ok));
                     status.setText(R.string.update_done);
                     progress.setProgress(100);
                     // 换上的二进制要重启才跑得起来；重启完 WebView 会自己重新加载
                     GatewayService.restart(UpdateActivity.this);
-                    Toast.makeText(this, "已更新到 " + ok, Toast.LENGTH_LONG).show();
+                    I18n.toast(this, "已更新到 " + ok, Toast.LENGTH_LONG).show();
                     setResult(RESULT_OK);
                     ui.postDelayed(this::finish, 1200);
                 } else {
                     Updater.markFailed(bad);
-                    status.setText("更新失败：" + bad);
+                    status.setText(I18n.t("更新失败：" + bad));
                     progress.setVisibility(View.GONE);
                     setUpdateEnabled(true);
                 }
@@ -482,7 +482,7 @@ public class UpdateActivity extends Activity {
 
     private void doRollback() {
         busy = true;
-        status.setText("回滚中…");
+        status.setText(I18n.t("回滚中…"));
         new Thread(() -> {
             String failure = null;
             try {
@@ -499,7 +499,7 @@ public class UpdateActivity extends Activity {
                     GatewayService.restart(UpdateActivity.this);
                     setResult(RESULT_OK);
                 } else {
-                    status.setText("回滚失败：" + bad);
+                    status.setText(I18n.t("回滚失败：" + bad));
                 }
             });
         }, "magpie-rollback").start();
@@ -517,9 +517,9 @@ public class UpdateActivity extends Activity {
             if (t > 0 && d >= 0) {
                 int pct = (int) Math.min(100, Math.max(0, d * 100 / t));
                 progress.setProgress(pct);
-                status.setText(String.format(Locale.ROOT, "%s  %s / %s", s, mb(d), mb(t)));
+                status.setText(I18n.format(Locale.ROOT, "%s  %s / %s", s, mb(d), mb(t)));
             } else {
-                status.setText(s);
+                status.setText(I18n.t(s));
             }
             setUpdateEnabled(false);
             rowCheck.setEnabled(false);
@@ -532,14 +532,14 @@ public class UpdateActivity extends Activity {
         String err = Updater.error();
         if (err != null && err.length() > 0) {
             progress.setVisibility(View.GONE);
-            status.setText("失败：" + err);
+            status.setText(I18n.t("失败：" + err));
         }
     }
 
     private static String mb(long n) {
         if (n < 1024 * 1024) {
-            return String.format(Locale.ROOT, "%.0f KB", n / 1024.0);
+            return I18n.format(Locale.ROOT, "%.0f KB", n / 1024.0);
         }
-        return String.format(Locale.ROOT, "%.1f MB", n / (1024.0 * 1024.0));
+        return I18n.format(Locale.ROOT, "%.1f MB", n / (1024.0 * 1024.0));
     }
 }

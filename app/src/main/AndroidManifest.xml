@@ -118,7 +118,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="本地 AI 网关：在前台保持 magpie 进程与端口存活" />
+                android:value="@string/fgs_desc" />
         </service>
 
         <!-- 下拉状态栏快捷磁贴：一键启停网关 -->
@@ -126,7 +126,7 @@
             android:name=".GatewayTileService"
             android:exported="true"
             android:icon="@drawable/ic_aperture"
-            android:label="magpie 网关"
+            android:label="@string/tile_label"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />

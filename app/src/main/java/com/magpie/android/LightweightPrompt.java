@@ -34,7 +34,7 @@ final class LightweightPrompt {
 
     private static void startDownload(final Activity act, final Ui ui) {
         if (Updater.isRunning()) {
-            android.widget.Toast.makeText(act, "已经有一个内核更新在跑",
+            I18n.toast(act, "已经有一个内核更新在跑",
                     android.widget.Toast.LENGTH_SHORT).show();
             return;
         }
@@ -70,7 +70,7 @@ final class LightweightPrompt {
                 final String vv = version;
                 h.post(() -> {
                     if (statusRef[0] != null) {
-                        statusRef[0].setText("正在下载内核 v" + vv + "…");
+                        statusRef[0].setText(I18n.t("正在下载内核 v" + vv + "…"));
                     }
                 });
                 Updater.install(act, rel, new Updater.Step() {
@@ -78,7 +78,7 @@ final class LightweightPrompt {
                     public void status(String text) {
                         h.post(() -> {
                             if (statusRef[0] != null) {
-                                statusRef[0].setText(text);
+                                statusRef[0].setText(I18n.t(text));
                             }
                         });
                     }
@@ -112,7 +112,7 @@ final class LightweightPrompt {
                     PopDialogs.centerCard(act, ui, "下载失败", null,
                             "内核下载失败：" + e, "知道了", null, null);
                 } else {
-                    android.widget.Toast.makeText(act, "内核已下载，正在重启网关…",
+                    I18n.toast(act, "内核已下载，正在重启网关…",
                             android.widget.Toast.LENGTH_SHORT).show();
                     try {
                         GatewayService.restart(act);

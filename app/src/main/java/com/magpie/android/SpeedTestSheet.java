@@ -309,7 +309,7 @@ final class SpeedTestSheet {
                             Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
                     t.setPadding(st.ui.dp(4), st.ui.dp(20), st.ui.dp(4), st.ui.dp(8));
                     st.listBox.addView(t);
-                    st.summary.setText("模型列表读取失败");
+                    st.summary.setText(I18n.t("模型列表读取失败"));
                     st.startBtn.setVisibility(View.GONE);
                     return;
                 }
@@ -480,13 +480,13 @@ final class SpeedTestSheet {
             return;
         }
         if (st.running) {
-            st.startBtn.setText("停止测速");
+            st.startBtn.setText(I18n.t("停止测速"));
             return;
         }
         int n = st.selected.size();
-        st.startBtn.setText(n > 0 ? "开始测速（" + n + "）" : "开始测速");
+        st.startBtn.setText(I18n.t(n > 0 ? "开始测速（" + n + "）" : "开始测速"));
         if (st.summary != null) {
-            st.summary.setText("已选 " + n + " / " + st.models.size() + " 个模型");
+            st.summary.setText(I18n.t("已选 " + n + " / " + st.models.size() + " 个模型"));
         }
     }
 
@@ -501,7 +501,7 @@ final class SpeedTestSheet {
             }
             m.box.setChecked(on);
         }
-        st.summary.setText("已选 " + st.selected.size() + " / " + st.models.size() + " 个模型");
+        st.summary.setText(I18n.t("已选 " + st.selected.size() + " / " + st.models.size() + " 个模型"));
         updateStartLabel(st);
     }
 
@@ -520,14 +520,14 @@ final class SpeedTestSheet {
                 m.box.setChecked(true);
             }
         }
-        st.summary.setText("已选每个供应商的首个模型（" + st.selected.size() + " 个）");
+        st.summary.setText(I18n.t("已选每个供应商的首个模型（" + st.selected.size() + " 个）"));
         updateStartLabel(st);
     }
 
     private static void onStartClicked(State st) {
         if (st.running) {
             st.stop.set(true);
-            st.startBtn.setText("正在停止…");
+            st.startBtn.setText(I18n.t("正在停止…"));
             try {
                 synchronized (st.active) {
                     for (HttpURLConnection c : st.active) {
@@ -542,7 +542,7 @@ final class SpeedTestSheet {
             return;
         }
         if (st.selected.isEmpty()) {
-            Toast.makeText(st.act, "请先勾选要测速的模型", Toast.LENGTH_SHORT).show();
+            I18n.toast(st.act, "请先勾选要测速的模型", Toast.LENGTH_SHORT).show();
             return;
         }
         startTests(st);
@@ -555,8 +555,8 @@ final class SpeedTestSheet {
         st.total = st.selected.size();
         st.okCount = 0;
         st.failCount = 0;
-        st.startBtn.setText("停止测速");
-        st.summary.setText("测速中 0 / " + st.total + "…");
+        st.startBtn.setText(I18n.t("停止测速"));
+        st.summary.setText(I18n.t("测速中 0 / " + st.total + "…"));
         final List<String> ids = new ArrayList<>(st.selected);
         for (String id : ids) {
             Model m = st.byId.get(id);
@@ -598,8 +598,8 @@ final class SpeedTestSheet {
                     if (mm != null) {
                         showResult(st, mm, formatResult(r), r.ok, false);
                     }
-                    st.summary.setText("完成 " + d + " / " + st.total
-                            + " · 成功 " + st.okCount + " · 失败 " + st.failCount);
+                    st.summary.setText(I18n.t("完成 " + d + " / " + st.total
+                            + " · 成功 " + st.okCount + " · 失败 " + st.failCount));
                     if (d >= st.total) {
                         finishTests(st);
                     }
@@ -616,16 +616,16 @@ final class SpeedTestSheet {
             p.shutdownNow();
         }
         if (st.stop.get()) {
-            st.summary.setText("已停止 · 完成 " + st.done.get() + " / " + st.total
-                    + " · 成功 " + st.okCount + " · 失败 " + st.failCount);
+            st.summary.setText(I18n.t("已停止 · 完成 " + st.done.get() + " / " + st.total
+                    + " · 成功 " + st.okCount + " · 失败 " + st.failCount));
         }
-        st.startBtn.setText("重新测速（" + st.selected.size() + "）");
+        st.startBtn.setText(I18n.t("重新测速（" + st.selected.size() + "）"));
     }
 
     private static void showResult(State st, Model m, String text, boolean ok, boolean saved) {
         m.resultText = text;
         m.result.setVisibility(View.VISIBLE);
-        m.result.setText(text);
+        m.result.setText(I18n.t(text));
         m.result.setTextColor(st.ui.col(ok ? M3.TERTIARY : M3.ERROR));
     }
 
@@ -634,7 +634,7 @@ final class SpeedTestSheet {
             return "失败：" + r.err;
         }
         String ttft = r.ttftMs > 0 ? r.ttftMs + "ms" : "—";
-        return "首字 " + ttft + " · 总 " + String.format(Locale.US, "%.1fs", r.totalMs / 1000.0)
+        return "首字 " + ttft + " · 总 " + I18n.format(Locale.US, "%.1fs", r.totalMs / 1000.0)
                 + " · 正常";
     }
 
@@ -643,7 +643,7 @@ final class SpeedTestSheet {
             long ttft = o.optLong("ttft", 0);
             long total = o.optLong("total", 0);
             return "上次 首字 " + (ttft > 0 ? ttft + "ms" : "—")
-                    + " · 总 " + String.format(Locale.US, "%.1fs", total / 1000.0);
+                    + " · 总 " + I18n.format(Locale.US, "%.1fs", total / 1000.0);
         }
         String err = o.optString("err", "失败");
         return "上次 失败：" + err;

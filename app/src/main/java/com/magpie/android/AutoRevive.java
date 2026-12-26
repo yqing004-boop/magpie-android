@@ -215,9 +215,9 @@ final class AutoRevive {
                     ? new android.app.Notification.Builder(ctx, GatewayService.channelId())
                     : new android.app.Notification.Builder(ctx);
             b.setSmallIcon(android.R.drawable.stat_notify_error)
-                    .setContentTitle(title)
-                    .setContentText(text)
-                    .setStyle(new android.app.Notification.BigTextStyle().bigText(text))
+                    .setContentTitle(I18n.t(title))
+                    .setContentText(I18n.t(text))
+                    .setStyle(new android.app.Notification.BigTextStyle().bigText(I18n.t(text)))
                     .setAutoCancel(true);
             nm.notify(9303, b.build());
         } catch (Throwable ignored) {

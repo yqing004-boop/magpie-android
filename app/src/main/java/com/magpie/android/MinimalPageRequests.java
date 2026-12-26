@@ -103,7 +103,7 @@ final class MinimalPageRequests extends MinimalPage {
 
         EditText et = new EditText(host);
         et.setBackground(null);
-        et.setHint("搜索模型、Agent 或路由组");
+        et.setHint(I18n.t("搜索模型、Agent 或路由组"));
         et.setHintTextColor(cFaint());
         et.setTextColor(cText());
         et.setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
@@ -198,8 +198,8 @@ final class MinimalPageRequests extends MinimalPage {
         }
         if (countText != null) {
             boolean plain = q.isEmpty() && "all".equals(filter);
-            countText.setText(plain ? "共 " + total + " 条 · 显示最近 " + out.size() + " 条"
-                    : "匹配 " + out.size() + " 条");
+            countText.setText(I18n.t(plain ? "共 " + total + " 条 · 显示最近 " + out.size() + " 条"
+                    : "匹配 " + out.size() + " 条"));
         }
         if (out.isEmpty()) {
             String msg = rows.length() == 0 ? "今天还没有请求。"

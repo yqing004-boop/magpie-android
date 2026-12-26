@@ -166,8 +166,8 @@ final class RestAlert {
         a.setTime(d);
         boolean sameDay = a.get(Calendar.YEAR) == b.get(Calendar.YEAR)
                 && a.get(Calendar.DAY_OF_YEAR) == b.get(Calendar.DAY_OF_YEAR);
-        SimpleDateFormat f = new SimpleDateFormat(sameDay ? "HH:mm" : "M月d日 HH:mm",
-                Locale.CHINA);
+        SimpleDateFormat f = new SimpleDateFormat(
+                sameDay ? "HH:mm" : I18n.t("M月d日 HH:mm"), I18n.javaLocale());
         return f.format(d);
     }
 

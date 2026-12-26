@@ -259,7 +259,7 @@ final class LiveOutput {
         if (tvRunning == null) {
             return;
         }
-        tvRunning.setText(concurrencyText());
+        tvRunning.setText(I18n.t(concurrencyText()));
         tvRunning.setTextColor(ui.col(runningCount > 0
                 ? M3.ON_SURFACE_VARIANT : M3.OUTLINE));
     }
@@ -419,14 +419,14 @@ final class LiveOutput {
         long now = System.currentTimeMillis();
         long ttft = tryTtft(live);
         long speed = liveSpeed(live, now);
-        tvSpeed.setText(speed > 0 ? speed + " token/秒" : "—");
-        tvTtft.setText(ttft > 0 ? NativeData.ms(ttft) : "等待中");
-        tvAnswered.setText(Math.max(0, (now - liveSince) / 1000) + " 秒");
+        tvSpeed.setText(I18n.t(speed > 0 ? speed + " token/秒" : "—"));
+        tvTtft.setText(I18n.t(ttft > 0 ? NativeData.ms(ttft) : "等待中"));
+        tvAnswered.setText(I18n.t(Math.max(0, (now - liveSince) / 1000) + " 秒"));
         if (tvTail != null) {
             // 整串重算，别在旧文字上做字符串手术（那版要考虑有没有前导 " · "、
             // 是不是正好只有时间那一段，条件绕且容易错）。这里只有两三个数，
             // 重算成本可以忽略。
-            tvTail.setText(tailText(live, now));
+            tvTail.setText(I18n.t(tailText(live, now)));
         }
     }
 
@@ -546,11 +546,11 @@ final class LiveOutput {
         }
         double v = n / 1024.0;
         if (v < 1024) {
-            return (v < 10 ? String.format(java.util.Locale.US, "%.1f", v)
+            return (v < 10 ? I18n.format(java.util.Locale.US, "%.1f", v)
                     : String.valueOf(Math.round(v))) + " KiB";
         }
         v /= 1024.0;
-        return (v < 10 ? String.format(java.util.Locale.US, "%.1f", v)
+        return (v < 10 ? I18n.format(java.util.Locale.US, "%.1f", v)
                 : String.valueOf(Math.round(v))) + " MiB";
     }
 }

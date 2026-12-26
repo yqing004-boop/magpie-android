@@ -63,7 +63,7 @@ final class MinimalPageOverview extends MinimalPage {
             gwSecret = secret == null ? "" : secret;
             gwLoaded = true;
             if (gwKeyValue != null) {
-                gwKeyValue.setText(keyDisplay());
+                gwKeyValue.setText(I18n.t(keyDisplay()));
             }
         }));
     }
@@ -285,7 +285,7 @@ final class MinimalPageOverview extends MinimalPage {
             return "—";
         }
         return v >= 100 ? String.valueOf(Math.round(v))
-                : String.format(Locale.US, "%.0f", v);
+                : I18n.format(Locale.US, "%.0f", v);
     }
 
     /** 网关信息卡：地址与密钥整行展示，各自带复制按钮。 */
@@ -389,7 +389,8 @@ final class MinimalPageOverview extends MinimalPage {
 
     private String todayLabel() {
         try {
-            return new SimpleDateFormat("M 月 d 日 · EEEE", Locale.CHINA).format(new Date());
+            return new SimpleDateFormat(I18n.t("M 月 d 日 · EEEE"), I18n.javaLocale())
+                    .format(new Date());
         } catch (Throwable t) {
             return "";
         }

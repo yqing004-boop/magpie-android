@@ -62,13 +62,13 @@ public class GatewayTileService extends TileService {
         boolean starting = GatewayService.isStarting();
         if (alive) {
             t.setState(Tile.STATE_ACTIVE);
-            t.setLabel("网关运行中");
+            t.setLabel(I18n.t("网关运行中"));
         } else if (starting) {
             t.setState(Tile.STATE_INACTIVE);
-            t.setLabel("网关启动中");
+            t.setLabel(I18n.t("网关启动中"));
         } else {
             t.setState(Tile.STATE_INACTIVE);
-            t.setLabel("网关已停止");
+            t.setLabel(I18n.t("网关已停止"));
         }
         t.updateTile();
     }

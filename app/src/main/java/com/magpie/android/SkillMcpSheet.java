@@ -116,7 +116,7 @@ final class SkillMcpSheet {
             if (checked) {
                 boolean ok = SkillMcp.start(act);
                 if (!ok) {
-                    Toast.makeText(act, "启动失败：" + SkillMcp.lastError(), Toast.LENGTH_SHORT).show();
+                    I18n.toast(act, "启动失败：" + SkillMcp.lastError(), Toast.LENGTH_SHORT).show();
                 }
             } else {
                 SkillMcp.stop();
@@ -223,7 +223,7 @@ final class SkillMcpSheet {
         Motion.press(testCopy);
         testCopy.setOnClickListener(v -> {
             Clip.plain(act, "Magpie MCP 测试方法", testText);
-            Toast.makeText(act, "已复制测试方法", Toast.LENGTH_SHORT).show();
+            I18n.toast(act, "已复制测试方法", Toast.LENGTH_SHORT).show();
         });
         testHead.addView(testCopy);
         testHead.setLayoutParams(ui.matchWrap(12));
@@ -300,6 +300,6 @@ final class SkillMcpSheet {
                 cm.setPrimaryClip(ClipData.newPlainText("Magpie MCP", url));
             }
         }
-        Toast.makeText(act, "已复制 MCP 服务地址", Toast.LENGTH_SHORT).show();
+        I18n.toast(act, "已复制 MCP 服务地址", Toast.LENGTH_SHORT).show();
     }
 }

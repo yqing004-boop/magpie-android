@@ -439,18 +439,18 @@ final class BackupCenter {
                     // 「下载」目录后，任何有存储权限的 App、云同步、
                     // 误发文件都能拿到。
                     new android.app.AlertDialog.Builder(act)
-                            .setTitle("这个备份是明文的")
-                            .setMessage("zip 里包含全部供应商 API Key、插件登录态和"
+                            .setTitle(I18n.t("这个备份是明文的"))
+                            .setMessage(I18n.t("zip 里包含全部供应商 API Key、插件登录态和"
                                     + "局域网访问密钥，没有加密。\n\n"
                                     + "导出到「下载」后，任何有存储权限的 App、"
                                     + "云同步服务、或者误发文件的人都能直接读到。\n\n"
                                     + "建议：导出后尽快转移到安全的地方，"
-                                    + "或者干脆用「导出为 magpie 格式」（带口令加密）。")
-                            .setPositiveButton("我知道，继续导出", (d2, w2) -> {
+                                    + "或者干脆用「导出为 magpie 格式」（带口令加密）。"))
+                            .setPositiveButton(I18n.t("我知道，继续导出"), (d2, w2) -> {
                                 dialog.dismiss();
                                 doBackup(act, ui, true);
                             })
-                            .setNegativeButton("取消", null)
+                            .setNegativeButton(I18n.t("取消"), null)
                             .show();
                 }));
         actions.addView(divider(act, ui, 16));
@@ -574,7 +574,7 @@ final class BackupCenter {
             }
         }
         if (baks.isEmpty()) {
-            Toast.makeText(act, "没有找到可还原的 .bak 文件", Toast.LENGTH_SHORT).show();
+            I18n.toast(act, "没有找到可还原的 .bak 文件", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -591,10 +591,10 @@ final class BackupCenter {
         msg.append("\n还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？");
 
         new android.app.AlertDialog.Builder(act)
-                .setTitle("从系统备份还原")
-                .setMessage(msg.toString())
-                .setPositiveButton("还原", (d, w) -> doBakRestore(act, ui, baks, pairs))
-                .setNegativeButton("取消", null)
+                .setTitle(I18n.t("从系统备份还原"))
+                .setMessage(I18n.t(msg.toString()))
+                .setPositiveButton(I18n.t("还原"), (d, w) -> doBakRestore(act, ui, baks, pairs))
+                .setNegativeButton(I18n.t("取消"), null)
                 .show();
     }
 
@@ -607,7 +607,7 @@ final class BackupCenter {
     private static void doBakRestore(final Activity act, final Ui ui,
                                      final java.util.List<File> baks,
                                      final java.util.List<File> targets) {
-        Toast.makeText(act, "正在还原…", Toast.LENGTH_SHORT).show();
+        I18n.toast(act, "正在还原…", Toast.LENGTH_SHORT).show();
         new Thread(() -> {
             String err = null;
             int n = 0;
@@ -673,9 +673,9 @@ final class BackupCenter {
                     return;
                 }
                 if (e != null) {
-                    Toast.makeText(act, "还原失败：" + e, Toast.LENGTH_LONG).show();
+                    I18n.toast(act, "还原失败：" + e, Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(act, "已还原 " + count + " 个文件，正在重启网关…", Toast.LENGTH_LONG).show();
+                    I18n.toast(act, "已还原 " + count + " 个文件，正在重启网关…", Toast.LENGTH_LONG).show();
                 }
                 GatewayService.restart(act);
             });
@@ -684,10 +684,10 @@ final class BackupCenter {
 
     private static String sizeText(long n) {
         if (n >= 1024 * 1024) {
-            return String.format(java.util.Locale.US, "%.1f MB", n / 1048576.0);
+            return I18n.format(java.util.Locale.US, "%.1f MB", n / 1048576.0);
         }
         if (n >= 1024) {
-            return String.format(java.util.Locale.US, "%.0f KB", n / 1024.0);
+            return I18n.format(java.util.Locale.US, "%.0f KB", n / 1024.0);
         }
         return n + " B";
     }
@@ -761,9 +761,9 @@ final class BackupCenter {
         del.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
         del.setOnClickListener(v -> {
             new android.app.AlertDialog.Builder(act)
-                    .setTitle("删除这份备份？")
-                    .setMessage(stamp + " · " + human(f.length()) + "\n删掉之后无法找回。")
-                    .setPositiveButton("删除", (d, w) -> {
+                    .setTitle(I18n.t("删除这份备份？"))
+                    .setMessage(I18n.t(stamp + " · " + human(f.length()) + "\n删掉之后无法找回。"))
+                    .setPositiveButton(I18n.t("删除"), (d, w) -> {
                         delete(f);
                         parent.dismiss();
                         show(act, ui);
@@ -808,13 +808,13 @@ final class BackupCenter {
                 }
                 pd.dismiss();
                 if (fe != null) {
-                    Toast.makeText(act, "备份失败：" + fe, Toast.LENGTH_LONG).show();
+                    I18n.toast(act, "备份失败：" + fe, Toast.LENGTH_LONG).show();
                     return;
                 }
                 String msg = (alsoExport != null && alsoExport)
                         ? "已备份并导出到「下载」：" + fz.getName()
                         : "已备份：" + fz.getName() + "（" + human(fz.length()) + "）";
-                Toast.makeText(act, msg, Toast.LENGTH_LONG).show();
+                I18n.toast(act, msg, Toast.LENGTH_LONG).show();
                 show(act, ui);
             });
         }, "magpie-backup").start();
@@ -833,7 +833,7 @@ final class BackupCenter {
                 if (!alive(act)) {
                     return;
                 }
-                Toast.makeText(act,
+                I18n.toast(act,
                         fe == null ? "已导出到「下载」：" + f.getName() : "导出失败：" + fe,
                         Toast.LENGTH_LONG).show();
             });
@@ -863,19 +863,19 @@ final class BackupCenter {
         box.addView(tip, ui.matchWrap(10));
 
         final android.widget.EditText p1 = new android.widget.EditText(act);
-        p1.setHint("口令");
+        p1.setHint(I18n.t("口令"));
         p1.setInputType(android.text.InputType.TYPE_CLASS_TEXT
                 | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
         box.addView(p1, ui.matchWrap(8));
 
         final android.widget.EditText p2 = new android.widget.EditText(act);
-        p2.setHint("再输一次");
+        p2.setHint(I18n.t("再输一次"));
         p2.setInputType(android.text.InputType.TYPE_CLASS_TEXT
                 | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
         box.addView(p2, ui.matchWrap(6));
 
         final android.widget.CheckBox withKeys = new android.widget.CheckBox(act);
-        withKeys.setText("包含账号登录与密钥");
+        withKeys.setText(I18n.t("包含账号登录与密钥"));
         withKeys.setChecked(true);
         box.addView(withKeys, ui.matchWrap(10));
 
@@ -885,17 +885,17 @@ final class BackupCenter {
         box.addView(warn);
 
         new android.app.AlertDialog.Builder(act)
-                .setTitle("导出为 magpie 格式")
+                .setTitle(I18n.t("导出为 magpie 格式"))
                 .setView(box)
-                .setPositiveButton("导出", (d, w) -> {
+                .setPositiveButton(I18n.t("导出"), (d, w) -> {
                     String a = p1.getText() == null ? "" : p1.getText().toString();
                     String b = p2.getText() == null ? "" : p2.getText().toString();
                     if (a.isEmpty()) {
-                        Toast.makeText(act, "口令不能为空", Toast.LENGTH_SHORT).show();
+                        I18n.toast(act, "口令不能为空", Toast.LENGTH_SHORT).show();
                         return;
                     }
                     if (!a.equals(b)) {
-                        Toast.makeText(act, "两次口令不一致", Toast.LENGTH_SHORT).show();
+                        I18n.toast(act, "两次口令不一致", Toast.LENGTH_SHORT).show();
                         return;
                     }
                     doMagpieExport(act, ui, a, withKeys.isChecked());
@@ -953,9 +953,9 @@ final class BackupCenter {
                 }
                 pd.dismiss();
                 if (fe != null) {
-                    Toast.makeText(act, "导出失败：" + fe, Toast.LENGTH_LONG).show();
+                    I18n.toast(act, "导出失败：" + fe, Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(act,
+                    I18n.toast(act,
                             "已导出到「下载」：" + fs.getName()
                                     + "\n在电脑的 magpie → 同步与备份 → 导入 里选它",
                             Toast.LENGTH_LONG).show();
@@ -980,7 +980,7 @@ final class BackupCenter {
             pendingUi = ui;
             act.startActivityForResult(i, REQ_MAGPIE_RESTORE);
         } catch (Throwable t) {
-            Toast.makeText(act, "打不开文件选择器：" + t, Toast.LENGTH_LONG).show();
+            I18n.toast(act, "打不开文件选择器：" + t, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -1001,18 +1001,18 @@ final class BackupCenter {
         box.addView(tip, ui.matchWrap(10));
 
         final android.widget.EditText pass = new android.widget.EditText(act);
-        pass.setHint("口令");
+        pass.setHint(I18n.t("口令"));
         pass.setInputType(android.text.InputType.TYPE_CLASS_TEXT
                 | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
         box.addView(pass, ui.matchWrap(8));
 
         new android.app.AlertDialog.Builder(act)
-                .setTitle("从 magpie 格式恢复")
+                .setTitle(I18n.t("从 magpie 格式恢复"))
                 .setView(box)
-                .setPositiveButton("恢复", (d, w) -> {
+                .setPositiveButton(I18n.t("恢复"), (d, w) -> {
                     String p = pass.getText() == null ? "" : pass.getText().toString();
                     if (p.isEmpty()) {
-                        Toast.makeText(act, "口令不能为空", Toast.LENGTH_SHORT).show();
+                        I18n.toast(act, "口令不能为空", Toast.LENGTH_SHORT).show();
                         return;
                     }
                     doMagpieRestore(act, ui, uri, p);
@@ -1074,9 +1074,9 @@ final class BackupCenter {
                 }
                 pd.dismiss();
                 if (fe != null) {
-                    Toast.makeText(act, "恢复失败：" + fe, Toast.LENGTH_LONG).show();
+                    I18n.toast(act, "恢复失败：" + fe, Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(act,
+                    I18n.toast(act,
                             (fs == null ? "恢复完成" : fs) + "；网关正在重启",
                             Toast.LENGTH_LONG).show();
                 }
@@ -1183,7 +1183,7 @@ final class BackupCenter {
             act.startActivityForResult(i, REQ_RESTORE);
             pendingUi = ui;
         } catch (Throwable t) {
-            Toast.makeText(act, "打不开文件选择器：" + t, Toast.LENGTH_LONG).show();
+            I18n.toast(act, "打不开文件选择器：" + t, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -1218,16 +1218,16 @@ final class BackupCenter {
             sourceInfo = validateBackup(in);
         } catch (Throwable t) {
             String msg = t.getMessage() == null ? t.toString() : t.getMessage();
-            Toast.makeText(act, "无法恢复：" + msg, Toast.LENGTH_LONG).show();
+            I18n.toast(act, "无法恢复：" + msg, Toast.LENGTH_LONG).show();
             show(act, ui);
             return;
         }
         new android.app.AlertDialog.Builder(act)
-                .setTitle("覆盖当前配置？")
-                .setMessage(sourceInfo + "\n\n"
+                .setTitle(I18n.t("覆盖当前配置？"))
+                .setMessage(I18n.t(sourceInfo + "\n\n"
                         + "会用这个文件里的内容覆盖现在的供应商、账号、路由、脱敏等配置。\n\n"
-                        + "覆盖前会自动备份当前配置，万一不对可以恢复。")
-                .setPositiveButton("覆盖恢复", (d, w) -> {
+                        + "覆盖前会自动备份当前配置，万一不对可以恢复。"))
+                .setPositiveButton(I18n.t("覆盖恢复"), (d, w) -> {
                     final BusyDialog pd = BusyDialog.show(act, null, "恢复备份", "正在恢复…", false);
                     new Thread(() -> {
                         String err = null;
@@ -1248,9 +1248,9 @@ final class BackupCenter {
                             }
                             pd.dismiss();
                             if (fe != null) {
-                                Toast.makeText(act, "恢复失败：" + fe, Toast.LENGTH_LONG).show();
+                                I18n.toast(act, "恢复失败：" + fe, Toast.LENGTH_LONG).show();
                             } else {
-                                Toast.makeText(act,
+                                I18n.toast(act,
                                         "已恢复 " + fn + " 个文件，网关正在重启",
                                         Toast.LENGTH_LONG).show();
                             }
@@ -1271,11 +1271,11 @@ final class BackupCenter {
             return bytes + " B";
         }
         if (bytes < 1024 * 1024) {
-            return String.format(Locale.US, "%.0f KB", bytes / 1024.0);
+            return I18n.format(Locale.US, "%.0f KB", bytes / 1024.0);
         }
         if (bytes < 1024L * 1024 * 1024) {
-            return String.format(Locale.US, "%.1f MB", bytes / 1024.0 / 1024.0);
+            return I18n.format(Locale.US, "%.1f MB", bytes / 1024.0 / 1024.0);
         }
-        return String.format(Locale.US, "%.2f GB", bytes / 1024.0 / 1024.0 / 1024.0);
+        return I18n.format(Locale.US, "%.2f GB", bytes / 1024.0 / 1024.0 / 1024.0);
     }
 }

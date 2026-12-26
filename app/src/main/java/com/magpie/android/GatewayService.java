@@ -1651,7 +1651,7 @@ public class GatewayService extends Service {
         if (!procNetReadable()) {
             return -1;
         }
-        String hexPort = String.format("%04X", port);
+        String hexPort = I18n.format("%04X", port);
         for (String f : new String[]{"/proc/net/tcp", "/proc/net/tcp6"}) {
             java.io.BufferedReader r = null;
             try {
@@ -1967,7 +1967,7 @@ public class GatewayService extends Service {
         if (!procNetReadable()) {
             return -1;
         }
-        String hexPort = String.format("%04X", port);
+        String hexPort = I18n.format("%04X", port);
         java.util.Set<String> inodes = new java.util.HashSet<>();
         for (String f : new String[]{"/proc/net/tcp", "/proc/net/tcp6"}) {
             java.io.BufferedReader r = null;
@@ -3163,12 +3163,12 @@ public class GatewayService extends Service {
             return;
         }
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm == null || nm.getNotificationChannel(CHANNEL_ID) != null) {
+        if (nm == null) {
             return;
         }
         NotificationChannel ch = new NotificationChannel(
-                CHANNEL_ID, "Magpie 网关", NotificationManager.IMPORTANCE_LOW);
-        ch.setDescription("后台运行 magpie 网关");
+                CHANNEL_ID, I18n.t("Magpie 网关"), NotificationManager.IMPORTANCE_LOW);
+        ch.setDescription(I18n.t("后台运行 magpie 网关"));
         ch.setShowBadge(false);
         ch.setSound(null, null);
         nm.createNotificationChannel(ch);
@@ -3190,15 +3190,15 @@ public class GatewayService extends Service {
         } else {
             b = new Notification.Builder(ctx);
         }
-        b.setContentTitle(title)
-                .setContentText(body)
+        b.setContentTitle(I18n.t(title))
+                .setContentText(I18n.t(body))
                 .setSmallIcon(android.R.drawable.stat_sys_download)
                 .setContentIntent(pi)
                 .setOngoing((flags & Notification.FLAG_ONGOING_EVENT) != 0)
                 .setWhen(System.currentTimeMillis());
         String big = (bigText != null && !bigText.isEmpty()) ? bigText : body;
         try {
-            b.setStyle(new Notification.BigTextStyle().bigText(big));
+            b.setStyle(new Notification.BigTextStyle().bigText(I18n.t(big)));
         } catch (Throwable ignored) {
         }
         return b.getNotification();

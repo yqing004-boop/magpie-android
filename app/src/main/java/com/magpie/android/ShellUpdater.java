@@ -646,7 +646,7 @@ public final class ShellUpdater {
     }
 
     private static String secs(long t0) {
-        return String.format(java.util.Locale.US, "%.1fs", (System.nanoTime() - t0) / 1e9);
+        return I18n.format(java.util.Locale.US, "%.1fs", (System.nanoTime() - t0) / 1e9);
     }
 
     private static String describe(Throwable t) {

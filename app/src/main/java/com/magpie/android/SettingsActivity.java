@@ -35,7 +35,7 @@ import android.widget.Toast;
  * bind address are handed over as MAGPIE_ADDR when GatewayService starts
  * magpie, and everything else lives in magpie's portable data directory.
  */
-public class SettingsActivity extends Activity {
+public class SettingsActivity extends I18nActivity {
 
     private EditText port;
     private RadioGroup unitsGroup;
@@ -93,6 +93,29 @@ public class SettingsActivity extends Activity {
                         return;
                     }
                     Prefs.setThemeMode(SettingsActivity.this, mode);
+                    recreate();
+                }));
+
+        // 语言：跟随系统 / 简体中文 / English。切换后整页重建，其它页面回前台时也会重建。
+        LinearLayout languageSlot = findViewById(R.id.language_slot);
+        languageSlot.addView(lui.segmented(
+                new String[]{getString(R.string.language_system),
+                        getString(R.string.language_zh), getString(R.string.language_en)},
+                Prefs.languageMode(this),
+                idx -> {
+                    if (idx == Prefs.languageMode(SettingsActivity.this)) {
+                        return;
+                    }
+                    Prefs.setLanguageMode(SettingsActivity.this, idx);
+                    I18n.refresh(SettingsActivity.this);
+                    try {
+                        GatewayService.createChannel(SettingsActivity.this);
+                    } catch (Throwable ignored) {
+                    }
+                    try {
+                        MagpieWidgetProvider.refresh(SettingsActivity.this);
+                    } catch (Throwable ignored) {
+                    }
                     recreate();
                 }));
 
@@ -204,7 +227,7 @@ public class SettingsActivity extends Activity {
                 minutes = 0;
             }
             if (minutes < 1 || minutes > 1440) {
-                Toast.makeText(this, R.string.settings_web_custom_invalid, Toast.LENGTH_LONG).show();
+                I18n.toast(this, R.string.settings_web_custom_invalid, Toast.LENGTH_LONG).show();
                 return false;
             }
         }
@@ -242,7 +265,7 @@ public class SettingsActivity extends Activity {
                 getString(R.string.shell_checking), false,
                 () -> {
                     cancelled[0] = true;
-                    Toast.makeText(this, "已取消检查更新", Toast.LENGTH_SHORT).show();
+                    I18n.toast(this, "已取消检查更新", Toast.LENGTH_SHORT).show();
                 });
         final long started = System.currentTimeMillis();
         ShellUpdater.check(this, r -> {
@@ -265,7 +288,7 @@ public class SettingsActivity extends Activity {
                 }
                 new AlertDialog.Builder(this)
                         .setTitle(R.string.shell_update_title)
-                        .setMessage(msg)
+                        .setMessage(I18n.t(msg))
                         .setPositiveButton(android.R.string.ok, null)
                         .setNeutralButton(R.string.shell_change_mirror,
                                 (d, w) -> openUpdateSettings())
@@ -275,9 +298,9 @@ public class SettingsActivity extends Activity {
             final boolean newer = ShellUpdater.newer(r.latestTag, local);
             AlertDialog dlg = new AlertDialog.Builder(this)
                     .setTitle(R.string.shell_update_title)
-                    .setMessage(newer
+                    .setMessage(I18n.t(newer
                             ? getString(R.string.shell_update_available, r.latestTag)
-                            : getString(R.string.shell_update_latest, local))
+                            : getString(R.string.shell_update_latest, local)))
                     .setPositiveButton(newer ? R.string.shell_update_go : android.R.string.ok,
                             (d, w) -> {
                                 if (newer) {
@@ -296,7 +319,7 @@ public class SettingsActivity extends Activity {
         try {
             startActivity(new android.content.Intent(this, UpdateSettingsActivity.class));
         } catch (Throwable t) {
-            Toast.makeText(this, "打不开更新设置：" + t.getClass().getSimpleName(),
+            I18n.toast(this, "打不开更新设置：" + t.getClass().getSimpleName(),
                     Toast.LENGTH_SHORT).show();
         }
     }
@@ -343,7 +366,7 @@ public class SettingsActivity extends Activity {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
         } catch (Exception e) {
-            Toast.makeText(this, url, Toast.LENGTH_LONG).show();
+            I18n.toast(this, url, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -361,7 +384,8 @@ public class SettingsActivity extends Activity {
         applySansToTree(findViewById(R.id.settings_root));
 
         int[] cards = {R.id.card_port, R.id.card_background,
-                R.id.card_background_guide, R.id.card_appearance, R.id.card_units,
+                R.id.card_background_guide, R.id.card_appearance, R.id.card_language,
+                R.id.card_units,
                 R.id.card_currency, R.id.card_shell_update};
         for (int id : cards) {
             View card = findViewById(id);
@@ -376,13 +400,14 @@ public class SettingsActivity extends Activity {
         }
 
         int[] labels = {R.id.label_port, R.id.label_web_memory, R.id.label_background_guide,
-                R.id.label_appearance, R.id.label_units, R.id.label_currency,
+                R.id.label_appearance, R.id.label_language, R.id.label_units, R.id.label_currency,
                 R.id.label_shell_update};
         for (int id : labels) {
             ((TextView) findViewById(id)).setTextColor(c[M3.ON_SURFACE]);
         }
         int[] hints = {R.id.hint_port, R.id.hint_web_memory,
-                R.id.hint_background_guide, R.id.hint_appearance, R.id.hint_units,
+                R.id.hint_background_guide, R.id.hint_appearance, R.id.hint_language,
+                R.id.hint_units,
                 R.id.hint_currency, R.id.hint_shell_auto_check,
                 R.id.hint_shell_lanzou};
         for (int id : hints) {
@@ -491,7 +516,7 @@ public class SettingsActivity extends Activity {
         String pwd = getString(R.string.shell_lanzou_password);
         copyText(pwd);
         openUrl(getString(R.string.shell_lanzou_url));
-        Toast.makeText(this, getString(R.string.lanzou_pwd_copied, pwd), Toast.LENGTH_LONG).show();
+        I18n.toast(this, getString(R.string.lanzou_pwd_copied, pwd), Toast.LENGTH_LONG).show();
     }
 
     private void copyText(String text) {

@@ -62,7 +62,7 @@ import java.util.zip.ZipInputStream;
  *   <li>本地导入：选 zip 压缩包（解压到缓存后 probe）或 SAF 文件夹（拷贝到缓存后 probe）。</li>
  * </ul>
  */
-public class SkillHubActivity extends Activity {
+public class SkillHubActivity extends I18nActivity {
 
     private Ui ui;
     private boolean dark;
@@ -270,7 +270,7 @@ public class SkillHubActivity extends Activity {
         Ui.setupImmersiveActivity(this, ui);
         applyTabStyle();
         updateTabCounts();
-        searchIn.setHint(tab == 0 ? "搜索技能（如 pdf、react、testing）" : "搜索已安装的技能");
+        searchIn.setHint(I18n.t(tab == 0 ? "搜索技能（如 pdf、react、testing）" : "搜索已安装的技能"));
 
         cleanupOldTempDirs();
         loadMarket("");
@@ -329,7 +329,7 @@ public class SkillHubActivity extends Activity {
         }
         tab = t;
         handler.removeCallbacks(marketSearchTask);
-        searchIn.setHint(tab == 0 ? "搜索技能（如 pdf、react、testing）" : "搜索已安装的技能");
+        searchIn.setHint(I18n.t(tab == 0 ? "搜索技能（如 pdf、react、testing）" : "搜索已安装的技能"));
         applyTabStyle();
         refreshCurrent();
     }
@@ -362,8 +362,8 @@ public class SkillHubActivity extends Activity {
     }
 
     private void updateTabCounts() {
-        tabStore.setText(marketItems.isEmpty() ? "技能商店" : "技能商店 · " + marketItems.size());
-        tabInstalled.setText("已安装" + (installedItems.isEmpty() ? "" : " · " + installedItems.size()));
+        tabStore.setText(I18n.t(marketItems.isEmpty() ? "技能商店" : "技能商店 · " + marketItems.size()));
+        tabInstalled.setText(I18n.t("已安装" + (installedItems.isEmpty() ? "" : " · " + installedItems.size())));
     }
 
     // ==================================================================
@@ -662,7 +662,7 @@ public class SkillHubActivity extends Activity {
             return;
         }
         btn.setEnabled(false);
-        btn.setText("安装中…");
+        btn.setText(I18n.t("安装中…"));
         final JSONObject body = new JSONObject();
         try {
             body.put("source", m.source);
@@ -684,7 +684,7 @@ public class SkillHubActivity extends Activity {
                             return;
                         }
                         btn.setEnabled(true);
-                        btn.setText("安装");
+                        btn.setText(I18n.t("安装"));
                         if (ok) {
                             toast("已安装：" + m.name);
                             loadInstalled(false);
@@ -906,7 +906,7 @@ public class SkillHubActivity extends Activity {
                     public void build(final LinearLayout into) {
                         final EditText in = new EditText(SkillHubActivity.this);
                         in.setSingleLine(true);
-                        in.setHint("https://github.com/owner/repo");
+                        in.setHint(I18n.t("https://github.com/owner/repo"));
                         in.setTextSize(13f);
                         in.setTypeface(android.graphics.Typeface.MONOSPACE);
                         in.setTextColor(ui.col(M3.ON_SURFACE));
@@ -1109,12 +1109,12 @@ public class SkillHubActivity extends Activity {
                                 public void run() {
                                     if (dlg.isShowing()) {
                                         if ("install".equals(phase)) {
-                                            statusRef[0].setText("正在写入技能库…");
+                                            statusRef[0].setText(I18n.t("正在写入技能库…"));
                                         } else if (total > 0) {
                                             int pct = (int) Math.min(99, got * 100 / total);
                                             barRef[0].setIndeterminate(false);
                                             barRef[0].setProgress(pct);
-                                            statusRef[0].setText("正在下载文件… " + pct + "%");
+                                            statusRef[0].setText(I18n.t("正在下载文件… " + pct + "%"));
                                         }
                                     }
                                 }
@@ -1308,7 +1308,7 @@ public class SkillHubActivity extends Activity {
                             }
                             installBtn.setEnabled(false);
                             cancel.setEnabled(false);
-                            installBtn.setText("安装中…");
+                            installBtn.setText(I18n.t("安装中…"));
                             runInstallPicked(installSource, pickPaths, new Runnable() {
                                 @Override public void run() {
                                     if (holder[0] != null) {
@@ -1337,7 +1337,7 @@ public class SkillHubActivity extends Activity {
                 c++;
             }
         }
-        btn.setText("安装选中 (" + c + ")");
+        btn.setText(I18n.t("安装选中 (" + c + ")"));
     }
 
     private void runInstallPicked(final String source, final JSONArray paths,
@@ -1762,7 +1762,7 @@ public class SkillHubActivity extends Activity {
 
     private void toast(String s) {
         try {
-            Toast.makeText(this, s, Toast.LENGTH_LONG).show();
+            I18n.toast(this, s, Toast.LENGTH_LONG).show();
         } catch (Throwable ignored) {
         }
     }
@@ -1839,7 +1839,7 @@ public class SkillHubActivity extends Activity {
         for (java.util.Map.Entry<String, String> e : rowOriginal.entrySet()) {
             TextView tv = rowDescViews.get(e.getKey());
             if (tv != null) {
-                tv.setText(displayDesc(e.getValue()));
+                tv.setText(I18n.t(displayDesc(e.getValue())));
             }
             enqueueTrans(e.getValue());
         }
@@ -1858,7 +1858,7 @@ public class SkillHubActivity extends Activity {
         for (java.util.Map.Entry<String, String> e : rowOriginal.entrySet()) {
             TextView tv = rowDescViews.get(e.getKey());
             if (tv != null) {
-                tv.setText(e.getValue());
+                tv.setText(I18n.t(e.getValue()));
             }
         }
     }
@@ -1935,7 +1935,7 @@ public class SkillHubActivity extends Activity {
                 if (text.equals(e.getValue())) {
                     TextView tv = rowDescViews.get(e.getKey());
                     if (tv != null) {
-                        tv.setText(result);
+                        tv.setText(I18n.t(result));
                     }
                 }
             }
@@ -1943,7 +1943,7 @@ public class SkillHubActivity extends Activity {
         if (detailDescView != null && text.equals(detailRawDesc)) {
             String cached = transCache.get(detailRawDesc);
             if (detailShowTrans && cached != null && !cached.isEmpty()) {
-                detailDescView.setText(cached);
+                detailDescView.setText(I18n.t(cached));
             }
             refreshDetailTransBtn();
         }
@@ -2099,7 +2099,7 @@ public class SkillHubActivity extends Activity {
 
         final EditText filter = new EditText(this);
         filter.setSingleLine(true);
-        filter.setHint("搜索模型名（如 deepseek、claude、gemini）");
+        filter.setHint(I18n.t("搜索模型名（如 deepseek、claude、gemini）"));
         filter.setTextSize(13f);
         filter.setTypeface(Ui.sansTypeface(false));
         filter.setBackground(ui.roundStroke(ui.col(M3.SURFACE), 12f,
@@ -2140,8 +2140,8 @@ public class SkillHubActivity extends Activity {
                 handler.post(new Runnable() {
                     @Override public void run() {
                         if (dlg.isShowing()) {
-                            recentOpt.setText("跟随最近调用的模型\n当前最近调用：" +
-                                    (m.isEmpty() ? "暂无记录" : m));
+                            recentOpt.setText(I18n.t("跟随最近调用的模型\n当前最近调用：" +
+                                    (m.isEmpty() ? "暂无记录" : m)));
                         }
                     }
                 });
@@ -2172,7 +2172,7 @@ public class SkillHubActivity extends Activity {
                                 .putString("skill_trans_mode", "custom")
                                 .putString("skill_trans_model", id).apply();
                         if (transModelBtn != null) {
-                            transModelBtn.setText(modelChipText());
+                            transModelBtn.setText(I18n.t(modelChipText()));
                         }
                         if (transSw != null && !transSw.isChecked()) {
                             transSw.setChecked(true);
@@ -2204,7 +2204,7 @@ public class SkillHubActivity extends Activity {
             Prefs.shared(SkillHubActivity.this).edit()
                     .putString("skill_trans_mode", "recent").apply();
             recentModelAt = 0L;
-            if (transModelBtn != null) transModelBtn.setText(modelChipText());
+            if (transModelBtn != null) transModelBtn.setText(I18n.t(modelChipText()));
             if (transSw != null && !transSw.isChecked()) {
                 transSw.setChecked(true);
                 Prefs.shared(SkillHubActivity.this).edit()
@@ -2364,11 +2364,11 @@ public class SkillHubActivity extends Activity {
             String cached = transCache.get(detailRawDesc);
             if (cached != null && !cached.isEmpty()) {
                 detailShowTrans = !detailShowTrans;
-                detailDescView.setText(detailShowTrans ? cached : detailRawDesc);
+                detailDescView.setText(I18n.t(detailShowTrans ? cached : detailRawDesc));
                 refreshDetailTransBtn();
             } else {
                 detailShowTrans = true;
-                detailTransBtn.setText("翻译中…");
+                detailTransBtn.setText(I18n.t("翻译中…"));
                 detailTransBtn.setEnabled(false);
                 final TextView btn = detailTransBtn;
                 new Thread(new Runnable() {
@@ -2384,7 +2384,7 @@ public class SkillHubActivity extends Activity {
                                 btn.setEnabled(true);
                                 if (tr != null && !tr.isEmpty() && detailDescView != null) {
                                     detailShowTrans = true;
-                                    detailDescView.setText(tr);
+                                    detailDescView.setText(I18n.t(tr));
                                 } else {
                                     toast("翻译失败：模型未响应，可点上方「模型」换一个试试");
                                 }
@@ -2524,10 +2524,10 @@ public class SkillHubActivity extends Activity {
         String cached = transCache.get(detailRawDesc);
         if (cached != null && !cached.isEmpty()) {
             detailTransBtn.setEnabled(true);
-            detailTransBtn.setText(detailShowTrans ? "查看原文" : "查看译文");
-        } else if (!"翻译中…".equals(detailTransBtn.getText())) {
+            detailTransBtn.setText(I18n.t(detailShowTrans ? "查看原文" : "查看译文"));
+        } else if (!I18n.t("翻译中…").equals(detailTransBtn.getText().toString())) {
             detailTransBtn.setEnabled(true);
-            detailTransBtn.setText("翻译");
+            detailTransBtn.setText(I18n.t("翻译"));
         }
     }
 
@@ -2545,7 +2545,7 @@ public class SkillHubActivity extends Activity {
 
     private static String formatCount(long n) {
         if (n < 1000) return String.valueOf(n);
-        if (n < 10000) return String.format(Locale.US, "%.1fk", n / 1000.0);
+        if (n < 10000) return I18n.format(Locale.US, "%.1fk", n / 1000.0);
         return (n / 1000) + "k";
     }
 

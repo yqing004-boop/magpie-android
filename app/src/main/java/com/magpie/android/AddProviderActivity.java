@@ -70,7 +70,7 @@ import java.util.Set;
  * 从右推入）&lt; 系统对话框。底栏不在本页出现，不存在遮挡问题；
  * 键盘由 adjustResize 顶起内容，子页与主页同规则。
  */
-public class AddProviderActivity extends Activity {
+public class AddProviderActivity extends I18nActivity {
 
     private Ui ui;
     private int tab; // 0 供应商 / 1 插件 / 2 已安装，唯一导航状态
@@ -364,14 +364,14 @@ public class AddProviderActivity extends Activity {
         titleRow.setPadding(ui.dp(8), ui.dp(12), ui.dp(12), ui.dp(4));
         TextView back = ui.text("‹", 26, M3.ON_SURFACE, false);
         back.setGravity(Gravity.CENTER);
-        back.setContentDescription("返回账号页");
+        back.setContentDescription(I18n.t("返回账号页"));
         back.setMinWidth(ui.dp(48));
         back.setMinHeight(ui.dp(48));
         ui.clickable(back, ui.round(0, 24));
         back.setOnClickListener(v -> onBackPressed());
         titleRow.addView(back);
         TextView title = ui.text("供应商管理", Ui.SP_SUBTITLE, M3.ON_SURFACE, true);
-        title.setContentDescription("供应商管理标题");
+        title.setContentDescription(I18n.t("供应商管理标题"));
         titleRow.addView(title, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
@@ -565,7 +565,7 @@ public class AddProviderActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44));
         tlp.setMargins(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(2));
         track.setLayoutParams(tlp);
-        track.setContentDescription("供应商插件已安装标签卡");
+        track.setContentDescription(I18n.t("供应商插件已安装标签卡"));
 
         tagPill = new View(this);
         // 灰度更高的选中药丸：比卡面深两档的灰，不用主色
@@ -579,7 +579,7 @@ public class AddProviderActivity extends Activity {
             final int idx = i;
             TextView t = ui.text(names[i], Ui.SP_BODY_LG, M3.ON_SURFACE, true);
             t.setGravity(Gravity.CENTER);
-            t.setContentDescription(names[i] + "标签");
+            t.setContentDescription(I18n.t(names[i] + "标签"));
             t.setOnClickListener(v -> selectTab(idx, true,
                     idx > tab ? 1 : idx < tab ? -1 : 0));
             tagLabels[i] = t;
@@ -686,7 +686,7 @@ public class AddProviderActivity extends Activity {
         b.setGravity(Gravity.CENTER);
         b.setPadding(0, 0, 0, 0);
         if (bg != 0) b.setBackground(ui.round(bg, 999));
-        b.setContentDescription(text);
+        b.setContentDescription(I18n.t(text));
         if (kind != 4 && onClick != null) b.setOnClickListener(v -> onClick.run());
         b.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(60), ui.dp(31)));
         return b;
@@ -828,8 +828,8 @@ public class AddProviderActivity extends Activity {
         searchHost = ui.column();
         searchHost.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(2));
         searchBox = new EditText(this);
-        searchBox.setHint("搜索/粘贴url+key");
-        searchBox.setContentDescription("聚合搜索");
+        searchBox.setHint(I18n.t("搜索/粘贴url+key"));
+        searchBox.setContentDescription(I18n.t("聚合搜索"));
         searchBox.setSingleLine(true);
         searchBox.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
         searchBox.setTextColor(ui.col(M3.ON_SURFACE));
@@ -964,7 +964,7 @@ public class AddProviderActivity extends Activity {
             titleRow.setPadding(ui.dp(8), ui.dp(12), ui.dp(16), ui.dp(4));
             TextView back = ui.text("‹", 26, M3.ON_SURFACE, false);
             back.setGravity(Gravity.CENTER);
-            back.setContentDescription("返回");
+            back.setContentDescription(I18n.t("返回"));
             back.setMinWidth(ui.dp(48));
             back.setMinHeight(ui.dp(48));
             ui.clickable(back, ui.round(0, 24));
@@ -1123,7 +1123,7 @@ public class AddProviderActivity extends Activity {
     }
 
     private void toast(String s) {
-        Toast.makeText(this, s, Toast.LENGTH_LONG).show();
+        I18n.toast(this, s, Toast.LENGTH_LONG).show();
     }
 
     /** 核心错误原文 → 人话：类名/包名永不上界面。 */
@@ -1493,7 +1493,7 @@ public class AddProviderActivity extends Activity {
         tlp.leftMargin = ui.dp(12);
         row.addView(texts, tlp);
         TextView t = ui.text(title.toString(), 14.5f, M3.ON_SURFACE, true);
-        t.setText(title);
+        t.setText(title instanceof android.text.Spanned ? title : I18n.t(title));
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
         texts.addView(t);
@@ -1506,7 +1506,7 @@ public class AddProviderActivity extends Activity {
         }
         if (meta != null && meta.length() > 0) {
             TextView m = ui.text("", 11.5f, M3.ON_SURFACE_VARIANT, false);
-            m.setText(meta);
+            m.setText(meta instanceof android.text.Spanned ? meta : I18n.t(meta));
             m.setMaxLines(2);
             m.setEllipsize(TextUtils.TruncateAt.END);
             m.setLayoutParams(ui.matchWrap(4));
@@ -1540,7 +1540,7 @@ public class AddProviderActivity extends Activity {
         tlp.leftMargin = ui.dp(12);
         row.addView(texts, tlp);
         TextView t = ui.text(title.toString(), 14.5f, M3.ON_SURFACE, true);
-        t.setText(title);
+        t.setText(title instanceof android.text.Spanned ? title : I18n.t(title));
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
         if (badge != null) {
@@ -1582,7 +1582,7 @@ public class AddProviderActivity extends Activity {
 
     private EditText field(String hint, boolean password) {
         EditText e = new EditText(this);
-        e.setHint(hint);
+        e.setHint(I18n.t(hint));
         e.setSingleLine(!password);
         e.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(14));
         e.setTextColor(ui.col(M3.ON_SURFACE));
@@ -1610,9 +1610,9 @@ public class AddProviderActivity extends Activity {
 
     private void confirm(String title, String msg, String ok, Runnable onOk) {
         AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle(title).setMessage(msg)
-                .setPositiveButton(ok, (d, w) -> onOk.run())
-                .setNegativeButton("取消", null)
+                .setTitle(I18n.t(title)).setMessage(I18n.t(msg))
+                .setPositiveButton(I18n.t(ok), (d, w) -> onOk.run())
+                .setNegativeButton(I18n.t("取消"), null)
                 .create();
         Ui.style(this, dlg);
         dlg.show();
@@ -1637,8 +1637,8 @@ public class AddProviderActivity extends Activity {
 
         AlertDialog dlg = new AlertDialog.Builder(this)
                 .setView(box)
-                .setNegativeButton("取消", null)
-                .setPositiveButton("移除", (d, w) -> doRemoveProvider(id, name))
+                .setNegativeButton(I18n.t("取消"), null)
+                .setPositiveButton(I18n.t("移除"), (d, w) -> doRemoveProvider(id, name))
                 .create();
         // 按钮染色单独放 show 回调（只动按钮、不动窗口，不会再跳）；
         // 窗口背景/宽度由 showDialogNoJump 在 show 前设好。
@@ -1770,7 +1770,7 @@ public class AddProviderActivity extends Activity {
         ui.clickable(b, primary ? ui.round(ui.col(M3.PRIMARY), 999)
                 : ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOWEST), 999,
                 ui.col(M3.OUTLINE_VARIANT), 1));
-        b.setContentDescription(s);
+        b.setContentDescription(I18n.t(s));
         b.setOnClickListener(v -> onClick.run());
         // 和开关的「实际渲染尺寸」对齐：ToggleSwitch.onMeasure 把 View 测成
         // 轨道 54×29 + 2 = 56×31dp，不是 LayoutParams 写的 60×40。
@@ -1788,7 +1788,7 @@ public class AddProviderActivity extends Activity {
         ui.clickable(b, primary ? ui.round(ui.col(M3.PRIMARY), 999)
                 : ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOWEST), 999,
                 ui.col(M3.OUTLINE_VARIANT), 1));
-        b.setContentDescription(s);
+        b.setContentDescription(I18n.t(s));
         b.setOnClickListener(v -> onClick.run());
         return b;
     }
@@ -1834,7 +1834,7 @@ public class AddProviderActivity extends Activity {
         h.setPadding(ui.dp(16), 0, ui.dp(16), 0);
         h.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         h.setFocusable(false);
-        h.setContentDescription("横滚标签行");
+        h.setContentDescription(I18n.t("横滚标签行"));
         if (content.getParent() instanceof ViewGroup) {
             ((ViewGroup) content.getParent()).removeView(content);
         }
@@ -1912,7 +1912,7 @@ public class AddProviderActivity extends Activity {
         flp.bottomMargin = ui.dp(8);
         focus.setLayoutParams(flp);
         focus.setElevation(ui.dp(3));
-        focus.setContentDescription("聚焦卡片 " + items.get(openIdx).key);
+        focus.setContentDescription(I18n.t("聚焦卡片 " + items.get(openIdx).key));
         focus.addView(items.get(openIdx).view);
         list.addView(focus);
         focusCardRef = focus;
@@ -2136,7 +2136,7 @@ public class AddProviderActivity extends Activity {
     private ToggleSwitch providerToggle(JSONObject provider, String name) {
         boolean off = provider != null && provider.optBoolean("off");
         ToggleSwitch toggle = new ToggleSwitch(this, ui, !off);
-        toggle.setContentDescription(name + "启停开关");
+        toggle.setContentDescription(I18n.t(name + "启停开关"));
         toggle.setLayoutParams(new LinearLayout.LayoutParams(
                 ui.dp(TOGGLE_W_DP), ui.dp(TOGGLE_H_DP)));
         final boolean[] reverting = {false};
@@ -2261,7 +2261,7 @@ public class AddProviderActivity extends Activity {
                 if (holder[0] != null) holder[0].dismiss();
                 onPick.accept(hours);
             });
-            b.setContentDescription("停用" + labels[i]);
+            b.setContentDescription(I18n.t("停用" + labels[i]));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     0, ui.dp(40), 1f);
             if (i > 0) lp.leftMargin = ui.dp(8);
@@ -2281,7 +2281,7 @@ public class AddProviderActivity extends Activity {
             if (holder[0] != null) holder[0].dismiss();
         });
         cancel.setMinWidth(ui.dp(128));
-        cancel.setContentDescription("取消停用");
+        cancel.setContentDescription(I18n.t("取消停用"));
         cancelRow.addView(cancel);
         content.addView(cancelRow);
         AlertDialog dlg = new AlertDialog.Builder(this)
@@ -2341,7 +2341,7 @@ public class AddProviderActivity extends Activity {
      */
     private View accountsBlock(List<JSONObject> providers) {
         LinearLayout box = ui.column();
-        box.setContentDescription("账号列表容器");
+        box.setContentDescription(I18n.t("账号列表容器"));
         box.setGravity(Gravity.CENTER_HORIZONTAL);
         List<JSONObject[]> accounts = new ArrayList<>();
         for (JSONObject p : providers) {
@@ -2375,7 +2375,7 @@ public class AddProviderActivity extends Activity {
             summary = accounts.size() + " 个账号 · 额度没读到";
         }
         TextView summaryText = ui.text(summary, Ui.SP_BODY, M3.ON_SURFACE, false);
-        summaryText.setContentDescription("账号实时汇总");
+        summaryText.setContentDescription(I18n.t("账号实时汇总"));
         head.addView(summaryText);
         double leftPct = quotaCards.isEmpty() ? -1 : QuotaAgg.headlineLeft(quotaCards);
         if (leftPct >= 0) head.addView(ui.quotaBar(leftPct));
@@ -2560,7 +2560,7 @@ public class AddProviderActivity extends Activity {
         head.setOnClickListener(v -> {
             boolean open = detail.getVisibility() != View.VISIBLE;
             detail.setVisibility(open ? View.VISIBLE : View.GONE);
-            arrow.setText(open ? "▾" : "▸");
+            arrow.setText(I18n.t(open ? "▾" : "▸"));
             teaser.setVisibility(open ? View.GONE : View.VISIBLE);
         });
         return card;
@@ -2575,7 +2575,7 @@ public class AddProviderActivity extends Activity {
     }
 
     private void styleAccountPill(TextView pill, boolean on) {
-        pill.setText(on ? "停用" : "启用");
+        pill.setText(I18n.t(on ? "停用" : "启用"));
         pill.setBackground(ui.round(ui.col(on ? M3.ERROR_CONTAINER
                 : M3.TERTIARY_CONTAINER), 999));
         pill.setTextColor(ui.col(on ? M3.ON_ERROR_CONTAINER
@@ -2753,7 +2753,7 @@ public class AddProviderActivity extends Activity {
         long n = Math.round(v);
         if (n < 100_000) {
             if (v == Math.rint(v)) return String.valueOf((long) v);
-            String s = String.format(Locale.US, "%.2f", v);
+            String s = I18n.format(Locale.US, "%.2f", v);
             while (s.endsWith("0")) s = s.substring(0, s.length() - 1);
             if (s.endsWith(".")) s = s.substring(0, s.length() - 1);
             return s;
@@ -2774,14 +2774,14 @@ public class AddProviderActivity extends Activity {
     }
 
     private void refreshQuota(JSONObject p, String user, TextView button) {
-        button.setText("刷新中…");
+        button.setText(I18n.t("刷新中…"));
         button.setEnabled(false);
         String path = "/api/usage/quotas/refresh?provider=" + Uri.encode(str(p, "id"))
                 + (user == null || user.isEmpty() ? "" : "&user=" + Uri.encode(user));
         bg(() -> {
             MagpieApi.Result r = MagpieApi.post(this, path, "{}", 30000);
             onUi(() -> {
-                button.setText("刷新额度");
+                button.setText(I18n.t("刷新额度"));
                 button.setEnabled(true);
                 if (!r.ok()) {
                     toast("刷新失败：" + human(r));
@@ -2893,7 +2893,7 @@ public class AddProviderActivity extends Activity {
                                 List<JSONObject> providers,
                                 View versionRow, View addAccountRow) {
         LinearLayout box = ui.column();
-        box.setContentDescription("展开容器");
+        box.setContentDescription(I18n.t("展开容器"));
         box.setGravity(Gravity.CENTER_HORIZONTAL);
         LinearLayout.LayoutParams blp = ui.matchWrap(4);
         blp.leftMargin = ui.dp(12);
@@ -2905,7 +2905,7 @@ public class AddProviderActivity extends Activity {
         // 不再全局判断，避免影响其它卡片。
         if (!chips.isEmpty()) {
             LinearLayout menu = ui.column();
-            menu.setContentDescription("菜单行");
+            menu.setContentDescription(I18n.t("菜单行"));
             menu.setLayoutParams(ui.matchWrap(versionRow == null ? 2 : 10));
             menu.addView(chipRow(chips));
             box.addView(menu);
@@ -2917,7 +2917,7 @@ public class AddProviderActivity extends Activity {
         }
         if (addAccountRow != null) {
             LinearLayout add = ui.column();
-            add.setContentDescription("添加账号行");
+            add.setContentDescription(I18n.t("添加账号行"));
             add.setLayoutParams(ui.matchWrap(16));
             if (addAccountRow.getParent() instanceof ViewGroup) {
                 ((ViewGroup) addAccountRow.getParent()).removeView(addAccountRow);
@@ -2942,7 +2942,7 @@ public class AddProviderActivity extends Activity {
         // 核心没给版本的：这一行隐藏且不占位（除非还有可用更新要显示）
         if (unknownVer && !update) return null;
         LinearLayout row = ui.row();
-        row.setContentDescription("版本行");
+        row.setContentDescription(I18n.t("版本行"));
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setLayoutParams(ui.matchWrap(2));
         if (!unknownVer) {
@@ -3064,7 +3064,7 @@ public class AddProviderActivity extends Activity {
             box.addView(item);
         }
         AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle(title).setView(Ui.cappedScroll(this, box, 0.60f)).create();
+                .setTitle(I18n.t(title)).setView(Ui.cappedScroll(this, box, 0.60f)).create();
         dlgHolder[0] = dlg;
         showDialogNoJump(dlg);
     }
@@ -3089,7 +3089,7 @@ public class AddProviderActivity extends Activity {
         Ui.capScrollHeight(this, sv, 0.58f);
         AlertDialog dlg = new AlertDialog.Builder(this)
                 .setView(box)
-                .setNegativeButton("关闭", null)
+                .setNegativeButton(I18n.t("关闭"), null)
                 .create();
         Ui.style(this, dlg);
         dlg.show();
@@ -3108,7 +3108,7 @@ public class AddProviderActivity extends Activity {
         boolean anyOn = false;
         for (JSONObject p : providers) if (!p.optBoolean("off")) anyOn = true;
         ToggleSwitch toggle = new ToggleSwitch(this, ui, anyOn);
-        toggle.setContentDescription(name + "启停开关");
+        toggle.setContentDescription(I18n.t(name + "启停开关"));
         toggle.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(60), ui.dp(40)));
         final boolean[] reverting = {false};
         toggle.setToggleInterceptor(target -> {
@@ -3165,7 +3165,7 @@ public class AddProviderActivity extends Activity {
             }
             rerender.run();
         });
-        b.setContentDescription(open ? "收起登录" : "登录");
+        b.setContentDescription(I18n.t(open ? "收起登录" : "登录"));
         return b;
     }
 
@@ -3742,7 +3742,7 @@ public class AddProviderActivity extends Activity {
         if (desc0.isEmpty()) desc0 = str(opt, "description");
         final String desc = desc0;
         ToggleSwitch toggle = new ToggleSwitch(this, ui, opt.optBoolean("on"));
-        toggle.setContentDescription(label);
+        toggle.setContentDescription(I18n.t(label));
         toggle.setToggleInterceptor(checked -> {
             String confirmText = str(opt.optJSONObject("confirms"), "zh");
             if (confirmText.isEmpty()) confirmText = str(opt, "confirm");
@@ -4039,10 +4039,10 @@ public class AddProviderActivity extends Activity {
         row.addView(compactButton("保存并添加", true, () -> {
             String k = keyIn.getText().toString().trim();
             if (k.isEmpty() && !preset.optBoolean("noKey")) {
-                status.setText("需要填 API Key（这个预设不是免 Key 的）");
+                status.setText(I18n.t("需要填 API Key（这个预设不是免 Key 的）"));
                 return;
             }
-            status.setText("正在添加…");
+            status.setText(I18n.t("正在添加…"));
             JSONObject body = new JSONObject();
             try {
                 body.put("name", str(preset, "name").isEmpty()
@@ -4062,7 +4062,7 @@ public class AddProviderActivity extends Activity {
                     if (r.ok()) {
                         onLoginConfirmed(key);
                     } else {
-                        status.setText("添加失败：" + human(r));
+                        status.setText(I18n.t("添加失败：" + human(r)));
                     }
                 });
             });
@@ -4140,7 +4140,7 @@ public class AddProviderActivity extends Activity {
         tag.setSingleLine(true);
         tag.setPadding(ui.dp(4), ui.dp(1), ui.dp(4), ui.dp(1));
         if (showFree) {
-            tag.setText("免费");
+            tag.setText(I18n.t("免费"));
             tag.setTextColor(0xFF1B7A4B);
             tag.setBackground(ui.round(0xFFE3F4EA, 5));
         } else {
@@ -4169,11 +4169,11 @@ public class AddProviderActivity extends Activity {
             // 原来只弹一句「先点『刷新模型』」，但页面上根本没有那个按钮
             // （refreshModels 全仓无调用方）。这里直接给一个能点的入口。
             new android.app.AlertDialog.Builder(this)
-                    .setTitle("还没有模型表")
-                    .setMessage("这个供应商抓取到的模型列表是空的。"
-                            + "点「刷新模型」让核心重新向它要一次（最多等 8 秒）。")
-                    .setPositiveButton("刷新模型", (d, w) -> refreshModels(provider))
-                    .setNegativeButton("取消", null)
+                    .setTitle(I18n.t("还没有模型表"))
+                    .setMessage(I18n.t("这个供应商抓取到的模型列表是空的。"
+                            + "点「刷新模型」让核心重新向它要一次（最多等 8 秒）。"))
+                    .setPositiveButton(I18n.t("刷新模型"), (d, w) -> refreshModels(provider))
+                    .setNegativeButton(I18n.t("取消"), null)
                     .show();
             return;
         }
@@ -4239,7 +4239,7 @@ public class AddProviderActivity extends Activity {
         saveBtn.setGravity(Gravity.CENTER);
         saveBtn.setBackground(ui.round(ui.col(M3.PRIMARY), 10));
         saveBtn.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(72), ui.dp(40)));
-        saveBtn.setContentDescription("保存模型设置");
+        saveBtn.setContentDescription(I18n.t("保存模型设置"));
         headRow.addView(saveBtn);
         header.addView(headRow);
         root.addView(header);
@@ -4262,7 +4262,7 @@ public class AddProviderActivity extends Activity {
             for (JSONObject m : models) {
                 if (picked.contains(str(m, "id")) && isFreeModel(m)) free++;
             }
-            subTitle.setText("共选择" + picked.size() + "个模型 · " + free + "个免费");
+            subTitle.setText(I18n.t("共选择" + picked.size() + "个模型 · " + free + "个免费"));
         };
         refresh[0] = () -> {
             // 重建前收割当前输入：否则筛选/全选/展开会清空未保存的 EditText 内容
@@ -4306,9 +4306,9 @@ public class AddProviderActivity extends Activity {
             }));
             for (int i = 0; i < modeChips.size(); i++) {
                 TextView chip = modeChips.get(i);
-                if ((chip.getText().toString().equals("首选最佳") && best[0])
-                        || (chip.getText().toString().equals("仅免费") && freeOnly[0])
-                        || (chip.getText().toString().equals("不对外") && none[0])) {
+                if ((chip.getText().toString().equals(I18n.t("首选最佳")) && best[0])
+                        || (chip.getText().toString().equals(I18n.t("仅免费")) && freeOnly[0])
+                        || (chip.getText().toString().equals(I18n.t("不对外")) && none[0])) {
                     chip.setBackground(ui.round(
                             ui.col(M3.SURFACE_CONTAINER_HIGHEST), 999));
                     chip.setTextColor(ui.col(M3.ON_SURFACE));
@@ -4333,7 +4333,7 @@ public class AddProviderActivity extends Activity {
                 boolean on = picked.contains(mid);
                 android.widget.CheckBox box = new android.widget.CheckBox(this);
                 box.setChecked(on);
-                box.setContentDescription(mid + " 是否对外提供");
+                box.setContentDescription(I18n.t(mid + " 是否对外提供"));
                 box.setOnCheckedChangeListener((b, checked) -> {
                     if (checked) { picked.add(mid); none[0] = false; }
                     else picked.remove(mid);
@@ -4425,7 +4425,7 @@ public class AddProviderActivity extends Activity {
                         // 还报「模型设置已保存」
                         long ctxVal = Long.parseLong(cv);
                         if (ctxVal <= 0 || ctxVal > 100_000_000L) {
-                            saveBtn.setText("保存");
+                            saveBtn.setText(I18n.t("保存"));
                             saveBtn.setEnabled(true);
                             leaveBusy("model-save");
                             toast("上下文上限超出范围（1 ~ 100000000）");
@@ -4438,14 +4438,14 @@ public class AddProviderActivity extends Activity {
                 if (contextsChanged) bodyJson.put("contexts", contexts);
             } catch (Exception e) {
                 // 组装失败就不要发：定位到字段并中止
-                saveBtn.setText("保存");
+                saveBtn.setText(I18n.t("保存"));
                 saveBtn.setEnabled(true);
                 leaveBusy("model-save");
                 toast("保存中止：有一项数值填得不对（"
                         + e.getClass().getSimpleName() + "），改好再试");
                 return;
             }
-            saveBtn.setText("保存中…");
+            saveBtn.setText(I18n.t("保存中…"));
             saveBtn.setEnabled(false);
             bg(() -> {
                 final MagpieApi.Result r = MagpieApi.post(this, "/api/provider/save",
@@ -4457,7 +4457,7 @@ public class AddProviderActivity extends Activity {
                         dialog.dismiss();
                         loadCatalog();
                     } else {
-                        saveBtn.setText("保存");
+                        saveBtn.setText(I18n.t("保存"));
                         saveBtn.setEnabled(true);
                         toast("保存失败：" + (r == null ? "无响应" : human(r)));
                     }
@@ -4643,7 +4643,7 @@ public class AddProviderActivity extends Activity {
                     0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             ToggleSwitch toggle = new ToggleSwitch(this, ui,
                     m.optBoolean("images"));
-            toggle.setContentDescription(mid + " 可看图开关");
+            toggle.setContentDescription(I18n.t(mid + " 可看图开关"));
             toggle.setLayoutParams(new LinearLayout.LayoutParams(
                     ui.dp(60), ui.dp(40)));
             imageToggles.put(mid, toggle);
@@ -4826,7 +4826,7 @@ public class AddProviderActivity extends Activity {
         }
 
         EditText nameIn = field("供应商名称", false);
-        nameIn.setText(copyOf != null ? str(copyOf, "name") + " 副本"
+        nameIn.setText(copyOf != null ? str(copyOf, "name") + I18n.t(" 副本")
                 : paste != null && !paste.name.isEmpty() ? paste.name : presetName);
         EditText baseIn = field("https://example.com/v1", false);
         if (paste != null) baseIn.setText(paste.baseUrl);
@@ -4834,8 +4834,8 @@ public class AddProviderActivity extends Activity {
                 || "local".equals(str(preset, "kind")))) {
             baseIn.setText("local".equals(str(preset, "kind"))
                     ? str(preset, "chat") : "");
-            baseIn.setHint(str(preset, "endpoint").isEmpty()
-                    ? str(preset, "chat") : str(preset, "endpoint"));
+            baseIn.setHint(I18n.t(str(preset, "endpoint").isEmpty()
+                    ? str(preset, "chat") : str(preset, "endpoint")));
         }
         final String[] customApi = {paste != null ? paste.api : "chat"};
         EditText keyIn = field(preset != null && preset.optBoolean("noKey")
@@ -4930,7 +4930,7 @@ public class AddProviderActivity extends Activity {
         eye.setGravity(Gravity.CENTER);
         eye.setMinWidth(ui.dp(48));
         eye.setMinHeight(ui.dp(48));
-        eye.setContentDescription("显示或隐藏 Key");
+        eye.setContentDescription(I18n.t("显示或隐藏 Key"));
         final boolean[] shown = {false};
         eye.setOnClickListener(v -> {
             shown[0] = !shown[0];
@@ -4938,7 +4938,7 @@ public class AddProviderActivity extends Activity {
                     | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
                     | (shown[0] ? InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
                     : InputType.TYPE_TEXT_VARIATION_PASSWORD));
-            eye.setText(shown[0] ? "隐藏" : "显示");
+            eye.setText(I18n.t(shown[0] ? "隐藏" : "显示"));
         });
         keyRow.addView(eye);
         keyCard.addView(keyRow);
@@ -4957,7 +4957,7 @@ public class AddProviderActivity extends Activity {
             @Override
             public void afterTextChanged(Editable s) {
                 String hint = PasteParse.keyPrefixHint(s.toString());
-                keyHint.setText(hint != null ? hint : "Key 只存核心，不进 App 日志。");
+                keyHint.setText(I18n.t(hint != null ? hint : "Key 只存核心，不进 App 日志。"));
             }
         });
         String keysUrl = preset == null ? "" : str(preset, "keysUrl");
@@ -5104,8 +5104,8 @@ public class AddProviderActivity extends Activity {
         actions.setLayoutParams(ui.matchWrap(16));
         TextView testBtn = ghostButton("测试连通", () -> {
             String err = validate.apply(false);
-            if (err != null) { status.setText(err); return; }
-            status.setText("正在测试…");
+            if (err != null) { status.setText(I18n.t(err)); return; }
+            status.setText(I18n.t("正在测试…"));
             // 表单快照必须在主线程取：原来在 bg 里调 bodyOf.get()，
             // 后台线程读 EditText 是非法的，而且取到的是「请求发出时」
             // 而不是「点击时」的内容
@@ -5113,26 +5113,26 @@ public class AddProviderActivity extends Activity {
             bg(() -> {
                 MagpieApi.Result r = MagpieApi.post(this, "/api/provider/test",
                         snap, MagpieApi.WRITE_MS);
-                onUi(() -> status.setText(r.ok()
-                        ? testResultsText(r.json()) : "测试没跑成：" + human(r)));
+                onUi(() -> status.setText(I18n.t(r.ok()
+                        ? testResultsText(r.json()) : "测试没跑成：" + human(r))));
             });
         });
         TextView detectBtn = ghostButton("检测 API 类型", () -> {
             String err = validate.apply(false);
-            if (err != null) { status.setText(err); return; }
-            status.setText("正在逐个 API 类型检测…");
+            if (err != null) { status.setText(I18n.t(err)); return; }
+            status.setText(I18n.t("正在逐个 API 类型检测…"));
             final String snap2 = bodyOf.get().toString();
             bg(() -> {
                 MagpieApi.Result r = MagpieApi.post(this, "/api/provider/detect",
                         snap2, MagpieApi.WRITE_MS);
-                onUi(() -> status.setText(r.ok()
-                        ? testResultsText(r.json()) : "检测没跑成：" + human(r)));
+                onUi(() -> status.setText(I18n.t(r.ok()
+                        ? testResultsText(r.json()) : "检测没跑成：" + human(r))));
             });
         });
         TextView listBtn = ghostButton("拉模型表", () -> {
             String err = validate.apply(false);
-            if (err != null) { status.setText(err); return; }
-            status.setText("正在拉模型表…");
+            if (err != null) { status.setText(I18n.t(err)); return; }
+            status.setText(I18n.t("正在拉模型表…"));
             final String snap3 = bodyOf.get().toString();
             final int myGen3 = ++modelListGen;
             bg(() -> {
@@ -5145,7 +5145,7 @@ public class AddProviderActivity extends Activity {
                         return;
                     }
                     if (!r.ok() || r.json() == null) {
-                        status.setText("拉模型失败：" + human(r) + " 也可以手工填模型 id。");
+                        status.setText(I18n.t("拉模型失败：" + human(r) + " 也可以手工填模型 id。"));
                         return;
                     }
                     fetched.clear();
@@ -5157,7 +5157,7 @@ public class AddProviderActivity extends Activity {
                             if (!str(x, "model").isEmpty()) fetched.add(str(x, "model"));
                         }
                     }
-                    status.setText("拉到 " + fetched.size() + " 个模型，勾选要用的（不勾则用厂商列表）。");
+                    status.setText(I18n.t("拉到 " + fetched.size() + " 个模型，勾选要用的（不勾则用厂商列表）。"));
                     fetchedBox.removeAllViews();
                     LinearLayout c = card();
                     for (int i = 0; i < fetched.size(); i++) {
@@ -5192,10 +5192,10 @@ public class AddProviderActivity extends Activity {
             String err = validate.apply(true);
             if (err != null) {
                 leaveBusy("form-save");
-                status.setText(err);
+                status.setText(I18n.t(err));
                 return;
             }
-            status.setText("正在保存并拉模型表…");
+            status.setText(I18n.t("正在保存并拉模型表…"));
             JSONObject body = bodyOf.get();
             try {
                 String id = preset != null ? str(preset, "id")
@@ -5223,8 +5223,8 @@ public class AddProviderActivity extends Activity {
                         closeOverlays();
                         loadCatalog();
                     } else {
-                        status.setText("保存失败：" + (r == null ? "无响应" : human(r))
-                                + " 改好后可直接重试，不会重复添加。");
+                        status.setText(I18n.t("保存失败：" + (r == null ? "无响应" : human(r))
+                                + " 改好后可直接重试，不会重复添加。"));
                     }
                 });
             });
@@ -5362,7 +5362,7 @@ public class AddProviderActivity extends Activity {
             if (!enterBusy("signin")) {
                 return;   // 连点会建多个会话，取消只能取消最新那个
             }
-            status.setText("正在启动登录…");
+            status.setText(I18n.t("正在启动登录…"));
             pendingLoginKey = expandKey;
             pendingLoginAccounts = totalAccounts();
             JSONObject body = new JSONObject();
@@ -5382,8 +5382,8 @@ public class AddProviderActivity extends Activity {
                 onUi(() -> {
                     leaveBusy("signin");
                     if (r == null || !r.ok() || r.json() == null) {
-                        status.setText("登录启动失败："
-                                + (r == null ? "无响应" : human(r)));
+                        status.setText(I18n.t("登录启动失败："
+                                + (r == null ? "无响应" : human(r))));
                         return;
                     }
                     signInId[0] = str(r.json(), "id");
@@ -5404,7 +5404,7 @@ public class AddProviderActivity extends Activity {
                         "/api/signin/" + Uri.encode(signInId[0]) + "/cancel",
                         "{}", MagpieApi.READ_MS));
             }
-            status.setText("已取消");
+            status.setText(I18n.t("已取消"));
         });
         row.addView(cancel);
         content.addView(row);
@@ -5429,7 +5429,7 @@ public class AddProviderActivity extends Activity {
                         if (r.ok()) {
                             onLoginConfirmed(expandKey);
                         } else {
-                            status.setText("添加失败：" + human(r));
+                            status.setText(I18n.t("添加失败：" + human(r)));
                         }
                     });
                 });
@@ -5477,7 +5477,7 @@ public class AddProviderActivity extends Activity {
         if (!str(o, "instructions").isEmpty()) {
             sb.append("\n").append(str(o, "instructions"));
         }
-        status.setText(sb.toString());
+        status.setText(I18n.t(sb.toString()));
         boolean needsPaste = o.optBoolean("pasteCallback")
                 || o.optBoolean("pasteCode") || o.optBoolean("pasteKey");
         pasteCard.setVisibility(needsPaste ? View.VISIBLE : View.GONE);
@@ -5508,7 +5508,7 @@ public class AddProviderActivity extends Activity {
                 // 线程和请求一直挂着到 Activity 销毁
                 if (System.currentTimeMillis() > deadline) {
                     onUi(() -> {
-                        status.setText("登录超时（超过 10 分钟），请重新发起。");
+                        status.setText(I18n.t("登录超时（超过 10 分钟），请重新发起。"));
                         clearPendingLogin();
                     });
                     return;
@@ -5524,7 +5524,7 @@ public class AddProviderActivity extends Activity {
                 if (r == null || !r.ok() || r.json() == null) {
                     if (++failures >= 5) {
                         onUi(() -> {
-                            status.setText("登录状态读不到了，先确认网关在运行，再重试登录。");
+                            status.setText(I18n.t("登录状态读不到了，先确认网关在运行，再重试登录。"));
                             clearPendingLogin();
                         });
                         return;
@@ -6020,7 +6020,7 @@ public class AddProviderActivity extends Activity {
 
     private View discoverBar(List<JSONObject> all) {
         LinearLayout box = ui.column();
-        box.setContentDescription("插件标签条");
+        box.setContentDescription(I18n.t("插件标签条"));
         // tags 与上一行拉开距离（真机反馈贴太近）
         box.setLayoutParams(ui.matchWrap(14));
         box.setPadding(0, ui.dp(4), 0, 0);
@@ -6286,6 +6286,7 @@ public class AddProviderActivity extends Activity {
                 }
             }
             if (text != null && !text.isEmpty()) {
+                text = I18n.t(text);
                 int start = b.length();
                 b.append(text);
                 b.setSpan(new ForegroundColorSpan(col), start, b.length(),
@@ -6316,7 +6317,7 @@ public class AddProviderActivity extends Activity {
     private ToggleSwitch pluginToggle(JSONObject entry, String name) {
         boolean off = entry.optBoolean("off");
         ToggleSwitch toggle = new ToggleSwitch(this, ui, !off);
-        toggle.setContentDescription(name + "启停开关");
+        toggle.setContentDescription(I18n.t(name + "启停开关"));
         toggle.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(60), ui.dp(40)));
         final boolean[] reverting = {false};
         toggle.setToggleInterceptor(target -> {
@@ -6386,9 +6387,9 @@ public class AddProviderActivity extends Activity {
         // 用 showDialogNoJump（show 前就把窗口背景/宽度设好），
         // 不再走 confirm() 的 show 后再改窗口 —— 那样会抖一下。
         AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle("删除插件 " + name + "？")
-                .setMessage("插件会被移除，它提供的账号将不可用。确认后立即删除。")
-                .setPositiveButton("删除插件", (d, w) -> {
+                .setTitle(I18n.t("删除插件 " + name + "？"))
+                .setMessage(I18n.t("插件会被移除，它提供的账号将不可用。确认后立即删除。"))
+                .setPositiveButton(I18n.t("删除插件"), (d, w) -> {
                     JSONObject body = new JSONObject();
                     try { body.put("spec", str(entry, "spec")); }
                     catch (Exception ignored) { }
@@ -6414,7 +6415,7 @@ public class AddProviderActivity extends Activity {
                         });
                     });
                 })
-                .setNegativeButton("取消", null)
+                .setNegativeButton(I18n.t("取消"), null)
                 .create();
         showDialogNoJump(dlg);
     }
@@ -6827,7 +6828,7 @@ public class AddProviderActivity extends Activity {
         CharSequence smeta = socialMeta(lst, e);
         if (smeta.length() > 0) {
             TextView mt = ui.text("", 11.5f, M3.ON_SURFACE_VARIANT, false);
-            mt.setText(smeta);
+            mt.setText(I18n.t(smeta));
             mt.setMaxLines(2);
             mt.setEllipsize(TextUtils.TruncateAt.END);
             mt.setLayoutParams(ui.matchWrap(2));
@@ -6979,11 +6980,11 @@ public class AddProviderActivity extends Activity {
         t.setOnClickListener(v -> {
             if (listBox.getVisibility() == View.VISIBLE) {
                 listBox.setVisibility(View.GONE);
-                t.setText("更新内容 ›");
+                t.setText(I18n.t("更新内容 ›"));
                 return;
             }
             listBox.setVisibility(View.VISIBLE);
-            t.setText("更新内容 ⌄");
+            t.setText(I18n.t("更新内容 ⌄"));
             if (loaded[0]) return;
             loaded[0] = true;
             bg(() -> {
@@ -6996,7 +6997,7 @@ public class AddProviderActivity extends Activity {
                     JSONArray arr = changes == null ? null : changes.optJSONArray(pkg);
                     if (arr == null || arr.length() == 0) {
                         listBox.setVisibility(View.GONE);
-                        t.setText("更新内容（暂无）");
+                        t.setText(I18n.t("更新内容（暂无）"));
                         return;
                     }
                     for (int k = 0; k < arr.length(); k++) {
@@ -7259,11 +7260,11 @@ public class AddProviderActivity extends Activity {
             return;
         }
         AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle("插件有 " + warns + " 条安全警告")
-                .setMessage(PluginHeld.summary(report))
-                .setPositiveButton("仍然安装", (d, w) ->
+                .setTitle(I18n.t("插件有 " + warns + " 条安全警告"))
+                .setMessage(I18n.t(PluginHeld.summary(report)))
+                .setPositiveButton(I18n.t("仍然安装"), (d, w) ->
                         installPlugin(spec, key, providerIds, afterDone, warns))
-                .setNegativeButton("取消", (d, w) -> {
+                .setNegativeButton(I18n.t("取消"), (d, w) -> {
                     installNote.put(key, "安装已取消（安全警告未确认）");
                     renderPlugins();
                 })
@@ -7414,9 +7415,9 @@ public class AddProviderActivity extends Activity {
             input.setText(cur == null ? "{}" : cur.toString());
             input.setTypeface(Typeface.MONOSPACE);
             AlertDialog dlg = new AlertDialog.Builder(this)
-                    .setTitle(name + " 选项")
+                    .setTitle(I18n.t(name + " 选项"))
                     .setView(input)
-                    .setPositiveButton("保存", (d, w) -> {
+                    .setPositiveButton(I18n.t("保存"), (d, w) -> {
                         try {
                             JSONObject opts = new JSONObject(
                                     input.getText().toString().trim());
@@ -7427,7 +7428,7 @@ public class AddProviderActivity extends Activity {
                             toast("JSON 格式不对，没保存");
                         }
                     })
-                    .setNegativeButton("取消", null)
+                    .setNegativeButton(I18n.t("取消"), null)
                     .create();
             Ui.style(this, dlg);
             dlg.show();
@@ -7449,7 +7450,7 @@ public class AddProviderActivity extends Activity {
             JSONObject b = items.get(i);
             if (i > 0) c.addView(SheetKit.divider(this, ui));
             ToggleSwitch toggle = new ToggleSwitch(this, ui, b.optBoolean("on"));
-            toggle.setContentDescription(str(b, "name") + "开关");
+            toggle.setContentDescription(I18n.t(str(b, "name") + "开关"));
             toggle.setOnCheckedChangeListener((btn, checked) -> {
                 JSONObject body = new JSONObject();
                 try {
@@ -7500,7 +7501,7 @@ public class AddProviderActivity extends Activity {
         boolean mirror = pluginsState != null && pluginsState.optBoolean("mirror");
         c.addView(SheetKit.divider(this, ui));
         final ToggleSwitch mirrorToggle = new ToggleSwitch(this, ui, mirror);
-        mirrorToggle.setContentDescription("国内镜像开关");
+        mirrorToggle.setContentDescription(I18n.t("国内镜像开关"));
         final boolean[] mirrorToggleBusy = {false};
         mirrorToggle.setOnCheckedChangeListener((btn, checked) -> {
             // 防重入：快速连拨会乱序，回滚也会错
@@ -7545,9 +7546,9 @@ public class AddProviderActivity extends Activity {
                             false);
                     input.setText(registry);
                     AlertDialog dlg = new AlertDialog.Builder(this)
-                            .setTitle("npm 注册表")
+                            .setTitle(I18n.t("npm 注册表"))
                             .setView(input)
-                            .setPositiveButton("保存", (d, w) -> {
+                            .setPositiveButton(I18n.t("保存"), (d, w) -> {
                                 String url = input.getText().toString().trim();
                                 // 允许留空（恢复默认），非空必须是 https：注册表决定了
                                 // 插件从哪儿下载、下载到的是什么包，明文源等于让同网段
@@ -7573,7 +7574,7 @@ public class AddProviderActivity extends Activity {
                                     });
                                 });
                             })
-                            .setNegativeButton("取消", null)
+                            .setNegativeButton(I18n.t("取消"), null)
                             .create();
                     Ui.style(this, dlg);
                     dlg.show();
@@ -7749,11 +7750,11 @@ public class AddProviderActivity extends Activity {
         histToggle.setOnClickListener(v -> {
             if (histList.getVisibility() == View.VISIBLE) {
                 histList.setVisibility(View.GONE);
-                histToggle.setText("更新日志  ›");
+                histToggle.setText(I18n.t("更新日志  ›"));
                 return;
             }
             histList.setVisibility(View.VISIBLE);
-            histToggle.setText("更新日志  ⌄");
+            histToggle.setText(I18n.t("更新日志  ⌄"));
             if (histLoaded[0]) return;
             histLoaded[0] = true;
             bg(() -> {
@@ -7766,7 +7767,7 @@ public class AddProviderActivity extends Activity {
                     JSONArray arr = changes == null ? null : changes.optJSONArray(pkg);
                     if (arr == null || arr.length() == 0) {
                         histList.setVisibility(View.GONE);
-                        histToggle.setText("更新日志（暂无）");
+                        histToggle.setText(I18n.t("更新日志（暂无）"));
                         return;
                     }
                     histList.removeAllViews();
@@ -7848,7 +7849,7 @@ public class AddProviderActivity extends Activity {
                         String d = up.substring(8, 10);
                         View uv = updatedCell.findViewWithTag("updatedValue");
                         if (uv instanceof TextView) {
-                            ((TextView) uv).setText(y + "年" + mo + "月" + d + "日");
+                            ((TextView) uv).setText(I18n.date(y, mo, d));
                         }
                     }
                     body = str(r.json(), "readme");
@@ -7876,6 +7877,10 @@ public class AddProviderActivity extends Activity {
                 int y = Integer.parseInt(s.substring(0, 4));
                 int m = Integer.parseInt(s.substring(5, 7));
                 int d = Integer.parseInt(s.substring(8, 10));
+                if (I18n.isEnglish()) {
+                    return I18n.date(String.valueOf(y),
+                            (m < 10 ? "0" : "") + m, (d < 10 ? "0" : "") + d);
+                }
                 return y + "年" + m + "月" + d + "日";
             } catch (Throwable ignored) {
             }
@@ -7890,7 +7895,7 @@ public class AddProviderActivity extends Activity {
         final boolean[] liked = {false};
         final int[] likes = {0};
         final Runnable paint = () -> {
-            b.setText((liked[0] ? "♥ " : "♡ ") + fmtCount(likes[0]));
+            b.setText(I18n.t((liked[0] ? "♥ " : "♡ ") + fmtCount(likes[0])));
             b.setTextColor(ui.col(liked[0] ? M3.ON_SURFACE : M3.ON_SURFACE_VARIANT));
             b.setVisibility(View.VISIBLE);
         };
@@ -8190,13 +8195,13 @@ public class AddProviderActivity extends Activity {
     private static String fmtCount(int n) {
         if (n >= 1_000_000) {
             double v = n / 1_000_000.0;
-            return (n >= 10_000_000 ? String.format(Locale.US, "%.0f", v)
-                    : String.format(Locale.US, "%.1f", v)) + "M";
+            return (n >= 10_000_000 ? I18n.format(Locale.US, "%.0f", v)
+                    : I18n.format(Locale.US, "%.1f", v)) + "M";
         }
         if (n >= 1000) {
             double v = n / 1000.0;
-            return (n >= 10000 ? String.format(Locale.US, "%.0f", v)
-                    : String.format(Locale.US, "%.1f", v)) + "k";
+            return (n >= 10000 ? I18n.format(Locale.US, "%.0f", v)
+                    : I18n.format(Locale.US, "%.1f", v)) + "k";
         }
         return String.valueOf(n);
     }
@@ -8318,12 +8323,12 @@ public class AddProviderActivity extends Activity {
                     body.toString(), MagpieApi.WRITE_MS);
             onUi(() -> {
                 if (!r.ok() || r.json() == null) {
-                    status.setText("登录问答读取失败：" + human(r));
+                    status.setText(I18n.t("登录问答读取失败：" + human(r)));
                     return;
                 }
                 JSONObject o = r.json();
                 if (!str(o, "error").isEmpty()) {
-                    status.setText(str(o, "error"));
+                    status.setText(I18n.t(str(o, "error")));
                     return;
                 }
                 // 先把这一题的答案记下来，再决定下一步 ——
@@ -8351,7 +8356,7 @@ public class AddProviderActivity extends Activity {
         formBox.removeAllViews();
         String msg = str(prompt.optJSONObject("messages"), "zh");
         if (msg.isEmpty()) msg = str(prompt, "message");
-        status.setText(msg);
+        status.setText(I18n.t(msg));
         List<JSONObject> options = objects(arr(prompt, "options"));
         if (!options.isEmpty()) {
             LinearLayout c = card();
@@ -8387,7 +8392,7 @@ public class AddProviderActivity extends Activity {
                                        int methodIndex, Map<String, String> inputs,
                                        TextView status, LinearLayout formBox) {
         formBox.removeAllViews();
-        status.setText("问答完成，开始登录。");
+        status.setText(I18n.t("问答完成，开始登录。"));
         boolean isApi = "api".equals(str(method, "type"));
         boolean noKey = method.optBoolean("keyless") || method.optBoolean("keyAsked");
         EditText keyIn = compactField(str(method, "placeholder").isEmpty()
@@ -8426,7 +8431,7 @@ public class AddProviderActivity extends Activity {
         TextView start = compactButton("开始登录", true, () -> {
             // 空 key 先校验：原来会把 key:"" 发给核心，登录按缺省走或直接失败
             if (isApi && !noKey && keyIn.getText().toString().trim().isEmpty()) {
-                status.setText("先填 API Key。");
+                status.setText(I18n.t("先填 API Key。"));
                 return;
             }
             // 防重入：连点会建多个 signin 会话，signInId 被覆盖，
@@ -8434,7 +8439,7 @@ public class AddProviderActivity extends Activity {
             if (!enterBusy("plugin-signin")) {
                 return;
             }
-            status.setText("正在启动登录…");
+            status.setText(I18n.t("正在启动登录…"));
             JSONObject body = new JSONObject();
             try {
                 body.put("provider", str(sub, "pid"));
@@ -8454,8 +8459,8 @@ public class AddProviderActivity extends Activity {
                 onUi(() -> {
                     leaveBusy("plugin-signin");
                     if (r == null || !r.ok() || r.json() == null) {
-                        status.setText("登录启动失败："
-                                + (r == null ? "无响应" : human(r)));
+                        status.setText(I18n.t("登录启动失败："
+                                + (r == null ? "无响应" : human(r))));
                         return;
                     }
                     signInId[0] = str(r.json(), "id");

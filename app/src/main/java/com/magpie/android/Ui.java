@@ -1582,7 +1582,7 @@ final class Ui {
 
     private TextView textColor0(String s, float sp, int argb, boolean bold, boolean fixed) {
         TextView t = new TextView(ctx);
-        t.setText(s == null ? "" : s);
+        t.setText(I18n.t(s == null ? "" : s));
         t.setTextSize(TypedValue.COMPLEX_UNIT_PX, fixed ? spPxFixed(sp) : spPx(sp));
         t.setTextColor(argb);
         // 不要写 setTypeface(t.getTypeface(), BOLD)：getTypeface() 首次返回 null，
@@ -1853,7 +1853,7 @@ final class Ui {
         btn.setEnabled(false);
         btn.setAlpha(0.6f);
         if (label != null && busyText != null) {
-            label.setText(busyText);
+            label.setText(I18n.t(busyText));
         }
         final android.app.Activity act = (ctx instanceof android.app.Activity)
                 ? (android.app.Activity) ctx : null;
@@ -1865,7 +1865,7 @@ final class Ui {
                     btn.setEnabled(true);
                     btn.setAlpha(1f);
                     if (label != null && oldText != null) {
-                        label.setText(oldText);
+                        label.setText(I18n.t(oldText));
                     }
                 };
                 if (act != null && !act.isFinishing()) {
@@ -2223,7 +2223,7 @@ final class Ui {
                     }
                     float cx = i * (bw + gap) + bw / 2f;
                     cx = Math.max(16 * density, Math.min(w - 16 * density, cx));
-                    canvas.drawText(labels[i], cx, h - 2 * density, labelPaint);
+                    canvas.drawText(I18n.t(labels[i]), cx, h - 2 * density, labelPaint);
                 }
             }
         }
@@ -2470,13 +2470,13 @@ final class Ui {
                 float y = padT + ch * i / 4f;
                 canvas.drawLine(padL, y, w - padR, y, gridPaint);
                 float val = max * (4 - i) / 4f;
-                canvas.drawText(shortNum(val), padL - 4 * density,
+                canvas.drawText(I18n.t(shortNum(val)), padL - 4 * density,
                         y + 3 * density, textPaint);
             }
 
             if (values.length == 0) {
                 textPaint.setTextAlign(Paint.Align.CENTER);
-                canvas.drawText("暂无数据", w / 2f, padT + ch / 2f, textPaint);
+            canvas.drawText(I18n.t("暂无数据"), w / 2f, padT + ch / 2f, textPaint);
                 textPaint.setTextAlign(Paint.Align.RIGHT);
                 return;
             }
@@ -2560,7 +2560,7 @@ final class Ui {
                         continue;
                     }
                     float cx = Math.max(20 * density, Math.min(w - 20 * density, xs[i]));
-                    canvas.drawText(labels[i], cx, h - 4 * density, textPaint);
+                    canvas.drawText(I18n.t(labels[i]), cx, h - 4 * density, textPaint);
                 }
                 textPaint.setTextAlign(Paint.Align.RIGHT);
             }
@@ -2694,7 +2694,7 @@ final class Ui {
 
             if (header != null && !header.isEmpty()) {
                 android.widget.TextView ht = new android.widget.TextView(getContext());
-                ht.setText(header);
+                ht.setText(I18n.t(header));
                 ht.setTextColor(text);
                 ht.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11.5f);
                 ht.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
@@ -2703,7 +2703,7 @@ final class Ui {
             }
             if (rows.isEmpty()) {
                 android.widget.TextView et = new android.widget.TextView(getContext());
-                et.setText("暂无明细");
+                et.setText(I18n.t("暂无明细"));
                 et.setTextColor(text);
                 et.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10f);
                 box.addView(et);
@@ -2735,20 +2735,20 @@ final class Ui {
                                 0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
                 row.addView(texts, tlp);
                 android.widget.TextView nm = new android.widget.TextView(getContext());
-                nm.setText(r.name == null ? "" : r.name);
+                nm.setText(I18n.t(r.name == null ? "" : r.name));
                 nm.setTextColor(text);
                 nm.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f);
                 texts.addView(nm);
                 if (r.sub != null && !r.sub.isEmpty()) {
                     android.widget.TextView sb = new android.widget.TextView(getContext());
-                    sb.setText(r.sub);
+                    sb.setText(I18n.t(r.sub));
                     sb.setTextColor(text);
                     sb.setAlpha(0.7f);
                     sb.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 9f);
                     texts.addView(sb);
                 }
                 android.widget.TextView val = new android.widget.TextView(getContext());
-                val.setText(r.value == null ? "" : r.value);
+                val.setText(I18n.t(r.value == null ? "" : r.value));
                 val.setTextColor(accent);
                 val.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
                 val.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f);
@@ -2886,11 +2886,11 @@ final class Ui {
                 Paint hp = new Paint(tp);
                 hp.setFakeBoldText(true);
                 hp.setTextSize(11f * density);
-                canvas.drawText(header, left + padIn, y, hp);
+                canvas.drawText(I18n.t(header), left + padIn, y, hp);
                 y += 16 * density;
             }
             if (rows.isEmpty()) {
-                canvas.drawText("暂无明细", left + padIn, y, sp);
+            canvas.drawText(I18n.t("暂无明细"), left + padIn, y, sp);
             }
             for (int i = 0; i < maxRows; i++) {
                 Row r = rows.get(i);
@@ -2899,12 +2899,12 @@ final class Ui {
                 dot.setColor(r.color == 0 ? accent : r.color);
                 canvas.drawCircle(x + 4 * density, y - 3.5f * density, 3.5f * density, dot);
                 float tx = x + 8 * density + 6 * density;
-                canvas.drawText(r.name == null ? "" : r.name, tx, y, tp);
+                canvas.drawText(I18n.t(r.name == null ? "" : r.name), tx, y, tp);
                 float rightX = left + cardW - padIn;
-                canvas.drawText(r.value == null ? "" : r.value, rightX, y, vp);
+                canvas.drawText(I18n.t(r.value == null ? "" : r.value), rightX, y, vp);
                 boolean hasSub = r.sub != null && !r.sub.isEmpty();
                 if (hasSub) {
-                    canvas.drawText(r.sub, tx, y + subH, sp);
+                    canvas.drawText(I18n.t(r.sub), tx, y + subH, sp);
                 }
                 y += rowH + (hasSub ? subH : 0);
             }
@@ -2925,7 +2925,7 @@ final class Ui {
             if (v >= 100) {
                 return String.valueOf(Math.round(v));
             }
-            String s = String.format(java.util.Locale.US, "%.1f", v);
+            String s = I18n.format(java.util.Locale.US, "%.1f", v);
             return s.endsWith(".0") ? s.substring(0, s.length() - 2) : s;
         }
     }

@@ -783,7 +783,7 @@ final class MinimalPageRoutes extends MinimalPage {
         if (sum <= 0) {
             return "0%";
         }
-        return String.format(Locale.US, "%.1f%%", part * 100.0 / sum);
+        return I18n.format(Locale.US, "%.1f%%", part * 100.0 / sum);
     }
 
     private static String shorten(String s, int max) {

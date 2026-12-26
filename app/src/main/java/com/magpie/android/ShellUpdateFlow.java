@@ -114,7 +114,7 @@ final class ShellUpdateFlow {
                 act.getString(R.string.shell_checking), false,
                 () -> {
                     cancelled[0] = true;
-                    Toast.makeText(act, "已取消检查更新", Toast.LENGTH_SHORT).show();
+                    I18n.toast(act, "已取消检查更新", Toast.LENGTH_SHORT).show();
                 });
         final long started = System.currentTimeMillis();
 
@@ -275,8 +275,8 @@ final class ShellUpdateFlow {
         if (!ShellUpdater.safeDownloadUrl(url)) {
             AlertDialog bad = new AlertDialog.Builder(act)
                     .setTitle(R.string.shell_update_title)
-                    .setMessage("这个下载地址不是 https，为了安全不会下载：\n\n" + url
-                            + "\n\n请在更新设置里换回官方源，或到 Release 页手动下载。")
+                    .setMessage(I18n.t("这个下载地址不是 https，为了安全不会下载：\n\n" + url
+                            + "\n\n请在更新设置里换回官方源，或到 Release 页手动下载。"))
                     .setPositiveButton(android.R.string.ok, null)
                     .setNeutralButton(R.string.shell_open_page,
                             (d, w) -> openPage(act, ShellUpdater.releasesPage()))
@@ -298,7 +298,7 @@ final class ShellUpdateFlow {
                                     Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                                     Uri.parse("package:" + act.getPackageName())));
                         } catch (Exception e) {
-                            Toast.makeText(act, R.string.shell_install_failed,
+                            I18n.toast(act, R.string.shell_install_failed,
                                     Toast.LENGTH_LONG).show();
                         }
                     })
@@ -336,7 +336,7 @@ final class ShellUpdateFlow {
                     }
                     deleteQuietly(new File(new File(act.getCacheDir(), "apk"),
                             "magpie-update.apk.tmp"));
-                    Toast.makeText(act, "已取消下载", Toast.LENGTH_SHORT).show();
+                    I18n.toast(act, "已取消下载", Toast.LENGTH_SHORT).show();
                 });
         Thread worker = new Thread(() -> {
             File apk = null;
@@ -375,8 +375,8 @@ final class ShellUpdateFlow {
                 if (why != null || file == null) {
                     AlertDialog dlg = new AlertDialog.Builder(act)
                             .setTitle(R.string.shell_update_title)
-                            .setMessage(act.getString(R.string.shell_download_failed, why)
-                                    + "\n\n可到 Release 页手动下载完整包（没装内核、或轻量包不适用时，请下完整包）。")
+                            .setMessage(I18n.t(act.getString(R.string.shell_download_failed, why)
+                                    + "\n\n可到 Release 页手动下载完整包（没装内核、或轻量包不适用时，请下完整包）。"))
                             .setPositiveButton(android.R.string.ok, null)
                             .setNeutralButton(R.string.shell_open_page,
                                     (d, w) -> openPage(act, ShellUpdater.releasesPage()))
@@ -399,11 +399,11 @@ final class ShellUpdateFlow {
                     Log.w(TAG, "更新包校验不通过: " + vr.reason);
                     deleteQuietly(file);
                     AlertDialog bad = new AlertDialog.Builder(act)
-                            .setTitle("更新包校验不通过")
-                            .setMessage("下载到的安装包没有通过校验，已丢弃：\n\n"
+                            .setTitle(I18n.t("更新包校验不通过"))
+                            .setMessage(I18n.t("下载到的安装包没有通过校验，已丢弃：\n\n"
                                     + vr.reason
                                     + "\n\n这通常说明下载源被替换或文件损坏。"
-                                    + "建议改用官方源，或到 Release 页手动下载。")
+                                    + "建议改用官方源，或到 Release 页手动下载。"))
                             .setPositiveButton(android.R.string.ok, null)
                             .setNeutralButton(R.string.shell_open_page,
                                     (d, w) -> openPage(act, ShellUpdater.releasesPage()))
@@ -415,7 +415,7 @@ final class ShellUpdateFlow {
                     bad.show();
                     return;
                 }
-                Toast.makeText(act, "已下载" + pkgKindLabel(url) + "，正在打开安装器…",
+                I18n.toast(act, "已下载" + pkgKindLabel(url) + "，正在打开安装器…",
                         Toast.LENGTH_SHORT).show();
                 install(act, file);
             });
@@ -444,7 +444,7 @@ final class ShellUpdateFlow {
             act.startActivity(i);
         } catch (Exception e) {
             Log.w(TAG, "拉起安装器失败: " + e);
-            Toast.makeText(act, R.string.shell_install_failed, Toast.LENGTH_LONG).show();
+            I18n.toast(act, R.string.shell_install_failed, Toast.LENGTH_LONG).show();
         }
     }
 

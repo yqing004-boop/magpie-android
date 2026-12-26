@@ -475,7 +475,7 @@ final class NativePageMasking extends NativePage {
     }
 
     private void toast(String s) {
-        android.widget.Toast.makeText(host, s, android.widget.Toast.LENGTH_SHORT).show();
+        I18n.toast(host, s, android.widget.Toast.LENGTH_SHORT).show();
     }
 
     /** POST /api/privacy-model：pick / on / off，完成后刷新整页。 */
@@ -681,9 +681,9 @@ final class NativePageMasking extends NativePage {
                     // 色点：和连线同色，标出这条线是哪个 agent
                     dot.setColor(paletteColor(i));
                     canvas.drawCircle(padX + ui.dp(3), ay[i] - ui.dp(4), ui.dp(3), dot);
-                    canvas.drawText(NativeData.pretty(name), padX + ui.dp(10),
+                    canvas.drawText(I18n.t(NativeData.pretty(name)), padX + ui.dp(10),
                             ay[i] - ui.dp(2), text);
-                    canvas.drawText(NativeData.count(NativeData.lng(a, "n")),
+                    canvas.drawText(I18n.t(NativeData.count(NativeData.lng(a, "n"))),
                             padX + ui.dp(10), ay[i] + ui.dp(12), dim);
                 }
                 for (int i = 0; i < pn; i++) {
@@ -692,9 +692,9 @@ final class NativePageMasking extends NativePage {
                     float right = w - padX - ui.dp(10);
                     text.setTextAlign(android.graphics.Paint.Align.RIGHT);
                     dim.setTextAlign(android.graphics.Paint.Align.RIGHT);
-                    canvas.drawText(NativeData.pretty(name), right,
+                    canvas.drawText(I18n.t(NativeData.pretty(name)), right,
                             py[i] - ui.dp(2), text);
-                    canvas.drawText(NativeData.count(NativeData.lng(p, "n")),
+                    canvas.drawText(I18n.t(NativeData.count(NativeData.lng(p, "n"))),
                             right, py[i] + ui.dp(12), dim);
                     // 色点画在文字右边，颜色跟随配对的 agent（同一条线同色）
                     dot.setColor(paletteColor(i));
@@ -702,7 +702,7 @@ final class NativePageMasking extends NativePage {
                 }
                 text.setTextAlign(android.graphics.Paint.Align.CENTER);
                 dim.setTextAlign(android.graphics.Paint.Align.CENTER);
-                canvas.drawText("脱敏", midX, magY + ui.dp(4), dim);
+        canvas.drawText(I18n.t("脱敏"), midX, magY + ui.dp(4), dim);
             }
 
             @Override
@@ -755,8 +755,8 @@ final class NativePageMasking extends NativePage {
                 peak = i;
             }
         }
-        chart.setContentDescription("按天脱敏量柱状图：共 " + totalN + " 次"
-                + (n > 0 ? "，最高 " + labels[peak] + " " + (long) vals[peak] + " 次" : ""));
+        chart.setContentDescription(I18n.t("按天脱敏量柱状图：共 " + totalN + " 次"
+                + (n > 0 ? "，最高 " + labels[peak] + " " + (long) vals[peak] + " 次" : "")));
         LinearLayout.LayoutParams lp = ui.matchWrap(10);
         chart.setLayoutParams(lp);
         return chart;
@@ -770,9 +770,9 @@ final class NativePageMasking extends NativePage {
         String day = NativeData.str(d, "day", NativeData.str(d, "t", ""));
         if (day.length() >= 10) {
             String[] p = day.substring(5, 10).split("-");
-            return p[0] + "月" + p[1] + "日";
+            return I18n.isEnglish() ? p[0] + "-" + p[1] : p[0] + "月" + p[1] + "日";
         }
-        return "最早";
+        return I18n.t("最早");
     }
 
     // ------------------------------------------------------------------
@@ -1126,7 +1126,7 @@ final class NativePageMasking extends NativePage {
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(ui.dp(2), ui.dp(8), ui.dp(2), ui.dp(8));
 
-        TextView idx = ui.mono(String.format(java.util.Locale.US, "%02d", index),
+        TextView idx = ui.mono(I18n.format(java.util.Locale.US, "%02d", index),
                 10.5f, M3.ON_SURFACE_VARIANT);
         idx.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(26),
                 ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -1247,7 +1247,7 @@ final class NativePageMasking extends NativePage {
             }
             loadingMore = true;
             final String before = lastKey;
-            btn.setText("读取中…");
+            btn.setText(I18n.t("读取中…"));
             btn.setEnabled(false);
             host.bg(() -> {
                 String q = recordsQuery(20) + "&before="
@@ -1256,7 +1256,7 @@ final class NativePageMasking extends NativePage {
                 host.post(() -> {
                     loadingMore = false;
                     if (!r.ok() || r.json() == null) {
-                        btn.setText("加载更早的记录");
+                        btn.setText(I18n.t("加载更早的记录"));
                         btn.setEnabled(true);
                         toast("读取更早的记录失败：" + r.why());
                         return;
@@ -1292,7 +1292,7 @@ final class NativePageMasking extends NativePage {
                     if (!more || lastKey.isEmpty()) {
                         parent.removeView(btn);
                     } else {
-                        btn.setText("加载更早的记录");
+                        btn.setText(I18n.t("加载更早的记录"));
                         btn.setEnabled(true);
                     }
                 });
@@ -1306,8 +1306,8 @@ final class NativePageMasking extends NativePage {
         if (t <= 0) {
             return "";
         }
-        return new java.text.SimpleDateFormat("M月d日 E",
-                java.util.Locale.CHINESE).format(new java.util.Date(t));
+        return new java.text.SimpleDateFormat(I18n.t("M月d日 E"),
+                I18n.javaLocale()).format(new java.util.Date(t));
     }
 
     /** 一条请求小卡：时间 · agent → 厂商 · 数量；模型 + 类型摘要。 */
@@ -1369,7 +1369,7 @@ final class NativePageMasking extends NativePage {
                 : "email".equalsIgnoreCase(topKind) ? 0xFF1565C0
                 : 0xFF757575;
         // 用 drawableLayer 叠色点：用 「●」字符 + 着色 span 最简单
-        pill.setText(("● " + pill.getText().toString()));
+        pill.setText(I18n.t(("● " + pill.getText().toString())));
         android.text.SpannableString sp = new android.text.SpannableString(pill.getText());
         sp.setSpan(new android.text.style.ForegroundColorSpan(dotColor), 0, 1, 0);
         sp.setSpan(new android.text.style.AbsoluteSizeSpan(9, true), 0, 1, 0);
@@ -1834,7 +1834,7 @@ final class NativePageMasking extends NativePage {
         rows.addView(wordList);
         android.widget.EditText input = new android.widget.EditText(host);
         input.setSingleLine(true);
-        input.setHint("输入一个词");
+        input.setHint(I18n.t("输入一个词"));
         input.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13));
         input.setTextColor(ui.col(M3.ON_SURFACE));
         input.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
@@ -1969,13 +1969,13 @@ final class NativePageMasking extends NativePage {
         sw.setLayoutParams(swlp);
         sw.setClickable(true);
         sw.setFocusable(true);
-        sw.setContentDescription(on ? title + "已开启，点按关闭" : title + "已关闭，点按开启");
+        sw.setContentDescription(I18n.t(on ? title + "已开启，点按关闭" : title + "已关闭，点按开启"));
         sw.setTag(on);
         sw.setOnClickListener(v -> {
             // 立即翻转外观，再保存
             final boolean next = !isToggleOn(sw);
             setToggleVisual(ui, sw, next);
-            sw.setContentDescription(next ? title + "已开启，点按关闭" : title + "已关闭，点按开启");
+            sw.setContentDescription(I18n.t(next ? title + "已开启，点按关闭" : title + "已关闭，点按开启"));
             onChange.accept(next);
         });
         row.addView(sw);
@@ -2063,7 +2063,7 @@ final class NativePageMasking extends NativePage {
         // 总闸关着时拦下所有子开关的保存：写了也会被总闸口径盖掉，
         // 不如直接说清楚，免得用户以为改成功了
         if (!Prefs.maskMaster(host)) {
-            status.setText("总开关已关闭：先回脱敏页打开右上角总开关");
+            status.setText(I18n.t("总开关已关闭：先回脱敏页打开右上角总开关"));
             return;
         }
         if (key != null) {
@@ -2072,16 +2072,16 @@ final class NativePageMasking extends NativePage {
             } catch (Exception ignored) {
             }
         }
-        status.setText("保存中…");
+        status.setText(I18n.t("保存中…"));
         host.bg(() -> {
             MagpieApi.Result r = MagpieApi.post(host, "/api/settings",
                     settings.toString(), 20000);
             host.post(() -> {
                 if (r.ok()) {
-                    status.setText("已保存，下一个请求生效");
+                    status.setText(I18n.t("已保存，下一个请求生效"));
                     refresh(true); // 刷新开关状态胶囊
                 } else {
-                    status.setText("保存失败：" + r.why());
+                    status.setText(I18n.t("保存失败：" + r.why()));
                 }
             });
         });

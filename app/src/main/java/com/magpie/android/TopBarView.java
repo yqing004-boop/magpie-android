@@ -162,7 +162,7 @@ final class TopBarView extends ViewGroup {
         title.setVisibility(showBrand && !dotOnly ? VISIBLE : GONE);
         status.setVisibility(dotOnly ? GONE : VISIBLE);
         if (dotOnly && !TextUtils.equals(dot.getContentDescription(), status.getText())) {
-            dot.setContentDescription(status.getText());
+            dot.setContentDescription(I18n.t(status.getText()));
         } else if (!dotOnly && dot.getContentDescription() != null) {
             dot.setContentDescription(null);
         }
@@ -181,8 +181,9 @@ final class TopBarView extends ViewGroup {
             if (!visible) continue;
             String label = level >= Fit.COMPACT && p.compact != null ? p.compact : p.label;
             String text = icons ? "" : label;
-            if (!TextUtils.equals(v.getText(), text)) v.setText(text);
-            String description = icons ? p.label : null;
+            String shownText = I18n.t(text);
+            if (!TextUtils.equals(v.getText(), shownText)) v.setText(shownText);
+            String description = icons ? I18n.t(p.label) : null;
             if (!TextUtils.equals(v.getContentDescription(), description)) {
                 v.setContentDescription(description);
             }

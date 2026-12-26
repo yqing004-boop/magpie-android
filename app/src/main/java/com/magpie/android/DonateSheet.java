@@ -105,7 +105,7 @@ final class DonateSheet {
             if (cm != null) {
                 cm.setPrimaryClip(ClipData.newPlainText("magpie", ALIPAY_URL));
             }
-            Toast.makeText(act, "打不开支付宝，链接已复制：" + ALIPAY_URL, Toast.LENGTH_LONG).show();
+            I18n.toast(act, "打不开支付宝，链接已复制：" + ALIPAY_URL, Toast.LENGTH_LONG).show();
         }
     }
 

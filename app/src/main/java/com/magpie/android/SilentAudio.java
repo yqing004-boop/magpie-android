@@ -417,8 +417,8 @@ final class SilentAudio {
         }
         try {
             ms.setMetadata(new MediaMetadata.Builder()
-                    .putString(MediaMetadata.METADATA_KEY_TITLE, "Magpie 后台运行中")
-                    .putString(MediaMetadata.METADATA_KEY_ARTIST, "静音保活")
+                    .putString(MediaMetadata.METADATA_KEY_TITLE, I18n.t("Magpie 后台运行中"))
+                    .putString(MediaMetadata.METADATA_KEY_ARTIST, I18n.t("静音保活"))
                     .putString(MediaMetadata.METADATA_KEY_ALBUM, "magpie")
                     .build());
         } catch (Throwable ignored) {
@@ -451,7 +451,7 @@ final class SilentAudio {
                 return;
             }
             if (Build.VERSION.SDK_INT >= 26) {
-                NotificationChannel ch = new NotificationChannel(CHANNEL, "静音保活",
+                NotificationChannel ch = new NotificationChannel(CHANNEL, I18n.t("静音保活"),
                         NotificationManager.IMPORTANCE_LOW);
                 ch.setShowBadge(false);
                 ch.setSound(null, null);
@@ -462,8 +462,8 @@ final class SilentAudio {
                     ? new Notification.Builder(app, CHANNEL)
                     : new Notification.Builder(app);
             b.setSmallIcon(R.drawable.ic_shield_check)
-                    .setContentTitle("Magpie 后台运行中")
-                    .setContentText("静音保活已启用")
+                    .setContentTitle(I18n.t("Magpie 后台运行中"))
+                    .setContentText(I18n.t("静音保活已启用"))
                     .setOngoing(true)
                     .setShowWhen(false)
                     .setVisibility(Notification.VISIBILITY_PUBLIC);

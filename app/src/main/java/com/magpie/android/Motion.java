@@ -221,13 +221,13 @@ final class Motion {
             return;
         }
         if (from == to) {
-            tv.setText(fmt.apply(to));
+            tv.setText(I18n.t(fmt.apply(to)));
             return;
         }
         ValueAnimator a = ValueAnimator.ofFloat((float) from, (float) to);
         a.setDuration(450);
         a.setInterpolator(fastOutSlowIn());
-        a.addUpdateListener(anim -> tv.setText(fmt.apply((long) (float) anim.getAnimatedValue())));
+        a.addUpdateListener(anim -> tv.setText(I18n.t(fmt.apply((long) (float) anim.getAnimatedValue()))));
         a.start();
     }
 

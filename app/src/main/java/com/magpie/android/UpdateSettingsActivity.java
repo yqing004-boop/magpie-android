@@ -30,7 +30,7 @@ import java.util.List;
  *
  * <p>保存后直接杀掉 App 自身进程，确保渠道、镜像在下次启动时全部按新值生效。
  */
-public class UpdateSettingsActivity extends Activity {
+public class UpdateSettingsActivity extends I18nActivity {
 
     private int[] c;
 
@@ -80,7 +80,7 @@ public class UpdateSettingsActivity extends Activity {
             Prefs.setStableChannel(this, coreStableSel[0]);
             Prefs.setShellStableChannel(this, shellStableSel[0]);
             Prefs.setUpdateFeed(this, feed.getText().toString());
-            Toast.makeText(this, R.string.update_settings_saved, Toast.LENGTH_SHORT).show();
+            I18n.toast(this, R.string.update_settings_saved, Toast.LENGTH_SHORT).show();
             // 杀掉 App 自身，确保所有设置下次启动全部按新值生效
             v.postDelayed(() -> {
                 android.os.Process.killProcess(android.os.Process.myPid());
@@ -96,7 +96,7 @@ public class UpdateSettingsActivity extends Activity {
         if (cur == null || cur.isEmpty()) {
             mirrorValue.setText(R.string.shell_mirror_official);
         } else {
-            mirrorValue.setText(cur);
+            mirrorValue.setText(I18n.t(cur));
         }
     }
 
@@ -107,7 +107,7 @@ public class UpdateSettingsActivity extends Activity {
 
     private void showAddMirrorDialog(TextView mirrorValue) {
         final EditText input = new EditText(this);
-        input.setHint("https://example.com/");
+        input.setHint(I18n.t("https://example.com/"));
         input.setSingleLine(true);
         input.setTextColor(c[M3.ON_SURFACE]);
         input.setHintTextColor(c[M3.ON_SURFACE_VARIANT]);

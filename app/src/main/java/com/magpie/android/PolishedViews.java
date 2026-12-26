@@ -269,7 +269,7 @@ final class PolishedViews {
             if (cm != null) {
                 cm.setPrimaryClip(ClipData.newPlainText("magpie", s));
             }
-            Toast.makeText(ctx, "已复制", Toast.LENGTH_SHORT).show();
+            I18n.toast(ctx, "已复制", Toast.LENGTH_SHORT).show();
         } catch (Throwable ignored) {
         }
     }
@@ -346,7 +346,7 @@ final class PolishedViews {
         LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         l2.leftMargin = ui.dp(5);
         r1.addView(statCell(ui, "请求数量", NativeData.count(calls),
-                calls == 0 ? "暂无请求" : "成功率 " + String.format(Locale.US, "%.1f%%", okPct),
+                calls == 0 ? "暂无请求" : "成功率 " + I18n.format(Locale.US, "%.1f%%", okPct),
                 errors + " 失败 · " + retried + " 重试" + (canceled > 0 ? " · " + canceled + " 取消" : ""),
                 errors == 0), l2);
         wrap.addView(r1);
@@ -425,11 +425,11 @@ final class PolishedViews {
 
     private static TextView speedNum(Ui ui, double v, int role) {
         String num = v <= 0 ? "—" : (v >= 100 ? String.valueOf(Math.round(v))
-                : String.format(Locale.US, "%.1f", v));
+                : I18n.format(Locale.US, "%.1f", v));
         TextView t = ui.text(num, 25, role, true);
         t.setSingleLine(true);
         if (v > 0) {
-            String unit = " tok/秒";
+            String unit = I18n.t(" tok/秒");
             android.text.SpannableString ss = new android.text.SpannableString(num + unit);
             ss.setSpan(new android.text.style.AbsoluteSizeSpan(Math.round(ui.spPx(11f)), false),
                     num.length(), num.length() + unit.length(), 0);
@@ -529,14 +529,14 @@ final class PolishedViews {
                 if (lanUrlText.startsWith("http")) {
                     copyText(ui.ctx, lanUrlText);
                 } else {
-                    Toast.makeText(ui.ctx, lanUrlText, Toast.LENGTH_SHORT).show();
+                    I18n.toast(ui.ctx, lanUrlText, Toast.LENGTH_SHORT).show();
                 }
             }));
             panel.addView(kvRow(ui, "局域网密钥", lanKeyText, true, () -> {
                 if (lanKeyText.startsWith("sk-")) {
                     Clip.clipSensitive(ui.ctx, lanKeyText);
                 } else {
-                    Toast.makeText(ui.ctx, lanKeyText, Toast.LENGTH_SHORT).show();
+                    I18n.toast(ui.ctx, lanKeyText, Toast.LENGTH_SHORT).show();
                 }
             }));
             card.addView(panel);
@@ -568,7 +568,7 @@ final class PolishedViews {
             if (s.startsWith("http")) {
                 copyText(ui.ctx, s);
             } else {
-                Toast.makeText(ui.ctx, s, Toast.LENGTH_SHORT).show();
+                I18n.toast(ui.ctx, s, Toast.LENGTH_SHORT).show();
             }
         });
         refs[0] = (TextView) ((ViewGroup) r5.getChildAt(1)).getChildAt(0);
@@ -579,7 +579,7 @@ final class PolishedViews {
             if (s.startsWith("sk-")) {
                 Clip.clipSensitive(ui.ctx, s);
             } else {
-                Toast.makeText(ui.ctx, s, Toast.LENGTH_SHORT).show();
+                I18n.toast(ui.ctx, s, Toast.LENGTH_SHORT).show();
             }
         });
         refs[1] = (TextView) ((ViewGroup) r6.getChildAt(1)).getChildAt(0);
@@ -729,7 +729,7 @@ final class PolishedViews {
         foot.addView(ui.text(sb.length() == 0 ? "本周期没有失败记录" : sb.toString(),
                 11.5f, M3.ON_SURFACE_VARIANT, false), lpW(1f));
         double okPct = calls > 0 ? Math.max(0, (calls - errors) * 100.0 / calls) : 100;
-        TextView ok = ui.text(calls > 0 ? "成功率 " + String.format(Locale.US, "%.1f%%", okPct) : "",
+        TextView ok = ui.text(calls > 0 ? "成功率 " + I18n.format(Locale.US, "%.1f%%", okPct) : "",
                 11.5f, M3.TERTIARY, true);
         foot.addView(ok);
         card.addView(foot);
@@ -925,8 +925,8 @@ final class PolishedViews {
         try {
             if (!(ui.ctx instanceof android.app.Activity)) {
                 new android.app.AlertDialog.Builder(ui.ctx)
-                        .setTitle("账户余额汇总").setMessage(text)
-                        .setPositiveButton("知道了", null).show();
+                        .setTitle(I18n.t("账户余额汇总")).setMessage(I18n.t(text))
+                        .setPositiveButton(I18n.t("知道了"), null).show();
                 return true;
             }
             final android.app.Activity act = (android.app.Activity) ui.ctx;
@@ -1059,8 +1059,8 @@ final class PolishedViews {
         } catch (Throwable t) {
             try {
                 new android.app.AlertDialog.Builder(ui.ctx)
-                        .setTitle("账户余额汇总").setMessage(text)
-                        .setPositiveButton("知道了", null).show();
+                        .setTitle(I18n.t("账户余额汇总")).setMessage(I18n.t(text))
+                        .setPositiveButton(I18n.t("知道了"), null).show();
             } catch (Throwable ignored) {
             }
         }

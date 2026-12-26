@@ -78,7 +78,7 @@ final class DashboardSheet {
 
         body.addView(sectionLabel(ui, "magpie 地址（电脑或别处部署）"));
         final EditText urlIn = new EditText(act);
-        urlIn.setHint("http://192.168.1.5:3430 或带 ?k= 的链接");
+        urlIn.setHint(I18n.t("http://192.168.1.5:3430 或带 ?k= 的链接"));
         urlIn.setSingleLine(true);
         urlIn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
         urlIn.setTextColor(ui.col(M3.ON_SURFACE));
@@ -92,7 +92,7 @@ final class DashboardSheet {
 
         body.addView(sectionLabel(ui, "密钥（magpie 网页的 k 值）"));
         final EditText keyIn = new EditText(act);
-        keyIn.setHint("粘贴带 ?k= 的链接会自动提取；也可手动填");
+        keyIn.setHint(I18n.t("粘贴带 ?k= 的链接会自动提取；也可手动填"));
         keyIn.setSingleLine(true);
         keyIn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
         keyIn.setTextColor(ui.col(M3.ON_SURFACE));
@@ -123,22 +123,22 @@ final class DashboardSheet {
             } catch (Throwable ignored) {
             }
             if (text.isEmpty()) {
-                status.setText("剪贴板是空的");
+                status.setText(I18n.t("剪贴板是空的"));
                 status.setTextColor(ui.col(M3.ERROR));
                 return;
             }
             String[] parsed = parseLink(text);
             if (parsed[0].isEmpty()) {
-                status.setText("剪贴板里没有可用的地址");
+                status.setText(I18n.t("剪贴板里没有可用的地址"));
                 status.setTextColor(ui.col(M3.ERROR));
                 return;
             }
             urlIn.setText(parsed[0]);
             if (!parsed[1].isEmpty()) {
                 keyIn.setText(parsed[1]);
-                status.setText("已粘贴链接并提取出密钥，可以点「测试连接」");
+                status.setText(I18n.t("已粘贴链接并提取出密钥，可以点「测试连接」"));
             } else {
-                status.setText("已粘贴地址（链接里没带 k=，请手动填密钥）");
+                status.setText(I18n.t("已粘贴地址（链接里没带 k=，请手动填密钥）"));
             }
             status.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
         });
@@ -157,7 +157,7 @@ final class DashboardSheet {
             String[] parsed = parseLink(urlIn.getText().toString());
             String url = parsed[0];
             String key = parsed[1].isEmpty() ? keyIn.getText().toString().trim() : parsed[1];
-            status.setText("正在测试连接…");
+            status.setText(I18n.t("正在测试连接…"));
             status.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
             new Thread(() -> {
                 String err = MagpieApi.testDashboard(url, key);
@@ -167,14 +167,14 @@ final class DashboardSheet {
                         return;
                     }
                     if (fe == null) {
-                        status.setText("连接成功，可以保存并启用看板模式");
+                        status.setText(I18n.t("连接成功，可以保存并启用看板模式"));
                         status.setTextColor(ui.col(M3.TERTIARY));
                     } else if (fe.contains("密钥") || fe.contains("401")) {
-                        status.setText("连接失败：" + fe
-                                + "。k 每次重启 magpie 可能会变，看下面的「怎么找 k / 固定 k」");
+                        status.setText(I18n.t("连接失败：" + fe
+                                + "。k 每次重启 magpie 可能会变，看下面的「怎么找 k / 固定 k」"));
                         status.setTextColor(ui.col(M3.ERROR));
                     } else {
-                        status.setText("连接失败：" + fe);
+                        status.setText(I18n.t("连接失败：" + fe));
                         status.setTextColor(ui.col(M3.ERROR));
                     }
                 });
@@ -191,12 +191,12 @@ final class DashboardSheet {
             String url = parsed[0];
             String key = parsed[1].isEmpty() ? keyIn.getText().toString().trim() : parsed[1];
             if (url.isEmpty()) {
-                status.setText("请先填写电脑 magpie 的地址");
+                status.setText(I18n.t("请先填写电脑 magpie 的地址"));
                 status.setTextColor(ui.col(M3.ERROR));
                 return;
             }
             if (key.isEmpty()) {
-                status.setText("请填写密钥（或粘贴带 ?k= 的链接）");
+                status.setText(I18n.t("请填写密钥（或粘贴带 ?k= 的链接）"));
                 status.setTextColor(ui.col(M3.ERROR));
                 return;
             }
@@ -209,7 +209,7 @@ final class DashboardSheet {
             } catch (Throwable ignored) {
             }
             dialog.dismiss();
-            Toast.makeText(act, "正在重启以应用看板模式…", Toast.LENGTH_SHORT).show();
+            I18n.toast(act, "正在重启以应用看板模式…", Toast.LENGTH_SHORT).show();
             AppRestart.restart(act);
         });
         btns.addView(save, new LinearLayout.LayoutParams(
@@ -221,7 +221,7 @@ final class DashboardSheet {
             off.setOnClickListener(v -> {
                 Prefs.setDashboardMode(act, false);
                 dialog.dismiss();
-                Toast.makeText(act, "正在切换回本机模式…", Toast.LENGTH_SHORT).show();
+                I18n.toast(act, "正在切换回本机模式…", Toast.LENGTH_SHORT).show();
                 AppRestart.restart(act);
             });
             LinearLayout.LayoutParams olp = ui.matchWrap(12);
@@ -271,7 +271,7 @@ final class DashboardSheet {
             if (cm != null) {
                 cm.setPrimaryClip(ClipData.newPlainText("magpie", AI_PROMPT));
             }
-            Toast.makeText(act, "已复制，粘贴给电脑上的 AI 即可", Toast.LENGTH_SHORT).show();
+            I18n.toast(act, "已复制，粘贴给电脑上的 AI 即可", Toast.LENGTH_SHORT).show();
         });
         LinearLayout.LayoutParams cplp = ui.matchWrap(12);
         cplp.bottomMargin = ui.dp(12);

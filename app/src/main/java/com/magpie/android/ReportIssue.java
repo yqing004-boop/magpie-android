@@ -54,7 +54,7 @@ final class ReportIssue {
         box.addView(hint);
 
         final EditText input = new EditText(act);
-        input.setHint("例如：全面屏上账号编辑弹窗文字被截断");
+        input.setHint(I18n.t("例如：全面屏上账号编辑弹窗文字被截断"));
         input.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13f));
         input.setMinLines(3);
         input.setMaxLines(6);
@@ -73,11 +73,11 @@ final class ReportIssue {
         box.addView(info);
 
         AlertDialog dlg = new AlertDialog.Builder(act)
-                .setTitle("上报问题到 GitHub")
+                .setTitle(I18n.t("上报问题到 GitHub"))
                 .setView(box)
-                .setPositiveButton("去 GitHub 提交", (d, w) ->
+                .setPositiveButton(I18n.t("去 GitHub 提交"), (d, w) ->
                         submit(act, input.getText().toString().trim()))
-                .setNeutralButton("只复制内容", (d, w) ->
+                .setNeutralButton(I18n.t("只复制内容"), (d, w) ->
                         copyOnly(act, input.getText().toString().trim()))
                 .setNegativeButton(android.R.string.cancel, null)
                 .create();
@@ -137,10 +137,10 @@ final class ReportIssue {
                         + "&body=" + enc(body);
                 try {
                     act.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-                    Toast.makeText(act, "已在浏览器打开；完整内容也已复制到剪贴板",
+                    I18n.toast(act, "已在浏览器打开；完整内容也已复制到剪贴板",
                             Toast.LENGTH_LONG).show();
                 } catch (Exception e) {
-                    Toast.makeText(act, "打不开浏览器，内容已复制，请手动到 GitHub 提 issue",
+                    I18n.toast(act, "打不开浏览器，内容已复制，请手动到 GitHub 提 issue",
                             Toast.LENGTH_LONG).show();
                 }
             });
@@ -155,7 +155,7 @@ final class ReportIssue {
                     return;
                 }
                 copyToClipboard(act, body);
-                Toast.makeText(act, "已复制，可粘贴到 GitHub issue", Toast.LENGTH_SHORT).show();
+                I18n.toast(act, "已复制，可粘贴到 GitHub issue", Toast.LENGTH_SHORT).show();
             });
         }, "magpie-report").start();
     }

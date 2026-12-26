@@ -69,7 +69,7 @@ final class PluginTools {
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             act.startActivityForResult(i, REQ_PLUGIN_DIR);
         } catch (Exception e) {
-            Toast.makeText(act, act.getString(R.string.plugin_import_failed,
+            I18n.toast(act, act.getString(R.string.plugin_import_failed,
                     "打不开文件夹选择器"), Toast.LENGTH_SHORT).show();
         }
     }
@@ -96,7 +96,7 @@ final class PluginTools {
                     null, null, null);
         } catch (Throwable t) {
             AppTrace.add("plugins", "选目录查询失败: " + t);
-            Toast.makeText(act, "读不了这个文件夹（权限可能被收回了），换一个试试",
+            I18n.toast(act, "读不了这个文件夹（权限可能被收回了），换一个试试",
                     Toast.LENGTH_LONG).show();
             return;
         }
@@ -113,7 +113,7 @@ final class PluginTools {
         }
         if (names.isEmpty()) {
             // 空文件夹：不要当插件导入（旧逻辑会把空目录当插件，产生垃圾条目）
-            Toast.makeText(act, "这个文件夹里没有可导入的插件", Toast.LENGTH_SHORT).show();
+            I18n.toast(act, "这个文件夹里没有可导入的插件", Toast.LENGTH_SHORT).show();
             return;
         }
         final String[] items = names.toArray(new String[0]);
@@ -133,7 +133,7 @@ final class PluginTools {
                         }
                     }
                     if (sn.isEmpty()) {
-                        Toast.makeText(act, R.string.plugin_none_selected, Toast.LENGTH_SHORT).show();
+                        I18n.toast(act, R.string.plugin_none_selected, Toast.LENGTH_SHORT).show();
                         return;
                     }
                     importSelected(act, tree, si, sn, sd);
@@ -152,7 +152,7 @@ final class PluginTools {
                                       final ShellUpdateFlow.Style style) {
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setTitle(R.string.plugin_confirm_title)
-                .setMessage(act.getString(R.string.plugin_confirm_msg, name))
+                .setMessage(I18n.t(act.getString(R.string.plugin_confirm_msg, name)))
                 .setPositiveButton(R.string.plugin_confirm_ok, (d, w) -> importSelected(act, tree,
                         new ArrayList<>(java.util.Collections.singletonList(childId)),
                         new ArrayList<>(java.util.Collections.singletonList(name)),
@@ -184,7 +184,7 @@ final class PluginTools {
                                        final List<Boolean> dirs) {
         // 并发保护：连点只跑一个
         if (!importing.compareAndSet(false, true)) {
-            Toast.makeText(act, "正在导入，请稍候", Toast.LENGTH_SHORT).show();
+            I18n.toast(act, "正在导入，请稍候", Toast.LENGTH_SHORT).show();
             return;
         }
         // 改成和 App 一致的自绘弹窗，并且显示进度（按已处理个数算）
@@ -230,10 +230,10 @@ final class PluginTools {
                 act.runOnUiThread(() -> {
                     pd.dismiss();
                     if (ferrs.isEmpty()) {
-                        Toast.makeText(act, act.getString(R.string.plugin_import_ok_count, fok),
+                        I18n.toast(act, act.getString(R.string.plugin_import_ok_count, fok),
                                 Toast.LENGTH_LONG).show();
                     } else {
-                        Toast.makeText(act,
+                        I18n.toast(act,
                                 act.getString(R.string.plugin_import_partial, fok, ferrs),
                                 Toast.LENGTH_LONG).show();
                     }
@@ -243,7 +243,7 @@ final class PluginTools {
                 final String msg = e.getMessage() == null ? e.toString() : e.getMessage();
                 act.runOnUiThread(() -> {
                     pd.dismiss();
-                    Toast.makeText(act, act.getString(R.string.plugin_import_failed, msg),
+                    I18n.toast(act, act.getString(R.string.plugin_import_failed, msg),
                             Toast.LENGTH_LONG).show();
                 });
             } finally {
@@ -600,13 +600,13 @@ final class PluginTools {
             act.runOnUiThread(() -> {
                 try {
                     AlertDialog dlg = new AlertDialog.Builder(act)
-                            .setTitle("插件有 " + warns + " 条安全警告")
-                            .setMessage(PluginHeld.summary(report))
-                            .setPositiveButton("仍然安装", (d, w) -> {
+                            .setTitle(I18n.t("插件有 " + warns + " 条安全警告"))
+                            .setMessage(I18n.t(PluginHeld.summary(report)))
+                            .setPositiveButton(I18n.t("仍然安装"), (d, w) -> {
                                 answer[0] = warns;
                                 latch.countDown();
                             })
-                            .setNegativeButton("取消", (d, w) -> latch.countDown())
+                            .setNegativeButton(I18n.t("取消"), (d, w) -> latch.countDown())
                             .setOnCancelListener(d -> latch.countDown())
                             .create();
                     Ui.style(act, dlg);
@@ -746,9 +746,9 @@ final class PluginTools {
                         return;
                     }
                     if (writeMarvisCallback(act, url)) {
-                        Toast.makeText(act, R.string.marvis_paste_done, Toast.LENGTH_LONG).show();
+                        I18n.toast(act, R.string.marvis_paste_done, Toast.LENGTH_LONG).show();
                     } else {
-                        Toast.makeText(act, R.string.marvis_paste_failed, Toast.LENGTH_LONG).show();
+                        I18n.toast(act, R.string.marvis_paste_failed, Toast.LENGTH_LONG).show();
                     }
                 })
                 .setNegativeButton(android.R.string.cancel, null)
@@ -1076,7 +1076,7 @@ final class PluginTools {
             if (ch == '\\' || ch == '"') {
                 sb.append('\\').append(ch);
             } else if (ch < 0x20) {
-                sb.append(String.format("\\u%04x", (int) ch));
+                sb.append(I18n.format("\\u%04x", (int) ch));
             } else {
                 sb.append(ch);
             }

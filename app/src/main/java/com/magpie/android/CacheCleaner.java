@@ -399,7 +399,7 @@ final class CacheCleaner {
             v /= 1024;
             i++;
         } while (v >= 1024 && i < u.length - 1);
-        return String.format(java.util.Locale.US, "%.1f %s", v, u[i]);
+        return I18n.format(java.util.Locale.US, "%.1f %s", v, u[i]);
     }
 
     // ==================================================================
@@ -513,7 +513,7 @@ final class CacheCleaner {
                 total += n.size;
             }
             if (delBtnRef[0] != null) {
-                delBtnRef[0].setText("删除选中（" + sel.size() + " 项，共 " + human(total) + "）");
+                delBtnRef[0].setText(I18n.t("删除选中（" + sel.size() + " 项，共 " + human(total) + "）"));
             }
         };
         final Runnable[] reloadStorage = new Runnable[1];
@@ -532,8 +532,8 @@ final class CacheCleaner {
                 final java.util.List<SNode> ft = t;
                 act.runOnUiThread(() -> {
                     treeRef[0] = ft;
-                    overview.setText("总占用 " + human(fd + fc) + "    缓存 " + human(fc)
-                            + " · 数据 " + human(fd));
+                    overview.setText(I18n.t("总占用 " + human(fd + fc) + "    缓存 " + human(fc)
+                            + " · 数据 " + human(fd)));
                     renderStorage[0].run();
                 });
             }, "magpie-storage-scan").start();
@@ -548,7 +548,7 @@ final class CacheCleaner {
             boolean[] bak = {false};
             collectSelected(treeRef[0], sel, false, bak);
             if (sel.isEmpty()) {
-                android.widget.Toast.makeText(act, "先勾选要删除的项",
+                I18n.toast(act, "先勾选要删除的项",
                         android.widget.Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -560,10 +560,10 @@ final class CacheCleaner {
                     + "，不可恢复（账号配置不在其中）。"
                     + (bak[0] ? "\n\n含 magpie.bak：删了就少一个内核回滚点。" : "");
             AlertDialog dd = new AlertDialog.Builder(act)
-                    .setTitle("删除选中")
-                    .setMessage(msg)
-                    .setNegativeButton("取消", null)
-                    .setPositiveButton("删除", (d, w) -> new Thread(() -> {
+                    .setTitle(I18n.t("删除选中"))
+                    .setMessage(I18n.t(msg))
+                    .setNegativeButton(I18n.t("取消"), null)
+                    .setPositiveButton(I18n.t("删除"), (d, w) -> new Thread(() -> {
                         long freed = 0;
                         int n = 0;
                         for (SNode node : sel) {
@@ -573,7 +573,7 @@ final class CacheCleaner {
                         final long ff = freed;
                         final int fn = n;
                         act.runOnUiThread(() -> {
-                            android.widget.Toast.makeText(act,
+                            I18n.toast(act,
                                     "已删除 " + fn + " 项，释放 " + human(ff),
                                     android.widget.Toast.LENGTH_LONG).show();
                             sizeCache.clear();
@@ -598,21 +598,21 @@ final class CacheCleaner {
         Runnable updateAutoHint = () -> {
             int days = intervalDays(act);
             if (days <= 0) {
-                autoHint.setText("当前：关闭。开启后每隔设定天数自动清一轮可再生项"
-                        + "（索引/残留/旧 Bun），不碰生成的图和识图缓存。");
+                autoHint.setText(I18n.t("当前：关闭。开启后每隔设定天数自动清一轮可再生项"
+                        + "（索引/残留/旧 Bun），不碰生成的图和识图缓存。"));
             } else {
                 long last = lastRun(act);
                 String lastS = last == 0 ? "还没跑过"
                         : new java.text.SimpleDateFormat("MM-dd HH:mm", java.util.Locale.US)
                                 .format(new java.util.Date(last));
-                autoHint.setText("当前：每 " + days + " 天自动清一轮（上次 " + lastS + "）。");
+                autoHint.setText(I18n.t("当前：每 " + days + " 天自动清一轮（上次 " + lastS + "）。"));
             }
         };
         updateAutoHint.run();
 
         LinearLayout autoRow = ui.row();
         final Toggle autoSw = ui.toggle(false);
-        autoSw.setText("开启定时清理");
+        autoSw.setText(I18n.t("开启定时清理"));
         autoSw.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
         autoSw.setTextColor(ui.col(M3.ON_SURFACE));
         autoSw.setChecked(intervalDays(act) > 0);
@@ -625,13 +625,13 @@ final class CacheCleaner {
         daysBtn.setOnClickListener(v -> {
             final android.widget.EditText input = new android.widget.EditText(act);
             input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-            input.setHint("天数（1-90）");
+            input.setHint(I18n.t("天数（1-90）"));
             input.setText(String.valueOf(Math.max(1, intervalDays(act))));
             input.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13f));
             AlertDialog dd = new AlertDialog.Builder(act)
-                    .setTitle("自动清理间隔（天）")
+                    .setTitle(I18n.t("自动清理间隔（天）"))
                     .setView(input)
-                    .setPositiveButton("保存", (d, w) -> {
+                    .setPositiveButton(I18n.t("保存"), (d, w) -> {
                         try {
                             int days = Integer.parseInt(input.getText().toString().trim());
                             days = Math.max(1, Math.min(90, days));
@@ -641,7 +641,7 @@ final class CacheCleaner {
                         } catch (Exception ignored) {
                         }
                     })
-                    .setNegativeButton("取消", null)
+                    .setNegativeButton(I18n.t("取消"), null)
                     .create();
             styleDialog(act, ui, dd);
             dd.show();
@@ -650,7 +650,7 @@ final class CacheCleaner {
         root.addView(autoRow);
         autoSw.setOnCheckedChangeListener((b, checked) -> {
             setIntervalDays(act, checked ? 7 : 0);
-            daysBtn.setText(checked ? "7 天" : "间隔");
+            daysBtn.setText(I18n.t(checked ? "7 天" : "间隔"));
             updateAutoHint.run();
         });
 
@@ -671,7 +671,7 @@ final class CacheCleaner {
         Ui.capScrollHeight(act, scroll, 0.60f);
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
-                .setPositiveButton("关闭", null)
+                .setPositiveButton(I18n.t("关闭"), null)
                 .create();
         styleDialog(act, ui, dlg);
         dlg.show();
@@ -735,7 +735,7 @@ final class CacheCleaner {
                 }
             }
             if (picked.isEmpty()) {
-                android.widget.Toast.makeText(act, "先勾选要清理的项",
+                I18n.toast(act, "先勾选要清理的项",
                         android.widget.Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -774,10 +774,10 @@ final class CacheCleaner {
         msg.append("确认清理？");
 
         AlertDialog c = new AlertDialog.Builder(act)
-                .setTitle("清理缓存")
-                .setMessage(msg.toString())
-                .setNegativeButton("取消", null)
-                .setPositiveButton("清理", (d, w) -> {
+                .setTitle(I18n.t("清理缓存"))
+                .setMessage(I18n.t(msg.toString()))
+                .setNegativeButton(I18n.t("取消"), null)
+                .setPositiveButton(I18n.t("清理"), (d, w) -> {
                     new Thread(() -> {
                         long freed = 0;
                         int m = 0;
@@ -864,7 +864,7 @@ final class CacheCleaner {
                             if (fGwNotExited) {
                                 s += "（网关可能未完全退出）";
                             }
-                            android.widget.Toast.makeText(act, s,
+                            I18n.toast(act, s,
                                     android.widget.Toast.LENGTH_LONG).show();
                             if (after != null) {
                                 after.run();

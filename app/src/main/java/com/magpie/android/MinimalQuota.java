@@ -140,7 +140,7 @@ final class MinimalQuota {
         if (Math.abs(v - Math.rint(v)) < 0.05) {
             return String.valueOf(Math.round(v));
         }
-        return String.format(Locale.US, "%.1f", v);
+        return I18n.format(Locale.US, "%.1f", v);
     }
 
     /** 重置说明：优先「多久后重置」，没有具体时刻给「已重置」。 */
@@ -160,9 +160,9 @@ final class MinimalQuota {
             return "";
         }
         if (u.startsWith("约 ") || u.contains("后")) {
-            return u + "重置";
+            return I18n.t(u) + I18n.t("重置");
         }
-        return "已重置";
+        return I18n.t("已重置");
     }
 
     /** 点额度行：极简风格明细弹窗（主窗口 + 进度条 + 明确的「知道了」按钮）。 */
@@ -225,7 +225,7 @@ final class MinimalQuota {
 
                 double pct = usedPct(mw);
                 if (pct >= 0) {
-                    String pctText = "已用 " + String.format(Locale.US, "%.1f%%", pct);
+                    String pctText = "已用 " + I18n.format(Locale.US, "%.1f%%", pct);
                     int pctColor = pct >= 90 ? Minimal.red(act) : pct >= 75 ? Minimal.amber(act) : sub;
                     TextView pv = ui.textColor(pctText, 12.5f, pctColor, true);
                     pv.setLayoutParams(topMargin(ui, 8));

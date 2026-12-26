@@ -420,14 +420,14 @@ final class TraceLog {
         int tokStart = -1, tokEnd = -1, costStart = -1, costEnd = -1;
         String provider = NativeData.str(r, "provider", "");
         if (!provider.isEmpty()) {
-            sb.append(NativeData.pretty(provider));
+            sb.append(I18n.t(NativeData.pretty(provider)));
         }
         String agent = NativeData.str(r, "agent", "");
         if (!agent.isEmpty()) {
             if (sb.length() > 0) {
                 sb.append(" · ");
             }
-            sb.append(agent);
+            sb.append(I18n.t(agent));
         }
         // 思考强度：网页上是 `medium → high`（请求档位 → 实际用的档位）。
         // 只有两个都有且不同才显示；相同就写一个，都没有就不写。
@@ -436,7 +436,7 @@ final class TraceLog {
             if (sb.length() > 0) {
                 sb.append(" · ");
             }
-            sb.append(effort);
+            sb.append(I18n.t(effort));
         }
         int tokens = NativeData.num(r, "tokens");
         if (tokens > 0) {

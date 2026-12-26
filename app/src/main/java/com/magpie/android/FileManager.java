@@ -96,7 +96,7 @@ final class FileManager {
             show(act, ui, dir);
         } catch (Exception e) {
             Log.w(TAG, "open file manager failed", e);
-            Toast.makeText(act, "打不开文件管理器：" + e.getMessage(), Toast.LENGTH_SHORT).show();
+            I18n.toast(act, "打不开文件管理器：" + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -153,7 +153,7 @@ final class FileManager {
                 act.startActivityForResult(i, REQ_IMPORT_FILE);
                 pendingImport = cur;
             } catch (Exception e) {
-                Toast.makeText(act, "打不开文件选择器：" + e.getMessage(), Toast.LENGTH_SHORT).show();
+                I18n.toast(act, "打不开文件选择器：" + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
         tools.addView(imp);
@@ -164,7 +164,7 @@ final class FileManager {
         mkLp.leftMargin = ui.dp(8);
         mk.setOnClickListener(v -> {
             final EditText input = new EditText(act);
-            input.setHint("文件夹名");
+            input.setHint(I18n.t("文件夹名"));
             input.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13f));
             input.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGHEST), 12,
                     ui.col(M3.OUTLINE_VARIANT), 1));
@@ -173,21 +173,21 @@ final class FileManager {
             int p = ui.dp(12);
             input.setPadding(p, p, p, p);
             AlertDialog mkDlg = new AlertDialog.Builder(act)
-                    .setTitle("新建文件夹")
+                    .setTitle(I18n.t("新建文件夹"))
                     .setView(input)
-                    .setPositiveButton("创建", (d, w) -> {
+                    .setPositiveButton(I18n.t("创建"), (d, w) -> {
                         String name = PluginTools.sanitize(input.getText().toString().trim());
                         if (name.isEmpty()) {
                             return;
                         }
                         File f = new File(cur, name);
                         if (f.exists()) {
-                            Toast.makeText(act, "已经存在：" + name, Toast.LENGTH_SHORT).show();
+                            I18n.toast(act, "已经存在：" + name, Toast.LENGTH_SHORT).show();
                         } else if (f.mkdirs()) {
-                            Toast.makeText(act, "已创建 " + name, Toast.LENGTH_SHORT).show();
+                            I18n.toast(act, "已创建 " + name, Toast.LENGTH_SHORT).show();
                             reopen(act, ui, cur);
                         } else {
-                            Toast.makeText(act, "创建失败", Toast.LENGTH_SHORT).show();
+                            I18n.toast(act, "创建失败", Toast.LENGTH_SHORT).show();
                         }
                     })
                     .setNegativeButton(android.R.string.cancel, null)
@@ -243,7 +243,7 @@ final class FileManager {
 
         Ui.capScrollHeight(act, scroll, 0.62f);
         final AlertDialog dlg = new AlertDialog.Builder(act)
-                .setTitle("文件管理器")
+                .setTitle(I18n.t("文件管理器"))
                 .setView(scroll)
                 .create();
         // 「关闭/返回上级」做成 view 内自绘底栏（不用 AlertDialog 按钮体系：
@@ -341,11 +341,11 @@ final class FileManager {
         new Thread(() -> {
             try {
                 File out = ExportUtil.saveToDownload(act, f, f.getName(), mimeOf(f));
-                act.runOnUiThread(() -> Toast.makeText(act,
+                act.runOnUiThread(() -> I18n.toast(act,
                         "已导出到 " + out.getAbsolutePath(), Toast.LENGTH_LONG).show());
             } catch (Throwable t) {
                 final String m = t.getMessage() == null ? t.toString() : t.getMessage();
-                act.runOnUiThread(() -> Toast.makeText(act, "导出失败：" + m, Toast.LENGTH_LONG).show());
+                act.runOnUiThread(() -> I18n.toast(act, "导出失败：" + m, Toast.LENGTH_LONG).show());
             }
         }, "magpie-export-file").start();
     }
@@ -377,9 +377,9 @@ final class FileManager {
     private static void askExport(final Activity act, final Ui ui, final File dir, final long size) {
         if (size > 50L * 1024 * 1024) {
             AlertDialog dlg = new AlertDialog.Builder(act)
-                    .setTitle("导出此目录")
-                    .setMessage("这个目录约 " + human(size) + "，打包可能需要一会儿，确定吗？")
-                    .setPositiveButton("打包导出", (d, w) -> doExportDir(act, ui, dir))
+                    .setTitle(I18n.t("导出此目录"))
+                    .setMessage(I18n.t("这个目录约 " + human(size) + "，打包可能需要一会儿，确定吗？"))
+                    .setPositiveButton(I18n.t("打包导出"), (d, w) -> doExportDir(act, ui, dir))
                     .setNegativeButton(android.R.string.cancel, null)
                     .create();
             styleDialog(act, ui, dlg);
@@ -407,7 +407,7 @@ final class FileManager {
                     final File ftmp = tmp;
                     act.runOnUiThread(() -> {
                         pd.dismiss();
-                        Toast.makeText(act, "这个目录是空的", Toast.LENGTH_SHORT).show();
+                        I18n.toast(act, "这个目录是空的", Toast.LENGTH_SHORT).show();
                     });
                     if (ftmp != null) {
                         ftmp.delete();
@@ -425,7 +425,7 @@ final class FileManager {
                     if (nSkip > 0) {
                         msg += "（" + nSkip + " 个文件读不到，已跳过）";
                     }
-                    Toast.makeText(act, msg, Toast.LENGTH_LONG).show();
+                    I18n.toast(act, msg, Toast.LENGTH_LONG).show();
                 });
                 if (ftmp != null) {
                     ftmp.delete();
@@ -435,7 +435,7 @@ final class FileManager {
                 final File ftmp = tmp;
                 act.runOnUiThread(() -> {
                     pd.dismiss();
-                    Toast.makeText(act, "导出失败：" + m, Toast.LENGTH_LONG).show();
+                    I18n.toast(act, "导出失败：" + m, Toast.LENGTH_LONG).show();
                 });
                 if (ftmp != null) {
                     ftmp.delete();
@@ -552,9 +552,9 @@ final class FileManager {
             return b + " B";
         }
         if (b < 1024 * 1024) {
-            return String.format(Locale.US, "%.1f KB", b / 1024.0);
+            return I18n.format(Locale.US, "%.1f KB", b / 1024.0);
         }
-        return String.format(Locale.US, "%.1f MB", b / 1048576.0);
+        return I18n.format(Locale.US, "%.1f MB", b / 1048576.0);
     }
 
     private static View row(final Activity act, final Ui ui, String name, String size,
@@ -626,9 +626,9 @@ final class FileManager {
             final String path = dst.getAbsolutePath();
             act.runOnUiThread(() -> {
                 if (ferr != null) {
-                    Toast.makeText(act, "导入失败：" + ferr, Toast.LENGTH_LONG).show();
+                    I18n.toast(act, "导入失败：" + ferr, Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(act, "已导入到\n" + path, Toast.LENGTH_LONG).show();
+                    I18n.toast(act, "已导入到\n" + path, Toast.LENGTH_LONG).show();
                     reopen(act, ui, destDir);
                 }
             });
@@ -644,20 +644,20 @@ final class FileManager {
         int p = ui.dp(12);
         input.setPadding(p, p, p, p);
         AlertDialog dlg = new AlertDialog.Builder(act)
-                .setTitle("重命名")
+                .setTitle(I18n.t("重命名"))
                 .setView(input)
-                .setPositiveButton("确定", (d, w) -> {
+                .setPositiveButton(I18n.t("确定"), (d, w) -> {
                     String name = PluginTools.sanitize(input.getText().toString().trim());
                     if (name.isEmpty()) {
                         return;
                     }
                     File dst = new File(f.getParentFile(), name);
                     if (dst.exists()) {
-                        Toast.makeText(act, "已经存在：" + name, Toast.LENGTH_SHORT).show();
+                        I18n.toast(act, "已经存在：" + name, Toast.LENGTH_SHORT).show();
                     } else if (f.renameTo(dst)) {
                         reopen(act, ui, f.getParentFile());
                     } else {
-                        Toast.makeText(act, "重命名失败", Toast.LENGTH_SHORT).show();
+                        I18n.toast(act, "重命名失败", Toast.LENGTH_SHORT).show();
                     }
                 })
                 .setNegativeButton(android.R.string.cancel, null)
@@ -678,9 +678,9 @@ final class FileManager {
                 ? "\n\n⚠️ 这是 App 的关键目录：删掉会丢失设置、账号登录态或插件数据。"
                 : "";
         new AlertDialog.Builder(act)
-                .setTitle("删除")
-                .setMessage("确定删除 " + f.getName() + " 吗？" + extra)
-                .setPositiveButton("删除", (d, w) -> {
+                .setTitle(I18n.t("删除"))
+                .setMessage(I18n.t("确定删除 " + f.getName() + " 吗？" + extra))
+                .setPositiveButton(I18n.t("删除"), (d, w) -> {
                     PluginTools.deleteRecursive(f);
                     reopen(act, ui, f.getParentFile());
                 })
@@ -694,7 +694,7 @@ final class FileManager {
         if (cm != null) {
             cm.setPrimaryClip(android.content.ClipData.newPlainText("magpie", s));
         }
-        Toast.makeText(act, "已复制路径", Toast.LENGTH_SHORT).show();
+        I18n.toast(act, "已复制路径", Toast.LENGTH_SHORT).show();
     }
 
     // ==================================================================
@@ -759,7 +759,7 @@ final class FileManager {
             v /= 1024;
             i++;
         } while (v >= 1024 && i < u.length - 1);
-        return String.format(Locale.US, "%.1f %s", v, u[i]);
+        return I18n.format(Locale.US, "%.1f %s", v, u[i]);
     }
 
     private static void styleDialog(Activity act, Ui ui, AlertDialog dlg) {

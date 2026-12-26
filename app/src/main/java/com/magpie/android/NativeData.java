@@ -143,7 +143,7 @@ final class NativeData {
         if (v >= 10) {
             return String.valueOf(Math.round(v));
         }
-        String s = String.format(Locale.US, "%.2f", v);
+        String s = I18n.format(Locale.US, "%.2f", v);
         while (s.endsWith("0")) {
             s = s.substring(0, s.length() - 1);
         }
@@ -183,14 +183,14 @@ final class NativeData {
             return "<" + sym + "0.01";
         }
         if (usd < 10) {
-            return String.format(Locale.US, "%s%.2f", sym, usd);
+            return I18n.format(Locale.US, "%s%.2f", sym, usd);
         }
         if (usd < 100) {
             // 两位数：保留一位小数（$12.8）
-            return String.format(Locale.US, "%s%.1f", sym, usd);
+            return I18n.format(Locale.US, "%s%.1f", sym, usd);
         }
         // 三位数及以上不显示小数：$128.0 → $128
-        return String.format(Locale.US, "%s%.0f", sym, usd);
+        return I18n.format(Locale.US, "%s%.0f", sym, usd);
     }
 
     /** 百分比：0 到 100 的数，一位小数。 */
@@ -201,7 +201,7 @@ final class NativeData {
         if (v >= 100) {
             return "100%";
         }
-        return String.format(Locale.US, "%.1f%%", v);
+        return I18n.format(Locale.US, "%.1f%%", v);
     }
 
     /**
@@ -257,7 +257,7 @@ final class NativeData {
         if (i == 0) {
             return n + " B";
         }
-        return (v < 10 ? String.format(Locale.US, "%.1f", v)
+        return (v < 10 ? I18n.format(Locale.US, "%.1f", v)
                 : String.valueOf(Math.round(v))) + " " + u[i];
     }
 
@@ -303,7 +303,7 @@ final class NativeData {
         }
         double s = v / 1000.0;
         if (s < 10) {
-            return String.format(Locale.US, "%.1fs", s);
+            return I18n.format(Locale.US, "%.1fs", s);
         }
         if (s < 60) {
             return Math.round(s) + "s";

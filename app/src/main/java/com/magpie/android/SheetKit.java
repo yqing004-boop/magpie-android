@@ -108,7 +108,7 @@ final class SheetKit {
             tile.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), sizeDp * 0.32f));
         }
         TextView t = new TextView(act);
-        t.setText(ch);
+        t.setText(I18n.t(ch));
         t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(sp));
         t.setTextColor(hue >= 0 ? Pastel.fg(act, hue) : ui.col(M3.ON_SURFACE_VARIANT));
         t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);

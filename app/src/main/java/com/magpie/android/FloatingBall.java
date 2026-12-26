@@ -387,7 +387,7 @@ final class FloatingBall {
     /** Toast 包一层，避免到处写。 */
     private static final class ToastCompat {
         static void show(Context ctx, String s) {
-            android.widget.Toast.makeText(ctx, s, android.widget.Toast.LENGTH_SHORT).show();
+            I18n.toast(ctx, s, android.widget.Toast.LENGTH_SHORT).show();
         }
     }
 }

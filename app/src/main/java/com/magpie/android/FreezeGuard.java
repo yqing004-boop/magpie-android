@@ -178,12 +178,12 @@ final class FreezeGuard {
             return;
         }
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm == null || nm.getNotificationChannel(CHANNEL_ID) != null) {
+        if (nm == null) {
             return;
         }
         NotificationChannel ch = new NotificationChannel(
-                CHANNEL_ID, "后台冻结提醒", NotificationManager.IMPORTANCE_DEFAULT);
-        ch.setDescription("小米省电策略冻结 magpie 网关时提醒你把 App 设为无限制");
+                CHANNEL_ID, I18n.t("后台冻结提醒"), NotificationManager.IMPORTANCE_DEFAULT);
+        ch.setDescription(I18n.t("小米省电策略冻结 magpie 网关时提醒你把 App 设为无限制"));
         ch.setShowBadge(true);
         nm.createNotificationChannel(ch);
     }
@@ -214,9 +214,9 @@ final class FreezeGuard {
                     ? new Notification.Builder(ctx, CHANNEL_ID)
                     : new Notification.Builder(ctx);
             nm.notify(NOTIF_ID, b
-                    .setContentTitle(title)
-                    .setContentText(body)
-                    .setStyle(new Notification.BigTextStyle().bigText(body))
+                    .setContentTitle(I18n.t(title))
+                    .setContentText(I18n.t(body))
+                    .setStyle(new Notification.BigTextStyle().bigText(I18n.t(body)))
                     .setSmallIcon(android.R.drawable.stat_notify_error)
                     .setContentIntent(settingsIntent(ctx))
                     .setAutoCancel(true)

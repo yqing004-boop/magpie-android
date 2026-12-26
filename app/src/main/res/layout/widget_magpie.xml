@@ -54,7 +54,7 @@
             android:paddingEnd="10dp"
             android:paddingBottom="4dp"
             android:singleLine="true"
-            android:text="● 运行中"
+            android:text="@string/widget_status_running"
             android:textColor="#FF0B6B4A"
             android:textSize="10.5sp"
             android:textStyle="bold" />
@@ -83,11 +83,12 @@
             android:paddingBottom="8dp">
 
             <TextView
+                android:id="@+id/widget_lbl_tokens"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif"
                 android:singleLine="true"
-                android:text="今日 Token"
+                android:text="@string/widget_today_tokens"
                 android:textColor="@color/widget_sub_c"
                 android:textSize="10.5sp" />
 
@@ -104,12 +105,13 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/widget_lbl_total"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:fontFamily="sans-serif"
                 android:singleLine="true"
-                android:text="token 总量"
+                android:text="@string/widget_token_total"
                 android:textColor="@color/widget_sub_c"
                 android:textSize="9.5sp" />
         </LinearLayout>
@@ -134,11 +136,12 @@
             android:paddingBottom="8dp">
 
             <TextView
+                android:id="@+id/widget_lbl_speed"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif"
                 android:singleLine="true"
-                android:text="输出速度"
+                android:text="@string/widget_output_speed"
                 android:textColor="@color/widget_sub_c"
                 android:textSize="10.5sp" />
 
@@ -155,12 +158,13 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/widget_lbl_unit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:fontFamily="sans-serif"
                 android:singleLine="true"
-                android:text="token / 秒"
+                android:text="@string/widget_speed_unit"
                 android:textColor="@color/widget_sub_c"
                 android:textSize="9.5sp" />
         </LinearLayout>
@@ -185,11 +189,12 @@
             android:paddingBottom="8dp">
 
             <TextView
+                android:id="@+id/widget_lbl_cache"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif"
                 android:singleLine="true"
-                android:text="缓存命中"
+                android:text="@string/widget_cache_hit"
                 android:textColor="@color/widget_sub_c"
                 android:textSize="10.5sp" />
 
@@ -232,16 +237,17 @@
             android:layout_weight="1"
             android:fontFamily="sans-serif"
             android:singleLine="true"
-            android:text="今日统计"
+            android:text="@string/widget_today_stats"
             android:textColor="@color/widget_foot_c"
             android:textSize="10sp" />
 
         <TextView
+            android:id="@+id/widget_lbl_open"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif"
             android:singleLine="true"
-            android:text="点按打开 ›"
+            android:text="@string/widget_open_hint"
             android:textColor="#FF2E7CF6"
             android:textSize="10.5sp"
             android:textStyle="bold" />

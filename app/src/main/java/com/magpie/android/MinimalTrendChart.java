@@ -80,7 +80,7 @@ final class MinimalTrendChart extends View {
         }
         if (values.length == 0) {
             textPaint.setTextAlign(Paint.Align.CENTER);
-            canvas.drawText("暂无数据", w / 2f, padT + ch / 2f, textPaint);
+        canvas.drawText(I18n.t("暂无数据"), w / 2f, padT + ch / 2f, textPaint);
             return;
         }
         float max = 1;
@@ -115,15 +115,15 @@ final class MinimalTrendChart extends View {
         // 极淡的 X 轴标签：最多显示首/中/尾
         if (labels.length == n && n > 0) {
             textPaint.setTextAlign(Paint.Align.LEFT);
-            canvas.drawText(labels[0], padL, h - 3 * density, textPaint);
+            canvas.drawText(I18n.t(labels[0]), padL, h - 3 * density, textPaint);
             if (n > 4) {
                 int midI = n / 2;
                 textPaint.setTextAlign(Paint.Align.CENTER);
-                canvas.drawText(labels[midI], xs[midI], h - 3 * density, textPaint);
+                canvas.drawText(I18n.t(labels[midI]), xs[midI], h - 3 * density, textPaint);
             }
             if (n > 1) {
                 textPaint.setTextAlign(Paint.Align.RIGHT);
-                canvas.drawText(labels[n - 1], w - padR, h - 3 * density, textPaint);
+                canvas.drawText(I18n.t(labels[n - 1]), w - padR, h - 3 * density, textPaint);
             }
         }
     }

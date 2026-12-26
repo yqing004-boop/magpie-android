@@ -85,14 +85,14 @@ final class ThemeSheet {
                     }
                     // 切换界面模式要冷重启 App：先确认，避免误触丢失未保存输入
                     new AlertDialog.Builder(act)
-                            .setTitle("切换到" + modeName + "？")
-                            .setMessage("切换后会自动重启 App 生效。")
-                            .setPositiveButton("切换并重启", (d, w) -> {
+                            .setTitle(I18n.t("切换到" + modeName + "？"))
+                            .setMessage(I18n.t("切换后会自动重启 App 生效。"))
+                            .setPositiveButton(I18n.t("切换并重启"), (d, w) -> {
                                 Prefs.setMinimalMode(act, wantMinimal);
                                 if (dlgHolder[0] != null) {
                                     dlgHolder[0].dismiss();
                                 }
-                                Toast.makeText(act, "正在重启 App 以应用界面模式…",
+                                I18n.toast(act, "正在重启 App 以应用界面模式…",
                                         Toast.LENGTH_SHORT).show();
                                 AppRestart.restart(act);
                             })
@@ -318,7 +318,7 @@ final class ThemeSheet {
         }
 
         TextView num = new TextView(act);
-        num.setText("93.6");
+        num.setText(I18n.t("93.6"));
         num.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13f));
         num.setTextColor(t[M3.ON_SURFACE]);
         num.setIncludeFontPadding(false);

@@ -67,14 +67,14 @@ final class BusyDialog {
         box.setPadding(p, Math.round(18 * d), p, Math.round(18 * d));
 
         TextView t = new TextView(act);
-        t.setText(title);
+        t.setText(I18n.t(title));
         t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15.5f);
         t.setTextColor(fg);
         t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);
         box.addView(t);
 
         TextView m = new TextView(act);
-        m.setText(message);
+        m.setText(I18n.t(message));
         m.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12.5f);
         m.setTextColor(sub);
         LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(
@@ -139,7 +139,7 @@ final class BusyDialog {
 
         if (onCancel != null) {
             TextView hint = new TextView(act);
-            hint.setText("连续按两次返回可取消");
+            hint.setText(I18n.t("连续按两次返回可取消"));
             hint.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11.5f);
             hint.setTextColor(sub);
             hint.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
@@ -172,7 +172,7 @@ final class BusyDialog {
                 } else {
                     armed[0] = true;
                     lastAt[0] = now;
-                    android.widget.Toast.makeText(act, "再按一次返回取消",
+                    I18n.toast(act, "再按一次返回取消",
                             android.widget.Toast.LENGTH_SHORT).show();
                 }
                 return true;
@@ -249,7 +249,7 @@ final class BusyDialog {
                 } else {
                     bar.setIndeterminate(false);
                     bar.setProgress(fp);
-                    pct.setText(fp + "%");
+                    pct.setText(I18n.t(fp + "%"));
                 }
             } catch (Throwable ignored) {
             }

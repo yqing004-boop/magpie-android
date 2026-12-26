@@ -23,7 +23,7 @@ import android.widget.TextView;
 final class FeatureGuide {
 
     /** 每一步：目标控件 + 标题 + 说明 + 指向方向（1=气泡在目标下方，-1=上方）。 */
-    private static final int N = 4;
+    private static final int N = 5;
 
     private FeatureGuide() {
     }
@@ -53,6 +53,9 @@ final class FeatureGuide {
         if (idx == 2) {
             return host.guideTabBar();   // 底栏：长按 300ms 弹菜单
         }
+        if (idx == 3) {
+            return host.guideMenu();
+        }
         return host.guideMenu();
     }
 
@@ -65,6 +68,9 @@ final class FeatureGuide {
         }
         if (idx == 2) {
             return "长按底栏，随时呼出菜单";
+        }
+        if (idx == 3) {
+            return "可以切换界面语言了";
         }
         return "省电策略：别让系统冻结网关";
     }
@@ -82,6 +88,9 @@ final class FeatureGuide {
             return "在这条底栏上按住约 0.3 秒（不用点进某个页签），"
                     + "就能直接呼出菜单：打开控制后台、设置、备份、关于都在里面，"
                     + "比先点右上角的 ⋮ 更快。";
+        }
+        if (idx == 3) {
+            return "设置页新增「语言」选项：跟随系统、简体中文或 English。切换后原生界面、通知、桌面小部件与无障碍描述会立即改用所选语言；控制后台网页的语言仍由内核网页自己决定。";
         }
         return "小米等系统会在后台冻结 App，AI 会一直卡在「正在思考」。"
                 + "在 ⋮ → 网关 → 保活策略实验室 里可以一键设成「无限制」。点下面直接带你过去。";

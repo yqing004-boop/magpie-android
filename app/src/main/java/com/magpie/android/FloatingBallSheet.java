@@ -84,7 +84,7 @@ final class FloatingBallSheet {
                 "24 – 96 dp", sizeValue, v -> editInt(act, ui, "悬浮球直径（dp）",
                 Prefs.ballSizeDp(act), 24, 96, n -> {
                     Prefs.setBallSizeDp(act, n);
-                    sizeValue.setText(n + " dp");
+                    sizeValue.setText(I18n.t(n + " dp"));
                     FloatingBall.refresh(act);
                 })));
 
@@ -124,7 +124,7 @@ final class FloatingBallSheet {
                 keepValue, v -> editInt(act, ui, "保活窗口（dp）",
                 Prefs.ballKeepAliveDp(act), 1, 16, n -> {
                     Prefs.setBallKeepAliveDp(act, n);
-                    keepValue.setText(n + " dp");
+                    keepValue.setText(I18n.t(n + " dp"));
                     FloatingBall.refresh(act);
                 })));
         root.addView(keepCard);
@@ -170,7 +170,7 @@ final class FloatingBallSheet {
         Ui.capScrollHeight(act, scroll, 0.62f);
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
-                .setPositiveButton("完成", null)
+                .setPositiveButton(I18n.t("完成"), null)
                 .create();
         styleDialog(act, ui, dlg);
         dlg.show();
@@ -213,7 +213,7 @@ final class FloatingBallSheet {
 
     private static Toggle switchRow(Activity act, Ui ui, String label, boolean on) {
         Toggle sw = ui.toggle(false);
-        sw.setText(label);
+        sw.setText(I18n.t(label));
         sw.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
         sw.setTextColor(ui.col(M3.ON_SURFACE));
         sw.setChecked(on);
@@ -287,9 +287,11 @@ final class FloatingBallSheet {
     }
 
     private static void pickIcon(final Activity act, final Ui ui, final TextView value) {
-        String[] items = {"自身图标（默认）", "从相册选图片", "半透明（不显示白底）", "透明（只剩热区）"};
+        String[] items = {
+                I18n.t("自身图标（默认）"), I18n.t("从相册选图片"),
+                I18n.t("半透明（不显示白底）"), I18n.t("透明（只剩热区）")};
         AlertDialog d = new AlertDialog.Builder(act)
-                .setTitle("悬浮球图标")
+                .setTitle(I18n.t("悬浮球图标"))
                 .setItems(items, (dl, which) -> {
                     if (which == 1) {
                         // 先不写自定义模式：等相册选图成功后再写，取消/失败不丢原图标
@@ -310,11 +312,11 @@ final class FloatingBallSheet {
                             mode = Prefs.BALL_ICON_DEFAULT;
                         }
                         Prefs.setBallIconMode(act, mode);
-                        value.setText(modeLabel(mode));
+                        value.setText(I18n.t(modeLabel(mode)));
                         FloatingBall.refresh(act);
                     }
                 })
-                .setNegativeButton("取消", null)
+                .setNegativeButton(I18n.t("取消"), null)
                 .create();
         styleDialog(act, ui, d);
         d.show();
@@ -369,12 +371,12 @@ final class FloatingBallSheet {
         input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
         input.setText(String.valueOf(cur));
         input.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(14f));
-        input.setHint(min + " - " + max);
+        input.setHint(I18n.t(min + " - " + max));
         final AlertDialog d = new AlertDialog.Builder(act)
-                .setTitle(title)
+                .setTitle(I18n.t(title))
                 .setView(input)
-                .setPositiveButton("保存", null)
-                .setNegativeButton("取消", null)
+                .setPositiveButton(I18n.t("保存"), null)
+                .setNegativeButton(I18n.t("取消"), null)
                 .create();
         styleDialog(act, ui, d);
         // 非法输入留在原地报错，不静默关闭
@@ -384,11 +386,11 @@ final class FloatingBallSheet {
                     try {
                         n = Integer.parseInt(input.getText().toString().trim());
                     } catch (Exception e) {
-                        input.setError("请输入 " + min + " - " + max + " 的数字");
+                        input.setError(I18n.t("请输入 " + min + " - " + max + " 的数字"));
                         return;
                     }
                     if (n < min || n > max) {
-                        input.setError("范围 " + min + " - " + max);
+                        input.setError(I18n.t("范围 " + min + " - " + max));
                         return;
                     }
                     apply.accept(n);
@@ -398,7 +400,7 @@ final class FloatingBallSheet {
     }
 
     private static void toast(Activity act, String s) {
-        android.widget.Toast.makeText(act, s, android.widget.Toast.LENGTH_SHORT).show();
+        I18n.toast(act, s, android.widget.Toast.LENGTH_SHORT).show();
     }
 
     private static void styleDialog(Activity act, Ui ui, AlertDialog dlg) {

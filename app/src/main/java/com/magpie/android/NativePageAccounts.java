@@ -406,7 +406,7 @@ final class NativePageAccounts extends NativePage {
     private void setCacheHintText(String s) {
         try {
             if (cacheHint != null) {
-                cacheHint.setText(s);
+                cacheHint.setText(I18n.t(s));
             }
         } catch (Throwable t) {
             AppTrace.add("ui", "accounts hint !! " + t.getClass().getSimpleName());
@@ -1090,7 +1090,7 @@ final class NativePageAccounts extends NativePage {
         searchRow.setLayoutParams(srp);
 
         final android.widget.EditText searchIn = new android.widget.EditText(host);
-        searchIn.setHint("搜索模型名 / provider id / 模型 id…");
+        searchIn.setHint(I18n.t("搜索模型名 / provider id / 模型 id…"));
         searchIn.setSingleLine(true);
         searchIn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
         searchIn.setTextColor(ui.col(M3.ON_SURFACE));
@@ -1396,7 +1396,7 @@ final class NativePageAccounts extends NativePage {
         if (rate >= 100) {
             return String.valueOf(Math.round(rate));
         }
-        String s = String.format(java.util.Locale.US, "%.2f", rate);
+        String s = I18n.format(java.util.Locale.US, "%.2f", rate);
         while (s.endsWith("0")) {
             s = s.substring(0, s.length() - 1);
         }
@@ -1407,7 +1407,7 @@ final class NativePageAccounts extends NativePage {
     }
 
     private void toast(String s) {
-        android.widget.Toast.makeText(host, s, android.widget.Toast.LENGTH_SHORT).show();
+        I18n.toast(host, s, android.widget.Toast.LENGTH_SHORT).show();
     }
 
     /**
@@ -1486,7 +1486,7 @@ final class NativePageAccounts extends NativePage {
             }
             h.addView(lineRow, rlp);
         }
-        h.setContentDescription("按住拖动，调整供应商顺序");
+        h.setContentDescription(I18n.t("按住拖动，调整供应商顺序"));
         h.setOnTouchListener((v, e) -> {
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
                 v.setPressed(true);
@@ -2497,7 +2497,7 @@ final class NativePageAccounts extends NativePage {
                 host.openWebViewFor("providers");
                 host.toastPublic("在供应商页找到该账号，点重新登录（Sign in again）");
             } else {
-                android.widget.Toast.makeText(host, "正在重新读取…", android.widget.Toast.LENGTH_SHORT).show();
+                I18n.toast(host, "正在重新读取…", android.widget.Toast.LENGTH_SHORT).show();
                 refresh(true);
             }
         });
@@ -2755,7 +2755,7 @@ final class NativePageAccounts extends NativePage {
         final boolean nowOn = accountIsOn(card);
         final boolean wantOn = !nowOn;
         button.setEnabled(false);
-        button.setText("…");
+        button.setText(I18n.t("…"));
 
         host.bg(() -> {
             // 先判断这是订阅账号还是 key
@@ -2792,7 +2792,7 @@ final class NativePageAccounts extends NativePage {
                 if (refFound == null || refFound.isEmpty()) {
                     host.post(() -> {
                         button.setEnabled(true);
-                        button.setText(nowOn ? "停用" : "启用");
+                        button.setText(I18n.t(nowOn ? "停用" : "启用"));
                         toast("这个账号没在供应商列表里找到，先去网页界面看看");
                     });
                     return;
@@ -2807,7 +2807,7 @@ final class NativePageAccounts extends NativePage {
             MagpieApi.Result r = MagpieApi.post(host, path, body, 30_000);
             host.post(() -> {
                 button.setEnabled(true);
-                button.setText(wantOn ? "停用" : "启用");
+                button.setText(I18n.t(wantOn ? "停用" : "启用"));
                 if (!r.ok()) {
                     toast("操作失败：" + r.why());
                     return;
@@ -2817,7 +2817,7 @@ final class NativePageAccounts extends NativePage {
                 onState.put(fLogin ? fProvider + "|" + fUser
                                 : fProvider + "|key|" + fUser,
                         wantOn);
-                button.setText(wantOn ? "停用" : "启用");
+                button.setText(I18n.t(wantOn ? "停用" : "启用"));
                 button.setBackground(ui.round(
                         ui.col(wantOn ? M3.ERROR_CONTAINER : M3.TERTIARY_CONTAINER), 999));
                 button.setTextColor(ui.col(wantOn
@@ -3010,7 +3010,7 @@ final class NativePageAccounts extends NativePage {
             if (v == Math.rint(v)) {
                 return String.valueOf((long) v);
             }
-            String s = String.format(java.util.Locale.US, "%.2f", v);
+            String s = I18n.format(java.util.Locale.US, "%.2f", v);
             while (s.endsWith("0")) {
                 s = s.substring(0, s.length() - 1);
             }
@@ -3048,7 +3048,7 @@ final class NativePageAccounts extends NativePage {
     // ------------------------------------------------------------------
 
     private void refreshOne(String provider, String user, TextView button) {
-        button.setText("刷新中…");
+        button.setText(I18n.t("刷新中…"));
         button.setEnabled(false);
         host.bg(() -> {
             String path = "/api/usage/quotas/refresh?provider="
@@ -3060,14 +3060,14 @@ final class NativePageAccounts extends NativePage {
             host.post(() -> {
                 // 恢复成创建时的文案：原来这里写死「刷新」，
                 // 点一次之后按钮名就变了（刷新额度 → 刷新），看着像换了个按钮
-                button.setText("刷新额度");
+                button.setText(I18n.t("刷新额度"));
                 button.setEnabled(true);
                 if (!r.ok()) {
-                    android.widget.Toast.makeText(host, "刷新失败：" + r.why(),
+                    I18n.toast(host, "刷新失败：" + r.why(),
                             android.widget.Toast.LENGTH_SHORT).show();
                     return;
                 }
-                android.widget.Toast.makeText(host, "已重新读取，正在重画…",
+                I18n.toast(host, "已重新读取，正在重画…",
                         android.widget.Toast.LENGTH_SHORT).show();
                 refresh(true);
             });

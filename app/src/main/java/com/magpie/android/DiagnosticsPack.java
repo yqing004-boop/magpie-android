@@ -685,7 +685,7 @@ final class DiagnosticsPack {
             }
             sb.append("# 本 uid 的外部 TCP 连接（不含 loopback）\n");
             sb.append("# 若 magpie 在跑流量，这里能看到连到哪个 IP:端口、属于哪个 pid\n");
-            sb.append(String.format("%-24s %-24s %-12s %s%n",
+            sb.append(I18n.format("%-24s %-24s %-12s %s%n",
                     "local", "remote", "state", "pid"));
             int shown = 0;
             shown += dumpTcp(sb, "/proc/net/tcp", false, inodes);
@@ -732,7 +732,7 @@ final class DiagnosticsPack {
                 if (rIp.startsWith("127.") || rIp.equals("::1") || rIp.startsWith("0.")) {
                     continue;
                 }
-                sb.append(String.format("%-24s %-24s %-12s %s%n",
+                sb.append(I18n.format("%-24s %-24s %-12s %s%n",
                         addrOf(local, ipv6), addrOf(remote, ipv6), tcpState(st), pid));
                 n++;
             }
@@ -747,7 +747,7 @@ final class DiagnosticsPack {
             long port = Long.parseLong(p[1], 16);
             if (!ipv6) {
                 long v = Long.parseLong(p[0], 16);
-                return String.format("%d.%d.%d.%d:%d",
+                return I18n.format("%d.%d.%d.%d:%d",
                         v & 0xff, (v >> 8) & 0xff, (v >> 16) & 0xff, (v >> 24) & 0xff, port);
             }
             StringBuilder sb = new StringBuilder();
@@ -756,7 +756,7 @@ final class DiagnosticsPack {
                 if (i > 0) {
                     sb.append(':');
                 }
-                sb.append(String.format("%02x%02x:%02x%02x",
+                sb.append(I18n.format("%02x%02x:%02x%02x",
                         v & 0xff, (v >> 8) & 0xff, (v >> 16) & 0xff, (v >> 24) & 0xff));
             }
             return sb.append(':').append(port).toString();
@@ -1068,7 +1068,7 @@ final class DiagnosticsPack {
             sb.append("== 目录（按大小）==\n");
             for (File d : dirs) {
                 long sz = dirSize(d);
-                sb.append(String.format("%10s  %s%n", human(sz), d.getName()));
+                sb.append(I18n.format("%10s  %s%n", human(sz), d.getName()));
             }
             sb.append("\n== data 根下的文件 ==\n");
             if (kids != null) {
@@ -1080,7 +1080,7 @@ final class DiagnosticsPack {
                 }
                 files.sort((a, b) -> Long.compare(b.length(), a.length()));
                 for (File f : files) {
-                    sb.append(String.format("%10s  %s%n", human(f.length()), f.getName()));
+                    sb.append(I18n.format("%10s  %s%n", human(f.length()), f.getName()));
                 }
             }
             // cache 下两层，只列 > 1MB
@@ -1097,7 +1097,7 @@ final class DiagnosticsPack {
                 if (rs != null) {
                     java.util.Arrays.sort(rs);
                     for (File f : rs) {
-                        sb.append(String.format("%10s  %s%n", human(f.length()), f.getName()));
+                        sb.append(I18n.format("%10s  %s%n", human(f.length()), f.getName()));
                     }
                 }
             }
@@ -1108,7 +1108,7 @@ final class DiagnosticsPack {
                 File[] ls = logs.listFiles();
                 if (ls != null) {
                     for (File f : ls) {
-                        sb.append(String.format("%10s  %s%n", human(f.length()), f.getName()));
+                        sb.append(I18n.format("%10s  %s%n", human(f.length()), f.getName()));
                     }
                 }
             }
@@ -1140,7 +1140,7 @@ final class DiagnosticsPack {
             for (int i = 0; i < depth; i++) {
                 indent.append("  ");
             }
-            sb.append(String.format("%10s  %s%s%n", human(sz), indent, k.getName()));
+            sb.append(I18n.format("%10s  %s%s%n", human(sz), indent, k.getName()));
             if (k.isDirectory()) {
                 walkBig(sb, k, depth + 1, maxDepth, min);
             }
@@ -1175,7 +1175,7 @@ final class DiagnosticsPack {
             v /= 1024;
             i++;
         } while (v >= 1024 && i < u.length - 1);
-        return String.format(java.util.Locale.US, "%.1f %s", v, u[i]);
+        return I18n.format(java.util.Locale.US, "%.1f %s", v, u[i]);
     }
 
     /** magpie 子进程的环境变量（代理/地址/时区），值里的凭据打码。 */

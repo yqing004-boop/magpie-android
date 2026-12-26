@@ -50,6 +50,15 @@
     <string name="settings_theme_system">跟随系统</string>
     <string name="settings_theme_dark">深色</string>
     <string name="settings_theme_light">浅色</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_language_hint">界面语言，切换后立即生效</string>
+    <string name="language_system">跟随系统</string>
+    <string name="language_zh">简体中文</string>
+    <string name="language_en">English</string>
+    <string name="settings_currency">货币符号</string>
+    <string name="settings_currency_hint">只换显示的符号，不做汇率换算（内核计价本身是美元）</string>
+    <string name="tile_label">Magpie 网关</string>
+    <string name="fgs_desc">本地 AI 网关：在前台保持 Magpie 进程与端口存活</string>
 
     <string name="update_title">更新</string>
     <string name="update_current">当前版本</string>
@@ -176,4 +185,12 @@
     <string name="update_mirror_test">测</string>
     <string name="accessibility_keepalive_desc">仅用于让系统保持本软件在后台运行。此服务不读取屏幕内容、不监听按键、不收集任何信息。</string>
     <string name="widget_label">Magpie 今日用量</string>
+    <string name="widget_status_running">● 运行中</string>
+    <string name="widget_today_tokens">今日 Token</string>
+    <string name="widget_token_total">token 总量</string>
+    <string name="widget_output_speed">输出速度</string>
+    <string name="widget_speed_unit">token / 秒</string>
+    <string name="widget_cache_hit">缓存命中</string>
+    <string name="widget_today_stats">今日统计</string>
+    <string name="widget_open_hint">点按打开 ›</string>
 </resources>

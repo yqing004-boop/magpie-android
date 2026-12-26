@@ -293,7 +293,7 @@ final class WbApi {
         if (d == Math.rint(d) && Math.abs(d) < 1e15) {
             return String.valueOf((long) d);
         }
-        String s = String.format(java.util.Locale.US, "%.2f", d);
+        String s = I18n.format(java.util.Locale.US, "%.2f", d);
         while (s.endsWith("0")) {
             s = s.substring(0, s.length() - 1);
         }
@@ -505,7 +505,7 @@ final class WbApi {
             byte[] h = md.digest((salt + ":" + uid).getBytes("UTF-8"));
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < 18; i++) {
-                sb.append(String.format("%02x", h[i]));
+                sb.append(I18n.format("%02x", h[i]));
             }
             return sb.toString();
         } catch (Throwable t) {

@@ -287,7 +287,7 @@ public final class MenuSheet {
     /** Host 多数是 NativeHome / MainActivity / 匿名实现，Toast 安全弹一下即可。 */
     private static void toastQuiet(Activity act, String s) {
         try {
-            android.widget.Toast.makeText(act, s, android.widget.Toast.LENGTH_SHORT).show();
+            I18n.toast(act, s, android.widget.Toast.LENGTH_SHORT).show();
         } catch (Throwable ignored) {
         }
     }
@@ -717,7 +717,7 @@ public final class MenuSheet {
             GripView grip = new GripView(act, ui.col(M3.ON_SURFACE_VARIANT));
             LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(ui.dp(32), ui.dp(40));
             glp.leftMargin = ui.dp(6);
-            grip.setContentDescription("按住拖动排序：" + e.title);
+            grip.setContentDescription(I18n.t("按住拖动排序：" + e.title));
             grip.setOnTouchListener((v, ev) -> {
                 if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
                     try {

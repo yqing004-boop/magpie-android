@@ -117,7 +117,7 @@ final class LivePanel {
         TextView v = (TextView) v0;
         String next = String.valueOf(value);
         if (!next.contentEquals(v.getText())) {
-            v.setText(next);
+            v.setText(I18n.t(next));
         }
     }
 
@@ -319,7 +319,7 @@ final class LivePanel {
         header.setOnClickListener(v -> {
             treeCollapsed = !treeCollapsed;
             main.setVisibility(treeCollapsed ? View.GONE : View.VISIBLE);
-            toggle.setText(treeCollapsed ? "展开" : "收起");
+            toggle.setText(I18n.t(treeCollapsed ? "展开" : "收起"));
         });
         body.addView(header, wrapLp());
 
@@ -863,7 +863,7 @@ final class LivePanel {
         head.setOnClickListener(v -> {
             boolean nowCollapsed = treeRow.getVisibility() == View.VISIBLE;
             treeRow.setVisibility(nowCollapsed ? View.GONE : View.VISIBLE);
-            arr.setText(nowCollapsed ? "\u25B8" : "\u25BE");
+            arr.setText(I18n.t(nowCollapsed ? "\u25B8" : "\u25BE"));
             if (nowCollapsed) {
                 provCollapsed.add(provKey);
             } else {
@@ -1166,11 +1166,11 @@ final class LivePanel {
         }
         double v = n / 1024.0;
         if (v < 1024) {
-            return (v < 10 ? String.format(java.util.Locale.US, "%.1f", v)
+            return (v < 10 ? I18n.format(java.util.Locale.US, "%.1f", v)
                     : String.valueOf(Math.round(v))) + " KiB";
         }
         v /= 1024.0;
-        return (v < 10 ? String.format(java.util.Locale.US, "%.1f", v)
+        return (v < 10 ? I18n.format(java.util.Locale.US, "%.1f", v)
                 : String.valueOf(Math.round(v))) + " MiB";
     }
 
@@ -1762,7 +1762,7 @@ final class LivePanel {
         head.setOnClickListener(v -> {
             boolean open = detail.getVisibility() != View.VISIBLE;
             detail.setVisibility(open ? View.VISIBLE : View.GONE);
-            arrow.setText(open ? "\u25BE" : "\u25B8");
+            arrow.setText(I18n.t(open ? "\u25BE" : "\u25B8"));
         });
         box.addView(head);
 
@@ -1817,7 +1817,7 @@ final class LivePanel {
             if (v == Math.rint(v)) {
                 return String.valueOf(n);
             }
-            String s = String.format(java.util.Locale.US, "%.2f", v);
+            String s = I18n.format(java.util.Locale.US, "%.2f", v);
             while (s.endsWith("0")) {
                 s = s.substring(0, s.length() - 1);
             }

@@ -153,12 +153,12 @@ final class DeviceCompatSheet {
      */
     private static void sayBunNoDirectUpdate(final Activity act) {
         new android.app.AlertDialog.Builder(act)
-                .setTitle("bun 版不支持在这里下载")
-                .setMessage("你装的是内置 bun 版：它的安装包是单独的产物"
+                .setTitle(I18n.t("bun 版不支持在这里下载"))
+                .setMessage(I18n.t("你装的是内置 bun 版：它的安装包是单独的产物"
                         + "（自带运行时、体积也大），和这里的通用包不是一条线。"
                         + "在这里下到的包会把内置运行时顶掉，所以不提供直接下载。\n\n"
-                        + "要升级请到 Release 页手动下载名字里带 bun 的那个包。")
-                .setPositiveButton("打开 Release 页", (d, w) -> {
+                        + "要升级请到 Release 页手动下载名字里带 bun 的那个包。"))
+                .setPositiveButton(I18n.t("打开 Release 页"), (d, w) -> {
                     try {
                         act.startActivity(new android.content.Intent(
                                 android.content.Intent.ACTION_VIEW,
@@ -174,11 +174,11 @@ final class DeviceCompatSheet {
     private static void downloadKernel(final Activity act, final Ui ui, final TextView status) {
         if (Updater.isRunning()) {
             status.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
-            status.setText("已经有一个内核更新在跑");
+            status.setText(I18n.t("已经有一个内核更新在跑"));
             return;
         }
         status.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
-        status.setText("正在检查内核新版本…");
+        status.setText(I18n.t("正在检查内核新版本…"));
         new Thread(() -> {
             String err = null;
             String found = "";
@@ -191,15 +191,15 @@ final class DeviceCompatSheet {
                     final String v = local;
                     act.runOnUiThread(() -> {
                         status.setTextColor(ui.col(M3.TERTIARY));
-                        status.setText("已是最新 · v" + v);
+                        status.setText(I18n.t("已是最新 · v" + v));
                     });
                     return;
                 }
-                act.runOnUiThread(() -> status.setText("正在下载内核 v" + ver + "…"));
+                act.runOnUiThread(() -> status.setText(I18n.t("正在下载内核 v" + ver + "…")));
                 Updater.install(act, rel, new Updater.Step() {
                     @Override
                     public void status(String text) {
-                        act.runOnUiThread(() -> status.setText(text));
+                        act.runOnUiThread(() -> status.setText(I18n.t(text)));
                     }
 
                     @Override
@@ -209,7 +209,7 @@ final class DeviceCompatSheet {
                             return;
                         }
                         final int p = (int) Math.min(100, done * 100 / total);
-                        act.runOnUiThread(() -> status.setText("正在下载内核 " + p + "%"));
+                        act.runOnUiThread(() -> status.setText(I18n.t("正在下载内核 " + p + "%")));
                     }
                 });
             } catch (Throwable t) {
@@ -220,11 +220,11 @@ final class DeviceCompatSheet {
             act.runOnUiThread(() -> {
                 if (e != null) {
                     status.setTextColor(ui.col(M3.ERROR));
-                    status.setText("更新失败：" + e);
+                    status.setText(I18n.t("更新失败：" + e));
                 } else {
                     status.setTextColor(ui.col(M3.TERTIARY));
-                    status.setText("已安装内核 v" + v2);
-                    android.widget.Toast.makeText(act, "内核已更新，正在重启网关…",
+                    status.setText(I18n.t("已安装内核 v" + v2));
+                    I18n.toast(act, "内核已更新，正在重启网关…",
                             android.widget.Toast.LENGTH_SHORT).show();
                     try {
                         GatewayService.restart(act);
@@ -240,7 +240,7 @@ final class DeviceCompatSheet {
                                          final TextView status) {
         if (!GatewayService.isAlive()) {
             status.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
-            status.setText("未检测（网关没在跑）");
+            status.setText(I18n.t("未检测（网关没在跑）"));
             return;
         }
         new Thread(() -> {
@@ -273,7 +273,7 @@ final class DeviceCompatSheet {
                     return;
                 }
                 status.setTextColor(ui.col(fok ? M3.TERTIARY : M3.ERROR));
-                status.setText(tx);
+                status.setText(I18n.t(tx));
             });
         }, "compat-bun-read").start();
     }
@@ -290,23 +290,23 @@ final class DeviceCompatSheet {
                                     final boolean bundled, final TextView status,
                                     final LinearLayout list) {
         if (bundled) {
-            android.widget.Toast.makeText(act,
+            I18n.toast(act,
                     "当前是内置 bun 版：bun 已随安装包内置，不支持在这里单独下载",
                     android.widget.Toast.LENGTH_LONG).show();
             return;
         }
         if (!pluginRuntimeOk()) {
             status.setTextColor(ui.col(M3.ERROR));
-            status.setText("系统不支持（需要 Android 12 及以上）");
+            status.setText(I18n.t("系统不支持（需要 Android 12 及以上）"));
             return;
         }
         if (!GatewayService.isAlive()) {
-            android.widget.Toast.makeText(act, "先启动网关，再让内核准备运行时",
+            I18n.toast(act, "先启动网关，再让内核准备运行时",
                     android.widget.Toast.LENGTH_SHORT).show();
             return;
         }
         status.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
-        status.setText("正在让内核准备运行时…");
+        status.setText(I18n.t("正在让内核准备运行时…"));
         new Thread(() -> {
             try {
                 MagpieApi.post(act, "/api/plugins/check", "{}", MagpieApi.READ_SLOW_MS);
@@ -337,9 +337,9 @@ final class DeviceCompatSheet {
                     return;
                 }
                 status.setTextColor(ui.col(fok ? M3.TERTIARY : M3.ON_SURFACE_VARIANT));
-                status.setText(tx);
+                status.setText(I18n.t(tx));
                 if (!fok) {
-                    android.widget.Toast.makeText(act,
+                    I18n.toast(act,
                             "运行时由内核在装插件时自行下载；也可以到控制后台触发一次",
                             android.widget.Toast.LENGTH_LONG).show();
                 }
@@ -351,26 +351,26 @@ final class DeviceCompatSheet {
     private static void checkAppUpdate(final Activity act, final Ui ui,
                                        final TextView status) {
         status.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
-        status.setText("正在检查 App 新版本…");
+        status.setText(I18n.t("正在检查 App 新版本…"));
         ShellUpdater.check(act, r -> {
             if (act.isFinishing()) {
                 return;
             }
             if (!r.ok()) {
                 status.setTextColor(ui.col(M3.ERROR));
-                status.setText("检查失败：" + r.error);
+                status.setText(I18n.t("检查失败：" + r.error));
                 return;
             }
             String local = ShellUpdater.localVersion(act);
             if (!ShellUpdater.newer(r.latestTag, local)) {
                 status.setTextColor(ui.col(M3.TERTIARY));
-                status.setText("已是最新 · v" + local);
+                status.setText(I18n.t("已是最新 · v" + local));
                 return;
             }
             status.setTextColor(ui.col(M3.PRIMARY));
-            status.setText("发现新版本 " + r.latestTag + "，正在准备下载…");
+            status.setText(I18n.t("发现新版本 " + r.latestTag + "，正在准备下载…"));
             if (!r.hasApk()) {
-                android.widget.Toast.makeText(act, "这个版本没有可直接下载的包，打开 Release 页",
+                I18n.toast(act, "这个版本没有可直接下载的包，打开 Release 页",
                         android.widget.Toast.LENGTH_LONG).show();
                 try {
                     act.startActivity(new android.content.Intent(

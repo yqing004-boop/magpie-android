@@ -145,7 +145,7 @@ final class CheckinPanel {
                         final int fo = ok, fb = bad;
                         host.post(() -> {
                             renderRef[0].run();
-                            android.widget.Toast.makeText(host, "成功 " + fo + " 家，失败 " + fb + " 家",
+                            I18n.toast(host, "成功 " + fo + " 家，失败 " + fb + " 家",
                                     android.widget.Toast.LENGTH_LONG).show();
                         });
                     }, "magpie-checkin-all").start();
@@ -258,7 +258,7 @@ final class CheckinPanel {
             btn.setOnClickListener(v -> {
                 final String busyKey = Checkins.vendorOf(pid);
                 if (!busyVendors.add(busyKey)) {
-                    android.widget.Toast.makeText(host, "这家正在签到，请稍候",
+                    I18n.toast(host, "这家正在签到，请稍候",
                             android.widget.Toast.LENGTH_SHORT).show();
                     return;
                 }
@@ -277,7 +277,7 @@ final class CheckinPanel {
                             errs.remove(pid);
                             // 签到记录是落盘的，不重读的话下面还是「未签」
                             reloadDisk(host);
-                            android.widget.Toast.makeText(host, "已补签",
+                            I18n.toast(host, "已补签",
                                     android.widget.Toast.LENGTH_SHORT).show();
                         } else {
                             errs.put(pid, err);

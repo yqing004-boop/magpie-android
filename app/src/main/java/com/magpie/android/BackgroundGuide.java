@@ -106,20 +106,20 @@ public final class BackgroundGuide {
         TextView t = new TextView(activity);
         t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.spPxOf(activity, 13.5f));
         t.setTextColor(c[M3.ON_SURFACE]);
-        t.setText(title);
+        t.setText(I18n.t(title));
         row.addView(t);
 
         TextView h = new TextView(activity);
         h.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.spPxOf(activity, 12f));
         h.setTextColor(c[M3.ON_SURFACE_VARIANT]);
-        h.setText(hint);
+        h.setText(I18n.t(hint));
         row.addView(h);
 
         if (action != null && onAction != null) {
             TextView go = new TextView(activity);
             go.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.spPxOf(activity, 12.5f));
             go.setTextColor(c[M3.PRIMARY]);
-            go.setText(action);
+            go.setText(I18n.t(action));
             go.setPadding(0, dp(activity, 4), 0, 0);
             go.setOnClickListener(v -> onAction.run());
             row.addView(go);

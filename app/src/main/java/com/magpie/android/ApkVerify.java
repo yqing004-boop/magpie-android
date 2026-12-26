@@ -138,7 +138,7 @@ final class ApkVerify {
             }
             StringBuilder sb = new StringBuilder();
             for (byte b : md.digest()) {
-                sb.append(String.format("%02x", b));
+                sb.append(I18n.format("%02x", b));
             }
             return sb.toString();
         } catch (Throwable t) {

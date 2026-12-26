@@ -323,7 +323,7 @@ final class QuotaAgg {
         if (v == Math.rint(v)) {
             return String.valueOf((long) v);
         }
-        String s = String.format(Locale.US, "%.2f", v);
+        String s = I18n.format(Locale.US, "%.2f", v);
         while (s.endsWith("0")) {
             s = s.substring(0, s.length() - 1);
         }

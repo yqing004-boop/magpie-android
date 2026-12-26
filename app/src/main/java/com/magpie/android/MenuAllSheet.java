@@ -566,7 +566,7 @@ final class MenuAllSheet {
         searchRow.setLayoutParams(srp);
 
         final android.widget.EditText searchIn = new android.widget.EditText(act);
-        searchIn.setHint("搜索设置选项…");
+        searchIn.setHint(I18n.t("搜索设置选项…"));
         searchIn.setSingleLine(true);
         searchIn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
         searchIn.setTextColor(ui.col(M3.ON_SURFACE));
@@ -767,7 +767,7 @@ final class MenuAllSheet {
             final boolean v = now;
             // 只回写壳这一侧；不反向推，避免和网页来回打架
             Prefs.setLan(act, v);
-            act.runOnUiThread(() -> Toast.makeText(act,
+            act.runOnUiThread(() -> I18n.toast(act,
                     v ? "已按 magpie 的设置开启局域网共享"
                             : "magpie 里的局域网共享是关的，已同步",
                     Toast.LENGTH_SHORT).show());
@@ -836,7 +836,7 @@ final class MenuAllSheet {
                         // 关闭看板模式：回到本机网关模式
                         sw.setChecked(false);
                         Prefs.setDashboardMode(act, false);
-                        Toast.makeText(act, "正在关闭看板模式，返回本机模式…",
+                        I18n.toast(act, "正在关闭看板模式，返回本机模式…",
                                 Toast.LENGTH_SHORT).show();
                         parent.dismiss();
                         AppRestart.restart(act);
@@ -851,7 +851,7 @@ final class MenuAllSheet {
                 if (isLan) {
                     if (Prefs.dashboardActive(act)) {
                         sw.setChecked(Prefs.lan(act));
-                        Toast.makeText(act, "看板模式只读，不能修改网关设置",
+                        I18n.toast(act, "看板模式只读，不能修改网关设置",
                                 Toast.LENGTH_SHORT).show();
                         return;
                     }
@@ -871,7 +871,7 @@ final class MenuAllSheet {
                     } catch (Throwable ignored) {
                     }
                     sw.setChecked(now);
-                    android.widget.Toast.makeText(act,
+                    I18n.toast(act,
                             now ? "已开启局域网共享，正在重启网关生效"
                                     : "已关闭局域网共享，正在重启网关生效",
                             android.widget.Toast.LENGTH_SHORT).show();
@@ -886,7 +886,7 @@ final class MenuAllSheet {
                     boolean now = !Prefs.backendInBrowser(act);
                     Prefs.setBackendInBrowser(act, now);
                     sw.setChecked(now);
-                    Toast.makeText(act, now
+                    I18n.toast(act, now
                                     ? "已开启：控制后台改用系统浏览器打开"
                                     : "已关闭：控制后台在 App 内打开",
                             Toast.LENGTH_SHORT).show();

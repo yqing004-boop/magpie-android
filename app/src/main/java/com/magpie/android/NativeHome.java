@@ -55,7 +55,7 @@ import java.util.concurrent.Executors;
  * <p>WebView 那版整个留着（{@link MainActivity}），从 ⋮ 菜单进得去：
  * 插件安装、隐私脱敏、同步备份这些深度功能网页才全。
  */
-public class NativeHome extends Activity implements ChromeLoginSheet.Host {
+public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
 
     private static final String TAG = "MagpieNative";
     /** 从网页「原生菜单」按钮进来时，直接弹菜单。 */
@@ -1182,7 +1182,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         avatar.setImageResource(R.drawable.ic_magpie_mark);
         avatar.setColorFilter(Minimal.text(this));
         avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        avatar.setContentDescription("Magpie 图标");
+        avatar.setContentDescription(I18n.t("Magpie 图标"));
         row.addView(avatar, new LinearLayout.LayoutParams(ui.dp(42), ui.dp(42)));
 
         LinearLayout col = new LinearLayout(this);
@@ -1233,7 +1233,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         minThemeBtn.setGravity(Gravity.CENTER);
         minThemeBtn.setBackground(Minimal.pillStroke(ui, Minimal.card(this),
                 Minimal.cardStroke(this)));
-        minThemeBtn.setContentDescription("切换明暗");
+        minThemeBtn.setContentDescription(I18n.t("切换明暗"));
         minThemeBtn.setOnClickListener(v -> toggleMinimalTheme());
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44));
         row.addView(minThemeBtn, tlp);
@@ -1243,7 +1243,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         more.setGravity(Gravity.CENTER);
         more.setBackground(Minimal.pillStroke(ui, Minimal.card(this),
                 Minimal.cardStroke(this)));
-        more.setContentDescription("更多菜单");
+        more.setContentDescription(I18n.t("更多菜单"));
         more.setOnClickListener(v -> showMenu());
         // 新手引导/新功能提示里「右上角菜单」的锚点也要指向它，否则是 null 会一直重试
         menuBtn = more;
@@ -1357,7 +1357,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         // 「内容固有大小」，PNG 原图尺寸会把整条顶栏吃掉（实测头像变成一大坨）。
         avatar.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(30), ui.dp(30)));
         // 无障碍：图标按钮要念得出来
-        avatar.setContentDescription("喜鹊图标，长按可自定义顶栏");
+        avatar.setContentDescription(I18n.t("喜鹊图标，长按可自定义顶栏"));
         // 34dp 的图标小于无障碍建议的 48dp：热区往外撑 7dp，视觉不变
         ui.expandTouch(avatar, 7);
         // 长按喜鹊图标：自定义顶栏显示哪些胶囊
@@ -1442,7 +1442,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         // 改用有界圆形涟漪：borderless 会把涟漪扩到 View 外，
         // 这个按钮又贴着屏幕右缘，结果是被切掉大半的灰色大圆。
         menu.setBackground(ui.iconButtonBg());
-        menu.setContentDescription("更多菜单");
+        menu.setContentDescription(I18n.t("更多菜单"));
         menu.setOnClickListener(v -> showMenu());
         // ⋮ 进右区：组件测量时最先预留，永不参与挤压
         menu.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
@@ -1981,7 +1981,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
             stateDot.setBackgroundResource(gatewayReady
                     ? R.drawable.dot_ok : R.drawable.dot_off);
             if (dashboard) {
-                stateText.setText(state == 2 ? "已连接" : state == 1 ? "连接中" : "未连接");
+                stateText.setText(I18n.t(state == 2 ? "已连接" : state == 1 ? "连接中" : "未连接"));
             } else {
                 stateText.setText(state == 2 ? R.string.header_running
                         : state == 1 ? R.string.header_starting
@@ -2260,11 +2260,11 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
     /** 菜单「安装 Antigravity CLI」：先确认（说明体积），再后台下载安装。 */
     private void installAntigravityCli() {
         AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle("安装 Antigravity CLI")
-                .setMessage("给 Antigravity 供应商装 CLI。将从官方源下载 android arm64 包：\n"
+                .setTitle(I18n.t("安装 Antigravity CLI"))
+                .setMessage(I18n.t("给 Antigravity 供应商装 CLI。将从官方源下载 android arm64 包：\n"
                         + "下载约 65MB，约 200MB 磁盘占用。\n"
-                        + "装好后去供应商页点“重试”即可登录。\n\n现在开始？")
-                .setPositiveButton("开始安装", (d, w) -> runAntigravityInstall())
+                        + "装好后去供应商页点“重试”即可登录。\n\n现在开始？"))
+                .setPositiveButton(I18n.t("开始安装"), (d, w) -> runAntigravityInstall())
                 .setNegativeButton(android.R.string.cancel, null)
                 .create();
         styleDialog(dlg);
@@ -2350,18 +2350,18 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         final String k = Prefs.webKey(this);
         if (isWebKeyLockedSafe()) {
             AlertDialog dlg = new AlertDialog.Builder(this)
-                    .setTitle("固定访问密钥")
-                    .setMessage("当前 K 值已固定为 " + k)
-                    .setPositiveButton("知道了", null)
+                    .setTitle(I18n.t("固定访问密钥"))
+                    .setMessage(I18n.t("当前 K 值已固定为 " + k))
+                    .setPositiveButton(I18n.t("知道了"), null)
                     .create();
             styleDialog(dlg);
             dlg.show();
             return;
         }
         AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle("固定访问密钥")
-                .setMessage("将把当前 K 值固定为：\n" + k
-                        + "\n\n之后重启网关/App 都不会变（清除 App 数据才会重置）。确定？")
+                .setTitle(I18n.t("固定访问密钥"))
+                .setMessage(I18n.t("将把当前 K 值固定为：\n" + k
+                        + "\n\n之后重启网关/App 都不会变（清除 App 数据才会重置）。确定？"))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     if (lockWebKeySafe()) {
@@ -2673,7 +2673,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
     }
 
     private void toast(String s) {
-        Toast.makeText(this, s, Toast.LENGTH_SHORT).show();
+        I18n.toast(this, s, Toast.LENGTH_SHORT).show();
     }
 
     private void showLanDialog() {
@@ -2765,7 +2765,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         }
         ScrollView sc = new ScrollView(this);
         TextView t = new TextView(this);
-        t.setText(log);
+        t.setText(I18n.t(log));
         t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(11.5f));
         t.setTypeface(android.graphics.Typeface.MONOSPACE);
         t.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
@@ -2981,7 +2981,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
 
         // 地址卡片
         TextView addrBox = new TextView(this);
-        addrBox.setText(addr);
+        addrBox.setText(I18n.t(addr));
         addrBox.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(11));
         addrBox.setTypeface(android.graphics.Typeface.MONOSPACE);
         addrBox.setTextColor(ui.col(M3.ON_SURFACE));
@@ -3004,9 +3004,9 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         }
 
         final android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this)
-                .setTitle("AI 排查端口")
+                .setTitle(I18n.t("AI 排查端口"))
                 .setView(Ui.cappedScroll(this, box, 0.60f))
-                .setPositiveButton("复制地址", (d, w) -> {
+                .setPositiveButton(I18n.t("复制地址"), (d, w) -> {
                     ClipboardManager cm =
                             (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
                     if (cm != null) {
@@ -3014,7 +3014,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                     }
                     toast("已复制，粘给 AI 软件就能开始排查");
                 })
-                .setNeutralButton("AI排查复制", (d, w) -> {
+                .setNeutralButton(I18n.t("AI排查复制"), (d, w) -> {
                     // 一段现成的排查话术 + 排查链接：粘给 AI 后它自己知道该干嘛
                     String text = "我是 magpie（AI 网关）Android 版的用户，手机上开了一个诊断端口。"
                             + "请访问下面这个地址读取现场信息（日志、崩溃记录、插件状态），"
@@ -3026,7 +3026,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                     }
                     toast("已复制排查文案，直接粘给 AI 即可");
                 })
-                .setNegativeButton("关闭", null)
+                .setNegativeButton(I18n.t("关闭"), null)
                 .setCancelable(true)
                 .create();
         styleDialog(dlg);
@@ -3105,10 +3105,10 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         box.addView(note);
 
         android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this)
-                .setTitle("错误诊断")
+                .setTitle(I18n.t("错误诊断"))
                 .setView(sc)
-                .setNegativeButton("取消", null)
-                .setPositiveButton("开始诊断", (d, w) -> runDiagnose())
+                .setNegativeButton(I18n.t("取消"), null)
+                .setPositiveButton(I18n.t("开始诊断"), (d, w) -> runDiagnose())
                 .setCancelable(true)
                 .create();
         styleDialog(dlg);
@@ -3131,8 +3131,8 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         }
         // 自建对话框：标题 + 百分比大字 + 进度条 + 当前步骤
         final android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this)
-                .setTitle("正在诊断…")
-                .setNegativeButton("取消", null)
+                .setTitle(I18n.t("正在诊断…"))
+                .setNegativeButton(I18n.t("取消"), null)
                 .setCancelable(false)
                 .create();
 
@@ -3176,9 +3176,9 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                             if (canceled[0]) {
                                 return;
                             }
-                            pct.setText(percent + "%");
+                            pct.setText(I18n.t(percent + "%"));
                             pb.setProgress(percent);
-                            step.setText(what);
+                            step.setText(I18n.t(what));
                         }));
                 post(() -> {
                     if (canceled[0]) {
@@ -3195,9 +3195,9 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                     }
                     dlg.dismiss();
                     new android.app.AlertDialog.Builder(this)
-                            .setTitle("诊断失败")
-                            .setMessage(why)
-                            .setPositiveButton("知道了", null)
+                            .setTitle(I18n.t("诊断失败"))
+                            .setMessage(I18n.t(why))
+                            .setPositiveButton(I18n.t("知道了"), null)
                             .show();
                 });
             }
@@ -3225,13 +3225,13 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                 + "但脱敏按已知格式识别，不能保证一条不漏。发给别人或贴到公开"
                 + "地方之前，建议自己先打开扫一眼。";
         android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this)
-                .setTitle("诊断包已生成")
-                .setMessage(msg)
-                .setPositiveButton("发送至作者邮箱",
+                .setTitle(I18n.t("诊断包已生成"))
+                .setMessage(I18n.t(msg))
+                .setPositiveButton(I18n.t("发送至作者邮箱"),
                         (d, w) -> sendDiagByEmail(f))
-                .setNeutralButton("保存本地",
+                .setNeutralButton(I18n.t("保存本地"),
                         (d, w) -> toast("已保存：" + r.location))
-                .setNegativeButton("取消", null)
+                .setNegativeButton(I18n.t("取消"), null)
                 .create();
         styleDialog(dlg);
         dlg.show();
@@ -3262,7 +3262,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                     + "含日志/插件状态/流量归属等现场信息，密钥已脱敏）");
             i.putExtra(Intent.EXTRA_STREAM, stream);
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            startActivity(Intent.createChooser(i, "发送诊断包"));
+            startActivity(Intent.createChooser(i, I18n.t("发送诊断包")));
         } catch (Exception e) {
             // 没有 zip 分享能力的邮箱：退化成 mailto 纯文字，附件手动
             try {

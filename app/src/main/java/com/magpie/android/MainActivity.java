@@ -71,7 +71,7 @@ import java.util.Set;
  * only polls a TCP port and loads an URL, so a newer magpie needs no change
  * to the wrapper.
  */
-public class MainActivity extends Activity implements MenuSheet.Host, ChromeLoginSheet.Host {
+public class MainActivity extends I18nActivity implements MenuSheet.Host, ChromeLoginSheet.Host {
 
     /** 上一次返回键的弹层判定还没回结果，挡住连按。 */
     private boolean overlayBusy = false;
@@ -457,7 +457,7 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
     }
 
     private static String hex(int c) {
-        return String.format("#%06X", 0xFFFFFF & c);
+        return I18n.format("#%06X", 0xFFFFFF & c);
     }
 
 
@@ -511,7 +511,7 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         GatewayService.syncNotification(this, GatewayService.isAlive());
         String patchNote = GatewayService.takePatchNote();
         if (patchNote != null && !patchNote.isEmpty()) {
-            Toast.makeText(this, patchNote, Toast.LENGTH_LONG).show();
+            I18n.toast(this, patchNote, Toast.LENGTH_LONG).show();
         }
         if (!loaded && !polling && GatewayService.isAlive()) {
             poll();
@@ -933,8 +933,8 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
             @Override
             public boolean onJsAlert(WebView view, String url, String message, JsResult result) {
                 AlertDialog alert = new AlertDialog.Builder(MainActivity.this)
-                        .setTitle(view.getTitle())
-                        .setMessage(message)
+                        .setTitle(I18n.t(view.getTitle()))
+                        .setMessage(I18n.t(message))
                         .setCancelable(false)
                         .setPositiveButton(android.R.string.ok, (d, w) -> result.confirm())
                         .setOnCancelListener(d -> result.cancel())
@@ -948,8 +948,8 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
             @Override
             public boolean onJsConfirm(WebView view, String url, String message, JsResult result) {
                 AlertDialog confirm = new AlertDialog.Builder(MainActivity.this)
-                        .setTitle(view.getTitle())
-                        .setMessage(message)
+                        .setTitle(I18n.t(view.getTitle()))
+                        .setMessage(I18n.t(message))
                         .setCancelable(false)
                         .setPositiveButton(android.R.string.ok, (d, w) -> result.confirm())
                         .setNegativeButton(android.R.string.cancel, (d, w) -> result.cancel())
@@ -964,8 +964,8 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
             public boolean onJsPrompt(WebView view, String url, String message, String defaultValue,
                                       JsPromptResult result) {
                 AlertDialog.Builder b = new AlertDialog.Builder(MainActivity.this)
-                        .setTitle(view.getTitle())
-                        .setMessage(message)
+                        .setTitle(I18n.t(view.getTitle()))
+                        .setMessage(I18n.t(message))
                         .setCancelable(false);
                 final android.widget.EditText input = new android.widget.EditText(MainActivity.this);
                 input.setText(defaultValue);
@@ -1164,7 +1164,7 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
             web.setBackgroundColor(M3.current(this)[M3.SURFACE]);
 
             loaded = false;
-            Toast.makeText(this, crashed ? R.string.web_render_crashed : R.string.web_restarted,
+            I18n.toast(this, crashed ? R.string.web_render_crashed : R.string.web_restarted,
                     Toast.LENGTH_LONG).show();
             if (GatewayService.isAlive()) {
                 loadPage();
@@ -1636,7 +1636,7 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         // 把任意 action/component/extras 透传给别的 App（intent-redirection）。
         // http 明文链接先提示一句（NSC 为了局域网没法全域收紧）。
         if (Warn.cleartext(url)) {
-            Toast.makeText(this, "注意：这是一个 http 明文链接，内容可能被同一网络的人篡改",
+            I18n.toast(this, "注意：这是一个 http 明文链接，内容可能被同一网络的人篡改",
                     Toast.LENGTH_LONG).show();
         }
         try {
@@ -1758,9 +1758,9 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
                 ui.removeCallbacks(showOpeningTask);
                 if (fUid > 0) {
                     // 端口被别人占着：绝不把 key 发过去，也不加载那一页。
-                    statusTitle.setText("端口被占用");
+                    statusTitle.setText(I18n.t("端口被占用"));
                     statusTitle.setTextColor(M3.current(this)[M3.ERROR]);
-                    Toast.makeText(this, "网页端口 " + port + " 被其他应用占用（uid "
+                    I18n.toast(this, "网页端口 " + port + " 被其他应用占用（uid "
                                     + fUid + "），为安全不会把你的访问密钥发过去。"
                                     + "请关掉那个应用后点重试",
                             Toast.LENGTH_LONG).show();
@@ -1773,9 +1773,9 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
                     showStatus();
                     if (fPortUp && !fKeyOk) {
                         // 端口已开但还没通过鉴权 / 状态校验：别显示成「内核没运行」误导用户
-                        statusTitle.setText("网关还在启动…");
-                        statusBody.setText("网页端口已打开，但还没通过校验（密钥可能还在同步，"
-                                + "或内核刚更新完还在初始化）。\n请稍等几秒再点「重试」。");
+                        statusTitle.setText(I18n.t("网关还在启动…"));
+                        statusBody.setText(I18n.t("网页端口已打开，但还没通过校验（密钥可能还在同步，"
+                                + "或内核刚更新完还在初始化）。\n请稍等几秒再点「重试」。"));
                         overlay.setVisibility(View.VISIBLE);
                     }
                 }
@@ -2075,10 +2075,10 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
     private void showStatus() {
         ui.removeCallbacks(showOpeningTask);
         loaded = false;
-        statusTitle.setText(getString(GatewayService.isAlive()
+        statusTitle.setText(I18n.t(getString(GatewayService.isAlive()
                 ? R.string.status_not_answering
-                : R.string.status_not_running));
-        statusBody.setText(statusText());
+                : R.string.status_not_running)));
+        statusBody.setText(I18n.t(statusText()));
         overlay.setVisibility(View.VISIBLE);
         if (overlayScroll != null) {
             overlayScroll.post(() -> overlayScroll.fullScroll(View.FOCUS_UP));
@@ -2165,16 +2165,16 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         }
         final String log = tail;
         AlertDialog logDialog = new AlertDialog.Builder(this)
-                .setTitle("magpie 日志（" + GatewayService.logFile(this).getAbsolutePath() + "）")
-                .setMessage(log)
-                .setNeutralButton("复制", (d, w) -> {
+                .setTitle(I18n.t("magpie 日志（" + GatewayService.logFile(this).getAbsolutePath() + "）"))
+                .setMessage(I18n.t(log))
+                .setNeutralButton(I18n.t("复制"), (d, w) -> {
                     android.content.ClipboardManager cm =
                             (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
                     if (cm != null) {
                         cm.setPrimaryClip(android.content.ClipData.newPlainText("magpie", log));
                     }
                 })
-                .setPositiveButton("关闭", null)
+                .setPositiveButton(I18n.t("关闭"), null)
                 .create();
         styleDialog(logDialog);
         logDialog.show();

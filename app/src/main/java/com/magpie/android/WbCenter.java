@@ -457,7 +457,7 @@ final class WbCenter {
 
     /** 勾选框：选中=主色圆角方块 + 白勾；未选=浅色底 + 发丝边。 */
     private static void paintCheck(TextView mark, boolean on, boolean locked, Ui ui) {
-        mark.setText(on ? "✓" : "");
+        mark.setText(I18n.t(on ? "✓" : ""));
         if (on) {
             mark.setTextColor(ui.col(M3.ON_PRIMARY));
             mark.setBackground(ui.round(ui.col(M3.PRIMARY), 6));
@@ -863,8 +863,8 @@ final class WbCenter {
             if (tvCredits == null) {
                 return;
             }
-            tvCredits.setText("—");
-            tvCreditsSub.setText("没有找到 WorkBuddy 账号");
+            tvCredits.setText(I18n.t("—"));
+            tvCreditsSub.setText(I18n.t("没有找到 WorkBuddy 账号"));
             return;
         }
         // 面板可能在上一轮 await 期间被关掉（静态控件已置空），这里再判一次
@@ -891,7 +891,7 @@ final class WbCenter {
         // ② 当天缓存 + 今天自动任务全部成功 → 不再发云端请求
         if (cached != null && dayStr().equals(Prefs.wbAutoDay(act))) {
             loading = false;
-            btnRefresh.setText("刷新状态");
+            btnRefresh.setText(I18n.t("刷新状态"));
             return;
         }
 
@@ -926,20 +926,20 @@ final class WbCenter {
                 } else {
                     // 失败的只是「自动对话」这种没有数据字段的 → 不请求
                     loading = false;
-                    btnRefresh.setText("刷新状态");
+                    btnRefresh.setText(I18n.t("刷新状态"));
                     return;
                 }
             } else if (WbLog.hasExhaustedToday(act)) {
                 loading = false;
-                btnRefresh.setText("刷新状态");
+                btnRefresh.setText(I18n.t("刷新状态"));
                 return;
             }
         }
 
         if (cached == null) {
-            tvCreditsSub.setText(all ? ("汇总 " + keys.size() + " 个账号，读取中…") : "读取中…");
+            tvCreditsSub.setText(I18n.t(all ? ("汇总 " + keys.size() + " 个账号，读取中…") : "读取中…"));
         }
-        btnRefresh.setText("刷新中…");
+        btnRefresh.setText(I18n.t("刷新中…"));
 
         final java.util.LinkedHashMap<String, Integer> fieldMask = fieldTodo;
         final Handler h = new Handler(Looper.getMainLooper());
@@ -1110,38 +1110,38 @@ final class WbCenter {
             }
         }
         int n = list.size();
-        tvCredits.setText(anyCredit ? WbApi.fmt(sumCredits) : "—");
-        tvCreditsSub.setText("全部 " + n + " 个账号 · 积分明细 ›");
+        tvCredits.setText(I18n.t(anyCredit ? WbApi.fmt(sumCredits) : "—"));
+        tvCreditsSub.setText(I18n.t("全部 " + n + " 个账号 · 积分明细 ›"));
         if (acctSwitchRef != null) {
-            acctSwitchRef.setText("全部账号 " + n + " ⌄");
+            acctSwitchRef.setText(I18n.t("全部账号 " + n + " ⌄"));
         }
         tvCreditsSide.setText("");
 
-        tvSignVal.setText(signedCount + "/" + n + " 已签");
-        tvSignSub.setText(signedCount == n ? "今日全部完成" : "点我可一键全签");
-        btnSign.setText(signedCount == n ? "今日已全签" : "一键全签");
+        tvSignVal.setText(I18n.t(signedCount + "/" + n + " 已签"));
+        tvSignSub.setText(I18n.t(signedCount == n ? "今日全部完成" : "点我可一键全签"));
+        btnSign.setText(I18n.t(signedCount == n ? "今日已全签" : "一键全签"));
 
         if (travelReady > 0) {
-            tvTravelVal.setText(travelReady + "/" + n + " 可派");
-            tvTravelSub.setText("点我可一键全部派遣");
+            tvTravelVal.setText(I18n.t(travelReady + "/" + n + " 可派"));
+            tvTravelSub.setText(I18n.t("点我可一键全部派遣"));
         } else if (travelCapped > 0) {
-            tvTravelVal.setText("已达上限");
-            tvTravelSub.setText(travelCapped == n
+            tvTravelVal.setText(I18n.t("已达上限"));
+            tvTravelSub.setText(I18n.t(travelCapped == n
                     ? "全部账号今日已派过 · 明天 0 点重置"
-                    : travelCapped + "/" + n + " 已达上限，其余旅行中或待领取");
+                    : travelCapped + "/" + n + " 已达上限，其余旅行中或待领取"));
         } else {
-            tvTravelVal.setText("旅行中");
-            tvTravelSub.setText("点我检查并领取");
+            tvTravelVal.setText(I18n.t("旅行中"));
+            tvTravelSub.setText(I18n.t("点我检查并领取"));
         }
 
-        tvBoxVal.setText(boxReady == 0 ? "不可开" : boxReady + " 个可开");
-        tvBoxSub.setText("点我可全部开启");
+        tvBoxVal.setText(I18n.t(boxReady == 0 ? "不可开" : boxReady + " 个可开"));
+        tvBoxSub.setText(I18n.t("点我可全部开启"));
 
-        tvLotteryVal.setText(drawReady == 0 ? "暂无次数" : drawReady + " 个可抽");
-        tvLotterySub.setText("可通过连登兑换获得次数");
+        tvLotteryVal.setText(I18n.t(drawReady == 0 ? "暂无次数" : drawReady + " 个可抽"));
+        tvLotterySub.setText(I18n.t("可通过连登兑换获得次数"));
 
         tvStreakVal.setText("");
-        tvStreakSub.setText("单账号时显示档位详情");
+        tvStreakSub.setText(I18n.t("单账号时显示档位详情"));
 
         // 自动对话：全部成功 → 已全部安排；部分 → 已安排；没有 → 未安排
         int chatted = 0;
@@ -1151,19 +1151,19 @@ final class WbCenter {
             }
         }
         if (chatted == 0) {
-            tvChatVal.setText("未安排");
+            tvChatVal.setText(I18n.t("未安排"));
         } else if (chatted == n) {
-            tvChatVal.setText("已全部安排");
+            tvChatVal.setText(I18n.t("已全部安排"));
         } else {
-            tvChatVal.setText("已安排 " + chatted + "/" + n);
+            tvChatVal.setText(I18n.t("已安排 " + chatted + "/" + n));
         }
-        tvChatSub.setText(chatted == n ? "全部账号今日已对话"
-                : "活跃热力图需要真实对话");
+        tvChatSub.setText(I18n.t(chatted == n ? "全部账号今日已对话"
+                : "活跃热力图需要真实对话"));
 
-        tvIn.setText(todayIn == 0 ? "—" : "+" + todayIn);
-        tvUsed.setText("—");
-        tvNet.setText(todayIn == 0 ? "—" : "+" + todayIn);
-        btnRefresh.setText("刷新状态");
+        tvIn.setText(I18n.t(todayIn == 0 ? "—" : "+" + todayIn));
+        tvUsed.setText(I18n.t("—"));
+        tvNet.setText(I18n.t(todayIn == 0 ? "—" : "+" + todayIn));
+        btnRefresh.setText(I18n.t("刷新状态"));
     }
 
     private static String brief(JSONObject o) {
@@ -1188,14 +1188,14 @@ final class WbCenter {
         if (total.isEmpty()) {
             total = WbApi.pick(credits, "data", "totalCredits");
         }
-        tvCredits.setText(total.isEmpty() ? "—" : total);
-        tvCreditsSub.setText(WbApi.accountName(act) + " · 积分明细 ›");
+        tvCredits.setText(I18n.t(total.isEmpty() ? "—" : total));
+        tvCreditsSub.setText(I18n.t(WbApi.accountName(act) + " · 积分明细 ›"));
         // 单账号模式：右上角标签显示当前账号名。原来这里也写死「全部账号 N」，
         // 切到某个账号后标签还写着"全部"，看着自相矛盾。
         if (acctSwitchRef != null) {
             String one = WbApi.accountName(act);
-            acctSwitchRef.setText((one == null || one.trim().isEmpty()
-                    ? "当前账号" : one.trim()) + " ⌄");
+            acctSwitchRef.setText(I18n.t((one == null || one.trim().isEmpty()
+                    ? "当前账号" : one.trim()) + " ⌄"));
         }
         tvCreditsSide.setText("");
 
@@ -1203,21 +1203,21 @@ final class WbCenter {
         boolean signed = "true".equals(WbApi.pick(sign, "data", "today_checked_in"));
         String sdays = WbApi.pick(sign, "data", "streak_days");
         String scredit = WbApi.pick(sign, "data", "today_credit");
-        tvSignVal.setText(sign == null ? "读取失败" : (signed ? "已签到" : "待签到"));
-        tvSignSub.setText(sign == null ? "点一下重试"
-                : (signed ? "签到连签 " + sdays + " 天" : "今日可签到 · +" + scredit));
-        btnSign.setText(signed ? "今日已签到" : "立即签到");
+        tvSignVal.setText(I18n.t(sign == null ? "读取失败" : (signed ? "已签到" : "待签到")));
+        tvSignSub.setText(I18n.t(sign == null ? "点一下重试"
+                : (signed ? "签到连签 " + sdays + " 天" : "今日可签到 · +" + scredit)));
+        btnSign.setText(I18n.t(signed ? "今日已签到" : "立即签到"));
 
         // 旅行：data.state
         String tstate = WbApi.pick(travel, "data", "state");
         String reached = WbApi.pick(travel, "data", "daily_limit_reached");
         boolean reachedNow = "true".equals(reached);
-        tvTravelVal.setText(reachedNow && "idle".equals(tstate)
-                ? "已达上限" : stateCn(tstate));
-        tvTravelSub.setText(travel == null ? "点一下重试"
+        tvTravelVal.setText(I18n.t(reachedNow && "idle".equals(tstate)
+                ? "已达上限" : stateCn(tstate)));
+        tvTravelSub.setText(I18n.t(travel == null ? "点一下重试"
                 : ("idle".equals(tstate)
                     ? ("true".equals(reached) ? "今日已达上限" : "可派遣")
-                    : ("arrived".equals(tstate) ? "有礼物待领取 · 点我领取" : "点我检查")));
+                    : ("arrived".equals(tstate) ? "有礼物待领取 · 点我领取" : "点我检查"))));
 
         // 盲盒：data.balance / affordable / cost_per_open
         String bal = WbApi.pick(quota, "data", "balance");
@@ -1226,15 +1226,15 @@ final class WbCenter {
         if (cost.isEmpty()) {
             cost = "10";
         }
-        tvBoxSub.setText(bal.isEmpty() ? "点一下重试" : "能量 " + bal + " / " + cost);
-        tvBoxVal.setText(aff.isEmpty() || "0".equals(aff) ? "不可开" : aff + " 次可开");
+        tvBoxSub.setText(I18n.t(bal.isEmpty() ? "点一下重试" : "能量 " + bal + " / " + cost));
+        tvBoxVal.setText(I18n.t(aff.isEmpty() || "0".equals(aff) ? "不可开" : aff + " 次可开"));
 
         // 抽奖：data.balance 就是次数
         String lb = WbApi.pick(lottery, "data", "balance");
-        tvLotteryVal.setText(lottery == null ? "读取失败"
-                : ("0".equals(lb) || lb.isEmpty() ? "暂无次数" : lb + " 次"));
-        tvLotterySub.setText("0".equals(lb) || lb.isEmpty()
-                ? "可通过连登兑换获得次数" : "点一下抽奖");
+        tvLotteryVal.setText(I18n.t(lottery == null ? "读取失败"
+                : ("0".equals(lb) || lb.isEmpty() ? "暂无次数" : lb + " 次")));
+        tvLotterySub.setText(I18n.t("0".equals(lb) || lb.isEmpty()
+                ? "可通过连登兑换获得次数" : "点一下抽奖"));
 
         // 连登兑换用的是「活跃连签」(growth/streak)，和「签到连签」(streak_days) 是两套指标
         lastStreak = streak;
@@ -1242,29 +1242,29 @@ final class WbCenter {
         String remain = WbApi.pick(streak, "data", "streak", "next_tier_remaining");
         String tier = WbApi.pick(streak, "data", "streak", "next_tier");
         String openTier = redeemableTier(streak);
-        tvStreakVal.setText(days.isEmpty() ? "" : "活跃 " + days + " 天");
+        tvStreakVal.setText(I18n.t(days.isEmpty() ? "" : "活跃 " + days + " 天"));
         if (days.isEmpty()) {
-            tvStreakSub.setText("点一下重试");
+            tvStreakSub.setText(I18n.t("点一下重试"));
         } else if (!openTier.isEmpty()) {
-            tvStreakSub.setText("可兑换 " + openTier + " 档 · 点我领取");
+            tvStreakSub.setText(I18n.t("可兑换 " + openTier + " 档 · 点我领取"));
         } else {
-            tvStreakSub.setText("距 " + tier + " 档还差 " + remain
-                    + " 天 · 签到连签 " + sdays + " 天（两者不同）");
+            tvStreakSub.setText(I18n.t("距 " + tier + " 档还差 " + remain
+                    + " 天 · 签到连签 " + sdays + " 天（两者不同）"));
         }
 
         // 自动对话：今天是否已经成功对话过
         String acct = WbApi.nameFor(act, WbApi.activeKey(act));
         boolean chatted = WbLog.doneToday(act, acct, "自动对话");
-        tvChatVal.setText(chatted ? "已安排" : "未安排");
-        tvChatSub.setText(chatted ? "今日已对话，活跃热力图已计分"
-                : "活跃热力图需要真实对话");
+        tvChatVal.setText(I18n.t(chatted ? "已安排" : "未安排"));
+        tvChatSub.setText(I18n.t(chatted ? "今日已对话，活跃热力图已计分"
+                : "活跃热力图需要真实对话"));
 
         // 三列：今日收到 = 签到今日积分
-        tvIn.setText(scredit.isEmpty() ? "—" : "+" + scredit);
-        tvUsed.setText("—");
-        tvNet.setText(scredit.isEmpty() ? "—" : "+" + scredit);
+        tvIn.setText(I18n.t(scredit.isEmpty() ? "—" : "+" + scredit));
+        tvUsed.setText(I18n.t("—"));
+        tvNet.setText(I18n.t(scredit.isEmpty() ? "—" : "+" + scredit));
 
-        btnRefresh.setText("刷新状态");
+        btnRefresh.setText(I18n.t("刷新状态"));
     }
 
     /**
@@ -1279,7 +1279,7 @@ final class WbCenter {
         if (btnRefresh == null) {
             return;
         }
-        btnRefresh.setText("自动执行中…");
+        btnRefresh.setText(I18n.t("自动执行中…"));
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -1405,7 +1405,7 @@ final class WbCenter {
 
     private static void toast(Activity act, String s) {
         try {
-            android.widget.Toast.makeText(act, s, android.widget.Toast.LENGTH_SHORT).show();
+            I18n.toast(act, s, android.widget.Toast.LENGTH_SHORT).show();
         } catch (Throwable ignored) {
         }
     }
@@ -1425,7 +1425,7 @@ final class WbCenter {
         actionBusy = true;
         final TextView refreshBtn = btnRefresh;
         if (refreshBtn != null) {
-            refreshBtn.setText("执行中…");
+            refreshBtn.setText(I18n.t("执行中…"));
             refreshBtn.setEnabled(false);
         }
         new Thread(new Runnable() {

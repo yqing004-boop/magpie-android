@@ -663,7 +663,7 @@ final class ModelPingCard {
     }
 
     private void styleChip(TextView b, String label, boolean on) {
-        b.setText(label);
+        b.setText(I18n.t(label));
         b.setTextColor(ui.col(on ? M3.PRIMARY : M3.ON_SURFACE));
         b.setBackground(on
                 ? ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 12, ui.col(M3.PRIMARY), 1f)
@@ -693,7 +693,7 @@ final class ModelPingCard {
                 ui.col(M3.OUTLINE_VARIANT), 1f));
         EditText et = new EditText(host);
         et.setBackground(null);
-        et.setHint(hint);
+        et.setHint(I18n.t(hint));
         et.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
         et.setTextColor(ui.col(M3.ON_SURFACE));
         et.setTextSize(13f);
@@ -748,7 +748,7 @@ final class ModelPingCard {
         }
         loading = true;
         loadFailed = false;
-        host.post(() -> kicker1.setText("上游来源 · 读取中…"));
+        host.post(() -> kicker1.setText(I18n.t("上游来源 · 读取中…")));
         final Context app = host.getApplicationContext();
         new Thread(() -> {
             List<Entry> list = null;
@@ -768,8 +768,8 @@ final class ModelPingCard {
                 loading = false;
                 if (fl == null) {
                     loadFailed = true;
-                    kicker1.setText("上游来源 · 读取失败");
-                    main1.setText("点此重试");
+                    kicker1.setText(I18n.t("上游来源 · 读取失败"));
+                    main1.setText(I18n.t("点此重试"));
                     sub1.setVisibility(View.GONE);
                     updateActions();
                     return;
@@ -781,12 +781,12 @@ final class ModelPingCard {
                 restoreSelection();
                 renderAll();
                 if (entries.isEmpty()) {
-                    statusLine.setText("没有读到供应商或模型");
+                    statusLine.setText(I18n.t("没有读到供应商或模型"));
                 } else if (Prefs.dashboardActive(host)) {
-                    statusLine.setText("看板模式：支持「连通测试」和「测本页」；「流式探测」需本机网关");
+                    statusLine.setText(I18n.t("看板模式：支持「连通测试」和「测本页」；「流式探测」需本机网关"));
                 } else {
-                    statusLine.setText("共 " + currentModelsAll().size()
-                            + " 个模型 · 点下方「连通测试」或「流式探测」开始");
+                    statusLine.setText(I18n.t("共 " + currentModelsAll().size()
+                            + " 个模型 · 点下方「连通测试」或「流式探测」开始"));
                 }
             });
         }, "ping-models").start();
@@ -1177,21 +1177,21 @@ final class ModelPingCard {
             }
         }
         if (entries.isEmpty()) {
-            kicker1.setText("上游来源 · 0 / 0 家可用");
+            kicker1.setText(I18n.t("上游来源 · 0 / 0 家可用"));
         } else {
-            kicker1.setText("上游来源 · " + ready + " / " + vis.size() + " 家可用");
+            kicker1.setText(I18n.t("上游来源 · " + ready + " / " + vis.size() + " 家可用"));
         }
         if (selectedEntry != null) {
-            main1.setText(selectedEntry.name);
+            main1.setText(I18n.t(selectedEntry.name));
             String note = selectedEntry.note == null ? "" : selectedEntry.note;
             if (!note.isEmpty()) {
-                sub1.setText(note);
+                sub1.setText(I18n.t(note));
                 sub1.setVisibility(View.VISIBLE);
             } else {
                 sub1.setVisibility(View.GONE);
             }
         } else {
-            main1.setText("选择供应商或路由组");
+            main1.setText(I18n.t("选择供应商或路由组"));
             sub1.setVisibility(View.GONE);
         }
         styleNodeBox(box1, providersOpen);
@@ -1224,18 +1224,18 @@ final class ModelPingCard {
         }
         boolean canTest = sel != null;
         if (selectedEntry == null) {
-            kicker2.setText("目标模型");
-            main2.setText("选择模型");
+            kicker2.setText(I18n.t("目标模型"));
+            main2.setText(I18n.t("选择模型"));
             sub2.setVisibility(View.GONE);
         } else if (all.isEmpty()) {
-            kicker2.setText("目标模型 · 匹配 0 个");
-            main2.setText("没有匹配的模型");
+            kicker2.setText(I18n.t("目标模型 · 匹配 0 个"));
+            main2.setText(I18n.t("没有匹配的模型"));
             sub2.setVisibility(View.GONE);
         } else {
-            kicker2.setText("目标模型 · 匹配 " + all.size() + " 个");
-            main2.setText(sel != null ? sel.label : "选择模型");
+            kicker2.setText(I18n.t("目标模型 · 匹配 " + all.size() + " 个"));
+            main2.setText(I18n.t(sel != null ? sel.label : "选择模型"));
             if (sel != null && !sel.label.equals(sel.ref)) {
-                sub2.setText(sel.ref);
+                sub2.setText(I18n.t(sel.ref));
                 sub2.setVisibility(View.VISIBLE);
             } else {
                 sub2.setVisibility(View.GONE);
@@ -1246,11 +1246,11 @@ final class ModelPingCard {
             if (r != null) {
                 if (r.ok) {
                     long ms = r.ttftMs > 0 ? r.ttftMs : r.totalMs;
-                    latBadge.setText(ms + "ms");
+                    latBadge.setText(I18n.t(ms + "ms"));
                     latBadge.setTextColor(ui.col(M3.ON_TERTIARY_CONTAINER));
                     latBadge.setBackground(ui.round(ui.col(M3.TERTIARY_CONTAINER), 999));
                 } else {
-                    latBadge.setText("失败");
+                    latBadge.setText(I18n.t("失败"));
                     latBadge.setTextColor(ui.col(M3.ON_ERROR_CONTAINER));
                     latBadge.setBackground(ui.round(ui.col(M3.ERROR_CONTAINER), 999));
                 }
@@ -1421,8 +1421,8 @@ final class ModelPingCard {
 
         if (pages > 1) {
             pagerRow.setVisibility(View.VISIBLE);
-            pagerInfo.setText("匹配 " + all.size() + " 个 · 第 " + (modelPage + 1) + "/" + pages
-                    + " 页（每页 " + PAGE_SIZE + " 个）");
+            pagerInfo.setText(I18n.t("匹配 " + all.size() + " 个 · 第 " + (modelPage + 1) + "/" + pages
+                    + " 页（每页 " + PAGE_SIZE + " 个）"));
             pagerPrev.setAlpha(modelPage > 0 ? 1f : 0.4f);
             pagerPrev.setClickable(modelPage > 0);
             pagerNext.setAlpha(modelPage + 1 < pages ? 1f : 0.4f);
@@ -1468,7 +1468,7 @@ final class ModelPingCard {
         btnPageTest.setFocusable(can);
         if (running) {
             btnStop.setVisibility(View.VISIBLE);
-            btnStop.setText(streaming ? "停止流式探测" : batch ? "停止测本页" : "停止探测");
+            btnStop.setText(I18n.t(streaming ? "停止流式探测" : batch ? "停止测本页" : "停止探测"));
             btnStop.setAlpha(1f);
             btnStop.setClickable(true);
         } else {
@@ -1571,7 +1571,7 @@ final class ModelPingCard {
             return;
         }
         if (running) {
-            Toast.makeText(host, "正在测试中，请先停止", Toast.LENGTH_SHORT).show();
+            I18n.toast(host, "正在测试中，请先停止", Toast.LENGTH_SHORT).show();
             return;
         }
         selectedEntry = e;
@@ -1588,11 +1588,11 @@ final class ModelPingCard {
         hideResult();
         renderAll();
         if (selectedModel.isEmpty()) {
-            statusLine.setText("这个来源没有可测试的模型");
+            statusLine.setText(I18n.t("这个来源没有可测试的模型"));
         } else if (Prefs.dashboardActive(host)) {
-            statusLine.setText("看板模式：支持「连通测试」和「测本页」；「流式探测」需本机网关");
+            statusLine.setText(I18n.t("看板模式：支持「连通测试」和「测本页」；「流式探测」需本机网关"));
         } else {
-            statusLine.setText("共 " + ms.size() + " 个模型 · 点下方「连通测试」或「流式探测」开始");
+            statusLine.setText(I18n.t("共 " + ms.size() + " 个模型 · 点下方「连通测试」或「流式探测」开始"));
         }
     }
 
@@ -1601,7 +1601,7 @@ final class ModelPingCard {
             return;
         }
         if (running) {
-            Toast.makeText(host, "正在测试中，请先停止", Toast.LENGTH_SHORT).show();
+            I18n.toast(host, "正在测试中，请先停止", Toast.LENGTH_SHORT).show();
             return;
         }
         selectedModel = m.ref;
@@ -1633,7 +1633,7 @@ final class ModelPingCard {
             return;
         }
         if (selectedModel == null || selectedModel.isEmpty()) {
-            Toast.makeText(host, "先选一个模型", Toast.LENGTH_SHORT).show();
+            I18n.toast(host, "先选一个模型", Toast.LENGTH_SHORT).show();
             return;
         }
         startQuickTest(selectedModel, true);
@@ -1644,11 +1644,11 @@ final class ModelPingCard {
             return;
         }
         if (Prefs.dashboardActive(host)) {
-            Toast.makeText(host, "看板模式不支持流式探测，可用「连通测试」", Toast.LENGTH_SHORT).show();
+            I18n.toast(host, "看板模式不支持流式探测，可用「连通测试」", Toast.LENGTH_SHORT).show();
             return;
         }
         if (selectedModel == null || selectedModel.isEmpty()) {
-            Toast.makeText(host, "先选一个模型", Toast.LENGTH_SHORT).show();
+            I18n.toast(host, "先选一个模型", Toast.LENGTH_SHORT).show();
             return;
         }
         startStreamTest(selectedModel);
@@ -1659,7 +1659,7 @@ final class ModelPingCard {
             return;
         }
         stopRequested = true;
-        btnStop.setText("正在停止…");
+        btnStop.setText(I18n.t("正在停止…"));
         btnStop.setClickable(false);
         final HttpURLConnection c = activeConn;
         if (c != null) {
@@ -1686,7 +1686,7 @@ final class ModelPingCard {
         updateActions();
         stylePill("running", "连通探测中");
         Mdl m = findModel(ref);
-        statusLine.setText((polished ? "正在测 " : "⏳ 正在测 ") + ref + (polished ? "…" : " …"));
+        statusLine.setText(I18n.t((polished ? "正在测 " : "⏳ 正在测 ") + ref + (polished ? "…" : " …")));
         showResultRunning(ref, m != null ? m.label : ref,
                 "⏳ 正在向 " + ref + " 发起端到端连通性测试…", false);
         new Thread(() -> {
@@ -1705,7 +1705,7 @@ final class ModelPingCard {
             return;
         }
         if (Prefs.dashboardActive(host)) {
-            Toast.makeText(host, "看板模式不支持流式探测，可用「连通测试」", Toast.LENGTH_SHORT).show();
+            I18n.toast(host, "看板模式不支持流式探测，可用「连通测试」", Toast.LENGTH_SHORT).show();
             return;
         }
         running = true;
@@ -1716,7 +1716,7 @@ final class ModelPingCard {
         updateActions();
         stylePill("running", "流式探测中");
         Mdl m = findModel(ref);
-        statusLine.setText("流式测试中：" + ref);
+        statusLine.setText(I18n.t("流式测试中：" + ref));
         showResultRunning(ref, m != null ? m.label : ref,
                 "正在以流式方式探测 " + ref + " …", true);
         final Progress cb = partial -> host.post(() -> {
@@ -1742,7 +1742,7 @@ final class ModelPingCard {
         }
         final List<Mdl> page = pageModels();
         if (page.isEmpty()) {
-            Toast.makeText(host, "本页没有可测的模型", Toast.LENGTH_SHORT).show();
+            I18n.toast(host, "本页没有可测的模型", Toast.LENGTH_SHORT).show();
             return;
         }
         running = true;
@@ -1753,7 +1753,7 @@ final class ModelPingCard {
         final int n = page.size();
         updateActions();
         stylePill("running", "测本页 0/" + n);
-        statusLine.setText("正在逐个测试本页 " + n + " 个模型…");
+        statusLine.setText(I18n.t("正在逐个测试本页 " + n + " 个模型…"));
         showBatchRunning(n);
         new Thread(() -> {
             int ok = 0;
@@ -1768,7 +1768,7 @@ final class ModelPingCard {
                 host.post(() -> {
                     if (seq == runSeq) {
                         stylePill("running", "测本页 " + (idx - 1) + "/" + n);
-                        statusLine.setText("正在测 " + m.ref + "（" + idx + "/" + n + "）…");
+                        statusLine.setText(I18n.t("正在测 " + m.ref + "（" + idx + "/" + n + "）…"));
                     }
                 });
                 PingRes r = checkServed(m.ref);
@@ -1824,7 +1824,7 @@ final class ModelPingCard {
         updateActions();
         if ("已停止".equals(r.err)) {
             stylePill("idle", "实时探测");
-            statusLine.setText("已停止");
+            statusLine.setText(I18n.t("已停止"));
             applyStopped(r);
             renderModelNode();
             if (modelsOpen) {
@@ -1842,19 +1842,19 @@ final class ModelPingCard {
             long ms = r.ttftMs > 0 ? r.ttftMs : r.totalMs;
             if (r.tone == 1) {
                 stylePill("warn", "部分可用");
-                statusLine.setText((polished ? "" : "⚠️ ") + r.modelRef + " 部分可用 · " + r.note);
+                statusLine.setText(I18n.t((polished ? "" : "⚠️ ") + r.modelRef + " 部分可用 · " + r.note));
             } else {
                 stylePill("ok", "首字 " + ms + "ms");
                 String okPrefix = polished ? "" : "✅ ";
-                statusLine.setText(r.stream
+                statusLine.setText(I18n.t(r.stream
                         ? okPrefix + r.modelRef + " 流式探测完成 · 总耗时 " + r.totalMs + " ms"
                         : okPrefix + r.modelRef
                         + (r.note != null && !r.note.isEmpty() ? " · " + r.note : " 连通正常")
-                        + " · 首字 " + ms + "ms");
+                        + " · 首字 " + ms + "ms"));
             }
         } else {
             stylePill("bad", stream ? "流式异常" : "探测异常");
-            statusLine.setText((polished ? "失败：" : "❌ ") + r.modelRef + " · " + r.err);
+            statusLine.setText(I18n.t((polished ? "失败：" : "❌ ") + r.modelRef + " · " + r.err));
         }
     }
 
@@ -1880,7 +1880,7 @@ final class ModelPingCard {
             stylePill("warn", "本页 " + ok + "/" + total + " 可用");
             applyBatchSummary(title, summary, 1);
         }
-        statusLine.setText(summary);
+        statusLine.setText(I18n.t(summary));
     }
 
     // ------------------------------------------------------------------
@@ -1893,89 +1893,89 @@ final class ModelPingCard {
 
     private void showResultRunning(String ref, String label, String text, boolean stream) {
         resultBox.setVisibility(View.VISIBLE);
-        resultHeader.setText(ref);
-        resultStatus.setText("探测中…");
+        resultHeader.setText(I18n.t(ref));
+        resultStatus.setText(I18n.t("探测中…"));
         metricsRow.setVisibility(View.VISIBLE);
-        m1l.setText("首字 TTFT");
-        m2l.setText(stream ? "帧 / 秒" : "输出 tok/s");
-        m3l.setText("总耗时");
-        m1v.setText("—");
-        m2v.setText("—");
-        m3v.setText("—");
+        m1l.setText(I18n.t("首字 TTFT"));
+        m2l.setText(I18n.t(stream ? "帧 / 秒" : "输出 tok/s"));
+        m3l.setText(I18n.t("总耗时"));
+        m1v.setText(I18n.t("—"));
+        m2v.setText(I18n.t("—"));
+        m3v.setText(I18n.t("—"));
         previewView.setVisibility(View.VISIBLE);
-        previewView.setText(text);
+        previewView.setText(I18n.t(text));
         noteView.setVisibility(View.GONE);
         applyResultPanelStyle(-1);
     }
 
     private void showBatchRunning(int n) {
         resultBox.setVisibility(View.VISIBLE);
-        resultHeader.setText("测本页 · " + n + " 个模型");
-        resultStatus.setText("测试中…");
+        resultHeader.setText(I18n.t("测本页 · " + n + " 个模型"));
+        resultStatus.setText(I18n.t("测试中…"));
         metricsRow.setVisibility(View.GONE);
         previewView.setVisibility(View.GONE);
         noteView.setVisibility(View.VISIBLE);
-        noteView.setText("正在逐个测试当前页的模型，结果会显示在模型列表右侧…");
+        noteView.setText(I18n.t("正在逐个测试当前页的模型，结果会显示在模型列表右侧…"));
         noteView.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
         applyResultPanelStyle(-1);
     }
 
     private void applyStopped(PingRes r) {
         resultBox.setVisibility(View.VISIBLE);
-        resultHeader.setText(r.modelRef);
-        resultStatus.setText("已停止");
+        resultHeader.setText(I18n.t(r.modelRef));
+        resultStatus.setText(I18n.t("已停止"));
         metricsRow.setVisibility(View.GONE);
         previewView.setVisibility(View.GONE);
         noteView.setVisibility(View.VISIBLE);
-        noteView.setText("已停止本次探测，未写入上次结果。");
+        noteView.setText(I18n.t("已停止本次探测，未写入上次结果。"));
         noteView.setTextColor(ui.col(M3.ON_SECONDARY_CONTAINER));
         applyResultPanelStyle(1);
     }
 
     private void applyProgress(PingRes r) {
         resultBox.setVisibility(View.VISIBLE);
-        resultHeader.setText(r.modelRef);
-        resultStatus.setText("逐字接收中…");
+        resultHeader.setText(I18n.t(r.modelRef));
+        resultStatus.setText(I18n.t("逐字接收中…"));
         metricsRow.setVisibility(View.VISIBLE);
-        m1l.setText("首字 TTFT");
-        m2l.setText("帧 / 秒");
-        m3l.setText("总耗时");
-        m1v.setText(r.ttftMs > 0 ? r.ttftMs + "ms" : "—");
+        m1l.setText(I18n.t("首字 TTFT"));
+        m2l.setText(I18n.t("帧 / 秒"));
+        m3l.setText(I18n.t("总耗时"));
+        m1v.setText(I18n.t(r.ttftMs > 0 ? r.ttftMs + "ms" : "—"));
         double rate = r.chunks > 1 && r.spanMs >= 15
                 ? (r.chunks - 1) * 1000.0 / r.spanMs : 0;
-        m2v.setText(rate > 0 ? String.format(Locale.US, "%.1f", rate) : "—");
-        m3v.setText(fmtMs(r.totalMs));
+        m2v.setText(I18n.t(rate > 0 ? I18n.format(Locale.US, "%.1f", rate) : "—"));
+        m3v.setText(I18n.t(fmtMs(r.totalMs)));
         previewView.setVisibility(View.VISIBLE);
-        previewView.setText(r.text == null ? "" : r.text + "▍");
+        previewView.setText(I18n.t(r.text == null ? "" : r.text + "▍"));
         noteView.setVisibility(View.GONE);
         applyResultPanelStyle(-1);
     }
 
     private void applyResult(PingRes r, boolean live) {
         resultBox.setVisibility(View.VISIBLE);
-        resultHeader.setText(r.modelRef);
+        resultHeader.setText(I18n.t(r.modelRef));
         int tone = r.ok ? r.tone : 2;
-        resultStatus.setText(r.ok
+        resultStatus.setText(I18n.t(r.ok
                 ? (r.stream
                         ? (r.tone == 1 ? "SSE 完成（有提示）" : "SSE 完成")
                         : (r.tone == 1 ? "部分可用" : "连通正常"))
-                : (r.stream ? "流式失败" : "连通失败"));
+                : (r.stream ? "流式失败" : "连通失败")));
         metricsRow.setVisibility(View.VISIBLE);
-        m1l.setText("首字 TTFT");
-        m2l.setText(r.stream ? "帧 / 秒" : "输出 tok/s");
-        m3l.setText("总耗时");
-        m1v.setText(r.ttftMs > 0 ? r.ttftMs + "ms" : "—");
+        m1l.setText(I18n.t("首字 TTFT"));
+        m2l.setText(I18n.t(r.stream ? "帧 / 秒" : "输出 tok/s"));
+        m3l.setText(I18n.t("总耗时"));
+        m1v.setText(I18n.t(r.ttftMs > 0 ? r.ttftMs + "ms" : "—"));
         double rate = r.chunks > 1 && r.spanMs >= 15
                 ? (r.chunks - 1) * 1000.0 / r.spanMs : 0;
         if (!r.stream && r.tps > 0) {
             rate = r.tps;
         }
-        m2v.setText(rate > 0 ? String.format(Locale.US, "%.1f", rate) : "—");
-        m3v.setText(fmtMs(r.totalMs));
+        m2v.setText(I18n.t(rate > 0 ? I18n.format(Locale.US, "%.1f", rate) : "—"));
+        m3v.setText(I18n.t(fmtMs(r.totalMs)));
         boolean hasText = r.text != null && !r.text.isEmpty();
         if (hasText) {
             previewView.setVisibility(View.VISIBLE);
-            previewView.setText((r.stream || r.rawText) ? r.text : "模型返回：\"" + r.text + "\"");
+            previewView.setText(I18n.t((r.stream || r.rawText) ? r.text : "模型返回：\"" + r.text + "\""));
         } else {
             previewView.setVisibility(View.GONE);
         }
@@ -1984,7 +1984,7 @@ final class ModelPingCard {
             noteView.setVisibility(View.GONE);
         } else {
             noteView.setVisibility(View.VISIBLE);
-            noteView.setText(note);
+            noteView.setText(I18n.t(note));
             noteView.setTextColor(ui.col(tone == 2 ? M3.ON_ERROR_CONTAINER
                     : tone == 1 ? M3.ON_SECONDARY_CONTAINER : M3.ON_TERTIARY_CONTAINER));
         }
@@ -1993,12 +1993,12 @@ final class ModelPingCard {
 
     private void applyBatchSummary(String title, String summary, int tone) {
         resultBox.setVisibility(View.VISIBLE);
-        resultHeader.setText(title);
-        resultStatus.setText(tone == 0 ? "全部通过" : tone == 1 ? "部分通过" : "全部失败");
+        resultHeader.setText(I18n.t(title));
+        resultStatus.setText(I18n.t(tone == 0 ? "全部通过" : tone == 1 ? "部分通过" : "全部失败"));
         metricsRow.setVisibility(View.GONE);
         previewView.setVisibility(View.GONE);
         noteView.setVisibility(View.VISIBLE);
-        noteView.setText(summary);
+        noteView.setText(I18n.t(summary));
         noteView.setTextColor(ui.col(tone == 2 ? M3.ON_ERROR_CONTAINER
                 : tone == 1 ? M3.ON_SECONDARY_CONTAINER : M3.ON_TERTIARY_CONTAINER));
         applyResultPanelStyle(tone);
@@ -2011,7 +2011,7 @@ final class ModelPingCard {
         if (ms < 1000) {
             return ms + "ms";
         }
-        return String.format(Locale.US, "%.2fs", ms / 1000.0);
+        return I18n.format(Locale.US, "%.2fs", ms / 1000.0);
     }
 
     private void applyResultPanelStyle(int tone) {
@@ -2069,7 +2069,7 @@ final class ModelPingCard {
         dg.setColor(fg);
         pillDot.setBackground(dg);
         pillText.setTextColor(fg);
-        pillText.setText(text);
+        pillText.setText(I18n.t(text));
     }
 
     private static int withAlpha(int color, int alpha) {
@@ -2177,7 +2177,7 @@ final class ModelPingCard {
                     }
                     line = acct + " · 首字 " + (ttft > 0 ? ttft + "ms" : "—")
                             + " · " + fmtMs(ms)
-                            + (tps > 0 ? " · " + String.format(Locale.US, "%.0f", tps) + " tok/s" : "");
+                            + (tps > 0 ? " · " + I18n.format(Locale.US, "%.0f", tps) + " tok/s" : "");
                 } else {
                     failN++;
                     String e = cap(a.optString("error", "失败"), 90);

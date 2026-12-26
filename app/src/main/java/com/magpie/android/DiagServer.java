@@ -648,7 +648,7 @@ public final class DiagServer {
             v /= 1024;
             i++;
         }
-        return String.format(Locale.US, "%.1f %s", v, u[i]);
+        return I18n.format(Locale.US, "%.1f %s", v, u[i]);
     }
 
     // ---------- /checkin ----------

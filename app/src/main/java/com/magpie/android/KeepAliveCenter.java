@@ -214,8 +214,8 @@ final class KeepAliveCenter {
         rc.addView(actionRow(act, ui,
                 "检测 Root", "点一下看当前是否有 root 授权", "检测", v ->
                         KeepAliveRoot.detectAsync(act, name -> act.runOnUiThread(() ->
-                                rootState.setText(name.isEmpty() ? "未检测到 root（或未授权）"
-                                        : "已检测到 root：" + name)))));
+                                rootState.setText(I18n.t(name.isEmpty() ? "未检测到 root（或未授权）"
+                                        : "已检测到 root：" + name))))));
         addFull(list, rc);
 
         // ---- 系统权限与限制实测 ----
@@ -278,7 +278,7 @@ final class KeepAliveCenter {
 
         // 立即自检
         selfCheck.setOnClickListener(v -> {
-            selfCheck.setText("自检中…");
+            selfCheck.setText(I18n.t("自检中…"));
             new Thread(() -> {
                 boolean ok;
                 try {
@@ -292,9 +292,9 @@ final class KeepAliveCenter {
                     if (act.isFinishing() || (Build.VERSION.SDK_INT >= 17 && act.isDestroyed())) {
                         return;
                     }
-                    selfCheck.setText("立即自检");
+                    selfCheck.setText(I18n.t("立即自检"));
                     toast(act, okf ? "网关正常（HTTP 200）" : "网关无响应，去「重启网关」试试");
-                    st.setText(gatewayStatusText(act));
+                    st.setText(I18n.t(gatewayStatusText(act)));
                 });
             }).start();
         });
@@ -346,7 +346,7 @@ final class KeepAliveCenter {
                     ShizukuKeepAlive.query(act, ShizukuKeepAlive.ADB);
             act.runOnUiThread(() -> {
                 if (alive(act)) {
-                    status.setText(s.summary());
+                    status.setText(I18n.t(s.summary()));
                 }
             });
         }, "上游服务-adb-status").start();
@@ -375,7 +375,7 @@ final class KeepAliveCenter {
                             if (!alive(act)) {
                                 return;
                             }
-                            result.setText(r.report);
+                            result.setText(I18n.t(r.report));
                             toast(act, r.failCount == 0
                                     ? "ADB 保活已开启"
                                     : "部分完成（" + r.failCount + " 项失败）");
@@ -400,7 +400,7 @@ final class KeepAliveCenter {
                             if (!alive(act)) {
                                 return;
                             }
-                            result.setText(r.report);
+                            result.setText(I18n.t(r.report));
                             toast(act, r.failCount == 0 ? "已关闭并撤销" : "已执行，部分命令失败");
                             refresh[0].run();
                         });
@@ -486,7 +486,7 @@ final class KeepAliveCenter {
         label.setPadding(0, ui.dp(8), 0, ui.dp(2));
         body.addView(label);
         EditText e = new EditText(act);
-        e.setHint(hint);
+        e.setHint(I18n.t(hint));
         e.setTextSize(14f);
         e.setTextColor(ui.col(M3.ON_SURFACE));
         e.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
@@ -528,7 +528,7 @@ final class KeepAliveCenter {
             final ShizukuKeepAlive.Status s = ShizukuKeepAlive.query(act);
             act.runOnUiThread(() -> {
                 if (alive(act)) {
-                    status.setText(s.summary());
+                    status.setText(I18n.t(s.summary()));
                 }
             });
         }, "上游服务-shizuku-status").start();
@@ -569,7 +569,7 @@ final class KeepAliveCenter {
                                 if (!alive(act)) {
                                     return;
                                 }
-                                result.setText(r.report);
+                                result.setText(I18n.t(r.report));
                                 toast(act, r.failCount == 0
                                         ? "Shizuku 保活已开启"
                                         : "部分完成（" + r.failCount + " 项失败，见下方结果）");
@@ -600,7 +600,7 @@ final class KeepAliveCenter {
                             if (!alive(act)) {
                                 return;
                             }
-                            result.setText(r.report);
+                            result.setText(I18n.t(r.report));
                             toast(act, r.failCount == 0 ? "已关闭并撤销" : "已执行，部分命令失败");
                             refresh[0].run();
                         });
@@ -880,7 +880,7 @@ final class KeepAliveCenter {
 
     private static void toast(Context ctx, String s) {
         try {
-            android.widget.Toast.makeText(ctx, s, android.widget.Toast.LENGTH_SHORT).show();
+            I18n.toast(ctx, s, android.widget.Toast.LENGTH_SHORT).show();
         } catch (Throwable ignored) {
         }
     }

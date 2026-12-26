@@ -181,7 +181,7 @@ final class Collapse {
 
         private void apply() {
             if (arrow != null) {
-                arrow.setText(expanded ? "\u25BE" : "\u25B8");
+                arrow.setText(I18n.t(expanded ? "\u25BE" : "\u25B8"));
             }
             if (expanded && !firstExpandDone && onFirstExpand != null) {
                 firstExpandDone = true;
@@ -197,7 +197,7 @@ final class Collapse {
             // 状态必须挂在真正可点击的 header 上，挂 body 上读屏聚焦标题时读不到。
             View stateHost = header != null ? header : body;
             if (stateHost != null && android.os.Build.VERSION.SDK_INT >= 30) {
-                stateHost.setStateDescription(expanded ? "已展开" : "已收起");
+                stateHost.setStateDescription(I18n.t(expanded ? "已展开" : "已收起"));
             }
         }
     }
@@ -208,7 +208,7 @@ final class Collapse {
     static void wire(final Context ctx, View header, final Unit unit, final String key) {
         unit.header = header;
         if (android.os.Build.VERSION.SDK_INT >= 30) {
-            header.setStateDescription(unit.expanded ? "已展开" : "已收起");
+            header.setStateDescription(I18n.t(unit.expanded ? "已展开" : "已收起"));
         }
         header.setClickable(true);
         header.setFocusable(true);

@@ -132,10 +132,10 @@ final class CtxInline {
                 if (now) {
                     fillBody(act, ui, routeRef, body, 0);
                     body.setVisibility(View.VISIBLE);
-                    arrow.setText("\u25BE");
+                    arrow.setText(I18n.t("\u25BE"));
                 } else {
                     body.setVisibility(View.GONE);
-                    arrow.setText("\u25B8");
+                    arrow.setText(I18n.t("\u25B8"));
                 }
                 Collapse.setExpanded(act, key, now);
             };

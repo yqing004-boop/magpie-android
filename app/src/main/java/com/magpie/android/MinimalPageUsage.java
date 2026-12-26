@@ -285,7 +285,7 @@ final class MinimalPageUsage extends MinimalPage {
             name.setEllipsize(android.text.TextUtils.TruncateAt.END);
             line.addView(name, weight(1));
             TextView val = text(NativeData.tokens(tok) + "  "
-                    + String.format(Locale.US, "%.1f%%", pct), 12f, cSub(), false);
+                    + I18n.format(Locale.US, "%.1f%%", pct), 12f, cSub(), false);
             line.addView(val);
             box.addView(line);
             View track = bar((float) (tok / (double) max), cAccent(), cTrack());
@@ -300,7 +300,7 @@ final class MinimalPageUsage extends MinimalPage {
             line.setLayoutParams(matchWrap(12));
             line.addView(text("其他 " + (list.size() - shown) + " 个模型", 13f, cSub(), true), weight(1));
             line.addView(text(NativeData.tokens(other) + "  "
-                    + String.format(Locale.US, "%.1f%%", other * 100.0 / sum), 12f, cSub(), false));
+                    + I18n.format(Locale.US, "%.1f%%", other * 100.0 / sum), 12f, cSub(), false));
             box.addView(line);
             box.addView(bar((float) (other / (double) max), cAccent(), cTrack()), matchWrap(6));
         }
@@ -372,7 +372,7 @@ final class MinimalPageUsage extends MinimalPage {
         if (pct < 0) {
             sub = "供应商未提供额度";
         } else {
-            sub = "已用 " + String.format(Locale.US, "%.1f%%", pct);
+            sub = "已用 " + I18n.format(Locale.US, "%.1f%%", pct);
             String reset = MinimalQuota.resetLabel(w);
             if (!reset.isEmpty()) {
                 sub += " · " + reset;

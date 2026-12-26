@@ -22,7 +22,7 @@ final class PortLanDialog {
     }
 
     private static void toast(Activity act, String msg) {
-        android.widget.Toast.makeText(act, msg, android.widget.Toast.LENGTH_SHORT).show();
+        I18n.toast(act, msg, android.widget.Toast.LENGTH_SHORT).show();
     }
 
     static void show(final Activity act, final Ui ui) {

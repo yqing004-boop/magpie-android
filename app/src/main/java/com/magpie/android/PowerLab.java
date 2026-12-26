@@ -85,7 +85,7 @@ final class PowerLab {
         Ui.capScrollHeight(act, scroll, 0.60f);
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
-                .setPositiveButton("关闭", null)
+                .setPositiveButton(I18n.t("关闭"), null)
                 .create();
         styleDialog(act, ui, dlg);
         dlg.show();
@@ -141,9 +141,9 @@ final class PowerLab {
         wsCard.addView(wsBtnRow);
         final Runnable wsUpdate = () -> {
             boolean on = Prefs.wakeSaverEnabled(act);
-            wsStatus.setText(on
+            wsStatus.setText(I18n.t(on
                     ? "当前：超过 " + Prefs.wakeSaverMinutes(act) + " 分钟释放，亮屏恢复"
-                    : "当前：关闭，网关一直持有唤醒锁");
+                    : "当前：关闭，网关一直持有唤醒锁"));
             wsMinBtn.setEnabled(on);
             wsMinBtn.setAlpha(on ? 1f : 0.5f);
         };
@@ -166,20 +166,20 @@ final class PowerLab {
             input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
             input.setText(String.valueOf(Prefs.wakeSaverMinutes(act)));
             input.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13f));
-            input.setHint("分钟（1-240）");
+            input.setHint(I18n.t("分钟（1-240）"));
             AlertDialog dd = new AlertDialog.Builder(act)
-                    .setTitle("闲置多少分钟后释放")
+                    .setTitle(I18n.t("闲置多少分钟后释放"))
                     .setView(input)
-                    .setPositiveButton("保存", (d, w) -> {
+                    .setPositiveButton(I18n.t("保存"), (d, w) -> {
                         try {
                             int m = Integer.parseInt(input.getText().toString().trim());
                             Prefs.setWakeSaverMinutes(act, m);
-                            wsMinBtn.setText(Prefs.wakeSaverMinutes(act) + " 分钟");
+                            wsMinBtn.setText(I18n.t(Prefs.wakeSaverMinutes(act) + " 分钟"));
                             wsUpdate.run();
                         } catch (Exception ignored) {
                         }
                     })
-                    .setNegativeButton("取消", null)
+                    .setNegativeButton(I18n.t("取消"), null)
                     .create();
             styleDialog(act, ui, dd);
             dd.show();
@@ -196,7 +196,7 @@ final class PowerLab {
         final TextView[] saSt = new TextView[1];
         freezeCard.addView(switchBlock(act, ui, "静音音频保活",
                 Prefs.silentAudio(act), "", saRef, saSt));
-        final Runnable saUpdate = () -> saSt[0].setText(silentAudioStatus(act));
+        final Runnable saUpdate = () -> saSt[0].setText(I18n.t(silentAudioStatus(act)));
         saUpdate.run();
         saRef[0].setOnCheckedChangeListener((b, checked) -> {
             Prefs.setSilentAudio(act, checked);
@@ -221,7 +221,7 @@ final class PowerLab {
         a11yRow.setPadding(0, ui.dp(2), 0, ui.dp(8));
         a11yRow.addView(a11yBtn, ui.wrap());
         freezeCard.addView(a11yRow);
-        final Runnable a11yUpdate = () -> a11ySt[0].setText(a11yStatus(act));
+        final Runnable a11yUpdate = () -> a11ySt[0].setText(I18n.t(a11yStatus(act)));
         a11yUpdate.run();
         final Runnable openA11y = () -> {
             try {
@@ -255,15 +255,15 @@ final class PowerLab {
         autoCard.addView(switchBlock(act, ui, "定时自检并自动重启",
                 Prefs.autoReviveJob(act), "周期任务由 Android 调度，可能延迟执行", jobRef, jobSt));
         final Runnable jobUpdate = () -> jobSt[0].setText(
-                Prefs.autoReviveJob(act) ? "当前：已启用，约每 15 分钟检查（系统可延迟）" : "当前：已关闭");
+                I18n.t(Prefs.autoReviveJob(act) ? "当前：已启用，约每 15 分钟检查（系统可延迟）" : "当前：已关闭"));
         jobUpdate.run();
         jobRef[0].setOnCheckedChangeListener((b, on) -> {
             Prefs.setAutoReviveJob(act, on);
             AutoRevive.apply(act);
             jobUpdate.run();
             if (scheduleRef[0] != null) {
-                scheduleRef[0].setText("调度登记不是运行保证：省电策略、待机、强制停止和厂商后台管理仍可能延迟或阻止检查。当前状态："
-                        + AutoRevive.scheduleSummary(act));
+                scheduleRef[0].setText(I18n.t("调度登记不是运行保证：省电策略、待机、强制停止和厂商后台管理仍可能延迟或阻止检查。当前状态："
+                        + AutoRevive.scheduleSummary(act)));
             }
             toast(act, on ? "已开启定时自检" : "已关闭定时自检");
         });
@@ -273,15 +273,15 @@ final class PowerLab {
         autoCard.addView(switchBlock(act, ui, "精确唤醒（更准时，略耗电）",
                 Prefs.autoReviveAlarm(act), "尝试约 15 分钟唤醒一次；Android / 厂商系统仍可能合并或延迟", alarmRef, alarmSt));
         final Runnable alarmUpdate = () -> alarmSt[0].setText(
-                Prefs.autoReviveAlarm(act) ? "当前：已开启（是否按时执行由系统决定）" : "当前：已关闭");
+                I18n.t(Prefs.autoReviveAlarm(act) ? "当前：已开启（是否按时执行由系统决定）" : "当前：已关闭"));
         alarmUpdate.run();
         alarmRef[0].setOnCheckedChangeListener((b, on) -> {
             Prefs.setAutoReviveAlarm(act, on);
             AutoRevive.apply(act);
             alarmUpdate.run();
             if (scheduleRef[0] != null) {
-                scheduleRef[0].setText("调度登记不是运行保证：省电策略、待机、强制停止和厂商后台管理仍可能延迟或阻止检查。当前状态："
-                        + AutoRevive.scheduleSummary(act));
+                scheduleRef[0].setText(I18n.t("调度登记不是运行保证：省电策略、待机、强制停止和厂商后台管理仍可能延迟或阻止检查。当前状态："
+                        + AutoRevive.scheduleSummary(act)));
             }
             toast(act, on ? "已开启精确唤醒" : "已关闭精确唤醒");
         });
@@ -480,7 +480,7 @@ final class PowerLab {
             boolean e = body.getVisibility() != View.VISIBLE;
             body.setVisibility(e ? View.VISIBLE : View.GONE);
             Collapse.setExpanded(act, key, e);
-            head.setText(e ? "了解代价 ⌄" : "了解代价 ›");
+            head.setText(I18n.t(e ? "了解代价 ⌄" : "了解代价 ›"));
         });
         parent.addView(head);
         parent.addView(body);
@@ -749,32 +749,32 @@ final class PowerLab {
             act.runOnUiThread(() -> {
                 if (!canRoot) {
                     new AlertDialog.Builder(act)
-                            .setTitle("需要 root 或 Shizuku")
-                            .setMessage("一键修改要读写 MIUI 的省电策略数据库，必须有 root 授权"
+                            .setTitle(I18n.t("需要 root 或 Shizuku"))
+                            .setMessage(I18n.t("一键修改要读写 MIUI 的省电策略数据库，必须有 root 授权"
                                     + "（或已授权且以 root 身份运行的 Shizuku）。\n\n"
                                     + "当前两者都不可用。可以：\n"
                                     + "· 用「Shizuku 授权」装上并授权（以 root 启动最稳）\n"
                                     + "· 或直接点下面「打开系统省电设置」，手动把 Magpie 设为「无限制」\n\n"
-                                    + "手动设置的效果和这里一键改完全一样。")
-                            .setPositiveButton("打开系统省电设置", (d, w) -> {
+                                    + "手动设置的效果和这里一键改完全一样。"))
+                            .setPositiveButton(I18n.t("打开系统省电设置"), (d, w) -> {
                                 try {
                                     act.startActivity(new Intent(
                                             Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
                                 } catch (Throwable ignored) {
                                 }
                             })
-                            .setNegativeButton("知道了", null)
+                            .setNegativeButton(I18n.t("知道了"), null)
                             .show();
                     return;
                 }
                 new AlertDialog.Builder(act)
-                        .setTitle("修改系统省电策略？")
-                        .setMessage("这会直接改写 MIUI 的省电策略数据库：\n\n"
+                        .setTitle(I18n.t("修改系统省电策略？"))
+                        .setMessage(I18n.t("这会直接改写 MIUI 的省电策略数据库：\n\n"
                                 + DB_PATH + "\n\n"
                                 + "把 " + act.getPackageName() + " 的 bgControl 改成 noRestrict（无限制），"
                                 + "等于替你在系统设置里点了「无限制」。\n\n"
-                                + "改完会尝试重启 PowerKeeper 让它重读。需要 root 授权。")
-                        .setPositiveButton("确认修改", (d, w) -> doFix(act, ui, statusBox))
+                                + "改完会尝试重启 PowerKeeper 让它重读。需要 root 授权。"))
+                        .setPositiveButton(I18n.t("确认修改"), (d, w) -> doFix(act, ui, statusBox))
                         .setNegativeButton(android.R.string.cancel, null)
                         .show();
             });
@@ -828,8 +828,8 @@ final class PowerLab {
             act.runOnUiThread(() -> {
                 if (ferr != null) {
                     new AlertDialog.Builder(act)
-                            .setTitle("修改失败")
-                            .setMessage(ferr + "\n\n可以改用「打开系统省电设置」手动设成无限制。")
+                            .setTitle(I18n.t("修改失败"))
+                            .setMessage(I18n.t(ferr + "\n\n可以改用「打开系统省电设置」手动设成无限制。"))
                             .setPositiveButton(android.R.string.ok, null)
                             .show();
                     return;
@@ -965,7 +965,7 @@ final class PowerLab {
 
         final AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(Ui.cappedScroll(act, box, 0.62f))
-                .setPositiveButton("好", null)
+                .setPositiveButton(I18n.t("好"), null)
                 .create();
         dlg.setOnShowListener(d -> {
             try {
@@ -1092,6 +1092,6 @@ final class PowerLab {
     }
 
     private static void toast(Activity act, String s) {
-        android.widget.Toast.makeText(act, s, android.widget.Toast.LENGTH_SHORT).show();
+        I18n.toast(act, s, android.widget.Toast.LENGTH_SHORT).show();
     }
 }

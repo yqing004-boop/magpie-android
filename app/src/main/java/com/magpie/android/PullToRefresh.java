@@ -103,7 +103,7 @@ final class PullToRefresh extends FrameLayout {
         spinner.stop();
         animate().setDuration(0).withEndAction(() -> {
             holder.setTranslationY(-ui.dp(48));
-            label.setText("下拉刷新");
+            label.setText(I18n.t("下拉刷新"));
         }).start();
         scroll.animate().translationY(0).setDuration(140).start();
     }
@@ -244,7 +244,7 @@ final class PullToRefresh extends FrameLayout {
         scroll.setTranslationY(px * 0.6f);
         holder.setTranslationY(-ui.dp(48) + px);
         spinner.setProgress(Math.min(1f, px / (float) ui.dp(THRESHOLD_DP)));
-        label.setText(px >= ui.dp(THRESHOLD_DP) ? "松手刷新" : "下拉刷新");
+        label.setText(I18n.t(px >= ui.dp(THRESHOLD_DP) ? "松手刷新" : "下拉刷新"));
     }
 
     private void startRefresh() {
@@ -253,7 +253,7 @@ final class PullToRefresh extends FrameLayout {
         ui.resetPressState(this);
         refreshing = true;
         refreshStartedAt = System.currentTimeMillis();
-        label.setText("正在刷新…");
+        label.setText(I18n.t("正在刷新…"));
         spinner.setProgress(1f);
         spinner.start();
         scroll.animate().translationY(ui.dp(30)).setDuration(120).start();

@@ -201,12 +201,12 @@ final class InstallMismatch {
         Ui.capScrollHeight(act, scroll, 0.58f);
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
-                .setPositiveButton("去下载正确版本", (d, w) -> {
+                .setPositiveButton(I18n.t("去下载正确版本"), (d, w) -> {
                     ack(act, f);
                     openReleases(act);
                 })
-                .setNegativeButton("仍然使用", (d, w) -> ack(act, f))
-                .setNeutralButton("知道了", (d, w) -> ack(act, f))
+                .setNegativeButton(I18n.t("仍然使用"), (d, w) -> ack(act, f))
+                .setNeutralButton(I18n.t("知道了"), (d, w) -> ack(act, f))
                 .create();
         if (!act.isFinishing() && !act.isDestroyed()) {
             dlg.show();
@@ -228,7 +228,7 @@ final class InstallMismatch {
         try {
             act.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES)));
         } catch (Exception e) {
-            android.widget.Toast.makeText(act,
+            I18n.toast(act,
                     "打不开浏览器，请手动访问：\n" + RELEASES,
                     android.widget.Toast.LENGTH_LONG).show();
         }

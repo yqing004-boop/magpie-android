@@ -40,14 +40,14 @@ final class Warn {
      */
     static void open(Activity act, String url) {
         if (cleartext(url)) {
-            Toast.makeText(act, "注意：这是一个 http 明文链接，内容可能被同一网络的人篡改",
+            I18n.toast(act, "注意：这是一个 http 明文链接，内容可能被同一网络的人篡改",
                     Toast.LENGTH_LONG).show();
         }
         try {
             act.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
                     Uri.parse(url)));
         } catch (Exception e) {
-            Toast.makeText(act, "打不开链接：" + e.getMessage(), Toast.LENGTH_SHORT).show();
+            I18n.toast(act, "打不开链接：" + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 }
