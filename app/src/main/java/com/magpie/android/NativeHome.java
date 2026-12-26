@@ -2090,9 +2090,12 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
 
     void runMenuAction(int group, int index, String title) {
         if (dashboard) {
-            // 看板模式只读：只放行查看类动作（控制后台/赞赏/外观/布局/网页链接/关于/引导/自定义菜单）
+            // 看板模式只读：放行查看/App 自身动作（控制后台/赞赏/外观/布局/网页链接/关于/引导/
+            // 自定义菜单/检查 App 更新/更新设置）。这些不读写远端网关配置，不需要被只读拦住。
             boolean allow = (group == 0 && (index == 0 || index == 1 || index == 2 || index == 5))
+                    || (group == 3 && index == 2)
                     || (group == 4 && (index == 0 || index == 1 || index == 3 || index == 4))
+                    || (group == 5 && index == 0)
                     || (group == 6 && index == 0);
             if (!allow) {
                 toast("看板模式只读，不能执行该操作");
