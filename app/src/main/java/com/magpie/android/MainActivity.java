@@ -125,6 +125,8 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
     private boolean appInBackground;
     private boolean webReleased;
     private final Runnable releaseWebTask = this::releaseWebForBackground;
+    /** 网关刚更新/启动慢时，等待阶段先显示提示，别让 WebView 一直空白。 */
+    private final Runnable showOpeningTask = this::showOpeningStatus;
 
     // ------------------------------------------------------------------
 
@@ -604,6 +606,7 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         pollGen++;
         polling = false;
         ui.removeCallbacks(releaseWebTask);
+        ui.removeCallbacks(showOpeningTask);
         ui.removeCallbacks(heartbeat);
         clearFileCallback();
         destroyWeb();
@@ -845,6 +848,7 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
                 lastInternal = isInternal(url);
                 if (isInternal(url)) {
+                    ui.removeCallbacks(showOpeningTask);
                     hideOverlay();
                 }
             }
@@ -1665,6 +1669,8 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
 
     private void startGatewayAndWait() {
         hideOverlay();
+        ui.removeCallbacks(showOpeningTask);
+        ui.postDelayed(showOpeningTask, 350);
         try {
             Intent i = new Intent(this, GatewayService.class);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -1729,7 +1735,11 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
                         break;   // 端口通 + 是我们的 + key 对得上：加载
                     }
                     // 端口是我们的但 key / 状态还没对上（新内核刚起、key 还在同步）。
-                    // 多等一会儿；等不到也不硬加载，交给状态页 + 重试。
+                    // 有些内核不采纳 MAGPIE_WEB_KEY、自己生成 key：过几秒从启动横幅回读一次，
+                    // 对齐后下一轮校验就能通过；等不到也不硬加载，交给状态页 + 重试。
+                    if (keyWaited == 5 || keyWaited == 15) {
+                        GatewayService.resyncKeyFromLog(this);
+                    }
                     if (++keyWaited >= 30) {
                         break;
                     }
@@ -1745,6 +1755,7 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
                     return;
                 }
                 polling = false;
+                ui.removeCallbacks(showOpeningTask);
                 if (fUid > 0) {
                     // 端口被别人占着：绝不把 key 发过去，也不加载那一页。
                     statusTitle.setText("端口被占用");
@@ -1808,6 +1819,7 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
             return;   // 已销毁/已释放 WebView：不能再 loadUrl，否则 NPE 闪退
         }
         loaded = true;
+        ui.removeCallbacks(showOpeningTask);
         hideOverlay();
         String view = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_VIEW);
         String url = withView(this, view);
@@ -2061,6 +2073,7 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
     }
 
     private void showStatus() {
+        ui.removeCallbacks(showOpeningTask);
         loaded = false;
         statusTitle.setText(getString(GatewayService.isAlive()
                 ? R.string.status_not_answering
@@ -2070,6 +2083,17 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         if (overlayScroll != null) {
             overlayScroll.post(() -> overlayScroll.fullScroll(View.FOCUS_UP));
         }
+    }
+
+    /** 等待网关就绪时先显示状态页；页面真正开始加载后会自动隐藏。 */
+    private void showOpeningStatus() {
+        if (loaded || isFinishing() || isDestroyed() || overlay == null) {
+            return;
+        }
+        statusTitle.setTextColor(M3.current(this)[M3.ON_SURFACE]);
+        statusTitle.setText(R.string.status_starting);
+        statusBody.setText(R.string.status_waiting);
+        overlay.setVisibility(View.VISIBLE);
     }
 
     private String statusText() {
