@@ -60,9 +60,13 @@ final class WbCenter {
         cur = dlg;
         // 关掉时清掉静态引用，否则会一直攥着这个 Activity
         dlg.setOnDismissListener(d -> {
-            if (cur == d) {
-                cur = null;
+            // 旧弹层的 dismiss 是异步派发的：如果期间又 show() 了新弹层（切账号/切模式），
+            // 这里若继续清静态控件，会把新弹层的 btnRefresh 等一起清成 null，
+            // 用户再点「连登兑换」就会在 act() 里 NPE（2026-12-26 用户反馈崩溃）。
+            if (cur != d) {
+                return;
             }
+            cur = null;
             // 这些控件是静态字段（后台回调要按名字刷新它们）。弹层关了还留着，
             // 就等于把整个 Activity 的 View 树钉在内存里 —— 打开几次账号页就涨一截。
             tvCredits = tvCreditsSub = tvCreditsSide = null;
@@ -1419,8 +1423,11 @@ final class WbCenter {
             return;
         }
         actionBusy = true;
-        btnRefresh.setText("执行中…");
-        btnRefresh.setEnabled(false);
+        final TextView refreshBtn = btnRefresh;
+        if (refreshBtn != null) {
+            refreshBtn.setText("执行中…");
+            refreshBtn.setEnabled(false);
+        }
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -1484,7 +1491,9 @@ final class WbCenter {
                     @Override
                     public void run() {
                         actionBusy = false;
-                        btnRefresh.setEnabled(true);
+                        if (refreshBtn != null) {
+                            refreshBtn.setEnabled(true);
+                        }
                         toast(act, m);
                         load(act, ui);
                     }
