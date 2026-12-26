@@ -851,13 +851,13 @@ final class NativePageMasking extends NativePage {
         LinearLayout row2 = ui.row();
         row2.setOrientation(LinearLayout.HORIZONTAL);
         TextView agentDrop = dropdown("智能体: " + displayName(filterAgent, "agent"),
-                () -> pickFrom("agent"));
+                v -> pickFrom("agent", v));
         LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         dlp.rightMargin = ui.dp(8);
         row2.addView(agentDrop, dlp);
         TextView provDrop = dropdown("提供方: " + displayName(filterProvider, "provider"),
-                () -> pickFrom("provider"));
+                v -> pickFrom("provider", v));
         row2.addView(provDrop);
         hs2.addView(row2, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -885,14 +885,14 @@ final class NativePageMasking extends NativePage {
     }
 
     /** 筛选下拉按钮样式。 */
-    private TextView dropdown(String label, Runnable onClick) {
+    private TextView dropdown(String label, java.util.function.Consumer<android.view.View> onClick) {
         TextView t = ui.text(label + " ▾", Ui.SP_BODY_LG, M3.ON_SURFACE, false);
         t.setGravity(Gravity.CENTER_VERTICAL);
         t.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(8));
         GradientDrawable bg = ui.roundStroke(ui.col(M3.SURFACE), 999,
                 ui.col(M3.OUTLINE), 1);
         t.setBackground(bg);
-        t.setOnClickListener(v -> onClick.run());
+        t.setOnClickListener(v -> onClick.accept(v));
         return t;
     }
 
@@ -905,7 +905,7 @@ final class NativePageMasking extends NativePage {
     }
 
     /** 弹列表选择：智能体 / 提供方。 */
-    private void pickFrom(String kind) {
+    private void pickFrom(String kind, android.view.View anchor) {
         JSONArray opts = summaryOptions(kind);
         java.util.List<String> names = new java.util.ArrayList<>();
         java.util.List<String> vals = new java.util.ArrayList<>();
@@ -922,61 +922,18 @@ final class NativePageMasking extends NativePage {
                 vals.add(name);
             }
         }
-        // 卡片式底部弹层（统一走 Ui.dialogBg 同款样式，不用系统 setItems 白板）
-        android.app.Dialog dlg = new android.app.Dialog(host, R.style.Theme_Magpie_Sheet);
-        LinearLayout root = ui.column();
-        GradientDrawable bg = ui.round(ui.pageBg(), 28);
-        bg.setCornerRadii(new float[]{
-                ui.dp(28), ui.dp(28), ui.dp(28), ui.dp(28), 0, 0, 0, 0});
-        root.setBackground(bg);
-        root.setPadding(ui.dp(16), ui.dp(16), ui.dp(16),
-                ui.dp(16) + MainActivity.barHeightOf(host, "navigation_bar_height"));
-
-        root.addView(ui.text(kind.equals("agent") ? "选择智能体" : "选择提供方",
-                21, M3.ON_SURFACE, true));
-
-        android.widget.ScrollView sc = new android.widget.ScrollView(host);
-        LinearLayout list = ui.column();
-        for (int i = 0; i < names.size(); i++) {
-            final String v = i < vals.size() ? vals.get(i) : "";
-            String label = names.get(i);
-            boolean selected = (kind.equals("agent") ? filterAgent : filterProvider).equals(v);
-            TextView row = ui.text(label, Ui.SP_TITLE,
-                    selected ? M3.PRIMARY : M3.ON_SURFACE, selected);
-            row.setPadding(ui.dp(12), ui.dp(16), ui.dp(12), ui.dp(16));
-            GradientDrawable rbg = ui.roundStroke(
-                    selected ? ui.col(M3.PRIMARY_CONTAINER) : ui.pageBg(),
-                    14, ui.col(M3.OUTLINE_VARIANT), 1);
-            ui.clickable(row, rbg);
-            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            rlp.setMargins(0, 0, 0, ui.dp(8));
-            row.setOnClickListener(vv -> {
-                dlg.dismiss();
-                if (kind.equals("agent")) {
-                    filterAgent = v;
-                } else {
-                    filterProvider = v;
-                }
-                refresh(true);
-            });
-            list.addView(row, rlp);
-        }
-        sc.addView(list);
-        root.addView(sc, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, host.ui.dp(360)));
-
-        dlg.setContentView(root);
-        android.view.Window w = dlg.getWindow();
-        if (w != null) {
-            w.setBackgroundDrawableResource(android.R.color.transparent);
-            w.setGravity(Gravity.BOTTOM);
-            int maxH = (int) (host.getResources().getDisplayMetrics().heightPixels * 0.82f);
-            w.setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT,
-                    Math.min(maxH, host.getResources().getDisplayMetrics().heightPixels));
-        }
-        Ui.clearSystemBarContrast(dlg.getWindow());
-        dlg.show();
+        final String curVal = kind.equals("agent") ? filterAgent : filterProvider;
+        final String cur = curVal == null ? "" : curVal;
+        PopDialogs.anchorPicker(host, ui, anchor,
+                kind.equals("agent") ? "选择智能体" : "选择提供方",
+                names, vals, cur, v -> {
+                    if (kind.equals("agent")) {
+                        filterAgent = v;
+                    } else {
+                        filterProvider = v;
+                    }
+                    refresh(true);
+                });
     }
 
     /** summary 里 agents/providers 数组。 */
@@ -1784,7 +1741,14 @@ final class NativePageMasking extends NativePage {
         }
 
         LinearLayout rows = ui.column();
-        root.addView(rows);
+        android.widget.ScrollView rowsScroll = new android.widget.ScrollView(host);
+        rowsScroll.setVerticalScrollBarEnabled(false);
+        rowsScroll.addView(rows, new android.widget.ScrollView.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(rowsScroll, new LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView status = ui.text("", Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
         status.setPadding(ui.dp(4), ui.dp(8), 0, 0);
@@ -1800,9 +1764,8 @@ final class NativePageMasking extends NativePage {
         if (w != null) {
             w.setBackgroundDrawableResource(android.R.color.transparent);
             w.setGravity(Gravity.BOTTOM);
-            int maxH = (int) (host.getResources().getDisplayMetrics().heightPixels * 0.82f);
             w.setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT,
-                    Math.min(maxH, host.getResources().getDisplayMetrics().heightPixels));
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
         }
         dlg.show();
 

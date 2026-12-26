@@ -631,27 +631,9 @@ final class NativePageAccounts extends NativePage {
             host.toastPublic("读不到签到状态，稍后再试");
             return;
         }
-        LinearLayout box = ui.column();
-        int pad = ui.dp(18);
-        box.setPadding(pad, ui.dp(8), pad, ui.dp(8));
-
-        TextView tip = ui.text("打开后 magpie 每天自动帮这家账号签到领积分；"
-                        + "也可以在下面的供应商卡片上手动点「签到」。",
-                Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
-        tip.setLineSpacing(ui.dp(2), 1f);
-        tip.setLayoutParams(ui.matchWrap(10));
-        box.addView(tip);
 
         Map<String, Boolean> sw = Checkins.switches(checkinState);
-        android.widget.ScrollView sc = new android.widget.ScrollView(host);
-        LinearLayout list = ui.column();
-        // 只列「真的还有账号」的家。
-        //
-        // 原来内置四家是**恒列**的（注释写「开关本来就要有地方放」），结果是
-        // 用户在 magpie 里把 Trae / MiniMax / Qoder 全删了，这个面板照样列出
-        // 三行 —— 点开关还会去写一个不存在的供应商（P2-9 类问题）。
-        // 现在统一按「有没有账号」过滤：内置四家查 quotas 里的 provider，
-        // 插件型同样查（plugin:xxx 会回退到 xxx）。
+        // 只列「真的还有账号」的家（内置四家查 quotas，插件型同样查）
         java.util.List<String> order = new java.util.ArrayList<>();
         for (int i = 0; i < Checkins.BUILTIN.length; i++) {
             String vendor = Checkins.BUILTIN[i][0];
@@ -668,12 +650,11 @@ final class NativePageAccounts extends NativePage {
             while (it.hasNext()) {
                 String id = it.next();
                 String key = "plugin:" + id;
-                // 内置四家对应的插件层 id 不重复列（它们已由供应商级那行代表）
                 if (isInheritedPluginId(id) || order.contains(key)) {
                     continue;
                 }
                 if (!hasAccounts(key)) {
-                    continue;   // 没有账号可签，别列
+                    continue;
                 }
                 pluginOnly.add(key);
             }
@@ -686,87 +667,131 @@ final class NativePageAccounts extends NativePage {
         }
         order.addAll(pluginOnly);
 
-        // 全都没有账号时说明这家一个可签的都没有，别弹空面板
         if (order.isEmpty()) {
             host.toastPublic("没有可签到的账号");
             return;
         }
-        final Map<String, Toggle> live = new LinkedHashMap<>();
-        for (String vendor : order) {
-            Boolean on = sw.get(vendor);
-            if (on == null) {
-                // 内置四家从 switches 一定有值；插件型没值就当关
-                on = false;
-            }
-            String name = vendor.startsWith("plugin:")
-                    ? NativeData.pretty(vendor.substring("plugin:".length()))
-                    : vendorTitle(vendor);
-            // 账号级单独关掉的个数（网页每个账号自己那行开关）
-            final String vendorKey = vendor;
-            int offN = Checkins.offAccountCount(checkinState, vendorKey,
-                    quotasFor(vendorKey));
 
-            Toggle swv = ui.toggle(false);
-            swv.setText(name);
-            swv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(14.5f));
-            swv.setTextColor(ui.col(offN > 0 ? M3.TERTIARY : M3.ON_SURFACE));
-            swv.setChecked(on);
-            swv.setPadding(0, ui.dp(12), 0, ui.dp(12));
-            swv.setLineSpacing(ui.dp(1), 1f);
-            swv.setTag(offN);
-            live.put(vendor, swv);
-            // 失败回拨 setChecked(!checked) 会再次触发本监听器，
-            // 网关不通时就会「开→失败→拨回→再开」无限跳。用一个一次性标记挡住回拨。
-            final boolean[] rollingBack = {false};
-            swv.setOnCheckedChangeListener((b, checked) -> {
-                if (rollingBack[0]) {
-                    rollingBack[0] = false;
-                    return;
-                }
-                swv.setEnabled(false);
-                host.bg(() -> {
-                    JSONObject[] out = {checkinState};
-                    String err = Checkins.setSwitch(host, vendor, checked, out);
-                    host.post(() -> {
-                        swv.setEnabled(true);
-                        if (err != null) {
-                            rollingBack[0] = true;
-                            swv.setChecked(!checked);
-                            host.toastPublic("设不上：" + err);
-                        } else {
-                            checkinState = out[0];
-                            host.toastPublic(name + " 自动签到已" + (checked ? "开启" : "关闭"));
-                            // 头部状态点跟这口开关联动：立即重读本页
-                            refresh(true);
+        PopDialogs.centerCard(host, ui, "自动签到", order.size() + " 家",
+                "开启后每天自动帮这家账号签到领积分；也可以在卡片上手动点「签到」。",
+                "完成", new PopDialogs.Body() {
+                    @Override
+                    public void build(LinearLayout into) {
+                        ScrollView sc = new ScrollView(host);
+                        sc.setVerticalScrollBarEnabled(false);
+                        LinearLayout cardList = ui.column();
+                        cardList.setPadding(0, ui.dp(4), 0, ui.dp(4));
+                        cardList.setBackground(ui.round(
+                                M3.dark(host) ? ui.col(M3.SURFACE_CONTAINER)
+                                        : ui.col(M3.SURFACE_CONTAINER_HIGH), 16f));
+
+                        final Map<String, PopDialogs.SwitchPill> live =
+                                new LinkedHashMap<>();
+                        for (int i = 0; i < order.size(); i++) {
+                            final String vendor = order.get(i);
+                            Boolean on = sw.get(vendor);
+                            if (on == null) {
+                                on = false;
+                            }
+                            final String name = vendor.startsWith("plugin:")
+                                    ? NativeData.pretty(vendor.substring("plugin:".length()))
+                                    : vendorTitle(vendor);
+                            final String vendorKey = vendor;
+                            int offN = Checkins.offAccountCount(checkinState, vendorKey,
+                                    quotasFor(vendorKey));
+
+                            LinearLayout rowWrap = ui.column();
+                            LinearLayout row = ui.row();
+                            row.setGravity(Gravity.CENTER_VERTICAL);
+                            row.setPadding(ui.dp(2), 0, ui.dp(2), 0);
+
+                            LinearLayout left = ui.column();
+                            TextView nameTv = ui.text(name, 13.5f,
+                                    offN > 0 ? M3.TERTIARY : M3.ON_SURFACE, true);
+                            left.addView(nameTv);
+                            row.addView(left, new LinearLayout.LayoutParams(
+                                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+                            PopDialogs.SwitchPill swv = new PopDialogs.SwitchPill(host, ui, on);
+                            row.addView(swv, new LinearLayout.LayoutParams(
+                                    ui.dp(44), ui.dp(26)));
+                            rowWrap.addView(row, new LinearLayout.LayoutParams(
+                                    ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+
+                            if (offN > 0) {
+                                TextView offTip = ui.text(offN + " 个账号已单独关闭",
+                                        10.5f, M3.TERTIARY, false);
+                                LinearLayout.LayoutParams olp = ui.matchWrap(0);
+                                olp.bottomMargin = ui.dp(4);
+                                rowWrap.addView(offTip, olp);
+                            }
+
+                            final PopDialogs.SwitchPill swRef = swv;
+                            final boolean[] rollingBack = {false};
+                            swv.setOnCheckedChangeListener((b, checked) -> {
+                                if (rollingBack[0]) {
+                                    rollingBack[0] = false;
+                                    return;
+                                }
+                                swRef.setEnabled(false);
+                                host.bg(() -> {
+                                    JSONObject[] out = {checkinState};
+                                    String err = Checkins.setSwitch(host, vendor, checked, out);
+                                    host.post(() -> {
+                                        swRef.setEnabled(true);
+                                        if (err != null) {
+                                            rollingBack[0] = true;
+                                            swRef.setChecked(!checked);
+                                            host.toastPublic("设不上：" + err);
+                                        } else {
+                                            checkinState = out[0];
+                                            host.toastPublic(name + " 自动签到已"
+                                                    + (checked ? "开启" : "关闭"));
+                                            refresh(true);
+                                        }
+                                    });
+                                });
+                            });
+
+                            LinearLayout rowBox = new LinearLayout(host);
+                            rowBox.setOrientation(LinearLayout.VERTICAL);
+                            if (i > 0) {
+                                View div = new View(host);
+                                div.setBackgroundColor(ui.col(M3.OUTLINE_VARIANT));
+                                LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
+                                        ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ui.dp(1)));
+                                rowBox.addView(div, dlp);
+                            }
+                            rowBox.addView(rowWrap);
+                            cardList.addView(rowBox, ui.matchWrap(0));
+                            live.put(vendor, swv);
                         }
-                    });
-                });
-            });
-            // 拉满整行：名字靠左、开关贴右，别让两者挤在一起
-            list.addView(swv, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT));
-            if (offN > 0) {
-                // 账号级单独关掉的提示：Switch 多行不可靠，另起一行小字
-                TextView offTip = ui.text(offN + " 个账号已单独关闭（在网页供应商详情里改）",
-                        Ui.SP_CAPTION, M3.TERTIARY, false);
-                offTip.setPadding(ui.dp(4), 0, 0, ui.dp(8));
-                list.addView(offTip);
-            }
-        }
-        sc.addView(list);
-        box.addView(sc, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(300)));
+                        sc.addView(cardList, new android.widget.ScrollView.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(host)
-                .setTitle("自动签到")
-                .setView(box)
-                .setPositiveButton("关闭", null)
-                .setCancelable(true)
-                .create();
-        host.styleDialogPublic(dlg);
-        Ui.clearSystemBarContrast(dlg.getWindow());
-        dlg.show();
+                        final int maxH = ui.dp(360);
+                        final ScrollView fSc = sc;
+                        fSc.getViewTreeObserver().addOnGlobalLayoutListener(
+                                new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                                    boolean capped;
+                                    @Override
+                                    public void onGlobalLayout() {
+                                        if (capped) {
+                                            return;
+                                        }
+                                        if (fSc.getHeight() > maxH) {
+                                            capped = true;
+                                            ViewGroup.LayoutParams lp = fSc.getLayoutParams();
+                                            lp.height = maxH;
+                                            fSc.setLayoutParams(lp);
+                                        }
+                                    }
+                                });
+                        into.addView(sc, new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    }
+                },
+                null);
     }
 
     /**

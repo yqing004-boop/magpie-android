@@ -2436,13 +2436,19 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                     AlertDialog.BUTTON_NEUTRAL, AlertDialog.BUTTON_NEGATIVE}) {
                 android.widget.Button b = dlg.getButton(id);
                 if (b != null) {
-                    b.setTextColor(ui.col(M3.PRIMARY));
-                    b.setBackground(ui.dialogBtnBg());
+                    b.setTextColor(ui.col(M3.ON_PRIMARY_CONTAINER));
+                    b.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), 12f));
+                    b.setMinHeight(0);
+                    b.setMinimumHeight(0);
+                    b.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(8));
+                    b.setAllCaps(false);
                     android.view.ViewGroup.LayoutParams blp0 = b.getLayoutParams();
                     if (blp0 instanceof android.widget.LinearLayout.LayoutParams) {
                         android.widget.LinearLayout.LayoutParams blp =
                                 (android.widget.LinearLayout.LayoutParams) blp0;
-                        blp.setMargins(ui.dp(8), 0, ui.dp(8), 0);
+                        blp.height = ui.dp(38);
+                        blp.width = android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+                        blp.setMargins(ui.dp(6), ui.dp(4), ui.dp(6), ui.dp(4));
                         b.setLayoutParams(blp);
                     }
                 }

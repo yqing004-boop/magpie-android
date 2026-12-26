@@ -360,7 +360,7 @@ final class UsageFilterView {
         btn.addView(chev, vlp);
 
         final String curVal = currentValue == null ? "" : currentValue;
-        btn.setOnClickListener(v -> showOptions(host, ui, title, allLabel, options, curVal, onPick));
+        btn.setOnClickListener(v -> showOptions(host, ui, v, title, allLabel, options, curVal, onPick));
         return btn;
     }
 
@@ -389,24 +389,21 @@ final class UsageFilterView {
             b.setCompoundDrawablePadding(ui.dp(5));
         }
         final String curVal = currentValue == null ? "" : currentValue;
-        b.setOnClickListener(v -> showOptions(host, ui, title, allLabel, options, curVal, onPick));
+        b.setOnClickListener(v -> showOptions(host, ui, v, title, allLabel, options, curVal, onPick));
         return b;
     }
 
     /** 统一卡片式弹窗：标题 + 可滚动的选项卡片，选中项高亮（PRIMARY_CONTAINER）并打 ✓。 */
     static void showOptions(final Activity host, final Ui ui, String title, String allLabel,
                             List<String> options, String currentValue, final Consumer<String> onPick) {
-        showOptions(host, ui, title, allLabel, options, currentValue, onPick, Pastel.TEAL);
+        showOptions(host, ui, null, title, allLabel, options, currentValue, onPick);
     }
 
-    /**
-     * 带色相的选择弹窗：选中项用该色相的淡底 + 饱和字 + 同色 ✓。
-     *
-     * @param hue 由调用方按语义给（供应商=薰衣草、模型=紫罗兰）
-     */
-    static void showOptions(final Activity host, final Ui ui, String title, String allLabel,
-                            List<String> options, String currentValue,
-                            final Consumer<String> onPick, int hue) {
+    /** 点筛选按钮弹出的下拉卡片：锚定在筛选框正下方（贴近点击位置，不再从底部升起）。 */
+    static void showOptions(final Activity host, final Ui ui, final View anchor,
+                            final String title, final String allLabel,
+                            final List<String> options, final String currentValue,
+                            final Consumer<String> onPick) {
         final List<String> values = new ArrayList<>();
         final List<String> labels = new ArrayList<>();
         values.add("");
@@ -422,55 +419,25 @@ final class UsageFilterView {
         }
         final String cur = currentValue == null ? "" : currentValue;
 
-        final Dialog dlg = new Dialog(host, R.style.Theme_Magpie_Sheet);
-        LinearLayout root = new LinearLayout(host);
-        root.setOrientation(LinearLayout.VERTICAL);
+        if (anchor != null) {
+            PopDialogs.anchorPicker(host, ui, anchor, title, labels, values, cur, onPick);
+            return;
+        }
+
+        // 兜底（无锚点时）：居中简洁卡
+        final android.app.Dialog dlg = new android.app.Dialog(host, R.style.Theme_Magpie_Sheet);
+        LinearLayout root = ui.column();
         root.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), ui.dp(16));
         root.setBackground(ui.dialogBg());
-
-        TextView titleView = ui.text(title, Ui.SP_TITLE, M3.ON_SURFACE, true);
-        titleView.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(2));
-        root.addView(titleView, wrap());
-        TextView sub = ui.text("共 " + (labels.size() - 1) + " 项", 11,
-                M3.ON_SURFACE_VARIANT, false);
-        sub.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(8));
-        root.addView(sub, wrap());
-
+        root.addView(ui.text(title, Ui.SP_TITLE, M3.ON_SURFACE, true));
         ScrollView sc = new ScrollView(host);
-        sc.setVerticalScrollBarEnabled(false);
-        LinearLayout list = new LinearLayout(host);
-        list.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout list = ui.column();
         for (int i = 0; i < labels.size(); i++) {
             final String value = values.get(i);
-            boolean on = value.equals(cur);
-
-            LinearLayout item = new LinearLayout(host);
-            item.setOrientation(LinearLayout.HORIZONTAL);
-            item.setGravity(Gravity.CENTER_VERTICAL);
-            // 选中：该色相 16% 淡底、无描边；未选中：白底 + 发丝边
-            GradientDrawable bg;
-            if (on) {
-                bg = ui.round(Pastel.fill(host, hue, 0x29), 14);
-            } else {
-                int hair = M3.dark(host) ? ui.col(M3.OUTLINE_VARIANT)
-                        : ((ui.col(M3.ON_SURFACE) & 0x00FFFFFF) | 0x1F000000);
-                bg = ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOWEST), 14, hair, 1f);
-            }
-            ui.clickable(item, bg);
-            item.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
-
-            TextView label = on
-                    ? ui.textColor(labels.get(i), 13, Pastel.fg(host, hue), true)
-                    : ui.text(labels.get(i), 13, M3.ON_SURFACE, false);
-            label.setSingleLine(true);
-            label.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            item.addView(label, new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            TextView tick = ui.text(on ? "\u2713" : "", Ui.SP_BODY_LG,
-                    M3.ON_PRIMARY_CONTAINER, true);
-            item.addView(tick);
-
-            item.setOnClickListener(v -> {
+            TextView row = ui.text(labels.get(i), 13, value.equals(cur) ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE, value.equals(cur));
+            row.setBackground(ui.round(ui.col(value.equals(cur) ? M3.PRIMARY_CONTAINER : M3.SURFACE_CONTAINER_HIGH), 11f));
+            row.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+            row.setOnClickListener(v -> {
                 dlg.dismiss();
                 if (onPick != null) {
                     onPick.accept(value);
@@ -478,25 +445,17 @@ final class UsageFilterView {
             });
             LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            ilp.bottomMargin = ui.dp(8);
-            list.addView(item, ilp);
+            ilp.topMargin = ui.dp(5);
+            list.addView(row, ilp);
         }
-        sc.addView(list, new ScrollView.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        android.util.DisplayMetrics dm = host.getResources().getDisplayMetrics();
-        int maxH = (int) (dm.heightPixels * 0.6f);
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                labels.size() > 8 ? maxH : ViewGroup.LayoutParams.WRAP_CONTENT);
-        root.addView(sc, slp);
-
+        sc.addView(list);
+        root.addView(sc);
         dlg.setContentView(root);
         android.view.Window w = dlg.getWindow();
         if (w != null) {
             w.setBackgroundDrawableResource(android.R.color.transparent);
-            int width = Math.max(ui.dp(240), dm.widthPixels - ui.dp(48));
-            w.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+            android.util.DisplayMetrics dm = host.getResources().getDisplayMetrics();
+            w.setLayout(Math.max(ui.dp(240), dm.widthPixels - ui.dp(48)), ViewGroup.LayoutParams.WRAP_CONTENT);
             w.setGravity(Gravity.CENTER);
         }
         Ui.clearSystemBarContrast(dlg.getWindow());
@@ -687,7 +646,7 @@ final class UsageFilterView {
         b.addView(chev, clp);
 
         final String curVal = currentValue == null ? "" : currentValue;
-        b.setOnClickListener(v -> showOptions(host, ui, title, allLabel, options, curVal, onPick));
+        b.setOnClickListener(v -> showOptions(host, ui, v, title, allLabel, options, curVal, onPick));
         return b;
     }
 }

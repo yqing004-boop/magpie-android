@@ -924,8 +924,9 @@ final class Ui {
 
     /** 弹窗文字按钮统一底：透明底 + 主色细描边胶囊（点起来像一颗卡）。 */
     GradientDrawable dialogBtnBg() {
-        int stroke = (c[M3.PRIMARY] & 0x00FFFFFF) | 0x52000000;
-        return roundStroke(0x00000000, 999f, stroke, 1.2f);
+        int stroke = (c[M3.PRIMARY] & 0x00FFFFFF) | 0x4A000000;
+        int fill = (c[M3.PRIMARY] & 0x00FFFFFF) | 0x14000000;
+        return roundStroke(fill, 14f, stroke, 1f);
     }
 
     /** 给一个可点卡片挂上发光底 + 悬浮阴影。 */

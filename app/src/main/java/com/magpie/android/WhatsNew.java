@@ -488,6 +488,12 @@ final class WhatsNew {
                 "• 移除概览页网关卡片里的「测速与健康」按钮（已由模型连通性卡片替代）",
                 "• 模型连通性卡片按参考 App 重做视觉：大号连通测试 / 流式探测按钮、节点搜索按钮、抽屉卡片选项与搜索框",
         });
+        NOTES.put(18471, new String[]{
+                "优化",
+                "• 选择模型、选择供应商、选择提供方/智能体下拉改为紧贴筛选框下方弹出的卡片，高度随内容收缩，选中项蓝字蓝勾同色",
+                "• 更新说明、自动签到改为居中圆角卡弹窗：高度自适应不再留白，底部满宽圆角按钮替代原来的椭圆按钮",
+                "• 自动签到开关统一为无字滑动开关并收进圆角列表内；全局系统弹窗按钮圆角修正，不再出现椭圆按钮",
+        });
         NOTES.put(18470, new String[]{
                 "修复",
                 "• 修复其他主题下账号页顶部汇总卡丢失卡片阴影的问题（改用各主题原生卡片底）",
@@ -932,46 +938,84 @@ final class WhatsNew {
             notes = trimmed;
         }
 
-        LinearLayout box = new LinearLayout(host);
-        box.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (host.getResources().getDisplayMetrics().density * 18);
-        box.setPadding(pad, host.ui.dp(4), pad, host.ui.dp(4));
+        final String[] fNotes = notes;
+        final String vLabel = "v" + versionName(host);
 
-        TextView ver = host.ui.text("已更新到 " + versionName(host), 16,
-                M3.ON_SURFACE, true);
-        ver.setPadding(0, 0, 0, host.ui.dp(8));
-        box.addView(ver);
+        PopDialogs.centerCard(host, host.ui, "更新说明", vLabel,
+                "感谢更新，本次改动如下", "开始使用",
+                new PopDialogs.Body() {
+                    @Override
+                    public void build(LinearLayout into) {
+                        ScrollView sc = new ScrollView(host);
+                        sc.setVerticalScrollBarEnabled(false);
+                        LinearLayout list = new LinearLayout(host);
+                        list.setOrientation(LinearLayout.VERTICAL);
+                        Ui u = host.ui;
 
-        ScrollView sc = new ScrollView(host);
-        LinearLayout list = host.ui.column();
-        int sectionColor = host.ui.col(M3.PRIMARY);
-        for (String line : notes) {
-            boolean isSection = line.startsWith("•") == false;
-            TextView t = new TextView(host);
-            t.setText(line);
-            t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.spPxOf(host, isSection ? 13 : 13.5f));
-            t.setTextColor(isSection ? sectionColor : host.ui.col(M3.ON_SURFACE));
-            t.setTypeface(null, isSection ? android.graphics.Typeface.BOLD
-                    : android.graphics.Typeface.NORMAL);
-            t.setLineSpacing(host.ui.dp(2), 1f);
-            t.setPadding(0, host.ui.dp(isSection ? 8 : 2), 0, 0);
-            if (!isSection) {
-                t.setPadding(host.ui.dp(8), 0, 0, 0);
-            }
-            list.addView(t);
-        }
-        sc.addView(list);
-        box.addView(sc, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, host.ui.dp(320)));
-
-        AlertDialog dlg = new AlertDialog.Builder(host)
-                .setTitle("更新说明")
-                .setView(box)
-                .setPositiveButton("开始使用", null)
-                .setCancelable(true)
-                .create();
-        host.styleDialogPublic(dlg);
-        dlg.show();
+                        for (String raw : fNotes) {
+                            String line = raw == null ? "" : raw.trim();
+                            if (line.isEmpty()) {
+                                continue;
+                            }
+                            boolean isBullet = line.startsWith("•");
+                            if (!isBullet) {
+                                // 分类小标签：修复=绿，其它=主色浅底
+                                boolean fix = line.contains("修复") || line.contains("修");
+                                TextView tag = u.text(line, 10.5f,
+                                        fix ? M3.ON_TERTIARY_CONTAINER : M3.ON_PRIMARY_CONTAINER, true);
+                                tag.setTypeface(android.graphics.Typeface.create("sans-serif",
+                                        android.graphics.Typeface.BOLD));
+                                tag.setSingleLine(true);
+                                tag.setBackground(u.round(u.col(fix ? M3.TERTIARY_CONTAINER
+                                        : M3.PRIMARY_CONTAINER), 6f));
+                                tag.setPadding(u.dp(8), u.dp(2), u.dp(8), u.dp(2));
+                                LinearLayout.LayoutParams tlp = u.wrap();
+                                tlp.topMargin = u.dp(list.getChildCount() == 0 ? 0 : 10);
+                                tlp.bottomMargin = u.dp(7);
+                                list.addView(tag, tlp);
+                            } else {
+                                String text = line.startsWith("• ") ? line.substring(2) : line.substring(1).trim();
+                                LinearLayout row = u.row();
+                                row.setGravity(android.view.Gravity.TOP);
+                                TextView dot = u.text("•", 13.5f, M3.PRIMARY, true);
+                                LinearLayout.LayoutParams dlp = u.wrap();
+                                dlp.rightMargin = u.dp(8);
+                                row.addView(dot, dlp);
+                                TextView body = u.text(text, 13.5f, M3.ON_SURFACE, false);
+                                body.setLineSpacing(u.dp(2), 1f);
+                                row.addView(body, new LinearLayout.LayoutParams(
+                                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                                LinearLayout.LayoutParams rlp = u.matchWrap(5);
+                                list.addView(row, rlp);
+                            }
+                        }
+                        sc.addView(list, new android.widget.ScrollView.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                        int maxH = u.dp(360);
+                        // 高度随内容，超出 maxH 才滚动（不预留固定高度空白）
+                        final ScrollView fSc = sc;
+                        fSc.getViewTreeObserver().addOnGlobalLayoutListener(
+                                new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                                    boolean capped;
+                                    @Override
+                                    public void onGlobalLayout() {
+                                        if (capped) {
+                                            return;
+                                        }
+                                        if (fSc.getHeight() > maxH) {
+                                            capped = true;
+                                            ViewGroup.LayoutParams lp = fSc.getLayoutParams();
+                                            lp.height = maxH;
+                                            fSc.setLayoutParams(lp);
+                                        }
+                                    }
+                                });
+                        into.addView(sc, new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    }
+                },
+                null);
+        // 标记已读（用户即使点弹窗外部或返回键关闭，也不再反复弹同一版）
         sp.edit().putInt(KEY_SHOWN, code).apply();
         return true;
     }
