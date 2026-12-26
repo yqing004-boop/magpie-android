@@ -54,6 +54,9 @@ final class PopDialogs {
         private final RectF trackRect = new RectF();
 
         SwitchPill(Context ctx, Ui ui, boolean on) {
+            // 注意：super(ctx) 内部（CompoundButton 构造器）会调用 setChecked()，
+            // 此时子类字段（ui、trackPaint）尚未初始化。因此字段初始化、setChecked 放在 super 之后，
+            // 并且重写的 setChecked 里绝不碰这些字段。
             super(ctx);
             this.ui = ui;
             setButtonDrawable(null);
@@ -62,19 +65,22 @@ final class PopDialogs {
             setMinimumWidth(0);
             setMinHeight(0);
             setMinimumHeight(0);
-            setChecked(on);
+            super.setChecked(on);
             knobPaint.setColor(0xFFFFFFFF);
             trackPaint.setColor(on ? ui.col(M3.PRIMARY) : offTrackColor());
         }
 
         private int offTrackColor() {
+            if (ui == null) {
+                return 0xFFD6DCE6;
+            }
             return M3.dark(getContext()) ? ui.col(M3.OUTLINE_VARIANT) : 0xFFD6DCE6;
         }
 
         @Override
         public void setChecked(boolean checked) {
             super.setChecked(checked);
-            trackPaint.setColor(isChecked() ? ui.col(M3.PRIMARY) : offTrackColor());
+            // 颜色在 onDraw 里统一按 isChecked() 设置；构造期间 ui/trackPaint 可能未就绪，这里只做重绘
             invalidate();
         }
 
@@ -317,7 +323,12 @@ final class PopDialogs {
         if (bodyBuilder != null) {
             try {
                 bodyBuilder.build(bodyBox);
-            } catch (Throwable ignored) {
+            } catch (Throwable t) {
+                android.util.Log.e("PopDialogs", "centerCard body build failed", t);
+                AppTrace.add("ui", "centerCard body !! " + t);
+                TextView err = ui.text("内容加载异常：" + t.getClass().getSimpleName(),
+                        12.5f, M3.ERROR, false);
+                bodyBox.addView(err);
             }
         }
         root.addView(bodyBox);
