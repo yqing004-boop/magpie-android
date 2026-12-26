@@ -9,6 +9,65 @@
 [![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](https://github.com/yqing004-boop/magpie-android/releases/latest)
 [![License](https://img.shields.io/badge/upstream-MIT-blue.svg)](https://github.com/yetone/magpie/blob/main/LICENSE)
 
+[English overview](#english-overview) · [中文说明](#中文说明)
+
+## English overview
+
+*English translation is AI-generated; some wording may be inaccurate. If you spot a mistake, please report it via [GitHub Issues](https://github.com/yqing004-boop/magpie-android/issues).*
+*中文说明：英文翻译由 AI 翻译，有些地方翻译不准确，发现问题欢迎在 GitHub Issues 反馈。*
+
+**Magpie for Android** is an **unofficial Android port** of [magpie](https://github.com/yetone/magpie): a phone-local AI gateway / AI relay (API aggregator) that combines several AI provider accounts and API keys behind one address and exposes **OpenAI-, Anthropic- and Gemini-compatible endpoints**. It runs directly on your phone — no root, no Magisk, no Termux or any other terminal app.
+
+- **Default API endpoint:** `http://127.0.0.1:3425/v1` (reachable from other devices on the same Wi-Fi when LAN access is enabled), default key `magpie`.
+- **Web control console:** port `3430` (⋮ → Open control console) for plugin install, privacy masking, sync/backup and other advanced settings.
+- **Requirements:** Android 7.0 (API 24)+, **arm64-v8a only**.
+
+> This project is not published by the magpie author and does not represent upstream support. It is a free, open-source client — it does not include any API credits; model usage is billed by your own provider accounts.
+
+### Features
+
+- **Provider aggregation:** manage accounts and API keys from multiple providers in one place; OpenAI / Anthropic / Gemini compatible API.
+- **Native main UI (no WebView):** Overview, Usage, Accounts and Routes tabs read magpie's HTTP API directly — token / request / cost / cache-hit / throughput summaries, trends, per-provider quota cards, model rankings, and live routing decisions with per-request context-window details.
+- **Usage statistics:** token, request and cost breakdowns by period, model and caller.
+- **Routing:** per-model routing across providers with a real-time panel and request history.
+- **Gateway hosted by a foreground service:** restarts with backoff on failure and notifies on repeated crashes; an optional LSPosed keep-alive module helps on aggressively battery-managed ROMs.
+- **In-app kernel updates:** downloads, resumes, SHA-256-verifies and rolls back Android arm64 kernels without reinstalling the APK.
+- **LAN access:** share the gateway with other devices on the same network; clients must present an enabled gateway key.
+- **Dashboard mode (remote, read-only):** skip the local gateway and monitor an instance of magpie running on a PC, NAS or server — overview, balances/quotas, usage, requests and routes.
+- **Plugins & skills** are managed through the web console; the full web UI is still available.
+- **Material 3 UI:** five themes, dynamic color on Android 12+, switchable number units (K/M/B ↔ 万/亿) and currency symbol ($ ↔ ¥).
+- **Interface language:** Follow system / Simplified Chinese / English.
+- **Background-friendly:** stops long-polling timers when in the background and resumes on return; a local HTTP CONNECT proxy adapts DNS for the static Go kernel on Android.
+- **App updates / kernel updates** are separate: kernel updates don't need a new APK; App updates install over the old version and keep your data.
+
+### Which APK should I download?
+
+Download from **[GitHub Releases — latest](https://github.com/yqing004-boop/magpie-android/releases/latest)** and verify the SHA-256 listed there.
+
+| File | What it is | Kernel | Bun runtime | Best for |
+| --- | --- | --- | --- | --- |
+| `magpie-android-X.Y.Z.apk` | Full build (~101 MB) | Bundled | Downloaded at runtime (~108 MB) | Most users on a normal network that can reach GitHub |
+| `magpie-android-X.Y.Z-bun.apk` | Bundled Bun build (~209 MB) | Bundled | Included in the APK | People whose plugin install keeps failing / stuck downloading / bun errors |
+| `magpie-android-X.Y.Z-shell.apk` | Lite / shell build (~0.9 MB) | Not included; reuses an existing kernel | Downloaded at runtime | Existing users who already have the kernel and only want to update the App |
+
+- **All three share the same package name and signing key:** install over the top of each other. **Do not uninstall first** — uninstalling wipes your local configuration, accounts and data.
+- **Pick the full or bundled-Bun build for a fresh install;** the lite/shell build has no kernel and needs one already on the device.
+- The self-update check automatically serves the package matching the variant you installed (the bundled-Bun build stays on the bundled-Bun build).
+- Only install APKs from this repository's Releases page. The lite/shell and full builds are also mirrored on Lanzou Cloud (the 209 MB bundled build exceeds its single-file limit).
+
+### Links
+
+- **Download:** [GitHub Releases (latest)](https://github.com/yqing004-boop/magpie-android/releases/latest)
+- **License:** upstream magpie is [MIT](https://github.com/yetone/magpie/blob/main/LICENSE); the full upstream license text is kept inside the APK.
+- **Feedback / issues:** [GitHub Issues](https://github.com/yqing004-boop/magpie-android/issues)
+- **Upstream:** [yetone/magpie](https://github.com/yetone/magpie)
+
+---
+
+## 中文说明
+
+> 以下为完整中文文档（下载、特性、工作原理、常见问题等）。英文概述见上方 [English overview](#english-overview)。
+
 ## 赞赏
 
 如果这个移植对你有用，可以请我喝杯咖啡。
