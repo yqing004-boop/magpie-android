@@ -525,6 +525,22 @@ final class MagpieApi {
         }
     }
 
+    /** 访问本机回环端口时禁用系统代理，防止 VPN/全局 HTTP 代理把本地 API 请求转走。 */
+    static HttpURLConnection openMaybeLocal(URL u) {
+        try {
+            String h = u.getHost();
+            if ("127.0.0.1".equals(h) || "localhost".equalsIgnoreCase(h) || "::1".equals(h)) {
+                return (HttpURLConnection) u.openConnection(java.net.Proxy.NO_PROXY);
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            return (HttpURLConnection) u.openConnection();
+        } catch (java.io.IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     private static Result req(Context ctx, String method, String path, String body,
                               int connectMs, int readMs) {
         Result r = new Result();
@@ -532,7 +548,7 @@ final class MagpieApi {
         HttpURLConnection c = null;
         try {
             URL url = new URL(base(ctx) + path);
-            c = (HttpURLConnection) url.openConnection();
+            c = openMaybeLocal(url);
             c.setRequestMethod(method);
             c.setRequestProperty("Cookie", cookie(ctx));
             c.setRequestProperty("Accept", "application/json");

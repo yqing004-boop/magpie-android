@@ -14,8 +14,27 @@ final class AutoRevive {
     static final int JOB_ID = 9301;
     static final int ALARM_REQ = 9302;
     private static final long PERIOD = 15 * 60 * 1000L;
+    /** 自动重启冷却：5 分钟内最多自动强杀重启一次，杜绝「慢 → 杀 → 更慢」死循环。 */
+    private static final long RESTART_COOLDOWN = 5 * 60 * 1000L;
+    /** 内核冷启动/预热宽限期：90 秒内不因 HTTP 探测超时杀进程。 */
+    private static final long BOOT_GRACE = 90 * 1000L;
+    private static volatile long lastAutoRestartAt;
 
     private AutoRevive() {
+    }
+
+    private static boolean inBootGrace() {
+        if (GatewayService.isStartingKernel()) {
+            return true;
+        }
+        long b = GatewayService.lastBootStartedAt();
+        long dt = System.currentTimeMillis() - b;
+        return b > 0 && dt >= 0 && dt < BOOT_GRACE;
+    }
+
+    private static boolean inRestartCooldown() {
+        long dt = System.currentTimeMillis() - lastAutoRestartAt;
+        return lastAutoRestartAt > 0 && dt >= 0 && dt < RESTART_COOLDOWN;
     }
 
     /** 按当前 prefs 开关，调度或取消两种定时器。开关变化时调它。 */
@@ -90,12 +109,20 @@ final class AutoRevive {
         if (probe(ctx, web)) {
             return true;
         }
-        GatewayService.appendLog("[自动恢复] 闹钟探测无响应，交给服务恢复");
+        if (inBootGrace()) {
+            GatewayService.appendLog("[自动恢复] 内核启动/预热宽限期内，闹钟自检不重启");
+            return false;
+        }
+        GatewayService.appendLog("[自动恢复] 闹钟探测无响应，交给服务自检");
         try {
             Intent i = new Intent(ctx, GatewayService.class);
-            if (GatewayService.isAlive()) {
-                // 进程还在却不响应：多半被冻住过或卡死了，重启比重新拉起干净
+            boolean portUp = GatewayService.portOpen("127.0.0.1", web);
+            if (GatewayService.isAlive() && !portUp && !inRestartCooldown()) {
+                // 只有进程活着且 TCP 端口都连不上时才强杀重启；端口在监听时交由服务按归属自检复用
+                lastAutoRestartAt = System.currentTimeMillis();
                 i.setAction(GatewayService.ACTION_RESTART);
+            } else if (portUp) {
+                GatewayService.appendLog("[自动恢复] 网页端口仍在监听，交由服务自检（不强制杀内核）");
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 ctx.startForegroundService(i);
@@ -152,14 +179,31 @@ final class AutoRevive {
             GatewayService.appendLog("[自动恢复] 首次探测超时但网关仍在，不重启");
             return true;
         }
-        GatewayService.appendLog("[自动恢复] 连续两次探测无响应，开始恢复");
+        GatewayService.appendLog("[自动恢复] 连续两次 HTTP 探测未通过（" + GatewayService.lastProbeWhy() + "）");
 
-        // ② 先看内核进程还在不在：在 → 只是卡住，重启；不在 → 重新拉起服务
         boolean kernelAlive = GatewayService.isAlive();
+        if (kernelAlive) {
+            if (inBootGrace()) {
+                GatewayService.appendLog("[自动恢复] 内核仍在启动/预热宽限期，不重启");
+                return true;
+            }
+            if (GatewayService.portOpen("127.0.0.1", web)) {
+                // TCP 端口仍接受连接、进程也活着：说明内核没死，只是 HTTP 忙/鉴权同步中，绝不杀进程
+                GatewayService.appendLog("[自动恢复] 内核进程在、端口在监听，判定为繁忙而非假死，不重启");
+                return true;
+            }
+            if (inRestartCooldown()) {
+                GatewayService.appendLog("[自动恢复] 距上次自动重启不足 5 分钟，跳过本次强杀");
+                return false;
+            }
+        }
+
+        // ② 只有确认「进程在且端口也不通、非冷启动、不在冷却期」才重启它
         try {
             Intent i = new Intent(ctx, GatewayService.class);
             if (kernelAlive) {
-                GatewayService.appendLog("[自动恢复] 内核进程还在但不响应，重启它");
+                GatewayService.appendLog("[自动恢复] 内核进程还在且端口不通，重启它");
+                lastAutoRestartAt = System.currentTimeMillis();
                 i.setAction(GatewayService.ACTION_RESTART);
             } else {
                 GatewayService.appendLog("[自动恢复] 内核进程已不在，重新拉起");

@@ -85,6 +85,10 @@ public class GatewayService extends Service {
     private static final Object LOCK = new Object();
     private static Process process;
     private static volatile boolean ready;
+    /** 最近一次内核启动流程开始的时间戳（供自动恢复做冷启动宽限判断）。 */
+    private static volatile long lastBootStartedAt = 0L;
+    /** 上一次探活 HTTP 返回的状态码/异常摘要（诊断用，不存密钥）。 */
+    private static volatile String lastProbeWhy = "";
     /** 启动被挡下时置位：当前这轮结束后再跑一次（不丢请求、也不并发）。 */
     private static volatile boolean pendingRestart;
 
@@ -403,6 +407,7 @@ public class GatewayService extends Service {
                 return START_STICKY;
             }
             ready = false;
+            lastBootStartedAt = System.currentTimeMillis();
             bootError = "";
             exitCode = -1;
         }
@@ -1556,32 +1561,107 @@ public class GatewayService extends Service {
         return gatewayIsOurs(ctx, webPort);
     }
 
+    static final int GW_PROBE_OK = 1;
+    static final int GW_PROBE_BAD_KEY = 2;
+    static final int GW_PROBE_FAIL = 0;
+
+    static long lastBootStartedAt() {
+        return lastBootStartedAt;
+    }
+
+    static boolean isStartingKernel() {
+        return starting.get();
+    }
+
+    /** 本机回环 HTTP 一律直连，绝不交给系统/VPN HTTP 代理（否则探测会打到代理自身）。 */
+    static java.net.HttpURLConnection openLoopback(java.net.URL u) throws java.io.IOException {
+        try {
+            return (java.net.HttpURLConnection) u.openConnection(java.net.Proxy.NO_PROXY);
+        } catch (Throwable t) {
+            return (java.net.HttpURLConnection) u.openConnection();
+        }
+    }
+
+    static String lastProbeWhy() {
+        return lastProbeWhy;
+    }
+
     private static boolean gatewayIsOurs(Context ctx, int webPort) {
+        return gatewayHttpState(ctx, webPort) == GW_PROBE_OK;
+    }
+
+    /**
+     * 探活并鉴权：先打轻量静态首页 {@code /}（内核本地直出，实测几毫秒），
+     * 再打 {@code /api/state?last=1} 兜底。旧版只打重的 /api/state 且 2.5s 超时，
+     * 内核冷启动/插件初始化繁忙时极易超时误判为「网关无响应」，进而触发自动恢复反复杀内核。
+     *
+     * <p>明确返回「密钥不对」与「连不上/超时」两种失败，供自动恢复决定是否重同步 key，
+     * 绝不把超时当成死进程直接杀。
+     */
+    static int gatewayHttpState(Context ctx, int webPort) {
+        String key = Prefs.webKey(ctx);
+        int code = probeHttpOnce(webPort, "/", key, true);
+        if (code == 200) {
+            return GW_PROBE_OK;
+        }
+        if (code == 401 || code == 403) {
+            lastProbeWhy = "HTTP " + code + " (cookie rejected)";
+            // 继续用 /api/state 复核一次，避免中间页误判
+        } else {
+            lastProbeWhy = code > 0 ? "GET / HTTP " + code : lastProbeWhy;
+        }
+        int code2 = probeHttpOnce(webPort, "/api/state?last=1", key, false);
+        if (code2 == 200) {
+            return GW_PROBE_OK;
+        }
+        if (code2 == 401 || code2 == 403 || code == 401 || code == 403) {
+            lastProbeWhy = "HTTP " + (code2 > 0 ? code2 : code);
+            return GW_PROBE_BAD_KEY;
+        }
+        if (code2 > 0) {
+            lastProbeWhy = "HTTP " + code2;
+        }
+        return GW_PROBE_FAIL;
+    }
+
+    private static int probeHttpOnce(int webPort, String path, String key, boolean html) {
         java.net.HttpURLConnection c = null;
         try {
-            java.net.URL url = new java.net.URL(
-                    "http://127.0.0.1:" + webPort + "/api/state?last=1");
-            c = (java.net.HttpURLConnection) url.openConnection();
-            c.setConnectTimeout(1200);
-            c.setReadTimeout(2500);
-            c.setRequestProperty("Cookie",
-                    "magpie_web_" + webPort + "=" + Prefs.webKey(ctx));
-            if (c.getResponseCode() != 200) {
-                return false;
+            java.net.URL url = new java.net.URL("http://127.0.0.1:" + webPort + path);
+            c = openLoopback(url);
+            c.setConnectTimeout(1500);
+            c.setReadTimeout(html ? 4000 : 5000);
+            c.setRequestProperty("Connection", "close");
+            c.setRequestProperty("Accept", html ? "text/html" : "application/json");
+            c.setRequestProperty("Cookie", "magpie_web_" + webPort + "=" + key);
+            int code = c.getResponseCode();
+            if (code != 200) {
+                return code;
             }
-            // 光看 200 不够：本机任何 App 抢先占了 3430，只要对任何请求回 200
-            // 就能骗过这里 —— 而这一步已经把 webKey 当 Cookie 发过去了（S10）。
-            // 所以还要确认响应体真是 magpie 的 /api/state（含它特有的字段）。
-            String body = readHead(c, 8192);
+            String body = readHeadQuick(c, 4096);
             if (body == null || body.isEmpty()) {
-                return false;
+                lastProbeWhy = "HTTP 200 but empty body";
+                return -1;
             }
-            return body.startsWith("{")
-                    && (body.contains("\"agents\"") || body.contains("\"usage\"")
-                    || body.contains("\"routes\"") || body.contains("\"accounts\"")
-                    || body.contains("\"version\""));
+            if (html) {
+                String low = body.toLowerCase(java.util.Locale.ROOT);
+                if (low.contains("<html") || low.contains("<!doctype html") || low.contains("<title>magpie")) {
+                    return 200;
+                }
+            } else {
+                String t = body.trim();
+                if (t.startsWith("{") && (t.contains("\"agents\"") || t.contains("\"usage\"")
+                        || t.contains("\"routes\"") || t.contains("\"accounts\"")
+                        || t.contains("\"version\""))) {
+                    return 200;
+                }
+            }
+            lastProbeWhy = "HTTP 200 unexpected body head: " + body.substring(0, Math.min(40, body.length()))
+                    .replace('\n', ' ').replace('\r', ' ');
+            return -1;
         } catch (Throwable t) {
-            return false;
+            lastProbeWhy = t.getClass().getSimpleName() + ": " + (t.getMessage() == null ? "" : t.getMessage());
+            return -1;
         } finally {
             try {
                 if (c != null) {
@@ -1593,15 +1673,26 @@ public class GatewayService extends Service {
     }
 
     /** 读响应体前 n 字节（判特征用，不整包读）。 */
-    private static String readHead(java.net.HttpURLConnection c, int n) {
+    private static String readHeadQuick(java.net.HttpURLConnection c, int n) {
         java.io.InputStream in = null;
         try {
             in = c.getInputStream();
             byte[] buf = new byte[n];
             int got = 0;
-            int r;
-            while (got < n && (r = in.read(buf, got, n - got)) > 0) {
+            // 读到首批字节即可判断，不死等凑满 n 字节（keep-alive/慢分片下避免额外阻塞）
+            int first = in.read(buf, 0, n);
+            if (first < 0) {
+                return "";
+            }
+            got = first;
+            int avail = in.available();
+            while (got < n && avail > 0) {
+                int r = in.read(buf, got, Math.min(avail, n - got));
+                if (r <= 0) {
+                    break;
+                }
                 got += r;
+                avail = in.available();
             }
             return new String(buf, 0, got, java.nio.charset.StandardCharsets.UTF_8);
         } catch (Throwable t) {

@@ -3,6 +3,8 @@
     <string name="web_ui_title">"Web interface"</string>
     <string name="status_starting">"Starting gateway…"</string>
     <string name="status_waiting">"Connecting to the gateway. This may take a few seconds right after a core update—please wait…"</string>
+    <string name="status_loading_page">Loading control panel…</string>
+    <string name="status_loading_page_hint">Loading page scripts and data. The first load after an update may take a few seconds…</string>
     <string name="status_not_answering">"The gateway is not responding"</string>
     <string name="status_not_running">"The gateway is not running"</string>
     <string name="status_show_log">"View logs"</string>

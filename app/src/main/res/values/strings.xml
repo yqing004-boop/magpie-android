@@ -5,6 +5,8 @@
     <string name="web_ui_title">网页界面</string>
     <string name="status_starting">正在启动网关…</string>
     <string name="status_waiting">正在连接网关，内核刚更新后可能需要几秒钟，请稍候…</string>
+    <string name="status_loading_page">正在加载控制后台…</string>
+    <string name="status_loading_page_hint">正在加载页面脚本与数据，首次进入可能需要几秒，请稍候…</string>
     <string name="status_not_answering">网关没有响应</string>
     <string name="status_not_running">网关没有在运行</string>
     <string name="status_show_log">查看日志</string>

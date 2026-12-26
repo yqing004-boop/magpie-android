@@ -190,7 +190,7 @@ final class TodayStats {
         try {
             int port = GatewayService.webPort(ctx);
             URL url = new URL("http://127.0.0.1:" + port + "/api/usage?period=today");
-            c = (HttpURLConnection) url.openConnection();
+            c = (HttpURLConnection) MagpieApi.openMaybeLocal(url);
             c.setConnectTimeout(2500);
             c.setReadTimeout(6000);
             c.setRequestProperty("Cookie", "magpie_web_" + port + "=" + Prefs.webKey(ctx));

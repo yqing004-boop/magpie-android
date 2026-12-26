@@ -127,6 +127,12 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
     private final Runnable releaseWebTask = this::releaseWebForBackground;
     /** 网关刚更新/启动慢时，等待阶段先显示提示，别让 WebView 一直空白。 */
     private final Runnable showOpeningTask = this::showOpeningStatus;
+    /** 页面加载期间的原生遮罩：首屏真正画出内容后才撤掉，避免白屏。 */
+    private volatile boolean coveringLoad;
+    private volatile boolean pageFinished;
+    private long coverDeadline;
+    private final Runnable pollPageVisibleTask = this::pollPageVisible;
+    private final Runnable coverFallbackTask = () -> finishLoadCover();
 
     // ------------------------------------------------------------------
 
@@ -607,6 +613,9 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
         polling = false;
         ui.removeCallbacks(releaseWebTask);
         ui.removeCallbacks(showOpeningTask);
+        ui.removeCallbacks(pollPageVisibleTask);
+        ui.removeCallbacks(coverFallbackTask);
+        coveringLoad = false;
         ui.removeCallbacks(heartbeat);
         clearFileCallback();
         destroyWeb();
@@ -791,6 +800,10 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                         if (webCard != null) {
                             webCard.requestApplyInsets();
                         }
+                        if (coveringLoad && pageFinished) {
+                            ui.removeCallbacks(pollPageVisibleTask);
+                            ui.postDelayed(pollPageVisibleTask, 200);
+                        }
                     }
                 });
             }
@@ -848,8 +861,8 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
                 lastInternal = isInternal(url);
                 if (isInternal(url)) {
-                    ui.removeCallbacks(showOpeningTask);
-                    hideOverlay();
+                    pageFinished = false;
+                    showLoadCover(false);
                 }
             }
 
@@ -911,13 +924,22 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                     lastInternal = true;
                     injectNativeMenuButton();
                     injectAndroidCss();
+                    pageFinished = true;
+                    coverDeadline = System.currentTimeMillis() + 12000L;
+                    ui.removeCallbacks(pollPageVisibleTask);
+                    ui.postDelayed(pollPageVisibleTask, 300);
                     // 记住控制后台最后停留的完整地址（含 ?k=），供菜单「复制上次网页地址」用
                     try {
                         Prefs.setLastWebUrl(MainActivity.this,
                                 view != null ? view.getUrl() : url);
                     } catch (Exception ignored) {
                     }
-                    hideOverlay();
+                    if (coveringLoad) {
+                        // 等首屏可见元素出来后再撤遮罩（下方 pollPageVisibleTask 负责）
+                        showLoadCover(true);
+                    } else {
+                        hideOverlay();
+                    }
                     jumpToRequestedView();
                     detectSignInPage();
                     if (!GatewayService.isAlive()) {
@@ -1668,6 +1690,9 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
     // ------------------------------------------------------------------
 
     private void startGatewayAndWait() {
+        coveringLoad = false;
+        ui.removeCallbacks(pollPageVisibleTask);
+        ui.removeCallbacks(coverFallbackTask);
         hideOverlay();
         ui.removeCallbacks(showOpeningTask);
         ui.postDelayed(showOpeningTask, 350);
@@ -1710,6 +1735,8 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
             // 显示状态页让用户重试，避免带旧 key / 半就绪状态把页面加载成白屏。
             boolean portUp = false;
             boolean keyOk = false;
+            boolean directFallback = false;
+            long portUpAt = 0L;
             int foreignUid = -1;
             int keyWaited = 0;
             final boolean procNetOk = GatewayService.procNetReadable();
@@ -1719,6 +1746,9 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 }
                 if (GatewayService.portOpen(host, port)) {
                     portUp = true;
+                    if (portUpAt == 0L) {
+                        portUpAt = System.currentTimeMillis();
+                    }
                     // 先确认「监听这个端口的是不是我们自己」，再决定要不要把 key 发过去。
                     // 顺序反了就等于把 webKey 递给抢占者：本机任何 App 抢先在 3430
                     // 上 listen，只要能回 200，这一步就会把密钥当 Cookie 发出去（S10）。
@@ -1737,16 +1767,24 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                     // 端口是我们的但 key / 状态还没对上（新内核刚起、key 还在同步）。
                     // 有些内核不采纳 MAGPIE_WEB_KEY、自己生成 key：过几秒从启动横幅回读一次，
                     // 对齐后下一轮校验就能通过；等不到也不硬加载，交给状态页 + 重试。
-                    if (keyWaited == 5 || keyWaited == 15) {
+                    if (keyWaited == 3 || keyWaited == 10 || keyWaited == 20) {
                         GatewayService.resyncKeyFromLog(this);
                     }
-                    if (++keyWaited >= 30) {
+                    // 端口已开且是本进程内核在跑：HTTP 探测若因冷启动繁忙超时，最多再等 15 秒
+                    // 就直接让 WebView 用 ?k= 加载（浏览器也是这么做的，WebView 会自己拿 303 Cookie），
+                    // 不再无限卡在「网页端口已打开，但还没通过校验」。
+                    if (System.currentTimeMillis() - portUpAt >= 15000L
+                            && GatewayService.isAlive()) {
+                        directFallback = true;
+                        break;
+                    }
+                    if (++keyWaited >= 60) {
                         break;
                     }
                 }
                 GatewayService.sleep(300);
             }
-            final boolean go = portUp && foreignUid < 0 && keyOk;
+            final boolean go = portUp && foreignUid < 0 && (keyOk || directFallback);
             final boolean fKeyOk = keyOk;
             final boolean fPortUp = portUp;
             final int fUid = foreignUid;
@@ -1819,8 +1857,9 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
             return;   // 已销毁/已释放 WebView：不能再 loadUrl，否则 NPE 闪退
         }
         loaded = true;
+        pageFinished = false;
         ui.removeCallbacks(showOpeningTask);
-        hideOverlay();
+        showLoadCover(false);
         String view = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_VIEW);
         String url = withView(this, view);
         Log.i(TAG, "loading " + url);
@@ -2074,6 +2113,9 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
 
     private void showStatus() {
         ui.removeCallbacks(showOpeningTask);
+        ui.removeCallbacks(pollPageVisibleTask);
+        ui.removeCallbacks(coverFallbackTask);
+        coveringLoad = false;
         loaded = false;
         statusTitle.setText(I18n.t(getString(GatewayService.isAlive()
                 ? R.string.status_not_answering
@@ -2094,6 +2136,74 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
         statusTitle.setText(R.string.status_starting);
         statusBody.setText(R.string.status_waiting);
         overlay.setVisibility(View.VISIBLE);
+    }
+
+    /** 显示原生加载遮罩，直到页面首屏真的可见才撤掉（替代加载期空白 WebView）。 */
+    private void showLoadCover(boolean afterFinished) {
+        if (overlay == null || isFinishing() || isDestroyed()) {
+            return;
+        }
+        coveringLoad = true;
+        ui.removeCallbacks(showOpeningTask);
+        statusTitle.setTextColor(M3.current(this)[M3.ON_SURFACE]);
+        statusTitle.setText(R.string.status_loading_page);
+        statusBody.setText(R.string.status_loading_page_hint);
+        overlay.setVisibility(View.VISIBLE);
+        if (!afterFinished) {
+            coverDeadline = System.currentTimeMillis() + 25000L;
+        }
+        ui.removeCallbacks(coverFallbackTask);
+        long waitMs = Math.max(500L, coverDeadline - System.currentTimeMillis());
+        ui.postDelayed(coverFallbackTask, waitMs);
+        if (afterFinished) {
+            ui.removeCallbacks(pollPageVisibleTask);
+            ui.postDelayed(pollPageVisibleTask, 300);
+        }
+    }
+
+    private void finishLoadCover() {
+        if (!coveringLoad) {
+            return;
+        }
+        coveringLoad = false;
+        ui.removeCallbacks(pollPageVisibleTask);
+        ui.removeCallbacks(coverFallbackTask);
+        if (!isFinishing() && !isDestroyed()) {
+            hideOverlay();
+        }
+    }
+
+    private void pollPageVisible() {
+        if (!coveringLoad || !loaded || web == null || isFinishing() || isDestroyed()) {
+            return;
+        }
+        if (System.currentTimeMillis() >= coverDeadline) {
+            finishLoadCover();
+            return;
+        }
+        try {
+            web.evaluateJavascript(
+                    "(function(){try{"
+                            + "if(document.body&&document.body.classList.contains('web'))return '1';"
+                            + "if(document.querySelector('input[type=password]'))return '1';"
+                            + "var s=document.getElementById('side');"
+                            + "if(s&&!s.hidden&&s.offsetParent!==null&&s.clientHeight>40)return '1';"
+                            + "var vs=document.querySelectorAll('main.view,section.panel,[role=main]');"
+                            + "for(var i=0;i<vs.length;i++){var el=vs[i];if(!el.hidden&&el.offsetParent!==null&&el.clientHeight>40)return '1';}"
+                            + "return '0';}catch(e){return '0';}})()",
+                    v -> {
+                        if (!coveringLoad || isFinishing() || isDestroyed()) {
+                            return;
+                        }
+                        if (v != null && v.contains("1")) {
+                            finishLoadCover();
+                        } else if (pageFinished) {
+                            ui.postDelayed(pollPageVisibleTask, 400);
+                        }
+                    });
+        } catch (Throwable t) {
+            ui.postDelayed(pollPageVisibleTask, 600);
+        }
     }
 
     private String statusText() {
