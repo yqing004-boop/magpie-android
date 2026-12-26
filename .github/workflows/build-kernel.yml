@@ -47,7 +47,7 @@ jobs:
           CGO_ENABLED=0 GOOS=android GOARCH=arm64 go build \
             -tags "nogui packedassets conptypair grpcnotrace" \
             -trimpath \
-            -ldflags="-s -w -X main.version=${VERSION}" \
+            -ldflags="-s -w -X main.version=${VERSION} -checklinkname=0" \
             -o dist/magpie-cli-android-arm64 .
 
       - name: Show build metadata
