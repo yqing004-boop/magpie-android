@@ -135,6 +135,8 @@ final class MenuAllSheet {
                 return "全部功能入口：网关、插件、更新、外观、诊断都在这里";
             case "dashboard":
                 return "只读查看电脑或别处部署的 magpie 数据：填那台设备 magpie 的网页地址和密钥即可，不启动本机网关";
+            case "toolbox":
+                return "magpie 侧边栏「插件」分组里的工具页面（如模型指纹检测等），点开直接用";
             case "webaddr":
                 return "复制带 k= 的网页登录地址，或用系统浏览器打开";
             case "webaddr.copy":
@@ -284,6 +286,7 @@ final class MenuAllSheet {
                                 .withSub("把资源库里的技能开放为 MCP 工具，支持 MCP 的 Agent 连接本机或同一局域网后可按需读取，无需复制技能文件")),
 
                 new Section("插件",
+                        Item.act("toolbox", R.drawable.ic_package, 2, 4, "工具箱"),
                         Item.act("importplugin", R.drawable.ic_folder, 2, 0, "导入本地插件"),
                         Item.act("chromelogin", R.drawable.ic_external_link, 2, 1, "插件 Chrome 登录"),
                         Item.sub("files", R.drawable.ic_folder_open, "文件与存储",
@@ -399,6 +402,13 @@ final class MenuAllSheet {
                 parent.dismiss();
             }
             DashboardSheet.show(act, ui, host);
+            return;
+        }
+        if ("toolbox".equals(it.key)) {
+            if (parent != null) {
+                parent.dismiss();
+            }
+            ToolboxSheet.show(act, ui);
             return;
         }
         if (it.children != null) {

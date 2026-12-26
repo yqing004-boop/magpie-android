@@ -2490,7 +2490,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                 if (view != null && !view.isEmpty()) {
                     String enc = java.net.URLEncoder.encode(
                             MainActivity.sanitizeView(view), "UTF-8");
-                    u = u + "&view=" + enc + "#view=" + enc;
+                    u = u + (u.contains("?") ? "&" : "?") + "view=" + enc + "#view=" + enc;
                 }
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)));
             } catch (Exception e) {

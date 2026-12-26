@@ -1772,16 +1772,16 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
         }, "magpie-wait").start();
     }
 
-    /** 只允许 [a-z0-9_-]{1,32}，其余当空（防注入 / 防拼坏 URL）。 */
+    /** 只允许 [a-zA-Z0-9_.-]{1,80}（含插件页 plugin-xxx 的 key），其余当空。 */
     static String sanitizeView(String v) {
         if (v == null) {
             return null;
         }
         String s = v.trim();
-        if (s.isEmpty() || s.length() > 32) {
+        if (s.isEmpty() || s.length() > 80) {
             return null;
         }
-        return s.matches("[a-z0-9_-]{1,32}") ? s : null;
+        return s.matches("[a-zA-Z0-9_.-]{1,80}") ? s : null;
     }
 
     /**
@@ -1839,6 +1839,28 @@ public class MainActivity extends Activity implements MenuSheet.Host, ChromeLogi
                 : getIntent().getStringExtra(EXTRA_VIEW));
         if (want == null || want.isEmpty()) {
             return;
+        }
+        // 工具箱插件页：侧边栏按钮由 pluginpages.js 异步请求 /api/plugin-pages 后才插入，
+        // 这里额外做几次轻量点击兜底，确保落到目标插件页（已激活则不重复点）。
+        if (want.startsWith("plugin-")) {
+            final String pk = want;
+            final long[] pd = {300, 800, 1500, 2500, 4000};
+            for (long ms : pd) {
+                ui.postDelayed(() -> {
+                    if (web == null || isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    String js = "(function(){var w=" + jsStr(pk)
+                            + ";var bs=document.querySelectorAll('button[data-plugin-page]');"
+                            + "for(var i=0;i<bs.length;i++){if(bs[i].getAttribute('data-view')===w"
+                            + "&&!bs[i].classList.contains('on')){bs[i].click();break;}}"
+                            + "return true;})();";
+                    try {
+                        web.evaluateJavascript(js, null);
+                    } catch (Throwable ignored) {
+                    }
+                }, ms);
+            }
         }
         // 已经按 ?view=/#view= 直接打开了目标页：无需再模拟点击
         // （下面 6 轮点击只作为 URL 未带 view= 时的兜底）
