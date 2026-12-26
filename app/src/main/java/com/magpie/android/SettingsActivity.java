@@ -353,7 +353,12 @@ public class SettingsActivity extends Activity {
     private void paint() {
         int surface = c[M3.SURFACE];
         findViewById(R.id.settings_root).setBackgroundColor(surface);
-        ((TextView) findViewById(R.id.settings_title)).setTextColor(c[M3.ON_SURFACE]);
+        TextView stTitle = ((TextView) findViewById(R.id.settings_title));
+        stTitle.setTextColor(c[M3.ON_SURFACE]);
+        stTitle.setTextSize(22f);
+        stTitle.setTypeface(android.graphics.Typeface.create("sans-serif",
+                android.graphics.Typeface.BOLD));
+        applySansToTree(findViewById(R.id.settings_root));
 
         int[] cards = {R.id.card_port, R.id.card_background,
                 R.id.card_background_guide, R.id.card_appearance, R.id.card_units,
@@ -424,11 +429,30 @@ public class SettingsActivity extends Activity {
     }
 
 
+    private void applySansToTree(android.view.View v) {
+        if (v instanceof TextView) {
+            android.graphics.Typeface cur = ((TextView) v).getTypeface();
+            boolean bold = cur != null && cur.isBold();
+            if (v == findViewById(R.id.settings_title)) {
+                bold = true;
+            }
+            ((TextView) v).setTypeface(android.graphics.Typeface.create(
+                    "sans-serif", bold ? android.graphics.Typeface.BOLD
+                            : android.graphics.Typeface.NORMAL));
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                applySansToTree(g.getChildAt(i));
+            }
+        }
+    }
+
     private void outlined(Button b) {
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(c[M3.SURFACE_CONTAINER_LOWEST]);
         // 药丸：半径取高度的一半（按钮高 48dp），比 20dp 更饱满
-        bg.setCornerRadius(dp(24));
+        bg.setCornerRadius(dp(14));
         bg.setStroke(dp(1), c[M3.OUTLINE]);
         b.setBackground(bg);
         b.setTextColor(c[M3.PRIMARY]);
@@ -440,7 +464,7 @@ public class SettingsActivity extends Activity {
     private void filled(Button b) {
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(c[M3.PRIMARY]);
-        bg.setCornerRadius(dp(26));
+        bg.setCornerRadius(dp(14));
         b.setBackground(bg);
         b.setTextColor(c[M3.ON_PRIMARY]);
         b.setAllCaps(false);
@@ -451,7 +475,7 @@ public class SettingsActivity extends Activity {
     private void tonal(Button b) {
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(c[M3.SECONDARY_CONTAINER]);
-        bg.setCornerRadius(dp(20));
+        bg.setCornerRadius(dp(14));
         b.setBackground(bg);
         b.setTextColor(c[M3.ON_SECONDARY_CONTAINER]);
         b.setAllCaps(false);

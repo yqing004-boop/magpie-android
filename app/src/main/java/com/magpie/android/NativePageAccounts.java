@@ -714,7 +714,7 @@ final class NativePageAccounts extends NativePage {
 
                             PopDialogs.SwitchPill swv = new PopDialogs.SwitchPill(host, ui, on);
                             row.addView(swv, new LinearLayout.LayoutParams(
-                                    ui.dp(44), ui.dp(26)));
+                                    ui.dp(46), ui.dp(27)));
                             rowWrap.addView(row, new LinearLayout.LayoutParams(
                                     ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
 
@@ -1459,21 +1459,32 @@ final class NativePageAccounts extends NativePage {
 
     /** 拖动排序手柄：竖排三条短线；视觉不变，触摸区扩到 44x48dp。 */
     private View dragHandle(final String id) {
+        // 六点圆点握把（两列三行），一眼看出是拖拽排序而不是菜单按钮
         LinearLayout h = new LinearLayout(host);
         h.setOrientation(LinearLayout.VERTICAL);
         h.setGravity(Gravity.CENTER);
-        for (int i = 0; i < 3; i++) {
-            View line = new View(host);
-            GradientDrawable g = new GradientDrawable();
-            g.setColor(ui.col(M3.ON_SURFACE_VARIANT));
-            g.setCornerRadius(ui.dp(1));
-            line.setBackground(g);
-            LinearLayout.LayoutParams lp =
-                    new LinearLayout.LayoutParams(ui.dp(13), ui.dp(2));
-            if (i > 0) {
-                lp.topMargin = ui.dp(4);
+        for (int r = 0; r < 3; r++) {
+            LinearLayout lineRow = new LinearLayout(host);
+            lineRow.setOrientation(LinearLayout.HORIZONTAL);
+            for (int c = 0; c < 2; c++) {
+                View dot = new View(host);
+                GradientDrawable g = new GradientDrawable();
+                g.setShape(GradientDrawable.OVAL);
+                g.setColor(ui.col(M3.ON_SURFACE_VARIANT));
+                dot.setBackground(g);
+                LinearLayout.LayoutParams lp =
+                        new LinearLayout.LayoutParams(ui.dp(3.5f), ui.dp(3.5f));
+                if (c > 0) {
+                    lp.leftMargin = ui.dp(4);
+                }
+                lineRow.addView(dot, lp);
             }
-            h.addView(line, lp);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (r > 0) {
+                rlp.topMargin = ui.dp(4);
+            }
+            h.addView(lineRow, rlp);
         }
         h.setContentDescription("按住拖动，调整供应商顺序");
         h.setOnTouchListener((v, e) -> {
@@ -2328,7 +2339,14 @@ final class NativePageAccounts extends NativePage {
     private String cardTeaser(JSONObject q) {
         String err = NativeData.str(q, "error", "");
         if (!err.isEmpty()) {
-            return "读不到：" + (err.length() > 34 ? err.substring(0, 34) + "…" : err);
+            String low = err.toLowerCase(java.util.Locale.US);
+            if (err.contains("401") || low.contains("invalid_grant") || low.contains("refresh token")) {
+                return "登录已失效 · 点开展开重登";
+            }
+            if (low.contains("timeout") || low.contains("timed out")) {
+                return "网络超时 · 点开展开重试";
+            }
+            return "额度读取失败 · 点查看详情";
         }
         String balance = NativeData.str(q, "balance", "");
         QuotaAgg.Money money = QuotaAgg.parseBalance(balance);
@@ -2423,6 +2441,139 @@ final class NativePageAccounts extends NativePage {
         return "";
     }
 
+    private boolean isAuthErr(String err) {
+        String low = err.toLowerCase(java.util.Locale.US);
+        return err.contains("401") || err.contains("403") || low.contains("invalid_grant")
+                || low.contains("refresh token") || low.contains("unauthorized")
+                || low.contains("sign-in") || low.contains("sign in");
+    }
+
+    private View errorBanner(String err) {
+        boolean auth = isAuthErr(err);
+        String low = err.toLowerCase(java.util.Locale.US);
+        boolean net = !auth && (low.contains("timeout") || low.contains("timed out")
+                || low.contains("network") || low.contains("dns") || low.contains("connection reset"));
+
+        int bgColor = auth
+                ? (M3.dark(host) ? ui.col(M3.ERROR_CONTAINER) : 0xFFFDF0EF)
+                : (net ? (M3.dark(host) ? ui.col(M3.SURFACE_CONTAINER) : 0xFFFFF7EB)
+                       : (M3.dark(host) ? ui.col(M3.SURFACE_CONTAINER) : 0xFFFDF2F1));
+        int titleColor = auth ? (M3.dark(host) ? ui.col(M3.ON_ERROR_CONTAINER) : 0xFFB42318)
+                : (net ? (M3.dark(host) ? ui.col(M3.ON_SURFACE) : 0xFFB4690E) : ui.col(M3.ERROR));
+        int subColor = auth ? ui.col(M3.ON_ERROR_CONTAINER) : ui.col(M3.ON_SURFACE_VARIANT);
+        if (!auth && !net) {
+            subColor = ui.col(M3.ON_SURFACE_VARIANT);
+        }
+
+        LinearLayout box = ui.column();
+        box.setPadding(ui.dp(12), ui.dp(11), ui.dp(12), ui.dp(10));
+        box.setBackground(ui.round(bgColor, 12f));
+
+        LinearLayout top = ui.row();
+        top.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView badge = ui.text("!", 11f, 0xFFFFFFFF, true);
+        badge.setGravity(Gravity.CENTER);
+        badge.setBackground(ui.round(auth ? 0xFFDC3B30 : 0xFFD97706, 999f));
+        top.addView(badge, new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18)));
+
+        String title = auth ? "登录已失效，需要重新登录"
+                : net ? "暂时连不上供应商服务器" : "额度读取失败";
+        TextView tv = ui.text(title, 13f, titleColor, true);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        tlp.leftMargin = ui.dp(8);
+        top.addView(tv, tlp);
+
+        // 主行动按钮：401 给重新登录；网络/其它错误给重试
+        TextView actBtn = ui.text(auth ? "重新登录" : "重试", 11.5f,
+                auth ? 0xFFFFFFFF : ui.col(M3.ON_SURFACE), true);
+        actBtn.setGravity(Gravity.CENTER);
+        actBtn.setPadding(ui.dp(11), ui.dp(6), ui.dp(11), ui.dp(6));
+        actBtn.setBackground(ui.round(auth ? 0xFFDC3B30 : ui.col(M3.SURFACE_CONTAINER_HIGH), 10f));
+        actBtn.setClickable(true);
+        actBtn.setOnClickListener(v -> {
+            if (auth) {
+                host.openWebViewFor("providers");
+                host.toastPublic("在供应商页找到该账号，点重新登录（Sign in again）");
+            } else {
+                android.widget.Toast.makeText(host, "正在重新读取…", android.widget.Toast.LENGTH_SHORT).show();
+                refresh(true);
+            }
+        });
+        top.addView(actBtn, ui.wrap());
+        box.addView(top);
+
+        LinearLayout bottom = ui.row();
+        bottom.setGravity(Gravity.CENTER_VERTICAL);
+        String sub = auth ? "登录凭证已失效或被吊销，重登后自动恢复"
+                : net ? "网络超时或接口繁忙，稍后刷新即可"
+                      : "点右侧「详情」查看具体原因";
+        TextView sv = ui.text(sub, 11f, subColor, false);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        bottom.addView(sv, slp);
+
+        TextView more = ui.text("详情 ›", 11.5f, M3.PRIMARY, true);
+        more.setPadding(ui.dp(8), ui.dp(4), 0, ui.dp(4));
+        more.setClickable(true);
+        more.setOnClickListener(v -> showErrorDetail(err));
+        bottom.addView(more);
+        LinearLayout.LayoutParams blp = ui.matchWrap(4);
+        blp.leftMargin = ui.dp(26);
+        box.addView(bottom, blp);
+        return box;
+    }
+
+    private void showErrorDetail(final String err) {
+        PopDialogs.centerCard(host, ui, "读取失败详情", null, null, "知道了", into -> {
+            ScrollView sc = new ScrollView(host);
+            sc.setVerticalScrollBarEnabled(false);
+            TextView tv = ui.text(err, 11.5f, M3.ON_SURFACE_VARIANT, false);
+            tv.setTypeface(android.graphics.Typeface.MONOSPACE);
+            tv.setLineSpacing(ui.dp(2), 1f);
+            tv.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+            tv.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 10f));
+            sc.addView(tv);
+            final int maxH = ui.dp(240);
+            sc.getViewTreeObserver().addOnGlobalLayoutListener(
+                    new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                        boolean capped;
+                        @Override
+                        public void onGlobalLayout() {
+                            if (!capped && sc.getHeight() > maxH) {
+                                capped = true;
+                                ViewGroup.LayoutParams lp = sc.getLayoutParams();
+                                lp.height = maxH;
+                                sc.setLayoutParams(lp);
+                            }
+                        }
+                    });
+            into.addView(sc, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            TextView copy = ui.text("复制原文", 13f, M3.PRIMARY, true);
+            copy.setPadding(ui.dp(12), ui.dp(12), 0, ui.dp(2));
+            copy.setClickable(true);
+            copy.setOnClickListener(v -> {
+                try {
+                    android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                            host.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+                    if (cm != null) {
+                        cm.setPrimaryClip(android.content.ClipData.newPlainText("magpie", err));
+                    }
+                    host.toastPublic("已复制错误原文");
+                } catch (Throwable ignored) {
+                }
+            });
+            LinearLayout cRow = ui.row();
+            cRow.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+            cRow.addView(copy);
+            into.addView(cRow, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }, null, null, null);
+    }
+
     private void buildDetail(JSONObject q, LinearLayout body) {
         body.setPadding(ui.dp(24), ui.dp(8), 0, 0);
 
@@ -2462,10 +2613,7 @@ final class NativePageAccounts extends NativePage {
 
         String err = NativeData.str(q, "error", "");
         if (!err.isEmpty()) {
-            TextView e = ui.text(err, Ui.SP_CAPTION, M3.ERROR, false);
-            e.setLayoutParams(ui.matchWrap(8));
-            e.setLineSpacing(ui.dp(2), 1f);
-            body.addView(e);
+            body.addView(errorBanner(err), ui.matchWrap(10));
             if (NativeData.flag(q, "readDeferred")) {
                 TextView d = ui.text("这次没有去请求供应商，用的是上次读到的值。",
                         Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);

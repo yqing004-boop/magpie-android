@@ -2436,15 +2436,39 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         } catch (Exception ignored) {
         }
         dlg.setOnShowListener(x -> {
+            try {
+                int titleId = dlg.getContext().getResources().getIdentifier(
+                        "alertTitle", "id", "android");
+                if (titleId > 0) {
+                    TextView title = dlg.findViewById(titleId);
+                    if (title != null) {
+                        title.setTypeface(android.graphics.Typeface.create(
+                                "sans-serif", android.graphics.Typeface.BOLD));
+                        title.setTextColor(ui.col(M3.ON_SURFACE));
+                    }
+                }
+                TextView msg = dlg.findViewById(android.R.id.message);
+                if (msg != null) {
+                    msg.setTypeface(android.graphics.Typeface.create(
+                            "sans-serif", android.graphics.Typeface.NORMAL));
+                }
+            } catch (Throwable ignored) {
+            }
+            // 主按钮实心主色；取消 / 中立按钮纯文字无边框，分清主次
             for (int id : new int[]{AlertDialog.BUTTON_POSITIVE,
                     AlertDialog.BUTTON_NEUTRAL, AlertDialog.BUTTON_NEGATIVE}) {
                 android.widget.Button b = dlg.getButton(id);
                 if (b != null) {
-                    b.setTextColor(ui.col(M3.ON_PRIMARY_CONTAINER));
-                    b.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), 12f));
+                    boolean primary = id == AlertDialog.BUTTON_POSITIVE;
+                    b.setTextColor(ui.col(primary ? M3.ON_PRIMARY : M3.ON_SURFACE_VARIANT));
+                    b.setBackground(ui.round(primary ? ui.col(M3.PRIMARY) : 0x00000000, 12f));
+                    b.setTypeface(android.graphics.Typeface.create("sans-serif",
+                            primary ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
+                    b.setTextSize(14f);
                     b.setMinHeight(0);
                     b.setMinimumHeight(0);
-                    b.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(8));
+                    b.setPadding(ui.dp(primary ? 20 : 14), ui.dp(8),
+                            ui.dp(primary ? 20 : 14), ui.dp(8));
                     b.setAllCaps(false);
                     android.view.ViewGroup.LayoutParams blp0 = b.getLayoutParams();
                     if (blp0 instanceof android.widget.LinearLayout.LayoutParams) {
@@ -2452,7 +2476,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                                 (android.widget.LinearLayout.LayoutParams) blp0;
                         blp.height = ui.dp(38);
                         blp.width = android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
-                        blp.setMargins(ui.dp(6), ui.dp(4), ui.dp(6), ui.dp(4));
+                        blp.setMargins(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
                         b.setLayoutParams(blp);
                     }
                 }
@@ -3065,6 +3089,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
 
         final ProgressBar pb = new ProgressBar(this, null,
                 android.R.attr.progressBarStyleHorizontal);
+        Ui.tintProgressBar(pb, ui.col(M3.PRIMARY));
         pb.setMax(100);
         pb.setProgress(0);
         pb.setProgressTintList(android.content.res.ColorStateList.valueOf(

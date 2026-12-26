@@ -15,8 +15,8 @@
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
         <item name="android:windowActionModeOverlay">true</item>
         <!-- 平台控件（开关、ProgressBar）的默认强调色：陶土主色 40 号色调 -->
-        <item name="android:colorAccent">#8B4F38</item>
-        <item name="android:colorControlActivated">#8B4F38</item>
+        <item name="android:colorAccent">#2E7CF6</item>
+        <item name="android:colorControlActivated">#2E7CF6</item>
     </style>
 
     <!-- 底部弹层：从底下顶上来，宽度拉满。必须是 floating，否则 Dialog 会变成一个

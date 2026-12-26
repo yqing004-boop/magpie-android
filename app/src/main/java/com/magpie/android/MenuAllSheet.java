@@ -137,6 +137,8 @@ final class MenuAllSheet {
                 return "只读查看电脑或别处部署的 magpie 数据：填那台设备 magpie 的网页地址和密钥即可，不启动本机网关";
             case "toolbox":
                 return "magpie 侧边栏「插件」分组里的工具页面（如模型指纹检测等），点开直接用";
+            case "haptic":
+                return "按压缩放时提供轻微震动反馈";
             case "webaddr":
                 return "复制带 k= 的网页登录地址，或用系统浏览器打开";
             case "webaddr.copy":
@@ -465,7 +467,7 @@ final class MenuAllSheet {
                     line.setBackgroundColor(ui.col(M3.OUTLINE_VARIANT));
                     LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ui.dp(1)));
-                    llp.leftMargin = ui.dp(50);
+                    llp.leftMargin = ui.dp(64);
                     card.addView(line, llp);
                 }
                 card.addView(row(act, ui, dialog, host, hits.get(i)));
@@ -559,25 +561,18 @@ final class MenuAllSheet {
         searchIn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
         searchIn.setTextColor(ui.col(M3.ON_SURFACE));
         searchIn.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
-        searchIn.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOWEST), 999,
-                ui.col(M3.OUTLINE_VARIANT), 1f));
-        searchIn.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
+        // 14dp 圆角浅灰底、无描边；输入即搜已生效，去掉多余厚重的「搜索」按钮
+        searchIn.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 14f));
+        android.graphics.drawable.Drawable sIc = act.getResources().getDrawable(R.drawable.ic_search, null);
+        if (sIc != null) {
+            sIc.setBounds(0, 0, ui.dp(16), ui.dp(16));
+            sIc.setTint(ui.col(M3.ON_SURFACE_VARIANT));
+            searchIn.setCompoundDrawables(sIc, null, null, null);
+            searchIn.setCompoundDrawablePadding(ui.dp(8));
+        }
+        searchIn.setPadding(ui.dp(14), ui.dp(10), ui.dp(16), ui.dp(10));
         searchRow.addView(searchIn, new LinearLayout.LayoutParams(
-                0, ui.dp(40), 1f));
-
-        // 黑白中性按钮：不填充主色，尺寸收小一点
-        final TextView searchBtn = ui.text("搜索", Ui.SP_BODY, M3.ON_SURFACE, true);
-        searchBtn.setGravity(Gravity.CENTER);
-        searchBtn.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
-        searchBtn.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGHEST), 999,
-                ui.col(M3.OUTLINE), 1f));
-        searchBtn.setClickable(true);
-        searchBtn.setFocusable(true);
-        Motion.press(searchBtn);
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(36));
-        slp.leftMargin = ui.dp(8);
-        searchRow.addView(searchBtn, slp);
+                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(42)));
 
         // 搜索框跟设置列表放在同一个滚动容器里：往上滑时一起滚走，不再固定在顶部
         LinearLayout list = ui.column();
@@ -620,10 +615,6 @@ final class MenuAllSheet {
             public void afterTextChanged(android.text.Editable s) {
                 applySearch.run();
             }
-        });
-        searchBtn.setOnClickListener(v -> {
-            applied[0] = null;
-            applySearch.run();
         });
         // 键盘上的「搜索」键同样触发
         searchIn.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
@@ -779,28 +770,37 @@ final class MenuAllSheet {
                             final MenuSheet.Host host, final Item it) {
         LinearLayout r = ui.row();
         r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), ui.dp(16));
+        r.setPadding(ui.dp(16), ui.dp(13), ui.dp(16), ui.dp(13));
         r.setClickable(true);
         r.setFocusable(true);
         Motion.press(r);
 
         if (it.icon != 0) {
-            android.widget.ImageView ic = ui.icon(it.icon, M3.ON_SURFACE_VARIANT, 19);
-            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ui.dp(19), ui.dp(19));
-            ilp.rightMargin = ui.dp(16);
-            r.addView(ic, ilp);
+            LinearLayout iconBox = new LinearLayout(act);
+            iconBox.setGravity(Gravity.CENTER);
+            iconBox.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), 10f));
+            android.widget.ImageView ic = ui.icon(it.icon, M3.PRIMARY, 18);
+            iconBox.addView(ic, new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18)));
+            LinearLayout.LayoutParams iblp = new LinearLayout.LayoutParams(ui.dp(34), ui.dp(34));
+            iblp.rightMargin = ui.dp(14);
+            r.addView(iconBox, iblp);
         }
 
-        TextView t = ui.text(it.title, Ui.SP_TITLE, M3.ON_SURFACE, false);
+        String rowSub = it.subtitle;
+        if (rowSub == null || rowSub.isEmpty()) {
+            rowSub = desc(it.key);
+        }
+
+        TextView t = ui.text(it.title, 14.5f, M3.ON_SURFACE, false);
         final LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        if (it.subtitle != null && !it.subtitle.isEmpty()) {
-            // 标题 + 小字竖排，小字用说明色、不抢标题
+        if (rowSub != null && !rowSub.isEmpty()) {
+            // 标题 + 小字竖排，小字用说明色、不抢标题（优先 it.subtitle，否则用现成的 desc(key)）
             LinearLayout col = ui.column();
             t.setSingleLine(true);
             col.addView(t, ui.matchWrap());
-            TextView st = ui.text(it.subtitle, Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
-            st.setLineSpacing(ui.dp(2), 1f);
+            TextView st = ui.text(rowSub, 11.5f, M3.ON_SURFACE_VARIANT, false);
+            st.setLineSpacing(ui.dp(1), 1f);
             col.addView(st, ui.matchWrap(2));
             r.addView(col, tlp);
         } else {

@@ -10,8 +10,8 @@
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
         <item name="android:windowActionModeOverlay">true</item>
-        <item name="android:colorAccent">#F8B8A0</item>
-        <item name="android:colorControlActivated">#F8B8A0</item>
+        <item name="android:colorAccent">#5EA2FF</item>
+        <item name="android:colorControlActivated">#5EA2FF</item>
     </style>
 
     <style name="Theme.Magpie.Sheet" parent="@android:style/Theme.Material.Dialog">

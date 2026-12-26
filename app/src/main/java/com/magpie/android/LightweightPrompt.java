@@ -47,6 +47,7 @@ final class LightweightPrompt {
                         ProgressBar pb = new ProgressBar(act, null,
                                 android.R.attr.progressBarStyleHorizontal);
                         pb.setMax(100);
+                        Ui.tintProgressBar(pb, ui.col(M3.PRIMARY));
                         pb.setProgress(0);
                         into.addView(pb, new LinearLayout.LayoutParams(
                                 ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(6)));

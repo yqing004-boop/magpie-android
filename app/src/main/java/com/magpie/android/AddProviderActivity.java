@@ -1206,6 +1206,7 @@ public class AddProviderActivity extends Activity {
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), ui.dp(16));
         ProgressBar pb = new ProgressBar(this);
+        Ui.tintProgressBar(pb, M3.current(this)[M3.PRIMARY]);
         row.addView(pb, new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
         TextView t = ui.text(s, Ui.SP_BODY_LG, M3.ON_SURFACE_VARIANT, false);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -2951,6 +2952,7 @@ public class AddProviderActivity extends Activity {
         if (update && entry != null && updating.contains(str(entry, "spec"))) {
             // 更新中：同样的位置显示转圈
             ProgressBar pb = new ProgressBar(this);
+        Ui.tintProgressBar(pb, M3.current(this)[M3.PRIMARY]);
             LinearLayout.LayoutParams ulp = ui.wrap();
             ulp.leftMargin = ui.dp(16);
             pb.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(28), ui.dp(24)));
@@ -6135,11 +6137,13 @@ public class AddProviderActivity extends Activity {
         boolean loginCapable = !subs.isEmpty();   // 有登录订阅 = 可登录类插件
         if (installing.contains(pkg)) {
             ProgressBar pb = new ProgressBar(this);
+        Ui.tintProgressBar(pb, M3.current(this)[M3.PRIMARY]);
             pb.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(28), ui.dp(28)));
             trailing = pb;
         } else if (entry != null && updating.contains(str(entry, "spec"))) {
             // 更新中：跟安装一样转圈，但按「↑更新」按钮的大小（60×31）
             ProgressBar pb = new ProgressBar(this);
+        Ui.tintProgressBar(pb, M3.current(this)[M3.PRIMARY]);
             pb.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(60), ui.dp(31)));
             trailing = pb;
         } else if (entry == null) {
@@ -6882,6 +6886,7 @@ public class AddProviderActivity extends Activity {
         if (update && updating.contains(spec)) {
             // 更新中：同一位置/大小的转圈
             ProgressBar pb = new ProgressBar(this);
+        Ui.tintProgressBar(pb, M3.current(this)[M3.PRIMARY]);
             pb.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(60), ui.dp(31)));
             acts.addView(pb);
         } else if (update) {
@@ -7970,11 +7975,13 @@ public class AddProviderActivity extends Activity {
         // 更新中：直接给转圈（大小跟原来的「更新」按钮一样）
         if (entry != null && hasUpdate && updating.contains(str(entry, "spec"))) {
             ProgressBar pb = new ProgressBar(this);
+        Ui.tintProgressBar(pb, M3.current(this)[M3.PRIMARY]);
             pb.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(72), ui.dp(31)));
             return pb;
         }
         if (entry == null && installing.contains(pkg)) {
             ProgressBar pb = new ProgressBar(this);
+        Ui.tintProgressBar(pb, M3.current(this)[M3.PRIMARY]);
             pb.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(72), ui.dp(31)));
             return pb;
         }
@@ -7991,6 +7998,7 @@ public class AddProviderActivity extends Activity {
                 final String sp = str(entry, "spec");
                 if (updating.contains(sp)) return;
                 ProgressBar pb = new ProgressBar(this);
+        Ui.tintProgressBar(pb, M3.current(this)[M3.PRIMARY]);
                 holder.removeAllViews();
                 holder.addView(pb, new FrameLayout.LayoutParams(
                         ui.dp(72), ui.dp(31)));
@@ -8005,6 +8013,7 @@ public class AddProviderActivity extends Activity {
             b.setOnClickListener(v -> {
                 if (installing.contains(pkg)) return;
                 ProgressBar pb = new ProgressBar(this);
+        Ui.tintProgressBar(pb, M3.current(this)[M3.PRIMARY]);
                 holder.removeAllViews();
                 holder.addView(pb, new FrameLayout.LayoutParams(
                         ui.dp(72), ui.dp(31)));

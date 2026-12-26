@@ -37,13 +37,13 @@ import android.widget.CompoundButton;
 public final class Toggle extends CompoundButton {
 
     /** 轨道宽。 */
-    private static final int TRACK_W_DP = 54;
+    private static final int TRACK_W_DP = 46;
     /** 轨道高。 */
-    private static final int TRACK_H_DP = 29;
+    private static final int TRACK_H_DP = 27;
     /** 圆钮直径。 */
-    private static final int THUMB_D_DP = 23;
-    /** ON / OFF 字号。 */
-    private static final float LABEL_SP = 9f;
+    private static final int THUMB_D_DP = 21;
+    /** 文字标签字号兜底。 */
+    private static final float LABEL_SP = 13f;
     /** 轨道内圆钮左右各留的空。 */
     private static final int INSET_DP = 3;
     /** 左侧文字标签与轨道之间的间距。 */
@@ -162,6 +162,10 @@ public final class Toggle extends CompoundButton {
                 resolveSize(wantW, widthSpec), resolveSize(wantH, heightSpec));
     }
 
+    private int primaryColor() {
+        return M3.current(getContext())[M3.PRIMARY];
+    }
+
     @Override
     protected void onDraw(Canvas canvas) {
         int w = getWidth();
@@ -178,13 +182,11 @@ public final class Toggle extends CompoundButton {
         int trackH = dp(TRACK_H_DP);
         int margin = dp(1);
         int trackLeft = w - getPaddingRight() - margin - trackW;
-        // 有左侧文字标签时，轨道贴右，文字占左边那段（见 onDraw 末尾）。
         int trackTop = getPaddingTop() + (h - getPaddingTop() - getPaddingBottom() - trackH) / 2;
         trackRect.set(trackLeft, trackTop, trackLeft + trackW, trackTop + trackH);
         float radius = trackH / 2f;
 
-        // 轨道：先铺满不透明的关态底，再把开态蓝按 progress 叠上来。
-        // 两层都半透明会糊成一片，所以关态永远实底、开态只调自己的透明度。
+        // 干净无字滑动开关：关态浅灰实底，开态主题主色按 progress 叠加，无描边、无 ON/OFF 字。
         trackPaint.setShader(null);
         trackPaint.setStyle(Paint.Style.FILL);
         trackPaint.setColor(offTrack);
@@ -192,85 +194,35 @@ public final class Toggle extends CompoundButton {
         canvas.drawRoundRect(trackRect, radius, radius, trackPaint);
 
         if (progress > 0.01f) {
-            trackPaint.setShader(new LinearGradient(0, trackTop, 0, trackTop + trackH,
-                    new int[]{BLUE_TOP, BLUE, BLUE_BOTTOM},
-                    new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+            trackPaint.setColor(primaryColor());
             trackPaint.setAlpha((int) (255 * alpha * progress));
             canvas.drawRoundRect(trackRect, radius, radius, trackPaint);
-            trackPaint.setShader(null);
-        }
-        if (progress < 0.99f) {
-            // 关态线框：先画一层线框色实心圆角，再叠一层底色实心圆角内缩 1dp。
-            // 得到的一圈线边缘是填充边界，抗锯齿整齐，不会像 STROKE 那样发毛。
-            float bw = Math.max(1f, dp(1));
-            trackPaint.setColor(offBorder);
-            trackPaint.setAlpha((int) (255 * alpha * (1f - progress)));
-            canvas.drawRoundRect(trackRect, radius, radius, trackPaint);
-            trackInner.set(trackRect.left + bw, trackRect.top + bw,
-                    trackRect.right - bw, trackRect.bottom - bw);
-            trackPaint.setColor(progress > 0.01f ? BLUE : offTrack);
-            trackPaint.setAlpha(progress > 0.01f
-                    ? (int) (255 * alpha * progress) : (int) (255 * alpha));
-            canvas.drawRoundRect(trackInner, Math.max(0f, radius - bw),
-                    Math.max(0f, radius - bw), trackPaint);
         }
 
-        // 圆钮
-        int thumbD = dp(THUMB_D_DP);
-        float thumbR = thumbD / 2f;
+        // 白色圆钮
+        float thumbR = dp(THUMB_D_DP) / 2f;
         float inset = dp(INSET_DP);
         float offCx = trackLeft + inset + thumbR;
         float onCx = trackLeft + trackW - inset - thumbR;
         float cx = offCx + (onCx - offCx) * progress;
         float cy = trackTop + trackH / 2f;
-        thumbPaint.setColor(blend(BLUE, WHITE, progress));
+        thumbPaint.setColor(WHITE);
         thumbPaint.setAlpha((int) (255 * alpha));
         canvas.drawCircle(cx, cy, thumbR, thumbPaint);
 
-        // ON / OFF 字：各占圆钮对面那半边，透明度跟着 progress 走。
-        textPaint.setTextSize(sp(LABEL_SP));
-        float textY = cy - (textPaint.descent() + textPaint.ascent()) / 2f;
-        if (progress > 0.01f) {
-            textPaint.setColor(WHITE);
-            textPaint.setAlpha((int) (255 * alpha * progress));
-            float onSlotCx = trackLeft + (onCx - thumbR - trackLeft) / 2f;
-            canvas.drawText("ON", onSlotCx, textY, textPaint);
-        }
-        if (progress < 0.99f) {
-            textPaint.setColor(BLUE);
-            textPaint.setAlpha((int) (255 * alpha * (1f - progress)));
-            float offSlotCx = (offCx + thumbR + trackLeft + trackW) / 2f;
-            canvas.drawText("OFF", offSlotCx, textY, textPaint);
-        }
-
-        // 左侧文字标签（整行当设置项用时）：画在轨道左边，右对齐贴着轨道。
+        // 左侧文字标签（调用方给 Toggle 自己 setText 时保留支持）：无衬线字体
         CharSequence label = getText();
         if (label != null && label.length() > 0) {
             textPaint.setColor(getCurrentTextColor());
             textPaint.setAlpha((int) (255 * (isEnabled() ? 1f : 0.45f)));
             textPaint.setTextSize(getTextSize());
-            // 文字靠左：整行当设置项用时，名字应该从左边起，右边留给轨道。
-            // 以前是 RIGHT 对齐贴轨道，wrap_content 下整块缩在中间，看着像
-            // 名字和开关挤在一起。
             textPaint.setTextAlign(Paint.Align.LEFT);
             android.graphics.Typeface tf = getTypeface();
-            textPaint.setTypeface(tf == null ? android.graphics.Typeface.DEFAULT : tf);
+            textPaint.setTypeface(tf != null ? tf
+                    : android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
             float labelY = cy - (textPaint.descent() + textPaint.ascent()) / 2f;
             canvas.drawText(label.toString(), getPaddingLeft(), labelY, textPaint);
-            textPaint.setTextAlign(Paint.Align.CENTER);
-            textPaint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         }
     }
 
-    private static int blend(int from, int to, float t) {
-        int a = (int) (android.graphics.Color.alpha(from)
-                + (android.graphics.Color.alpha(to) - android.graphics.Color.alpha(from)) * t);
-        int r = (int) (android.graphics.Color.red(from)
-                + (android.graphics.Color.red(to) - android.graphics.Color.red(from)) * t);
-        int g = (int) (android.graphics.Color.green(from)
-                + (android.graphics.Color.green(to) - android.graphics.Color.green(from)) * t);
-        int b = (int) (android.graphics.Color.blue(from)
-                + (android.graphics.Color.blue(to) - android.graphics.Color.blue(from)) * t);
-        return android.graphics.Color.argb(a, r, g, b);
-    }
 }

@@ -76,6 +76,8 @@ final class NativePageOverview extends NativePage {
     private boolean lanSecretLoaded;
     private TextView gwLanUrlValue;
     private TextView gwLanKeyValue;
+    private boolean gwLanKeyShown = false;
+    private android.widget.ImageView gwLanEyeView;
 
     /** 看板模式：远端网关地址 / 局域网开关 / 局域网密钥（load 时同步读，供网关卡展示）。 */
     private String dashGatewayUrl = "";
@@ -1359,8 +1361,51 @@ final class NativePageOverview extends NativePage {
             gwLanUrlValue.setText(lanUrlText());
         }
         if (gwLanKeyValue != null) {
-            gwLanKeyValue.setText(lanKeyText());
+            gwLanKeyValue.setText(lanKeyDisplayText());
         }
+        if (gwLanEyeView != null) {
+            gwLanEyeView.setAlpha(gwLanKeyShown ? 1f : 0.55f);
+        }
+    }
+
+    /** 局域网密钥显示文本：默认只露前缀 + 圆点遮罩，点小眼睛才展开完整密钥。 */
+    private String lanKeyDisplayText() {
+        String raw = lanKeyText();
+        if (raw != null && raw.startsWith("sk-") && raw.length() > 16 && !gwLanKeyShown) {
+            return raw.substring(0, 12) + "••••••••••••";
+        }
+        return raw;
+    }
+
+    private void toggleLanKeyShown() {
+        gwLanKeyShown = !gwLanKeyShown;
+        updateLanViews();
+    }
+
+    private void copyRealLanKey() {
+        if (lanSecret != null && !lanSecret.isEmpty()) {
+            copySensitive(lanSecret);
+        } else {
+            host.toastPublic(lanKeyText());
+        }
+    }
+
+    private LinearLayout findLabelRow(android.view.View vg, String label) {
+        if (!(vg instanceof android.view.ViewGroup)) {
+            return null;
+        }
+        android.view.ViewGroup g = (android.view.ViewGroup) vg;
+        if (g.getChildCount() >= 2 && g.getChildAt(0) instanceof TextView
+                && label.contentEquals(((TextView) g.getChildAt(0)).getText())) {
+            return (LinearLayout) g;
+        }
+        for (int i = 0; i < g.getChildCount(); i++) {
+            LinearLayout hit = findLabelRow(g.getChildAt(i), label);
+            if (hit != null) {
+                return hit;
+            }
+        }
+        return null;
     }
 
     /** 局域网网关地址（首选网卡）；未开启 / 还没读到 / 没网卡都有对应文案。 */
@@ -1400,13 +1445,38 @@ final class NativePageOverview extends NativePage {
     private View gatewayCard() {
         if (ui.polished) {
             TextView[] refs = new TextView[2];
-            View c = PolishedViews.gatewayCard(ui, host, lanUrlText(), lanKeyText(), true,
+            View c = PolishedViews.gatewayCard(ui, host, lanUrlText(), lanKeyDisplayText(), true,
                     refs, this::openWeb,
                     () -> DashboardSheet.show(host, ui, (g, i, t) -> host.runMenuAction(g, i, t)),
-                    () -> host.startActivity(new android.content.Intent(host, SettingsActivity.class)),
+                    () -> PortLanDialog.show(host, ui),
                     dashGatewayUrl, dashLanOn, dashInfoLoaded, dashLanSecret);
             gwLanUrlValue = refs[0];
             gwLanKeyValue = refs[1];
+            // 局域网密钥：点行复制完整密钥，点右侧小眼睛显示/隐藏
+            LinearLayout keyRow = findLabelRow(c, "局域网密钥");
+            if (keyRow != null && keyRow.getChildCount() >= 3) {
+                keyRow.setOnClickListener(v -> copyRealLanKey());
+                android.view.View slot = keyRow.getChildAt(2);
+                if (slot instanceof android.widget.FrameLayout) {
+                    android.widget.FrameLayout fw = (android.widget.FrameLayout) slot;
+                    fw.removeAllViews();
+                    fw.setBackground(ui.roundStroke(ui.polishedCardFill(), 8f, ui.polishedLine(), 1f));
+                    android.widget.ImageView eye = ui.icon(R.drawable.ic_eye,
+                            M3.ON_SURFACE_VARIANT, 14);
+                    eye.setAlpha(gwLanKeyShown ? 1f : 0.65f);
+                    fw.addView(eye, new android.widget.FrameLayout.LayoutParams(
+                            ui.dp(14), ui.dp(14), Gravity.CENTER));
+                    fw.setClickable(true);
+                    fw.setOnClickListener(v -> {
+                        toggleLanKeyShown();
+                        eye.setAlpha(gwLanKeyShown ? 1f : 0.65f);
+                    });
+                    gwLanEyeView = eye;
+                }
+                if (gwLanKeyValue != null) {
+                    gwLanKeyValue.setText(lanKeyDisplayText());
+                }
+            }
             return c;
         }
         LinearLayout card = ui.cardWithMargin();
@@ -1461,8 +1531,8 @@ final class NativePageOverview extends NativePage {
                 + GatewayService.webPort(host) + "/", this::openWeb));
 
         boolean lan = Prefs.lan(host);
-        card.addView(kv("局域网", lan ? "已开启" : "仅本机", () -> host.startActivity(
-                new android.content.Intent(host, SettingsActivity.class))));
+        card.addView(kv("局域网", lan ? "已开启" : "仅本机",
+                () -> PortLanDialog.show(host, ui)));
 
         // 局域网 URL / 局域网密钥（地址和密钥点一下复制）
         gwLanUrlValue = kvValue("局域网 URL", lanUrlText(), () -> {
@@ -1474,14 +1544,18 @@ final class NativePageOverview extends NativePage {
             }
         });
         card.addView((View) gwLanUrlValue.getParent());
-        gwLanKeyValue = kvValue("局域网密钥", lanKeyText(), () -> {
-            String s = lanKeyText();
-            if (lanSecret != null && !lanSecret.isEmpty()) {
-                copySensitive(s);
-            } else {
-                host.toastPublic(s);
-            }
-        });
+        gwLanKeyValue = kvValue("局域网密钥", lanKeyDisplayText(), this::copyRealLanKey);
+        android.view.ViewParent kp = gwLanKeyValue.getParent();
+        if (kp instanceof LinearLayout) {
+            LinearLayout kr = (LinearLayout) kp;
+            android.widget.ImageView eye = ui.icon(R.drawable.ic_eye, M3.PRIMARY, 17);
+            eye.setPadding(ui.dp(8), ui.dp(2), ui.dp(2), ui.dp(2));
+            eye.setAlpha(gwLanKeyShown ? 1f : 0.6f);
+            eye.setClickable(true);
+            eye.setOnClickListener(v -> toggleLanKeyShown());
+            kr.addView(eye);
+            gwLanEyeView = eye;
+        }
         // 密钥可能较长：允许换行完整显示，不截断
         gwLanKeyValue.setSingleLine(false);
         gwLanKeyValue.setEllipsize(null);

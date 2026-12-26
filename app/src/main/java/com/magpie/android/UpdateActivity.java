@@ -115,6 +115,7 @@ public class UpdateActivity extends Activity {
         verCard.addView(status);
 
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        Ui.tintProgressBar(progress, theme.col(M3.PRIMARY));
         progress.setMax(100);
         progress.setVisibility(View.GONE);
         LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(

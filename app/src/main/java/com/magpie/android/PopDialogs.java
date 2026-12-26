@@ -72,9 +72,9 @@ final class PopDialogs {
 
         private int offTrackColor() {
             if (ui == null) {
-                return 0xFFD6DCE6;
+                return 0xFFDCE2EC;
             }
-            return M3.dark(getContext()) ? ui.col(M3.OUTLINE_VARIANT) : 0xFFD6DCE6;
+            return ui.col(M3.SURFACE_CONTAINER_HIGH);
         }
 
         @Override
@@ -86,7 +86,7 @@ final class PopDialogs {
 
         @Override
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-            setMeasuredDimension(ui.dp(44), ui.dp(26));
+            setMeasuredDimension(ui.dp(46), ui.dp(27));
         }
 
         @Override
@@ -99,7 +99,7 @@ final class PopDialogs {
             trackRect.set(0, 0, w, h);
             trackPaint.setColor(isChecked() ? ui.col(M3.PRIMARY) : offTrackColor());
             canvas.drawRoundRect(trackRect, r, r, trackPaint);
-            float pad = ui.dp(2);
+            float pad = ui.dp(3);
             float kr = r - pad;
             float kx = isChecked() ? (w - pad - kr) : (pad + kr);
             canvas.drawCircle(kx, r, kr, knobPaint);

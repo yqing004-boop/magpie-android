@@ -1539,16 +1539,11 @@ final class Ui {
         // setTypeface(null, BOLD) 在部分 ROM（含 MIUI）上不会真的加粗，
         // 表现就是「同一行里一个大数字粗、另一个细」（用户实测反馈）。
         // 显式用 DEFAULT_BOLD，保证所有粗体字重一致。
-        if (polished) {
-            // 精修版强制无衬线（避免系统全局字体被换成宋体后 UI 变衬线），数字等宽对齐
-            t.setTypeface(android.graphics.Typeface.create("sans-serif",
-                    bold ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
-            t.setFontFeatureSettings("tnum");
-        } else {
-            t.setTypeface(bold
-                    ? android.graphics.Typeface.DEFAULT_BOLD
-                    : android.graphics.Typeface.DEFAULT);
-        }
+        // 全站 UI 文字统一无衬线（部分 ROM 把 Typeface.DEFAULT 映射成宋体/衬线体，
+        // 导致天光等非玻璃主题出现衬线中文）；数字用 tnum 等宽，不把中文套进 monospace。
+        t.setTypeface(android.graphics.Typeface.create("sans-serif",
+                bold ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
+        t.setFontFeatureSettings("tnum");
         t.setIncludeFontPadding(false);
         return t;
     }
@@ -1977,6 +1972,16 @@ final class Ui {
      * <p>heightDp 忽略：这里的条高一直跟着行高走，多传一个高度没有意义。
      * 保留这个重载只是为了不改上游调用点。
      */
+    /** 给系统 ProgressBar（横向条或加载转圈）统一染成主色，消除主题里写死的棕橙 accent。 */
+    static void tintProgressBar(ProgressBar pb, int primaryColor) {
+        if (pb == null) {
+            return;
+        }
+        ColorStateList cs = ColorStateList.valueOf(primaryColor);
+        pb.setProgressTintList(cs);
+        pb.setIndeterminateTintList(cs);
+    }
+
     View quotaBar(double fillPct, double remainingPct, float heightDp) {
         return quotaBar(fillPct, remainingPct);
     }
@@ -1998,28 +2003,13 @@ final class Ui {
             wrapBox.addView(dot, new LinearLayout.LayoutParams(sz, sz));
             return wrapBox;
         }
-        ProgressBar pb = new ProgressBar(ctx, null, android.R.attr.progressBarStyleHorizontal);
-        pb.setMax(1000);
-        pb.setProgress((int) Math.round(Math.max(0, Math.min(1, fillPct / 100.0)) * 1000));
-        pb.setProgressTintList(ColorStateList.valueOf(quotaColor(remainingPct)));
-        // 轨道底交给外层容器画（见下），这里保持透明，否则会盖住边框
-        pb.setProgressBackgroundTintList(ColorStateList.valueOf(0x00000000));
-        pb.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(7)));
-
-        // 轨道：浅底 + 1dp 发丝边。
-        // 只用 SURFACE_CONTAINER_HIGHEST 的话，在白卡上几乎和卡片同色，
-        // 看不出「这条进度条到哪儿是满」——加一圈 15% 的描边就有明确的槽位。
-        LinearLayout track = new LinearLayout(ctx);
-        GradientDrawable tg = new GradientDrawable();
-        tg.setCornerRadius(dp(5));
-        tg.setColor(c[M3.SURFACE_CONTAINER_HIGH]);
-        tg.setStroke(Math.max(1, dp(1)),
-                (c[M3.ON_SURFACE] & 0x00FFFFFF) | 0x26000000);
-        track.setBackground(tg);
-        track.setPadding(dp(1), dp(1), dp(1), dp(1));
-        track.addView(pb);
-        wrapBox.addView(track);
+        RoundBar bar = new RoundBar(ctx, 6);
+        bar.setColors(c[M3.SURFACE_CONTAINER_HIGH], quotaColor(remainingPct));
+        bar.setFill(fillPct);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(6));
+        blp.topMargin = dp(2);
+        wrapBox.addView(bar, blp);
         return wrapBox;
     }
 
