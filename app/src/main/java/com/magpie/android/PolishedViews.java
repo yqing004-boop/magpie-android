@@ -46,9 +46,18 @@ final class PolishedViews {
     static LinearLayout card(Ui ui, boolean outerMargin) {
         LinearLayout c = new LinearLayout(ui.ctx);
         c.setOrientation(LinearLayout.VERTICAL);
-        c.setBackground(ui.round(ui.polishedCardFill(), 22f));
-        int p = ui.dp(18);
-        c.setPadding(p, p, p, p);
+        // 用主题自己的卡片底：
+        // 玻璃主题返回纯白圆角平底；天光/原版/仪器/墨返回带阴影/描边的 GlassCardDrawable，
+        // 避免这些主题里套用精修布局后丢失卡片阴影。
+        c.setBackground(ui.cardBg());
+        if (ui.polished) {
+            int p = ui.dp(18);
+            c.setPadding(p, p, p, p);
+        } else {
+            int ins = Math.round(ui.dp(2.5f));
+            int p = ui.dp(ui.style.console ? 18 : 16) + ins;
+            c.setPadding(p, p + ins, p, p + ins * 2);
+        }
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         if (outerMargin) {
