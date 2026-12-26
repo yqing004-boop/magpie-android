@@ -287,7 +287,6 @@ final class UsageFilterView {
                 curModel, modelOptions, onModel);
 
         if (ui.textScale > 1.2f) {
-            // 大字号降级：竖排，两个按钮各占一行，中间改横分割线
             bar.setOrientation(LinearLayout.VERTICAL);
             bar.addView(prov, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -312,8 +311,54 @@ final class UsageFilterView {
                     0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         }
 
+        row.setOrientation(LinearLayout.VERTICAL);
         row.addView(bar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final LinearLayout panel = ui.column();
+        panel.setVisibility(View.GONE);
+        LinearLayout.LayoutParams plp = ui.matchWrap(6);
+        row.addView(panel, plp);
+
+        final String[] openKind = {""};
+        final View fProv = prov, fModel = model;
+        final String fCurProv = curProvider == null ? "" : curProvider;
+        final String fCurModel = curModel == null ? "" : curModel;
+
+        final Runnable collapse = new Runnable() {
+            @Override public void run() {
+                openKind[0] = "";
+                panel.removeAllViews();
+                panel.setVisibility(View.GONE);
+                setInlineBtnOpen(fProv, false, ui);
+                setInlineBtnOpen(fModel, false, ui);
+            }
+        };
+
+        prov.setOnClickListener(v -> {
+            if ("prov".equals(openKind[0])) {
+                collapse.run();
+                return;
+            }
+            openKind[0] = "prov";
+            setInlineBtnOpen(fProv, true, ui);
+            setInlineBtnOpen(fModel, false, ui);
+            fillInlinePanel(host, ui, panel, "选择供应商", provAllLabel, provOptions,
+                    fCurProv, onProvider, collapse);
+        });
+
+        model.setOnClickListener(v -> {
+            if ("model".equals(openKind[0])) {
+                collapse.run();
+                return;
+            }
+            openKind[0] = "model";
+            setInlineBtnOpen(fModel, true, ui);
+            setInlineBtnOpen(fProv, false, ui);
+            fillInlinePanel(host, ui, panel, "选择模型", modelAllLabel, modelOptions,
+                    fCurModel, onModel, collapse);
+        });
+
         return row;
     }
 
@@ -616,7 +661,164 @@ final class UsageFilterView {
         bar.addView(sep, new LinearLayout.LayoutParams(Math.max(1, ui.dp(1)), ui.dp(18)));
         bar.addView(model, new LinearLayout.LayoutParams(0, ui.dp(40), 1f));
         holder.addView(bar);
+
+        final LinearLayout panel = ui.column();
+        panel.setVisibility(View.GONE);
+        LinearLayout.LayoutParams plp = ui.matchWrap(6);
+        holder.addView(panel, plp);
+
+        final String[] openKind = {""};
+        final View fProv = prov, fModel = model;
+        final String fCurProv = curProvider == null ? "" : curProvider;
+        final String fCurModel = curModel == null ? "" : curModel;
+
+        final Runnable collapse = new Runnable() {
+            @Override public void run() {
+                openKind[0] = "";
+                panel.removeAllViews();
+                panel.setVisibility(View.GONE);
+                setInlineBtnOpen(fProv, false, ui);
+                setInlineBtnOpen(fModel, false, ui);
+            }
+        };
+
+        prov.setOnClickListener(v -> {
+            if ("prov".equals(openKind[0])) {
+                collapse.run();
+                return;
+            }
+            openKind[0] = "prov";
+            setInlineBtnOpen(fProv, true, ui);
+            setInlineBtnOpen(fModel, false, ui);
+            fillInlinePanel(host, ui, panel, "选择供应商", provAllLabel, provOptions,
+                    fCurProv, onProvider, collapse);
+        });
+
+        model.setOnClickListener(v -> {
+            if ("model".equals(openKind[0])) {
+                collapse.run();
+                return;
+            }
+            openKind[0] = "model";
+            setInlineBtnOpen(fModel, true, ui);
+            setInlineBtnOpen(fProv, false, ui);
+            fillInlinePanel(host, ui, panel, "选择模型", modelAllLabel, modelOptions,
+                    fCurModel, onModel, collapse);
+        });
+
         return holder;
+    }
+
+    /** 内联展开按钮状态：箭头上下翻转 + 展开时图标染主色。 */
+    private static void setInlineBtnOpen(View btn, boolean open, Ui ui) {
+        try {
+            if (btn instanceof ViewGroup) {
+                ViewGroup g = (ViewGroup) btn;
+                for (int i = g.getChildCount() - 1; i >= 0; i--) {
+                    if (g.getChildAt(i) instanceof ImageView) {
+                        ImageView iv = (ImageView) g.getChildAt(i);
+                        iv.setRotation(open ? 180f : 0f);
+                        iv.setColorFilter(ui.col(open ? M3.PRIMARY : M3.OUTLINE));
+                        break;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * 原位向下展开的选择面板（不弹 Dialog、不压暗背景，把下方卡片往下顶）。
+     * 最多展示 6 整行（按精确行高计算容器高度，不露半行），行内可滚动。
+     */
+    private static void fillInlinePanel(Activity host, Ui ui, LinearLayout panel,
+                                        String title, String allLabel, List<String> options,
+                                        String currentValue, Consumer<String> onPick,
+                                        Runnable collapse) {
+        panel.removeAllViews();
+        panel.setBackground(ui.roundStroke(ui.col(M3.SURFACE), 16f, ui.polishedLine(), 1f));
+        panel.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
+
+        LinearLayout head = ui.row();
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(ui.dp(4), 0, ui.dp(4), 0);
+        head.addView(ui.text(title, 12.5f, M3.ON_SURFACE, true),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView collapseTv = ui.text("收起 ∧", 11.5f, M3.PRIMARY, true);
+        collapseTv.setPadding(ui.dp(8), ui.dp(4), ui.dp(4), ui.dp(4));
+        collapseTv.setClickable(true);
+        collapseTv.setOnClickListener(v -> collapse.run());
+        head.addView(collapseTv);
+        panel.addView(head);
+
+        final List<String> values = new ArrayList<>();
+        final List<String> labels = new ArrayList<>();
+        values.add("");
+        labels.add(allLabel);
+        if (options != null) {
+            for (String o : options) {
+                if (o == null || o.isEmpty()) continue;
+                values.add(o);
+                labels.add(o);
+            }
+        }
+        final String cur = currentValue == null ? "" : currentValue;
+        final int rowH = ui.dp(40);
+        final int gap = ui.dp(4);
+        final int visRows = Math.max(1, Math.min(labels.size(), 6));
+
+        ScrollView sc = new ScrollView(host);
+        sc.setVerticalScrollBarEnabled(false);
+        LinearLayout list = ui.column();
+        for (int i = 0; i < values.size(); i++) {
+            final String val = values.get(i);
+            final String lab = labels.get(i);
+            boolean sel = val.equals(cur);
+
+            LinearLayout r = ui.row();
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setPadding(ui.dp(12), 0, ui.dp(12), 0);
+            r.setBackground(ui.round(ui.col(sel ? M3.PRIMARY_CONTAINER : M3.SURFACE_CONTAINER_HIGH), 10f));
+
+            TextView t = ui.text(lab, 12.5f, sel ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE, sel);
+            t.setTypeface(Ui.sansTypeface(sel));
+            t.setSingleLine(true);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
+            r.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+            if (sel) {
+                ImageView ck = ui.icon(R.drawable.ic_check, M3.PRIMARY, 14f);
+                LinearLayout.LayoutParams cklp = new LinearLayout.LayoutParams(ui.dp(14), ui.dp(14));
+                cklp.leftMargin = ui.dp(8);
+                r.addView(ck, cklp);
+            }
+
+            r.setClickable(true);
+            r.setFocusable(true);
+            Motion.press(r, 0.985f, false);
+            r.setOnClickListener(v -> {
+                collapse.run();
+                if (onPick != null) onPick.accept(val);
+            });
+
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, rowH);
+            if (i > 0) rlp.topMargin = gap;
+            list.addView(r, rlp);
+        }
+        sc.addView(list, new ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // 精确整行高度，不露半截行
+        int scH = visRows * rowH + (visRows - 1) * gap;
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, scH);
+        slp.topMargin = ui.dp(8);
+        panel.addView(sc, slp);
+
+        panel.setVisibility(View.VISIBLE);
+        panel.setAlpha(0.4f);
+        panel.animate().alpha(1f).setDuration(110).start();
     }
 
     private static View polishedDropItem(final Activity host, final Ui ui, final String title,
