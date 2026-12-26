@@ -367,9 +367,10 @@ final class PopDialogs {
         }
 
         if (secondaryLabel != null && !secondaryLabel.isEmpty()) {
-            TextView sec = ui.text(secondaryLabel, 13f, M3.ON_SURFACE_VARIANT, false);
+            TextView sec = ui.text(secondaryLabel, 14f, M3.ON_SURFACE, false);
             sec.setGravity(Gravity.CENTER);
-            sec.setPadding(ui.dp(8), ui.dp(12), ui.dp(8), ui.dp(6));
+            sec.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGH), 14f,
+                    ui.col(M3.OUTLINE_VARIANT), 1f));
             sec.setClickable(true);
             sec.setFocusable(true);
             Motion.press(sec);
@@ -382,8 +383,10 @@ final class PopDialogs {
                     dlg.dismiss();
                 }
             });
-            root.addView(sec, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44));
+            slp.topMargin = ui.dp(10);
+            root.addView(sec, slp);
         }
 
         Window w = dlg.getWindow();

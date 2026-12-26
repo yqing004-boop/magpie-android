@@ -87,16 +87,20 @@ final class PortLanDialog {
             LinearLayout btns = ui.row();
             btns.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
 
-            TextView cancel = ui.text("取消", 14f, M3.ON_SURFACE_VARIANT, false);
+            TextView cancel = ui.text("取消", 14f, M3.ON_SURFACE, false);
             cancel.setGravity(Gravity.CENTER);
-            cancel.setPadding(ui.dp(18), ui.dp(10), ui.dp(18), ui.dp(10));
+            cancel.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGH), 12f,
+                    ui.col(M3.OUTLINE_VARIANT), 1f));
             cancel.setClickable(true);
             cancel.setOnClickListener(v -> {
                 if (holder[0] != null) {
                     holder[0].dismiss();
                 }
             });
-            btns.addView(cancel);
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+            clp.rightMargin = ui.dp(10);
+            btns.addView(cancel, clp);
 
             TextView ok = ui.text("保存", 14f, M3.ON_PRIMARY, true);
             ok.setGravity(Gravity.CENTER);
@@ -141,7 +145,8 @@ final class PortLanDialog {
                     toast(act, "没有改动");
                 }
             });
-            btns.addView(ok);
+            btns.addView(ok, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
             into.addView(btns, ui.matchWrap(16));
         }, null, null, null);
         holder[0] = dlg;

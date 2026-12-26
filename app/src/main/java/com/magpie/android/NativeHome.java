@@ -2454,29 +2454,43 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
                 }
             } catch (Throwable ignored) {
             }
-            // 主按钮实心主色；取消 / 中立按钮纯文字无边框，分清主次
+            // 给按钮条留足上下和底部留白（修掉按钮底边被弹窗圆角裁切的问题）
+            try {
+                int bpId = dlg.getContext().getResources().getIdentifier(
+                        "buttonPanel", "id", "android");
+                android.view.ViewGroup bp = bpId > 0 ? dlg.findViewById(bpId) : null;
+                if (bp != null) {
+                    bp.setClipToPadding(false);
+                    bp.setPadding(Math.max(bp.getPaddingLeft(), ui.dp(12)), ui.dp(6),
+                            Math.max(bp.getPaddingRight(), ui.dp(12)), ui.dp(16));
+                }
+            } catch (Throwable ignored) {
+            }
+            // 主按钮实心主色；次按钮带圆角边框盒（不裸写文字）
             for (int id : new int[]{AlertDialog.BUTTON_POSITIVE,
                     AlertDialog.BUTTON_NEUTRAL, AlertDialog.BUTTON_NEGATIVE}) {
                 android.widget.Button b = dlg.getButton(id);
                 if (b != null) {
                     boolean primary = id == AlertDialog.BUTTON_POSITIVE;
-                    b.setTextColor(ui.col(primary ? M3.ON_PRIMARY : M3.ON_SURFACE_VARIANT));
-                    b.setBackground(ui.round(primary ? ui.col(M3.PRIMARY) : 0x00000000, 12f));
+                    b.setTextColor(ui.col(primary ? M3.ON_PRIMARY : M3.ON_SURFACE));
+                    b.setBackground(primary
+                            ? ui.round(ui.col(M3.PRIMARY), 14f)
+                            : ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGH), 14f,
+                                    ui.col(M3.OUTLINE_VARIANT), 1f));
                     b.setTypeface(android.graphics.Typeface.create("sans-serif",
                             primary ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
                     b.setTextSize(14f);
-                    b.setMinHeight(0);
-                    b.setMinimumHeight(0);
-                    b.setPadding(ui.dp(primary ? 20 : 14), ui.dp(8),
-                            ui.dp(primary ? 20 : 14), ui.dp(8));
+                    b.setMinHeight(ui.dp(42));
+                    b.setMinimumHeight(ui.dp(42));
+                    b.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
                     b.setAllCaps(false);
                     android.view.ViewGroup.LayoutParams blp0 = b.getLayoutParams();
                     if (blp0 instanceof android.widget.LinearLayout.LayoutParams) {
                         android.widget.LinearLayout.LayoutParams blp =
                                 (android.widget.LinearLayout.LayoutParams) blp0;
-                        blp.height = ui.dp(38);
+                        blp.height = android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
                         blp.width = android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
-                        blp.setMargins(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
+                        blp.setMargins(ui.dp(6), ui.dp(4), ui.dp(6), ui.dp(4));
                         b.setLayoutParams(blp);
                     }
                 }
@@ -2594,47 +2608,63 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         if (isFinishing() || isDestroyed()) {
             return;
         }
-        StringBuilder sb = new StringBuilder();
-        sb.append("网关地址\n  ").append(url);
-        if (secret != null && !secret.isEmpty()) {
-            sb.append("\n\n局域网密钥（其它设备连过来用）\n  ").append(LanInfo.mask(secret));
-            sb.append("\n\n本机调用不需要密钥（Authorization 填任意值，如 magpie）");
-        } else {
-            // 没开共享 ≠ 没法用：本机 127.0.0.1 调用网关接受任何值，
-            // 上游 gateway.go: "listens on loopback and accepts anything"
-            sb.append("\n\n本机调用\n  无需密钥：AI 工具的 Authorization 填任意值"
-                    + "（Magpie 默认密钥：magpie），地址填上面那条即可。");
-            sb.append("\n\n局域网密钥\n  还没有（共享没开；开了才会生成给其它设备用的密钥）");
-        }
+        final boolean hasSecret = secret != null && !secret.isEmpty();
+        final String fUrl = url;
 
-        AlertDialog.Builder b = new AlertDialog.Builder(this)
-                .setTitle("网关信息")
-                .setMessage(sb.toString())
-                .setPositiveButton("复制网关", (d, w) -> copyGateway());
-        if (secret != null && !secret.isEmpty()) {
-            b.setNeutralButton("复制密钥", (d, w) -> {
-                // 密钥是凭据：打 sensitive 标记，Android 12+ 会把剪贴板
-                // 预览遮起来，也不让无障碍/输入法读取（S23）
+        String[] secLabels;
+        Runnable[] secActions;
+        if (hasSecret) {
+            secLabels = new String[]{"复制密钥", "关闭"};
+            secActions = new Runnable[]{() -> {
                 Clip.sensitive(this, "magpie", secret);
                 toast("已复制完整密钥");
-            });
+            }, null};
         } else {
-            // 没开共享时给一个「复制本机调用示例」：地址 + Authorization 一起给，
-            // 用户粘到 AI 工具配置里就能用，不用自己拼
-            b.setNeutralButton("复制本机调用", (d, w) -> {
-                String example = "网关地址: " + url + "\n"
+            secLabels = new String[]{"复制本机调用", "关闭"};
+            secActions = new Runnable[]{() -> {
+                String example = "网关地址: " + fUrl + "\n"
                         + "Authorization: Bearer magpie  （Magpie 默认密钥：magpie）";
                 ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
                 if (cm != null) {
                     cm.setPrimaryClip(ClipData.newPlainText("magpie", example));
                 }
                 toast("已复制地址和调用说明");
-            });
+            }, null};
         }
-        b.setNegativeButton("关闭", null);
-        AlertDialog dlg = b.create();
-        styleDialog(dlg);
-        dlg.show();
+
+        Dlg.show(this, ui, "网关信息", "本机网关地址与调用密钥",
+                body -> {
+                    TextView l1 = ui.text("网关地址", 12f, M3.ON_SURFACE_VARIANT, true);
+                    body.addView(l1);
+
+                    body.addView(Dlg.monoBox(this, ui, fUrl, "复制", () -> {
+                        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                        if (cm != null) {
+                            cm.setPrimaryClip(ClipData.newPlainText("magpie", fUrl));
+                        }
+                        toast("已复制 " + fUrl);
+                    }), ui.matchWrap(8));
+
+                    TextView l2 = ui.text("局域网密钥（其它设备连过来用）",
+                            12f, M3.ON_SURFACE_VARIANT, true);
+                    body.addView(l2, ui.matchWrap(14));
+                    if (hasSecret) {
+                        body.addView(Dlg.monoBox(this, ui, LanInfo.mask(secret), "复制", () -> {
+                            Clip.sensitive(this, "magpie", secret);
+                            toast("已复制完整密钥");
+                        }), ui.matchWrap(8));
+                    } else {
+                        TextView none = ui.text("还没有（局域网共享没开；开启后才会生成）",
+                                12f, M3.ON_SURFACE_VARIANT, false);
+                        body.addView(none, ui.matchWrap(8));
+                    }
+
+                    TextView tip = ui.text("本机调用不需要密钥（Authorization 填任意值，如 magpie）。",
+                            11.5f, M3.ON_SURFACE_VARIANT, false);
+                    tip.setLineSpacing(ui.dp(2), 1f);
+                    body.addView(tip, ui.matchWrap(12));
+                },
+                "复制网关", this::copyGateway, secLabels, secActions);
     }
 
     /** 给 NativePage 系用的 toast 入口。 */
@@ -2660,49 +2690,72 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         if (isFinishing() || isDestroyed()) {
             return;
         }
-        StringBuilder sb = new StringBuilder();
-        sb.append("网关地址\n");
-        if (ips == null || ips.isEmpty()) {
-            sb.append("  没找到局域网地址\n");
-        } else {
-            for (String ip : ips) {
-                sb.append("  http://").append(ip).append(':')
-                        .append(GatewayService.gatewayPort(this)).append("/v1\n");
-            }
-        }
-        if (secret != null && !secret.isEmpty()) {
-            sb.append("\n密钥\n  ").append(LanInfo.mask(secret)).append('\n');
-        } else {
-            sb.append("\n密钥\n  还没有（共享没开或密钥已停用）\n");
-        }
-        if (!Prefs.lan(this)) {
-            sb.append("\n局域网访问现在是关的，去设置里打开才能被别的设备连上。");
-        }
-        AlertDialog.Builder b = new AlertDialog.Builder(this)
-                .setTitle("局域网访问")
-                .setMessage(sb.toString())
-                .setPositiveButton("复制地址", (d, w) -> {
-                    String url = "http://" + (ips == null || ips.isEmpty()
-                            ? "127.0.0.1" : ips.get(0)) + ":" + GatewayService.gatewayPort(this) + "/v1";
+        final List<String> fIps = ips == null ? new java.util.ArrayList<>() : ips;
+        final String firstUrl = "http://" + (fIps.isEmpty() ? "127.0.0.1" : fIps.get(0))
+                + ":" + GatewayService.gatewayPort(this) + "/v1";
+        final boolean hasSecret = secret != null && !secret.isEmpty();
+
+        String[] secLabels = hasSecret
+                ? new String[]{"复制密钥", "关闭"}
+                : new String[]{"关闭"};
+        Runnable[] secActions = hasSecret
+                ? new Runnable[]{() -> {
+                    Clip.sensitive(this, "magpie", secret);
+                    toast("已复制完整密钥");
+                }, null}
+                : new Runnable[]{null};
+
+        Dlg.show(this, ui, "局域网访问",
+                Prefs.lan(this) ? "同一 Wi-Fi 下的设备用下面的地址和密钥连接"
+                        : "当前局域网访问未开启，外部设备暂时连不上",
+                body -> {
+                    TextView l1 = ui.text("网关地址", 12f, M3.ON_SURFACE_VARIANT, true);
+                    body.addView(l1);
+                    if (fIps.isEmpty()) {
+                        TextView none = ui.text("没找到局域网地址（请确认 Wi-Fi 已连接）",
+                                12f, M3.ON_SURFACE_VARIANT, false);
+                        body.addView(none, ui.matchWrap(8));
+                    } else {
+                        for (String ip : fIps) {
+                            final String u = "http://" + ip + ":"
+                                    + GatewayService.gatewayPort(this) + "/v1";
+                            body.addView(Dlg.monoBox(this, ui, u, "复制", () -> {
+                                ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                                if (cm != null) {
+                                    cm.setPrimaryClip(ClipData.newPlainText("magpie", u));
+                                }
+                                toast("已复制 " + u);
+                            }), ui.matchWrap(8));
+                        }
+                    }
+
+                    TextView l2 = ui.text("密钥", 12f, M3.ON_SURFACE_VARIANT, true);
+                    body.addView(l2, ui.matchWrap(14));
+                    if (hasSecret) {
+                        body.addView(Dlg.monoBox(this, ui, LanInfo.mask(secret), "复制", () -> {
+                            Clip.sensitive(this, "magpie", secret);
+                            toast("已复制完整密钥");
+                        }), ui.matchWrap(8));
+                    } else {
+                        TextView none = ui.text("还没有（共享没开或密钥已停用）",
+                                12f, M3.ON_SURFACE_VARIANT, false);
+                        body.addView(none, ui.matchWrap(8));
+                    }
+
+                    if (!Prefs.lan(this)) {
+                        TextView offTip = ui.text("局域网访问现在是关的，去设置里打开才能被别的设备连上。",
+                                11.5f, M3.ON_SURFACE_VARIANT, false);
+                        offTip.setLineSpacing(ui.dp(2), 1f);
+                        body.addView(offTip, ui.matchWrap(12));
+                    }
+                },
+                fIps.isEmpty() ? "复制本机地址" : "复制首选地址", () -> {
                     ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
                     if (cm != null) {
-                        cm.setPrimaryClip(ClipData.newPlainText("magpie", url));
+                        cm.setPrimaryClip(ClipData.newPlainText("magpie", firstUrl));
                     }
-                    toast("已复制 " + url);
-                });
-        // 密钥能拿到时给一个「复制密钥」按钮（明文进剪贴板）
-        if (secret != null && !secret.isEmpty()) {
-            b.setNeutralButton("复制密钥", (d, w) -> {
-                // 密钥是凭据：打 sensitive 标记，Android 12+ 会把剪贴板
-                // 预览遮起来，也不让无障碍/输入法读取（S23）
-                Clip.sensitive(this, "magpie", secret);
-                toast("已复制完整密钥");
-            });
-        }
-        b.setNegativeButton("关闭", null);
-        AlertDialog dlg = b.create();
-        styleDialog(dlg);
-        dlg.show();
+                    toast("已复制 " + firstUrl);
+                }, secLabels, secActions);
     }
 
     private void showLog() {
