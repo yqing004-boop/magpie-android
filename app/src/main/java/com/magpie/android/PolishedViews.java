@@ -867,7 +867,7 @@ final class PolishedViews {
         LinearLayout wb = btnFixed(ui, "签到站", 68, 30, v -> onWbCenter.run());
         barRow.addView(wb);
         LinearLayout set = btnFixed(ui, "设置", 68, 30, v -> onCheckinSettings.run());
-        LinearLayout.LayoutParams slp = ui.wrap();
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ui.dp(68), ui.dp(30));
         slp.leftMargin = ui.dp(8);
         barRow.addView(set, slp);
 
