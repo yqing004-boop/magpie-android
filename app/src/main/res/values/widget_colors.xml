@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_title_c">#FF0D1526</color>
+    <color name="widget_sub_c">#FF6B7688</color>
+    <color name="widget_val_c">#FF0D1526</color>
+    <color name="widget_foot_c">#FF8A94A6</color>
+</resources>

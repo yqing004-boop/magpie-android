@@ -13,7 +13,7 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * 桌面小部件：显示网关运行状态 + 今日请求数 / 花费 / 错误数。
+ * 桌面小部件：显示网关运行状态 + 今日 Token 用量 / 输出速度 / 缓存命中率。
  *
  * <p>数据来自 {@link TodayStats} 的缓存（网关的通知对账线程每约 1 分钟刷新一次，
  * 小部件自己也按系统周期兜底刷新）；点小部件打开 App。点按后不启动网关，
@@ -72,23 +72,27 @@ public class MagpieWidgetProvider extends AppWidgetProvider {
     private static RemoteViews build(Context ctx) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_magpie);
         boolean running = GatewayService.isAlive() || GatewayService.isReady();
-        v.setImageViewResource(R.id.widget_dot, running ? R.drawable.dot_ok : R.drawable.dot_off);
-        v.setTextViewText(R.id.widget_status, running ? "运行中" : "未运行");
-        v.setTextColor(R.id.widget_status, running ? 0xFF15803D : 0xFF8A8A8E);
+        v.setTextViewText(R.id.widget_status, running ? "● 运行中" : "○ 未运行");
+        v.setTextColor(R.id.widget_status, running ? 0xFF0B6B4A : 0xFF6B7688);
+        v.setInt(R.id.widget_status, "setBackgroundResource",
+                running ? R.drawable.widget_status_bg : R.drawable.widget_status_off_bg);
 
         TodayStats.Snapshot s = TodayStats.get(ctx);
         if (s.valid()) {
-            v.setTextViewText(R.id.widget_calls, TodayStats.callsText(ctx));
-            v.setTextViewText(R.id.widget_cost, TodayStats.costText(ctx));
-            v.setTextViewText(R.id.widget_errors, TodayStats.errorsText(ctx));
+            v.setTextViewText(R.id.widget_tokens, TodayStats.tokensText(ctx));
+            v.setTextViewText(R.id.widget_speed, TodayStats.speedText(ctx));
+            v.setTextViewText(R.id.widget_cache, TodayStats.cacheText(ctx));
+            int prog = (int) Math.round(Math.max(0, Math.min(100, s.cacheHit)) * 10);
+            v.setProgressBar(R.id.widget_cache_bar, 1000, prog, false);
             String time = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(s.at));
-            v.setTextViewText(R.id.widget_updated, "更新 " + time + " · 点按打开 Magpie");
+            v.setTextViewText(R.id.widget_updated, "今日统计 · 更新 " + time);
         } else {
-            v.setTextViewText(R.id.widget_calls, "—");
-            v.setTextViewText(R.id.widget_cost, "—");
-            v.setTextViewText(R.id.widget_errors, "—");
+            v.setTextViewText(R.id.widget_tokens, "—");
+            v.setTextViewText(R.id.widget_speed, "—");
+            v.setTextViewText(R.id.widget_cache, "—");
+            v.setProgressBar(R.id.widget_cache_bar, 1000, 0, false);
             v.setTextViewText(R.id.widget_updated,
-                    running ? "打开 App 查看今日用量" : "网关未运行 · 点按打开 Magpie");
+                    running ? "等待网关同步数据…" : "网关未运行 · 点按查看");
         }
 
         Intent open = new Intent(ctx, NativeHome.class);

@@ -360,8 +360,9 @@ public final class MenuSheet {
         LinearLayout dIcBox = new LinearLayout(act);
         dIcBox.setGravity(Gravity.CENTER);
         dIcBox.setBackground(ui.round(dark ? 0xFF4A2836 : 0xFFF9D3DF, 12f));
-        dIcBox.addView(ui.icon(R.drawable.ic_heart, dark ? 0xFFF472B6 : 0xFFC43B64, 22),
-                new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
+        ImageView heartIv = ui.icon(R.drawable.ic_heart, M3.TERTIARY, 22);
+        heartIv.setColorFilter(dark ? 0xFFF472B6 : 0xFFC43B64);
+        dIcBox.addView(heartIv, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
         donate.addView(dIcBox, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
 
         LinearLayout dt = ui.column();
@@ -632,8 +633,9 @@ public final class MenuSheet {
         LinearLayout lIc = new LinearLayout(act);
         lIc.setGravity(Gravity.CENTER);
         lIc.setBackground(ui.round(dark ? 0xFF4A2836 : 0xFFF9D3DF, 10f));
-        lIc.addView(ui.icon(R.drawable.ic_heart, dark ? 0xFFF472B6 : 0xFFC43B64, 18),
-                new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18)));
+        ImageView lHeart = ui.icon(R.drawable.ic_heart, M3.TERTIARY, 18);
+        lHeart.setColorFilter(dark ? 0xFFF472B6 : 0xFFC43B64);
+        lIc.addView(lHeart, new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18)));
         locked.addView(lIc, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
 
         LinearLayout ltx = ui.column();

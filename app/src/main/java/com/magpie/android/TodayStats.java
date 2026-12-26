@@ -117,6 +117,35 @@ final class TodayStats {
         return String.valueOf(s.errors);
     }
 
+    /** 小部件：今日 Token 总量（如 214M）。 */
+    static String tokensText(Context ctx) {
+        Snapshot s = get(ctx);
+        if (!s.valid()) {
+            return "—";
+        }
+        applyFormats(ctx);
+        return NativeData.tokens(s.tokens);
+    }
+
+    /** 小部件：输出速度数值（如 181；无数据显示 —）。 */
+    static String speedText(Context ctx) {
+        Snapshot s = get(ctx);
+        if (!s.valid() || s.speed <= 0) {
+            return "—";
+        }
+        return String.format(Locale.US, s.speed >= 100 ? "%.0f" : "%.1f", s.speed);
+    }
+
+    /** 小部件：缓存命中率（如 99.9%）。 */
+    static String cacheText(Context ctx) {
+        Snapshot s = get(ctx);
+        if (!s.valid()) {
+            return "—";
+        }
+        applyFormats(ctx);
+        return NativeData.percent(s.cacheHit);
+    }
+
     /** 通知栏折叠态摘要：今日 token 用量 · 输出速度 · 缓存命中率。没数据返回 ""。 */
     static String notifLine(Context ctx) {
         Snapshot s = get(ctx);
