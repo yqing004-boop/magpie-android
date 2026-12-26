@@ -71,7 +71,7 @@ final class MenuCustomSheet {
         root.addView(t);
 
         TextView hint = ui.text(
-                "勾上的项会出现在菜单里，按勾选顺序排列。「打开控制后台」「赞赏作者」「设置」固定保留，不能移除。",
+                "勾上的项会出现在菜单里，取消勾选就不显示；拖动排序可在菜单列表下面的「自定义布局」里调整。",
                 Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
         hint.setLineSpacing(ui.dp(2), 1f);
         LinearLayout.LayoutParams hlp2 = new LinearLayout.LayoutParams(

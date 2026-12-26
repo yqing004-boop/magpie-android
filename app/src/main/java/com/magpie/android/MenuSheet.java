@@ -211,45 +211,6 @@ public final class MenuSheet {
             pageBox.addView(bodyHolder, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-            // ---- 底部吸底栏 ----
-            LinearLayout bottomBar = ui.column();
-            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            blp.topMargin = ui.dp(10);
-            bottomBar.setLayoutParams(blp);
-
-            if (!editMode[0]) {
-                LinearLayout customBtn = ui.row();
-                customBtn.setGravity(Gravity.CENTER);
-                customBtn.setMinimumHeight(ui.dp(44));
-                customBtn.setBackground(ui.roundStroke(cardFill(ui, dark), 14f,
-                        dark ? ui.col(M3.OUTLINE_VARIANT) : 0xFFE2E1DA, 1f));
-                customBtn.setClickable(true);
-                customBtn.setFocusable(true);
-                Motion.press(customBtn);
-                ImageView sIc = ui.icon(R.drawable.ic_sliders_horizontal, M3.PRIMARY, 17);
-                customBtn.addView(sIc, new LinearLayout.LayoutParams(ui.dp(17), ui.dp(17)));
-                TextView ct = ui.text("自定义布局", 14.5f, M3.PRIMARY, true);
-                LinearLayout.LayoutParams ctlp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                ctlp.leftMargin = ui.dp(8);
-                customBtn.addView(ct, ctlp);
-                customBtn.setOnClickListener(v -> {
-                    editMode[0] = true;
-                    render[0].run();
-                });
-                bottomBar.addView(customBtn, new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44)));
-            } else {
-                TextView note = ui.text("赞赏作者固定在菜单最上方，不会出现在下方排序列表里，也不会重复",
-                        11.5f, M3.ON_PRIMARY_CONTAINER, false);
-                note.setGravity(Gravity.CENTER);
-                note.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
-                note.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), 12f));
-                bottomBar.addView(note);
-            }
-            pageBox.addView(bottomBar);
-
             // ---- 填中部内容 ----
             if (!editMode[0]) {
                 final ScrollView scroll = new ScrollView(act);
@@ -259,7 +220,13 @@ public final class MenuSheet {
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 bodyHolder.addView(scroll, new android.widget.FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-                buildBrowseBody(scrollContent, act, ui, host, dialog, model, dark);
+                buildBrowseBody(scrollContent, act, ui, host, dialog, model, dark, new Runnable() {
+                    @Override
+                    public void run() {
+                        editMode[0] = true;
+                        render[0].run();
+                    }
+                });
             } else {
                 final ScrollView scroll = new ScrollView(act);
                 scroll.setVerticalScrollBarEnabled(false);
@@ -338,44 +305,41 @@ public final class MenuSheet {
     // ------------------------------------------------------------------
 
     private static void buildBrowseBody(LinearLayout into, Activity act, Ui ui,
-                                        Host host, Dialog dialog, List<Entry> model, boolean dark) {
-        // 1) 赞赏作者：固定置顶柔粉卡（不写「已固定」字样）
+                                        Host host, Dialog dialog, List<Entry> model, boolean dark,
+                                        final Runnable onOpenCustomLayout) {
+        // 1) 赞赏作者：固定置顶（背景和样式与别的卡片一致，不做粉色底）
         LinearLayout donate = new LinearLayout(act);
         donate.setOrientation(LinearLayout.HORIZONTAL);
         donate.setGravity(Gravity.CENTER_VERTICAL);
-        donate.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
-        GradientDrawable dbg;
-        if (dark) {
-            dbg = ui.round(0xFF2D1F27, 20f);
-        } else {
-            dbg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                    new int[]{0xFFFFF0F4, 0xFFFDE3EB});
-            dbg.setCornerRadius(ui.dp(20));
-        }
-        dbg.setStroke(Math.max(1, ui.dp(1)), dark ? ui.col(M3.OUTLINE_VARIANT) : 0xFFF8CFDC);
-        donate.setBackground(dbg);
+        donate.setPadding(ui.dp(14), ui.dp(13), ui.dp(14), ui.dp(13));
+        donate.setBackground(ui.roundStroke(cardFill(ui, dark), 20f,
+                dark ? ui.col(M3.OUTLINE_VARIANT) : 0xFFECEBE6, 1f));
         donate.setClickable(true);
+        donate.setFocusable(true);
         Motion.press(donate, 0.99f, false);
 
         LinearLayout dIcBox = new LinearLayout(act);
         dIcBox.setGravity(Gravity.CENTER);
-        dIcBox.setBackground(ui.round(dark ? 0xFF4A2836 : 0xFFF9D3DF, 12f));
-        ImageView heartIv = ui.icon(R.drawable.ic_heart, M3.TERTIARY, 22);
-        heartIv.setColorFilter(dark ? 0xFFF472B6 : 0xFFC43B64);
-        dIcBox.addView(heartIv, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
-        donate.addView(dIcBox, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
+        dIcBox.setBackground(ui.round(dark ? 0xFF3B232D : 0xFFFBE4EC, 11f));
+        ImageView dHeart = ui.icon(R.drawable.ic_heart, M3.TERTIARY, 19);
+        dHeart.setColorFilter(dark ? 0xFFF9A8D4 : 0xFFC43B64);
+        dIcBox.addView(dHeart, new LinearLayout.LayoutParams(ui.dp(19), ui.dp(19)));
+        donate.addView(dIcBox, new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36)));
 
         LinearLayout dt = ui.column();
-        TextView dTitle = ui.textColor("赞赏作者", 16f, dark ? 0xFFF9A8C9 : 0xFF9B2C50, true);
+        TextView dTitle = ui.text("赞赏作者", 14.5f, M3.ON_SURFACE, false);
         dt.addView(dTitle);
-        TextView dSub = ui.textColor("感谢支持移植与持续更新", 11.5f,
-                dark ? 0xFFD4A0B2 : 0xFFB4536E, false);
+        TextView dSub = ui.text("感谢支持移植与持续更新", 11.5f, M3.ON_SURFACE_VARIANT, false);
         dSub.setLayoutParams(ui.matchWrap(2));
         dt.addView(dSub);
         LinearLayout.LayoutParams dtlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         dtlp.leftMargin = ui.dp(12);
         donate.addView(dt, dtlp);
+
+        ImageView dChev = ui.icon(R.drawable.ic_chevron_right, M3.ON_SURFACE_VARIANT, 17);
+        dChev.setAlpha(0.6f);
+        donate.addView(dChev, new LinearLayout.LayoutParams(ui.dp(17), ui.dp(17)));
 
         donate.setOnClickListener(v -> {
             dialog.dismiss();
@@ -443,10 +407,47 @@ public final class MenuSheet {
         }
 
         if (vis.isEmpty()) {
-            TextView empty = ui.text("下方暂时没有显示项，点底部「自定义布局」开启。",
+            TextView empty = ui.text("下面暂时没有显示项，点下方「自定义布局」开启。",
                     12.5f, M3.ON_SURFACE_VARIANT, false);
             into.addView(empty, ui.matchWrap(16));
         }
+
+        // 「自定义布局」按钮放在滚动列表最下面（跟随列表滚动，不做单独吸底底栏）
+        LinearLayout customBtn = new LinearLayout(act);
+        customBtn.setOrientation(LinearLayout.HORIZONTAL);
+        customBtn.setGravity(Gravity.CENTER_VERTICAL);
+        customBtn.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        customBtn.setBackground(ui.roundStroke(cardFill(ui, dark), 16f,
+                dark ? ui.col(M3.OUTLINE_VARIANT) : 0xFFECEBE6, 1f));
+        customBtn.setClickable(true);
+        customBtn.setFocusable(true);
+        Motion.press(customBtn);
+
+        LinearLayout cIcBox = new LinearLayout(act);
+        cIcBox.setGravity(Gravity.CENTER);
+        cIcBox.setBackground(ui.round(dark ? 0xFF24334E : 0xFFE2ECFF, 10f));
+        cIcBox.addView(ui.icon(R.drawable.ic_sliders_horizontal, M3.PRIMARY, 17),
+                new LinearLayout.LayoutParams(ui.dp(17), ui.dp(17)));
+        customBtn.addView(cIcBox, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
+
+        TextView ct = ui.text("自定义布局", 14.5f, M3.ON_SURFACE, false);
+        LinearLayout.LayoutParams ctlp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        ctlp.leftMargin = ui.dp(12);
+        customBtn.addView(ct, ctlp);
+
+        TextView cHint = ui.text("拖动排序 / 显隐", 11f, M3.ON_SURFACE_VARIANT, false);
+        LinearLayout.LayoutParams chlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        chlp.rightMargin = ui.dp(6);
+        customBtn.addView(cHint, chlp);
+
+        ImageView cChev = ui.icon(R.drawable.ic_chevron_right, M3.ON_SURFACE_VARIANT, 16);
+        cChev.setAlpha(0.6f);
+        customBtn.addView(cChev, new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16)));
+
+        customBtn.setOnClickListener(v -> onOpenCustomLayout.run());
+        into.addView(customBtn, ui.matchWrap(12));
     }
 
     private static LinearLayout tileView(Activity act, Ui ui, Host host, Dialog dialog,
@@ -628,33 +629,30 @@ public final class MenuSheet {
         locked.setGravity(Gravity.CENTER_VERTICAL);
         locked.setTag("LOCKED");
         locked.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
-        locked.setBackground(ui.round(dark ? 0xFF2D1F27 : 0xFFFDF1F5, 18f));
 
         LinearLayout lIc = new LinearLayout(act);
         lIc.setGravity(Gravity.CENTER);
-        lIc.setBackground(ui.round(dark ? 0xFF4A2836 : 0xFFF9D3DF, 10f));
-        ImageView lHeart = ui.icon(R.drawable.ic_heart, M3.TERTIARY, 18);
-        lHeart.setColorFilter(dark ? 0xFFF472B6 : 0xFFC43B64);
+        lIc.setBackground(ui.round(dark ? SOFT_DARK[0][0] : SOFT_LIGHT[0][0], 10f));
+        ImageView lHeart = ui.icon(R.drawable.ic_heart, M3.TERTIARY, 17);
+        lHeart.setColorFilter(dark ? SOFT_DARK[0][1] : SOFT_LIGHT[0][1]);
         lIc.addView(lHeart, new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18)));
         locked.addView(lIc, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
 
-        LinearLayout ltx = ui.column();
-        ltx.addView(ui.textColor("赞赏作者", 14.5f, dark ? 0xFFF9A8C9 : 0xFF9B2C50, true));
-        TextView lsub = ui.textColor("固定在菜单最上方 · 不可移动", 11f,
-                dark ? 0xFFD4A0B2 : 0xFFB4536E, false);
-        lsub.setLayoutParams(ui.matchWrap(2));
-        ltx.addView(lsub);
+        TextView ltitle = ui.text("赞赏作者", 14f, M3.ON_SURFACE, false);
         LinearLayout.LayoutParams ltxlp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         ltxlp.leftMargin = ui.dp(12);
-        locked.addView(ltx, ltxlp);
-        locked.addView(new LockIconView(act, dark ? 0xFFF472B6 : 0xFFB04363),
-                new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18)));
+        locked.addView(ltitle, ltxlp);
+        // 不放锁图标、不写固定说明；右侧留白占位对齐（本身不挂拖动手柄和开关，自然固定在首行）
+        View spacer = new View(act);
+        LinearLayout.LayoutParams splp = new LinearLayout.LayoutParams(ui.dp(32), ui.dp(20));
+        splp.leftMargin = ui.dp(6);
+        locked.addView(spacer, splp);
         editCard.addView(locked);
 
         // 分隔虚线感的细线
         View sep = new View(act);
-        sep.setBackgroundColor(dark ? ui.col(M3.OUTLINE_VARIANT) : 0xFFF0C3D2);
+        sep.setBackgroundColor(dark ? ui.col(M3.OUTLINE_VARIANT) : 0xFFF0EFEA);
         editCard.addView(sep, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ui.dp(1))));
 
@@ -931,24 +929,32 @@ public final class MenuSheet {
         return t.length() > 10 ? t.substring(0, 10) : t;
     }
 
-    /** 默认可见顺序：前 4 个常用进宫格，其余跟用户原来在「自定义菜单」里勾选的项对齐。 */
+    private static Set<String> enabledExtras(Activity act) {
+        Set<String> set = new java.util.HashSet<>();
+        for (MenuAllSheet.Item it : MenuAllSheet.menuExtras(act)) {
+            if (it != null && it.key != null) {
+                set.add(it.key);
+            }
+        }
+        return set;
+    }
+
+    private static boolean isBuiltInKey(String key) {
+        return K_CONSOLE.equals(key) || K_SETTINGS.equals(key) || K_KEEPALIVE.equals(key);
+    }
+
+    /** 默认顺序：控制后台/设置/保活默认在前三项；其余项是否显示完全看自定义菜单勾选集合。 */
     private static List<Entry> defaultOrder(Activity act, Map<String, Entry> pool) {
         List<Entry> out = new ArrayList<>();
         Set<String> used = new LinkedHashSet<>();
         addDef(out, used, pool, K_CONSOLE, true);
         addDef(out, used, pool, K_SETTINGS, true);
         addDef(out, used, pool, K_KEEPALIVE, true);
-        addDef(out, used, pool, K_TOOLBOX, true);
-        for (MenuAllSheet.Item it : MenuAllSheet.menuExtras(act)) {
-            if (it != null && it.key != null) {
-                addDef(out, used, pool, it.key, true);
-            }
-        }
-        // 其余候选默认不显示（on=false），放在列表底部供用户在自定义布局里打开
+        Set<String> extras = enabledExtras(act);
         for (Entry p : pool.values()) {
             if (!used.contains(p.key)) {
                 Entry c = p.copy();
-                c.on = false;
+                c.on = extras.contains(p.key);
                 out.add(c);
                 used.add(p.key);
             }
@@ -993,8 +999,14 @@ public final class MenuSheet {
             if (out.isEmpty()) {
                 return defaultOrder(act, pool);
             }
-            // 候选池里新增的项（例如后续版本加的「工具箱」）补上，默认不打扰（已勾过则在 menuExtra 里）
-            Set<String> extras = Prefs.menuExtra(act);
+            Set<String> extras = enabledExtras(act);
+            // 非固定三项的显隐与「自定义菜单」勾选集合保持一致，用户在任一处改都会同步
+            for (Entry e : out) {
+                if (!isBuiltInKey(e.key)) {
+                    e.on = extras.contains(e.key);
+                }
+            }
+            // 候选池里新增项补充进来
             for (Entry p : pool.values()) {
                 if (!seen.contains(p.key)) {
                     Entry c = p.copy();
@@ -1177,29 +1189,4 @@ public final class MenuSheet {
         }
     }
 
-    /** 小锁图标（编辑态锁定行右侧用）。 */
-    private static final class LockIconView extends View {
-        private final int color;
-        private final float d;
-
-        LockIconView(Activity act, int color) {
-            super(act);
-            this.color = color;
-            d = act.getResources().getDisplayMetrics().density;
-        }
-
-        @Override
-        protected void onDraw(Canvas cv) {
-            Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-            p.setColor(color);
-            p.setStyle(Paint.Style.FILL);
-            float w = getWidth(), h = getHeight();
-            RectF body = new RectF(w * 0.2f, h * 0.44f, w * 0.8f, h * 0.9f);
-            cv.drawRoundRect(body, 2.5f * d, 2.5f * d, p);
-            p.setStyle(Paint.Style.STROKE);
-            p.setStrokeWidth(2f * d);
-            RectF shackle = new RectF(w * 0.31f, h * 0.12f, w * 0.69f, h * 0.62f);
-            cv.drawArc(shackle, 180f, 180f, false, p);
-        }
-    }
 }
