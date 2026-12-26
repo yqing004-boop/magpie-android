@@ -2,6 +2,7 @@ package com.magpie.android;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
@@ -56,29 +57,44 @@ final class ShellUpdateFlow {
                 return;
             }
             final String mirror = Prefs.shellMirror(act);
-            AlertDialog dlg = new AlertDialog.Builder(act)
-                    .setTitle(R.string.shell_update_title)
-                    .setMessage(act.getString(R.string.shell_update_auto_found, r.latestTag)
-                            + pkgNote(r))
-                    .setPositiveButton(R.string.shell_download_install, (d, w) -> {
-                        if (r.hasApk()) {
-                            downloadAndInstall(act, ShellUpdater.mirrored(mirror, r.downloadUrl),
-                                    onStyle);
-                        } else {
-                            openPage(act, r.page);
+            final Ui ui = new Ui(act);
+            final Dialog[] holder = new Dialog[1];
+            holder[0] = PopDialogs.centerCard(act, ui,
+                    act.getString(R.string.shell_update_title), null,
+                    act.getString(R.string.shell_update_auto_found, r.latestTag)
+                            + pkgNote(r),
+                    act.getString(R.string.shell_download_install),
+                    new PopDialogs.Body() {
+                        @Override
+                        public void build(LinearLayout into) {
+                            TextView openPageBtn = ui.text(act.getString(R.string.shell_open_page),
+                                    13.5f, M3.PRIMARY, true);
+                            openPageBtn.setGravity(android.view.Gravity.CENTER);
+                            openPageBtn.setPadding(ui.dp(12), ui.dp(11), ui.dp(12), ui.dp(11));
+                            openPageBtn.setBackground(ui.roundStroke(
+                                    ui.col(M3.SURFACE_CONTAINER_HIGH), 12f,
+                                    ui.col(M3.OUTLINE_VARIANT), 1f));
+                            openPageBtn.setClickable(true);
+                            openPageBtn.setOnClickListener(v -> {
+                                if (holder[0] != null) holder[0].dismiss();
+                                openPage(act, r.page);
+                            });
+                            into.addView(openPageBtn, new LinearLayout.LayoutParams(
+                                    ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(42)));
                         }
-                    })
-                    .setNeutralButton(R.string.shell_open_page, (d, w) -> openPage(act, r.page))
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .create();
-            if (onStyle != null) {
-                onStyle.apply(dlg);
-            }
-                        // 更新提醒要用户明确表态：点外部或返回键不再静默关掉。
-            // 六个提示都带按钮，不会出现「关不掉」。
-            dlg.setCanceledOnTouchOutside(false);
-            dlg.setCancelable(false);
-            dlg.show();
+                    },
+                    new Runnable() {
+                        @Override public void run() {
+                            if (r.hasApk()) {
+                                downloadAndInstall(act, ShellUpdater.mirrored(mirror, r.downloadUrl),
+                                        onStyle);
+                            } else {
+                                openPage(act, r.page);
+                            }
+                        }
+                    },
+                    act.getString(android.R.string.cancel), null);
+            strictDialog(holder[0]);
         });
     }
 
@@ -140,29 +156,32 @@ final class ShellUpdateFlow {
         if (act.isFinishing() || act.isDestroyed()) {
             return;
         }
+        final Ui ui = new Ui(act);
 
         // ① 检查失败
         if (!r.ok()) {
-            AlertDialog dlg = new AlertDialog.Builder(act)
-                    .setTitle(R.string.shell_update_title)
-                    .setMessage(act.getString(R.string.shell_update_failed, r.error)
-                            + "\n可换一个更新源（镜像）后重试。")
-                    .setPositiveButton(android.R.string.ok, null)
-                    .setNeutralButton(R.string.update_change_source,
-                            (d, w) -> UpdateMirror.showPicker(act, null))
-                    .create();
-            showStrict(dlg, onStyle);
+            Dialog dlg = PopDialogs.centerCard(act, ui,
+                    act.getString(R.string.shell_update_title), null,
+                    act.getString(R.string.shell_update_failed, r.error)
+                            + "\n可换一个更新源（镜像）后重试。",
+                    act.getString(android.R.string.ok), null, null,
+                    act.getString(R.string.update_change_source),
+                    new Runnable() {
+                        @Override public void run() {
+                            UpdateMirror.showPicker(act, null);
+                        }
+                    });
+            strictDialog(dlg);
             return;
         }
 
         // ② 已是最新
         if (!ShellUpdater.newer(r.latestTag, local)) {
-            AlertDialog dlg = new AlertDialog.Builder(act)
-                    .setTitle(R.string.shell_update_title)
-                    .setMessage(act.getString(R.string.shell_update_latest, local))
-                    .setPositiveButton(android.R.string.ok, null)
-                    .create();
-            showStrict(dlg, onStyle);
+            Dialog dlg = PopDialogs.centerCard(act, ui,
+                    act.getString(R.string.shell_update_title), null,
+                    act.getString(R.string.shell_update_latest, local),
+                    act.getString(android.R.string.ok), null, null, null, null);
+            strictDialog(dlg);
             return;
         }
 
@@ -175,23 +194,50 @@ final class ShellUpdateFlow {
         final String url = ShellUpdater.mirrored(mirror, r.downloadUrl);
         String mirrorName = mirror == null || mirror.isEmpty()
                 ? act.getString(R.string.shell_mirror_official) : mirror;
-        AlertDialog dlg = new AlertDialog.Builder(act)
-                .setTitle(R.string.shell_update_title)
-                .setMessage(act.getString(R.string.shell_update_available_download,
-                        r.latestTag, mirrorName) + pkgNote(r))
-                .setPositiveButton(R.string.shell_download_install,
-                        (d, w) -> downloadAndInstall(act, url, onStyle))
-                .setNeutralButton(R.string.shell_open_page,
-                        (d, w) -> openPage(act, r.page))
-                .setNegativeButton(android.R.string.cancel, null)
-                .create();
-        showStrict(dlg, onStyle);
+        final Dialog[] holder = new Dialog[1];
+        holder[0] = PopDialogs.centerCard(act, ui,
+                act.getString(R.string.shell_update_title), null,
+                act.getString(R.string.shell_update_available_download,
+                        r.latestTag, mirrorName) + pkgNote(r),
+                act.getString(R.string.shell_download_install),
+                new PopDialogs.Body() {
+                    @Override
+                    public void build(LinearLayout into) {
+                        TextView openPageBtn = ui.text(act.getString(R.string.shell_open_page),
+                                13.5f, M3.PRIMARY, true);
+                        openPageBtn.setGravity(android.view.Gravity.CENTER);
+                        openPageBtn.setPadding(ui.dp(12), ui.dp(11), ui.dp(12), ui.dp(11));
+                        openPageBtn.setBackground(ui.roundStroke(
+                                ui.col(M3.SURFACE_CONTAINER_HIGH), 12f, ui.col(M3.OUTLINE_VARIANT), 1f));
+                        openPageBtn.setClickable(true);
+                        openPageBtn.setOnClickListener(v -> {
+                            if (holder[0] != null) {
+                                holder[0].dismiss();
+                            }
+                            openPage(act, r.page);
+                        });
+                        into.addView(openPageBtn, new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(42)));
+                    }
+                },
+                new Runnable() {
+                    @Override public void run() {
+                        downloadAndInstall(act, url, onStyle);
+                    }
+                },
+                act.getString(android.R.string.cancel), null);
+        strictDialog(holder[0]);
     }
 
-    /**
-     * 弹一个「必须明确表态」的对话框：点外部或返回键不再静默关掉。
-     * 这几类提示都带按钮，不会出现「关不掉」。
-     */
+    private static void strictDialog(Dialog dlg) {
+        if (dlg == null) {
+            return;
+        }
+        dlg.setCanceledOnTouchOutside(false);
+        dlg.setCancelable(false);
+        dlg.show();
+    }
+
     private static void showStrict(AlertDialog dlg, final Style onStyle) {
         if (onStyle != null) {
             onStyle.apply(dlg);

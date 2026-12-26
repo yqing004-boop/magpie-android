@@ -82,6 +82,7 @@ final class PowerLab {
 
         buildInto(act, ui, root);
 
+        Ui.capScrollHeight(act, scroll, 0.60f);
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
                 .setPositiveButton("关闭", null)
@@ -963,7 +964,7 @@ final class PowerLab {
         box.addView(n);
 
         final AlertDialog dlg = new AlertDialog.Builder(act)
-                .setView(box)
+                .setView(Ui.cappedScroll(act, box, 0.62f))
                 .setPositiveButton("好", null)
                 .create();
         dlg.setOnShowListener(d -> {

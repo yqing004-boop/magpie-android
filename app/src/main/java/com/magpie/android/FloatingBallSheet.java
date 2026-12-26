@@ -167,6 +167,7 @@ final class FloatingBallSheet {
             }
         });
 
+        Ui.capScrollHeight(act, scroll, 0.62f);
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
                 .setPositiveButton("完成", null)

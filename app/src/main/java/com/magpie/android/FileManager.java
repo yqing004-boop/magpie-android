@@ -241,6 +241,7 @@ final class FileManager {
             }
         }
 
+        Ui.capScrollHeight(act, scroll, 0.62f);
         final AlertDialog dlg = new AlertDialog.Builder(act)
                 .setTitle("文件管理器")
                 .setView(scroll)

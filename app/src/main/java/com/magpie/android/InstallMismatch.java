@@ -198,6 +198,7 @@ final class InstallMismatch {
         scroll.setVerticalScrollBarEnabled(false);
         scroll.addView(box);
 
+        Ui.capScrollHeight(act, scroll, 0.58f);
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
                 .setPositiveButton("去下载正确版本", (d, w) -> {

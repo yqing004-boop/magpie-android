@@ -60,7 +60,7 @@ public final class BackgroundGuide {
         AlertDialog dlg = new AlertDialog.Builder(activity)
                 .setTitle(R.string.background_guide_title)
                 .setMessage(R.string.background_guide_intro)
-                .setView(box)
+                .setView(Ui.cappedScroll(activity, box, 0.58f))
                 .setNegativeButton(entry
                         ? R.string.background_guide_done
                         : R.string.background_guide_later, null)

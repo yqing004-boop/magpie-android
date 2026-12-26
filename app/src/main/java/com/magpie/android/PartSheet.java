@@ -93,6 +93,7 @@ final class PartSheet {
 
         // 弹窗关掉 / Activity 销毁后就不再往已移除的视图里塞东西。
         final boolean[] cancelled = {false};
+        Ui.capScrollHeight(act, scroll, 0.62f);
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
                 .setPositiveButton("关闭", null)

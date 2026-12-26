@@ -20,6 +20,7 @@ import android.view.ViewGroup;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 /**
@@ -805,6 +806,55 @@ final class Ui {
                     return false;
             }
         });
+    }
+
+    /**
+     * 给弹窗里的滚动内容设一个最大高度（屏幕高度的 frac 比例）。
+     * AlertDialog 的自定义内容如果太高（如赞赏作者的两张收款码），MIUI 会把
+     * 整个弹窗拉满屏幕并裁掉底部按钮；限制 ScrollView 高度后按钮区就一定完整可见。
+     * 视口内滚动，不会影响内容本身的滑动。
+     */
+    static void capScrollHeight(final Activity act, final ScrollView sc, final float frac) {
+        if (act == null || sc == null) {
+            return;
+        }
+        final int maxH = Math.max(dpStatic(act, 160f),
+                (int) (act.getResources().getDisplayMetrics().heightPixels * frac));
+        sc.getViewTreeObserver().addOnGlobalLayoutListener(
+                new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                    boolean capped;
+                    @Override
+                    public void onGlobalLayout() {
+                        if (capped) {
+                            return;
+                        }
+                        if (sc.getHeight() > maxH) {
+                            capped = true;
+                            ViewGroup.LayoutParams lp = sc.getLayoutParams();
+                            if (lp != null) {
+                                lp.height = maxH;
+                                sc.setLayoutParams(lp);
+                            }
+                        }
+                    }
+                });
+    }
+
+    private static int dpStatic(Activity act, float v) {
+        return Math.round(v * act.getResources().getDisplayMetrics().density);
+    }
+
+    /** 把一段自定义内容包进高度受限的 ScrollView，直接给 AlertDialog.setView 用。 */
+    static ScrollView cappedScroll(final Activity act, final View content, final float frac) {
+        ScrollView sc = new ScrollView(act);
+        sc.setVerticalScrollBarEnabled(false);
+        if (content.getParent() instanceof ViewGroup) {
+            ((ViewGroup) content.getParent()).removeView(content);
+        }
+        sc.addView(content, new ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        capScrollHeight(act, sc, frac);
+        return sc;
     }
 
     /** 状态栏高度（px）。 */

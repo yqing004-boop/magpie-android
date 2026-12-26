@@ -29,69 +29,69 @@ final class DonateSheet {
 
     static void show(final Activity act, final ShellUpdateFlow.Style style) {
         final Ui ui = new Ui(act);
+        PopDialogs.centerCard(act, ui, "赞赏作者", null, null, "关闭",
+                new PopDialogs.Body() {
+                    @Override
+                    public void build(LinearLayout into) {
+                        ScrollView sc = new ScrollView(act);
+                        sc.setVerticalScrollBarEnabled(false);
+                        LinearLayout box = ui.column();
+                        int pad = ui.dp(2);
+                        box.setPadding(pad, 0, pad, ui.dp(2));
 
-        LinearLayout box = ui.column();
-        int pad = ui.dp(18);
-        box.setPadding(pad, ui.dp(8), pad, ui.dp(12));
+                        TextView tip = ui.text("如果这个移植对你有用，可以请我喝杯咖啡。\n"
+                                        + "赞赏纯属自愿，不构成任何服务承诺；magpie 本体由 yetone 开发，"
+                                        + "本项目只是非官方 Android 移植。",
+                                Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
+                        tip.setLineSpacing(ui.dp(2), 1f);
+                        tip.setLayoutParams(ui.matchWrap(8));
+                        box.addView(tip);
 
-        TextView tip = ui.text("如果这个移植对你有用，可以请我喝杯咖啡。\n"
-                        + "赞赏纯属自愿，不构成任何服务承诺；magpie 本体由 yetone 开发，"
-                        + "本项目只是非官方 Android 移植。",
-                Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
-        tip.setLineSpacing(ui.dp(2), 1f);
-        tip.setLayoutParams(ui.matchWrap(8));
-        box.addView(tip);
+                        TextView alipayBtn = ui.pill("用支付宝赞赏（不用扫码）",
+                                M3.PRIMARY_CONTAINER, M3.ON_PRIMARY_CONTAINER);
+                        alipayBtn.setGravity(android.view.Gravity.CENTER);
+                        alipayBtn.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(12));
+                        alipayBtn.setLayoutParams(ui.matchWrap(10));
+                        alipayBtn.setOnClickListener(v -> openAlipay(act));
+                        box.addView(alipayBtn);
 
-        // 支付宝一键跳转：收款码的内容本身就是一个 https 链接，
-        // 点按钮直接拉起支付宝到付款页，不用扫码
-        TextView alipayBtn = ui.pill("用支付宝赞赏（不用扫码）",
-                M3.PRIMARY_CONTAINER, M3.ON_PRIMARY_CONTAINER);
-        alipayBtn.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(12));
-        alipayBtn.setLayoutParams(ui.matchWrap(10));
-        alipayBtn.setOnClickListener(v -> openAlipay(act));
-        box.addView(alipayBtn);
+                        box.addView(ui.text("微信", Ui.SP_BODY_LG, M3.ON_SURFACE, true));
+                        ImageView wx = new ImageView(act);
+                        wx.setImageResource(R.drawable.donate_wechat);
+                        wx.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                        wx.setAdjustViewBounds(true);
+                        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(260));
+                        wlp.topMargin = ui.dp(8);
+                        wlp.bottomMargin = ui.dp(16);
+                        box.addView(wx, wlp);
+                        wx.setOnClickListener(v -> zoom(act, style, R.drawable.donate_wechat, "微信赞赏码"));
 
-        box.addView(ui.text("微信", Ui.SP_BODY_LG, M3.ON_SURFACE, true));
-        ImageView wx = new ImageView(act);
-        wx.setImageResource(R.drawable.donate_wechat);
-        wx.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        wx.setAdjustViewBounds(true);
-        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(260));
-        wlp.topMargin = ui.dp(8);
-        wlp.bottomMargin = ui.dp(16);
-        box.addView(wx, wlp);
-        wx.setOnClickListener(v -> zoom(act, style, R.drawable.donate_wechat, "微信赞赏码"));
+                        box.addView(ui.text("支付宝", Ui.SP_BODY_LG, M3.ON_SURFACE, true));
+                        ImageView ali = new ImageView(act);
+                        ali.setImageResource(R.drawable.donate_alipay);
+                        ali.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                        ali.setAdjustViewBounds(true);
+                        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(260));
+                        alp.topMargin = ui.dp(8);
+                        box.addView(ali, alp);
+                        ali.setOnClickListener(v -> zoom(act, style, R.drawable.donate_alipay, "支付宝收款码"));
 
-        box.addView(ui.text("支付宝", Ui.SP_BODY_LG, M3.ON_SURFACE, true));
-        ImageView ali = new ImageView(act);
-        ali.setImageResource(R.drawable.donate_alipay);
-        ali.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        ali.setAdjustViewBounds(true);
-        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(260));
-        alp.topMargin = ui.dp(8);
-        box.addView(ali, alp);
-        ali.setOnClickListener(v -> zoom(act, style, R.drawable.donate_alipay, "支付宝收款码"));
+                        TextView hint = ui.text("点图片可放大，长按保存或直接扫码", Ui.SP_CAPTION,
+                                M3.ON_SURFACE_VARIANT, false);
+                        hint.setLayoutParams(ui.matchWrap(8));
+                        box.addView(hint);
 
-        TextView hint = ui.text("点图片可放大，长按保存或直接扫码", Ui.SP_CAPTION,
-                M3.ON_SURFACE_VARIANT, false);
-        hint.setLayoutParams(ui.matchWrap(8));
-        box.addView(hint);
-
-        ScrollView scroll = new ScrollView(act);
-        scroll.setVerticalScrollBarEnabled(false);
-        scroll.addView(box);
-
-        android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(act)
-                .setTitle("赞赏作者")
-                .setView(scroll)
-                .setPositiveButton("关闭", null)
-                .create();
-        if (style != null) {
-            style.apply(dlg);
-        }
-        dlg.show();
+                        sc.addView(box, new ScrollView.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT));
+                        Ui.capScrollHeight(act, sc, 0.56f);
+                        into.addView(sc, new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT));
+                    }
+                }, null);
     }
 
     /** 一键跳支付宝；没装就退回复制链接。 */
@@ -110,21 +110,27 @@ final class DonateSheet {
     }
 
     /** 点图片放大，方便扫码或长按保存。 */
-    private static void zoom(Activity act, ShellUpdateFlow.Style style, int resId, String title) {
-        Ui ui = new Ui(act);
-        ImageView iv = new ImageView(act);
-        iv.setImageResource(resId);
-        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        iv.setAdjustViewBounds(true);
-        iv.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(8));
-        android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(act)
-                .setTitle(title)
-                .setView(iv)
-                .setPositiveButton("关闭", null)
-                .create();
-        if (style != null) {
-            style.apply(dlg);
-        }
-        dlg.show();
+    private static void zoom(final Activity act, final ShellUpdateFlow.Style style,
+                             final int resId, final String title) {
+        final Ui ui = new Ui(act);
+        PopDialogs.centerCard(act, ui, title, null, null, "关闭",
+                new PopDialogs.Body() {
+                    @Override
+                    public void build(LinearLayout into) {
+                        ScrollView sc = new ScrollView(act);
+                        sc.setVerticalScrollBarEnabled(false);
+                        ImageView iv = new ImageView(act);
+                        iv.setImageResource(resId);
+                        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                        iv.setAdjustViewBounds(true);
+                        sc.addView(iv, new ScrollView.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT));
+                        Ui.capScrollHeight(act, sc, 0.62f);
+                        into.addView(sc, new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT));
+                    }
+                }, null);
     }
 }

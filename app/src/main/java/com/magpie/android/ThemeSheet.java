@@ -198,6 +198,7 @@ final class ThemeSheet {
         closeRow.addView(closeBtn);
         root.addView(closeRow);
 
+        Ui.capScrollHeight(act, scroll, 0.66f);
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
                 .create();

@@ -668,6 +668,7 @@ final class CacheCleaner {
         clean.setLayoutParams(ui.matchWrap(10));
         root.addView(clean);
 
+        Ui.capScrollHeight(act, scroll, 0.60f);
         AlertDialog dlg = new AlertDialog.Builder(act)
                 .setView(scroll)
                 .setPositiveButton("关闭", null)

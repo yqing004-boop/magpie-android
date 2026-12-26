@@ -2781,8 +2781,10 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         head.addView(ui.text("magpie 日志（最后 200 行）", Ui.SP_SUBTITLE, M3.ON_SURFACE, true), ui.weight(1));
         box.addView(head);
         LinearLayout scWrap = ui.column();
+        int logH = Math.min(ui.dp(420),
+                (int) (getResources().getDisplayMetrics().heightPixels * 0.52f));
         scWrap.addView(sc, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(420)));
+                ViewGroup.LayoutParams.MATCH_PARENT, logH));
         box.addView(scWrap);
 
         LinearLayout actions = ui.row();
@@ -3003,7 +3005,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
 
         final android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this)
                 .setTitle("AI 排查端口")
-                .setView(box)
+                .setView(Ui.cappedScroll(this, box, 0.60f))
                 .setPositiveButton("复制地址", (d, w) -> {
                     ClipboardManager cm =
                             (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
@@ -3058,6 +3060,7 @@ public class NativeHome extends Activity implements ChromeLoginSheet.Host {
         LinearLayout box = ui.column();
         box.setPadding(ui.dp(20), ui.dp(4), ui.dp(20), ui.dp(8));
         sc.addView(box);
+        Ui.capScrollHeight(this, sc, 0.58f);
 
         box.addView(ui.banner(R.drawable.ic_stethoscope,
                 "将收集一份完整的现场信息，用于定位问题。"));

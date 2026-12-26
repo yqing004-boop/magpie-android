@@ -3064,7 +3064,7 @@ public class AddProviderActivity extends Activity {
             box.addView(item);
         }
         AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle(title).setView(box).create();
+                .setTitle(title).setView(Ui.cappedScroll(this, box, 0.60f)).create();
         dlgHolder[0] = dlg;
         showDialogNoJump(dlg);
     }
@@ -3086,6 +3086,7 @@ public class AddProviderActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = ui.dp(12);
         box.addView(sv, lp);
+        Ui.capScrollHeight(this, sv, 0.58f);
         AlertDialog dlg = new AlertDialog.Builder(this)
                 .setView(box)
                 .setNegativeButton("关闭", null)
