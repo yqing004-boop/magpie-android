@@ -235,7 +235,10 @@ final class NativePageOverview extends NativePage {
         content.addView(PolishedViews.overviewHero(ui, u));
         content.addView(PolishedViews.trendCard(ui, host, u, i -> buildTrendRows(i, trendSeries)));
         View lv = liveCard();
-        content.addView(lv);
+        LinearLayout.LayoutParams lvlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lvlp.setMargins(ui.dp(16), ui.dp(2), ui.dp(16), ui.dp(8));
+        content.addView(lv, lvlp);
         content.addView(PolishedViews.speedCard(ui, u));
         content.addView(pingCard().view());
         pingCard().onShown();
@@ -839,7 +842,7 @@ final class NativePageOverview extends NativePage {
             }
         }
         if (liveOut == null) {
-            liveOut = new LiveOutput(host, ui, ui.design);
+            liveOut = new LiveOutput(host, ui, ui.design || ui.polished);
             // 页面重新装配（切周期/筛选/下拉刷新）后如果仍挂在当前 tab，接上长轮询。
             // 判 isAttached() 而不是 painted：首次装配时 painted 还是 false，
             // 那样会漏掉启动；而已经切走的页面（attached=false）又不该被重新拉起。

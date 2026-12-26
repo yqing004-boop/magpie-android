@@ -1237,7 +1237,8 @@ final class LivePanel {
                 View rv = (v);
                 if (rv instanceof TextView) {
                     TextView pt = (TextView) rv;
-                    pt.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
+                    pt.setTextColor(ui.col(M3.ON_SURFACE));
+                    pt.setTextSize(12f);
                     pt.setBackground(ui.round(ui.polishedInset(), 999f));
                     pt.setPadding(ui.dp(12), ui.dp(6), ui.dp(12), ui.dp(6));
                 }
