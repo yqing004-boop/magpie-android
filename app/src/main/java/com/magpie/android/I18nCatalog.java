@@ -4425,6 +4425,12 @@ final class I18nCatalog {
         m.put("• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 magpie-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件", R.string.i18n_4341);
         m.put("• 诊断增强：手工诊断包加入 App 轨迹与持久日志；AI 排查端口 /health 新增探活结果、维护锁、包类型与内核状态；/pack 与 state.json 补齐脱敏新字段与自动归档状态；App 更新、用量归档、脱敏保存与控制后台加载超时的失败会写入持久日志", R.string.i18n_4342);
         m.put("• 持久日志单文件上限从 50 MB 下调为 25 MB，轮转后最坏占用约 50 MB", R.string.i18n_4343);
+        m.put("• 路由页实装方案 B 动画：三段式流光管线、深色速度主卡（实时输出速度 + 均衡器动画）、2×2 额度进度格、其余供应商轻卡", R.string.i18n_4344);
+        m.put("回答了这个问题", R.string.i18n_4345);
+        m.put("回答失败 ", R.string.i18n_4346);
+        m.put("首选 · 回答中", R.string.i18n_4347);
+        m.put("首选 · 失败", R.string.i18n_4348);
+        m.put("首选 · 已答", R.string.i18n_4349);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -8839,6 +8845,12 @@ final class I18nCatalog {
         m.put("• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 magpie-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件", "• Added a \"Release page filename\" line below \"Downloading this time\" in the App update dialog (e.g. magpie-android-1.8.543-shell.apk), so you can pick the right file when downloading manually from the release page");
         m.put("• 诊断增强：手工诊断包加入 App 轨迹与持久日志；AI 排查端口 /health 新增探活结果、维护锁、包类型与内核状态；/pack 与 state.json 补齐脱敏新字段与自动归档状态；App 更新、用量归档、脱敏保存与控制后台加载超时的失败会写入持久日志", "• Diagnostics improvements: the manual diagnostics zip now includes the App trace and persistent log; the AI troubleshooting port /health now reports probe results, maintenance lock, package variant and kernel state; /pack and state.json include the new masking fields and auto-archive state; failures in App updates, usage archiving, masking saves and console load timeouts are now written to the persistent log");
         m.put("• 持久日志单文件上限从 50 MB 下调为 25 MB，轮转后最坏占用约 50 MB", "• Persistent log single-file limit reduced from 50 MB to 25 MB; worst-case usage after rotation is about 50 MB");
+        m.put("• 路由页实装方案 B 动画：三段式流光管线、深色速度主卡（实时输出速度 + 均衡器动画）、2×2 额度进度格、其余供应商轻卡", "• Route page now uses animation option B: a three-node glow pipeline, a dark speed hero card (live output speed + equalizer animation), a 2x2 quota grid, and compact cards for other providers");
+        m.put("回答了这个问题", "Answered this question");
+        m.put("回答失败 ", "Failed ");
+        m.put("首选 · 回答中", "Primary · Answering");
+        m.put("首选 · 失败", "Primary · Failed");
+        m.put("首选 · 已答", "Primary · Answered");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

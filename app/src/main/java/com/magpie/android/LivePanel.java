@@ -323,8 +323,10 @@ final class LivePanel {
         });
         body.addView(header, wrapLp());
 
-        // 策略说明
-        main.addView(policyNote(group));
+        // 策略说明（方案 B 精简时放到组件下方的小字里，不再单独占一行）
+        if (!ui.polished) {
+            main.addView(policyNote(group));
+        }
         // Agent → magpie
         java.util.LinkedHashMap<String, JSONObject> activeAgents = new java.util.LinkedHashMap<>();
         for (Entry en : list) {
@@ -347,7 +349,7 @@ final class LivePanel {
             main.addView(connector(lastAnsweredId(triesTree) != null,
                     NativeData.flag(route, "done"), NativeData.num(route, "status")));
         }
-        // 决策树（按 provider 分组）
+        // 决策树（按 provider 分组）；polished（方案 B）走深色主卡 + 轻卡布局
         main.addView(decisionTree(route));
         // 底部决策解释
         main.addView(bottomExplain(route));
@@ -475,67 +477,93 @@ final class LivePanel {
         return row;
     }
 
-    /** 精修版：左来源卡 —— 蓝色虚线感箭头 —— 右网关蓝框卡（拉直排布，不绕线）。 */
+    /** 方案 B：三段式流光管线（Agent → magpie → 路由组）+ 横向流光轨道。 */
     private View agentToMagpiePolished(java.util.List<JSONObject> routes, JSONObject group) {
-        LinearLayout row = ui.row();
-        row.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout wrap = ui.column();
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(ui.dp(18), ui.dp(8), ui.dp(18), ui.dp(10));
-        row.setLayoutParams(lp);
+        lp.setMargins(ui.dp(18), ui.dp(6), ui.dp(18), ui.dp(12));
+        wrap.setLayoutParams(lp);
+        wrap.setBackground(ui.roundStroke(ui.polishedInset(), 20f, ui.polishedLine(), 1f));
+        wrap.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(12));
 
-        LinearLayout left = ui.column();
-        for (JSONObject r : routes) {
-            String agent = NativeData.str(r, "agent", "");
-            String model = NativeData.str(r, "model", "");
-            String who = (agent == null || agent.isEmpty()) ? "等待请求" : NativeData.pretty(agent);
-            LinearLayout c = ui.column();
-            c.setBackground(ui.roundStroke(ui.polishedInset(), 14f, ui.polishedLine(), 1f));
-            c.setPadding(ui.dp(10), ui.dp(11), ui.dp(10), ui.dp(11));
-            c.setGravity(Gravity.CENTER_HORIZONTAL);
-            TextView n = ui.text(who, 14f, M3.ON_SURFACE, true);
-            n.setGravity(Gravity.CENTER);
-            n.setSingleLine(true);
-            n.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            c.addView(n);
-            if (model != null && !model.isEmpty()) {
-                TextView m = ui.text(shortModel(model), 10.5f, M3.ON_SURFACE_VARIANT, false);
-                m.setTypeface(android.graphics.Typeface.MONOSPACE);
-                m.setGravity(Gravity.CENTER);
-                m.setMaxLines(2);
-                m.setLineSpacing(0, 1.05f);
-                c.addView(m, ui.matchWrap(3));
-            }
-            LinearLayout.LayoutParams clp = ui.matchWrap(left.getChildCount() == 0 ? 0 : 8);
-            left.addView(c, clp);
-        }
-        row.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView arrow = ui.text("→", 15f, M3.PRIMARY, true);
-        arrow.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(ui.dp(24), ViewGroup.LayoutParams.WRAP_CONTENT);
-        row.addView(arrow, alp);
-
-        LinearLayout mag = ui.column();
-        mag.setBackground(ui.roundStroke(ui.col(M3.SECONDARY_CONTAINER), 14f, ui.col(M3.PRIMARY), 1.5f));
-        mag.setPadding(ui.dp(10), ui.dp(11), ui.dp(10), ui.dp(11));
-        mag.setGravity(Gravity.CENTER_HORIZONTAL);
-        TextView mt = ui.text("magpie", 14f, M3.PRIMARY, true);
-        mt.setGravity(Gravity.CENTER);
-        mag.addView(mt);
-        TextView addr = ui.text(magpieNodeLabel(host), 10.5f, M3.PRIMARY, false);
-        addr.setTypeface(android.graphics.Typeface.MONOSPACE);
-        addr.setGravity(Gravity.CENTER);
-        addr.setSingleLine(true);
-        mag.addView(addr, ui.matchWrap(3));
+        JSONObject r0 = routes.isEmpty() ? null : routes.get(0);
+        String agent = r0 == null ? "" : NativeData.str(r0, "agent", "");
+        String who = agent == null || agent.isEmpty() ? "等待请求" : NativeData.pretty(agent);
+        String model = r0 == null ? "" : NativeData.str(r0, "model", "");
         String routing = group == null ? "" : NativeData.str(group, "routing", "");
-        TextView chip = badge(routingLabel(routing),
-                ui.col(M3.PRIMARY_CONTAINER), ui.col(M3.ON_PRIMARY_CONTAINER));
-        LinearLayout.LayoutParams chlp = ui.wrap();
-        chlp.topMargin = ui.dp(6);
-        mag.addView(chip, chlp);
-        row.addView(mag, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        return row;
+        int enabled = r0 == null ? 1 : enabledCount(group, r0);
+        String grpName = groupName(group);
+
+        LinearLayout nodesRow = ui.row();
+        nodesRow.setGravity(Gravity.CENTER_VERTICAL);
+        nodesRow.addView(pipeNode(initialOf(who, "A"), who,
+                model.isEmpty() ? "Agent" : shortModel(model), false, 0), ui.weight(1));
+        nodesRow.addView(pipeNode("M", "magpie",
+                (routing == null || routing.isEmpty() ? "网关" : routingLabel(routing)),
+                true, 0), ui.weight(1));
+        nodesRow.addView(pipeNode(String.valueOf(Math.max(1, enabled)), "路由组",
+                grpName, false, 1), ui.weight(1));
+        wrap.addView(nodesRow, wrapLp());
+
+        RouteAnim.FlowTrackView track = new RouteAnim.FlowTrackView(host);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(8));
+        tlp.topMargin = ui.dp(10);
+        wrap.addView(track, tlp);
+
+        LinearLayout note = ui.row();
+        note.setGravity(Gravity.CENTER_VERTICAL);
+        TextView leftNote = ui.text(model == null || model.isEmpty() ? " " : model,
+                Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+        leftNote.setSingleLine(true);
+        leftNote.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        note.addView(leftNote, ui.weight(1));
+        TextView rightNote = ui.mono(magpieNodeLabel(host), Ui.SP_TINY, M3.ON_SURFACE_VARIANT);
+        rightNote.setSingleLine(true);
+        note.addView(rightNote);
+        LinearLayout.LayoutParams nlp = ui.matchWrap(8);
+        nlp.topMargin = ui.dp(9);
+        wrap.addView(note, nlp);
+        return wrap;
+    }
+
+    /** 方案 B 的一个管线节点：圆角小方块 + 名称 + 副标题。 */
+    private View pipeNode(String badgeText, String title, String sub, boolean primary, int kind) {
+        LinearLayout col = ui.column();
+        col.setGravity(Gravity.CENTER_HORIZONTAL);
+        col.setPadding(0, 0, 0, 0);
+        TextView bubble = ui.text(badgeText == null || badgeText.isEmpty() ? "?" : badgeText,
+                14f, primary ? M3.ON_PRIMARY : (kind == 1 ? M3.ON_TERTIARY_CONTAINER : M3.PRIMARY), true);
+        bubble.setGravity(Gravity.CENTER);
+        bubble.setSingleLine(true);
+        bubble.setBackground(ui.round(ui.col(primary ? M3.PRIMARY
+                : (kind == 1 ? M3.TERTIARY_CONTAINER : M3.SURFACE_CONTAINER_HIGH)), 13f));
+        col.addView(bubble, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
+        TextView name = ui.text(title, 11f, M3.ON_SURFACE, true);
+        name.setGravity(Gravity.CENTER);
+        name.setSingleLine(true);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        col.addView(name, ui.matchWrap(6));
+        TextView subTv = ui.text(sub == null ? "" : sub, 9f,
+                M3.ON_SURFACE_VARIANT, false);
+        subTv.setGravity(Gravity.CENTER);
+        subTv.setSingleLine(true);
+        subTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        col.addView(subTv, ui.matchWrap(2));
+        return col;
+    }
+
+    private static String initialOf(String s, String fallback) {
+        if (s == null) {
+            return fallback;
+        }
+        String t = s.trim();
+        if (t.isEmpty()) {
+            return fallback;
+        }
+        return t.length() >= 2 ? t.substring(0, 2).toUpperCase(java.util.Locale.US)
+                : t.toUpperCase(java.util.Locale.US);
     }
 
     /** 网页样式的 Agent 卡：● 名称 + 模型（等宽小字），圆角居中，无抬头。 */
@@ -580,6 +608,9 @@ final class LivePanel {
 
     /** 决策树主体：order[] 按 provider 分组，每组一行供应商 + 其下可展开的账号行。 */
     private View decisionTree(JSONObject route) {
+        if (ui.polished) {
+            return decisionTreeB(route);
+        }
         LinearLayout wrap = ui.column();
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -624,6 +655,436 @@ final class LivePanel {
             shown++;
         }
         return wrap;
+    }
+
+    /** 方案 B：深色速度主卡（当前回答供应商）+ 其余供应商轻卡。 */
+    private View decisionTreeB(JSONObject route) {
+        LinearLayout wrap = ui.column();
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(ui.dp(18), ui.dp(0), ui.dp(18), ui.dp(4));
+        wrap.setLayoutParams(lp);
+
+        JSONArray order = NativeData.arr(route, "order");
+        if (order.length() == 0) {
+            return wrap;
+        }
+        JSONArray tries = NativeData.arr(route, "tries");
+        String answeredId = lastAnsweredId(tries);
+
+        java.util.LinkedHashMap<String, java.util.LinkedHashMap<String, java.util.List<JSONObject>>> byProv =
+                new java.util.LinkedHashMap<>();
+        for (int i = 0; i < order.length(); i++) {
+            JSONObject w = order.optJSONObject(i);
+            if (w == null) {
+                continue;
+            }
+            String prov = NativeData.str(w, "provider", "");
+            if (prov.isEmpty()) {
+                prov = NativeData.str(w, "name", "");
+            }
+            if (prov.isEmpty()) {
+                prov = "?";
+            }
+            String id = NativeData.str(w, "id", "");
+            if (id.isEmpty()) {
+                id = "?";
+            }
+            java.util.LinkedHashMap<String, java.util.List<JSONObject>> groups = byProv.get(prov);
+            if (groups == null) {
+                groups = new java.util.LinkedHashMap<>();
+                byProv.put(prov, groups);
+            }
+            java.util.List<JSONObject> same = groups.get(id);
+            if (same == null) {
+                same = new java.util.ArrayList<>();
+                groups.put(id, same);
+            }
+            same.add(w);
+        }
+
+        String pickProv = null;
+        String pickId = null;
+        java.util.List<JSONObject> pickItems = null;
+        for (java.util.Map.Entry<String, java.util.LinkedHashMap<String, java.util.List<JSONObject>>> pe
+                : byProv.entrySet()) {
+            for (java.util.Map.Entry<String, java.util.List<JSONObject>> ae : pe.getValue().entrySet()) {
+                if (ae.getKey() != null && ae.getKey().equals(answeredId)) {
+                    pickProv = pe.getKey();
+                    pickId = ae.getKey();
+                    pickItems = ae.getValue();
+                    break;
+                }
+            }
+            if (pickItems != null) {
+                break;
+            }
+        }
+        if (pickItems == null) {
+            java.util.Map.Entry<String, java.util.LinkedHashMap<String, java.util.List<JSONObject>>> pe =
+                    byProv.entrySet().iterator().next();
+            java.util.Map.Entry<String, java.util.List<JSONObject>> ae =
+                    pe.getValue().entrySet().iterator().next();
+            pickProv = pe.getKey();
+            pickId = ae.getKey();
+            pickItems = ae.getValue();
+        }
+
+        wrap.addView(bHeroCard(route, pickProv, pickItems, tries, answeredId), wrapLp());
+        try {
+            View ctx = CtxInline.inline((android.app.Activity) host, ui, route);
+            LinearLayout.LayoutParams clp = ui.matchWrap(0);
+            clp.topMargin = ui.dp(8);
+            wrap.addView(ctx, clp);
+        } catch (Throwable ignored) {
+        }
+
+        // 其余供应商/账号做成轻卡，两列排布
+        LinearLayout grid = null;
+        int col = 0;
+        for (java.util.Map.Entry<String, java.util.LinkedHashMap<String, java.util.List<JSONObject>>> pe
+                : byProv.entrySet()) {
+            for (java.util.Map.Entry<String, java.util.List<JSONObject>> ae : pe.getValue().entrySet()) {
+                if (pe.getKey().equals(pickProv) && ae.getKey().equals(pickId)) {
+                    continue;
+                }
+                if (grid == null || col == 0) {
+                    grid = ui.row();
+                    grid.setGravity(Gravity.TOP);
+                    LinearLayout.LayoutParams glp = ui.matchWrap(0);
+                    glp.topMargin = ui.dp(10);
+                    wrap.addView(grid, glp);
+                }
+                View card = bOtherCard(route, pe.getKey(), ae.getValue());
+                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                cp.leftMargin = col == 1 ? ui.dp(8) : 0;
+                cp.rightMargin = col == 0 ? ui.dp(8) : 0;
+                grid.addView(card, cp);
+                col++;
+                if (col == 2) {
+                    col = 0;
+                }
+            }
+        }
+        if (grid != null && col == 1) {
+            View filler = new View(host);
+            LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(
+                    0, ui.dp(1), 1f);
+            fp.leftMargin = ui.dp(8);
+            grid.addView(filler, fp);
+        }
+        return wrap;
+    }
+
+    /** 方案 B 深色主卡：当前回答供应商的速度、2×2 额度、回答状态。 */
+    private View bHeroCard(JSONObject route, String provKey, java.util.List<JSONObject> items,
+                           JSONArray tries, String answeredId) {
+        final JSONObject w0 = items.get(0);
+        String label;
+        try {
+            label = providerDisplay(provKey, w0);
+        } catch (Throwable t) {
+            label = provKey == null || provKey.isEmpty() ? "Provider" : provKey;
+        }
+        final String model = shortModel(NativeData.str(w0, "model", ""));
+        final boolean done = NativeData.flag(route, "done");
+        final int status = NativeData.num(route, "status");
+
+        LinearLayout card = ui.column();
+        GradientDrawable bg = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                new int[]{0xFF162235, 0xFF1E304A});
+        bg.setCornerRadius(ui.dp(24));
+        card.setBackground(bg);
+        card.setPadding(ui.dp(16), ui.dp(15), ui.dp(16), ui.dp(13));
+
+        LinearLayout top = ui.row();
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView name = ui.textColor(label, 14f, 0xFFFFFFFF, true);
+        name.setSingleLine(true);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        top.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        String tagText;
+        int tagColor;
+        if (!done) {
+            tagText = "首选 · 回答中";
+            tagColor = 0xFF38D9A9;
+        } else if (status >= 400) {
+            tagText = "首选 · 失败";
+            tagColor = 0xFFFF8A80;
+        } else {
+            tagText = "首选 · 已答";
+            tagColor = 0xFF38D9A9;
+        }
+        TextView tag = ui.textColor(tagText, 9.5f, tagColor, true);
+        tag.setSingleLine(true);
+        tag.setBackground(ui.round(0x2238D9A9, 999f));
+        tag.setPadding(ui.dp(7), ui.dp(3), ui.dp(7), ui.dp(3));
+        LinearLayout.LayoutParams tagLp = ui.wrap();
+        tagLp.leftMargin = ui.dp(6);
+        top.addView(tag, tagLp);
+
+        if (!model.isEmpty()) {
+            TextView mt = ui.textColor(model, 9.5f, 0xFF93A8C9, false);
+            mt.setSingleLine(true);
+            mt.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams mlp = ui.wrap();
+            mlp.leftMargin = ui.dp(8);
+            top.addView(mt, mlp);
+        }
+        card.addView(top);
+
+        long speed = speedOf(route);
+        LinearLayout mid = ui.row();
+        mid.setGravity(Gravity.BOTTOM);
+        LinearLayout.LayoutParams midLp = ui.matchWrap(0);
+        midLp.topMargin = ui.dp(12);
+        TextView lab = ui.textColor("输出速度", 10f, 0xFF93A8C9, false);
+        mid.addView(lab);
+        TextView num = ui.textColor(speed > 0 ? String.valueOf(speed) : "—",
+                34f, 0xFF38D9A9, true);
+        num.setFontFeatureSettings("tnum");
+        LinearLayout.LayoutParams numLp = ui.wrap();
+        numLp.leftMargin = ui.dp(8);
+        mid.addView(num, numLp);
+        TextView unit = ui.textColor(" token/秒", 11f, 0xFFB8C7DE, false);
+        LinearLayout.LayoutParams ulp = ui.wrap();
+        ulp.leftMargin = ui.dp(4);
+        ulp.bottomMargin = ui.dp(3);
+        mid.addView(unit, ulp);
+        RouteAnim.EqView eq = new RouteAnim.EqView(host);
+        LinearLayout.LayoutParams eqLp = new LinearLayout.LayoutParams(ui.dp(62), ui.dp(36));
+        eqLp.leftMargin = ui.dp(10);
+        mid.addView(eq, eqLp);
+        card.addView(mid, midLp);
+
+        // 2×2 额度格
+        if (!items.isEmpty()) {
+            LinearLayout row = null;
+            int col = 0;
+            int max = Math.min(items.size(), 4);
+            for (int i = 0; i < max; i++) {
+                if (row == null || col == 0) {
+                    row = ui.row();
+                    LinearLayout.LayoutParams rlp = ui.matchWrap(0);
+                    rlp.topMargin = ui.dp(12);
+                    card.addView(row, rlp);
+                }
+                View stat = bQuotaStat(items.get(i));
+                LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                sp.leftMargin = col == 1 ? ui.dp(5) : 0;
+                sp.rightMargin = col == 0 ? ui.dp(5) : 0;
+                row.addView(stat, sp);
+                col++;
+                if (col == 2) {
+                    col = 0;
+                }
+            }
+            if (row != null && col == 1) {
+                row.addView(new View(host), new LinearLayout.LayoutParams(0, 1, 1f));
+            }
+        }
+
+        // 底部回答状态
+        LinearLayout ans = ui.row();
+        ans.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams alp = ui.matchWrap(0);
+        alp.topMargin = ui.dp(12);
+        RouteAnim.PulseDotView dot = new RouteAnim.PulseDotView(host);
+        dot.setColor(done && status >= 400 ? 0xFFFF8A80 : 0xFF38D9A9);
+        ans.addView(dot, new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16)));
+        String ansText;
+        if (!done) {
+            ansText = "回答中…";
+        } else if (status >= 400) {
+            ansText = "回答失败 " + status;
+        } else {
+            ansText = "回答了这个问题";
+        }
+        TextView at = ui.textColor(ansText, 11.5f, done && status >= 400 ? 0xFFFF8A80 : 0xFF38D9A9, true);
+        LinearLayout.LayoutParams atlp = ui.wrap();
+        atlp.leftMargin = ui.dp(6);
+        ans.addView(at, atlp);
+        String tail = !done ? answeringTail(route) : "";
+        if (tail != null && tail.startsWith(" · ")) {
+            tail = tail.substring(3);
+        }
+        if (tail == null || tail.isEmpty()) {
+            tail = speed > 0 ? speed + " token/秒" : "";
+        }
+        if (!tail.isEmpty()) {
+            TextView rt = ui.textColor(tail, 9.5f, 0xFF93A8C9, false);
+            rt.setSingleLine(true);
+            rt.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            rlp.leftMargin = ui.dp(8);
+            ans.addView(rt, rlp);
+        }
+        card.addView(ans, alp);
+        ui.clickable(card, bg);
+        final JSONObject mine = route;
+        card.setOnClickListener(v -> {
+            if (mine != null) {
+                CtxSheet.show((android.app.Activity) host, ui, mine);
+            }
+        });
+        return card;
+    }
+
+    /** 深色主卡里的一格额度：标签、剩余百分比、进度条、数值。 */
+    private View bQuotaStat(JSONObject w) {
+        LinearLayout box = ui.column();
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0x14FFFFFF);
+        bg.setCornerRadius(ui.dp(12));
+        box.setBackground(bg);
+        box.setPadding(ui.dp(10), ui.dp(8), ui.dp(10), ui.dp(7));
+
+        double used = NativeData.dec(w, "used");
+        double amount = NativeData.dec(w, "amount");
+        double limit = NativeData.dec(w, "limit");
+        double remain;
+        if (used > 0) {
+            remain = 100.0 - used;
+        } else if (limit > 0) {
+            remain = amount * 100.0 / limit;
+        } else {
+            remain = 0;
+        }
+        remain = Math.max(0, Math.min(100, remain));
+        String unit = Zh.of(NativeData.str(w, "unit", ""));
+        String label = unit.isEmpty() ? "额度" : unit;
+        if (label.length() > 12) {
+            label = label.substring(0, 12) + "…";
+        }
+
+        LinearLayout top = ui.row();
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView lt = ui.textColor(label, 9.5f, 0xFFB8C7DE, false);
+        lt.setSingleLine(true);
+        lt.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        top.addView(lt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView pct = ui.textColor(Math.round(remain) + "%", 11f, 0xFF38D9A9, true);
+        pct.setFontFeatureSettings("tnum");
+        top.addView(pct);
+        box.addView(top, wrapLp());
+
+        LinearLayout track = new LinearLayout(host);
+        track.setOrientation(LinearLayout.HORIZONTAL);
+        track.setBackground(ui.round(0x26FFFFFF, 999f));
+        LinearLayout.LayoutParams tlp = ui.matchWrap(0);
+        tlp.topMargin = ui.dp(6);
+        View fill = new View(host);
+        GradientDrawable fg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{0xFF2E7CF6, 0xFF38D9A9});
+        fg.setCornerRadius(ui.dp(4));
+        fill.setBackground(fg);
+        int p = Math.max(1, (int) Math.round(remain));
+        track.addView(fill, new LinearLayout.LayoutParams(0, ui.dp(4), (float) p));
+        if (p < 100) {
+            track.addView(new View(host), new LinearLayout.LayoutParams(0, ui.dp(4), (float) (100 - p)));
+        }
+        box.addView(track, tlp);
+
+        String meta;
+        if (limit > 0) {
+            meta = brief(amount) + " / " + brief(limit) + (unit.isEmpty() ? "" : " " + unit);
+        } else {
+            meta = "已用 " + NativeData.percent(used);
+        }
+        JSONArray renews = NativeData.arr(w, "renews");
+        if (renews.length() > 0) {
+            String u = NativeData.until(renews.optString(0, ""));
+            if (!u.isEmpty()) {
+                meta += " · " + u + "重置";
+            }
+        }
+        TextView mt = ui.textColor(meta, 8f, 0xFF93A8C9, false);
+        mt.setSingleLine(true);
+        mt.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams mlp = ui.matchWrap(0);
+        mlp.topMargin = ui.dp(5);
+        box.addView(mt, mlp);
+        return box;
+    }
+
+    /** 其余供应商/账号轻卡（两列时每张占一半宽）。 */
+    private View bOtherCard(JSONObject route, String provKey, java.util.List<JSONObject> items) {
+        JSONObject w = items.get(0);
+        String label;
+        try {
+            label = providerDisplay(provKey, w);
+        } catch (Throwable t) {
+            label = provKey == null || provKey.isEmpty() ? "Provider" : provKey;
+        }
+        String who = NativeData.str(w, "who", "");
+        LinearLayout card = ui.column();
+        card.setBackground(ui.roundStroke(ui.polishedInset(), 16f, ui.polishedLine(), 1f));
+        card.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+
+        LinearLayout top = ui.row();
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        View dot = new View(host);
+        GradientDrawable dg = new GradientDrawable();
+        dg.setShape(GradientDrawable.OVAL);
+        dg.setColor(ui.col(M3.OUTLINE_VARIANT));
+        dot.setBackground(dg);
+        top.addView(dot, new LinearLayout.LayoutParams(ui.dp(7), ui.dp(7)));
+        TextView name = ui.text(label, 11.5f, M3.ON_SURFACE, true);
+        name.setSingleLine(true);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        nlp.leftMargin = ui.dp(6);
+        top.addView(name, nlp);
+        card.addView(top);
+
+        String sub = who == null || who.isEmpty() ? shortModel(NativeData.str(w, "model", "")) : who;
+        String quota = quotaText(w);
+        if (quota != null && !quota.isEmpty()) {
+            sub = sub.isEmpty() ? quota : sub + " · " + quota;
+        }
+        TextView st = ui.text(sub, 9.5f, M3.ON_SURFACE_VARIANT, false);
+        st.setSingleLine(true);
+        st.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams slp = ui.matchWrap(0);
+        slp.topMargin = ui.dp(5);
+        card.addView(st, slp);
+        ui.clickable(card, ui.roundStroke(ui.polishedInset(), 16f, ui.polishedLine(), 1f));
+        final JSONObject mine = route;
+        card.setOnClickListener(v -> {
+            if (mine != null) {
+                CtxSheet.show((android.app.Activity) host, ui, mine);
+            }
+        });
+        return card;
+    }
+
+    /** 当前速度：进行中用实时估算，完成后用最后一次 try 的耗时估算。 */
+    private long speedOf(JSONObject route) {
+        long live = LiveOutput.liveSpeed(route, System.currentTimeMillis());
+        if (live > 0) {
+            return live;
+        }
+        JSONArray tries = NativeData.arr(route, "tries");
+        long estTok = NativeData.num(route, "estTok");
+        for (int i = tries.length() - 1; i >= 0; i--) {
+            JSONObject t = tries.optJSONObject(i);
+            if (t == null) {
+                continue;
+            }
+            long out = NativeData.num(t, "out");
+            long tok = out > 0 ? out : estTok;
+            double ms = NativeData.dec(t, "ms");
+            if (ms > 0 && tok > 0) {
+                return Math.round(tok * 1000.0 / ms);
+            }
+        }
+        return 0;
     }
 
     /** 最后一个「成功」try 的 id（没有成功的就退回最后一条 try 的 id）。 */

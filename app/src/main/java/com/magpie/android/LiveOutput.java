@@ -498,7 +498,7 @@ final class LiveOutput {
      *
      * <p>解码起点 = 这条 try 的开始时刻 + 首字耗时。首字还没到（ttft=0）就没有速度可算。
      */
-    private static long liveSpeed(JSONObject route, long now) {
+    static long liveSpeed(JSONObject route, long now) {
         long estTok = NativeData.num(route, "estTok");
         if (estTok <= 0) {
             return 0;

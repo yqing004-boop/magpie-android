@@ -4344,4 +4344,10 @@
     <string name="i18n_4341" formatted="false">"• Added a \"Release page filename\" line below \"Downloading this time\" in the App update dialog (e.g. magpie-android-1.8.543-shell.apk), so you can pick the right file when downloading manually from the release page"</string>
     <string name="i18n_4342" formatted="false">"• Diagnostics improvements: the manual diagnostics zip now includes the App trace and persistent log; the AI troubleshooting port /health now reports probe results, maintenance lock, package variant and kernel state; /pack and state.json include the new masking fields and auto-archive state; failures in App updates, usage archiving, masking saves and console load timeouts are now written to the persistent log"</string>
     <string name="i18n_4343" formatted="false">"• Persistent log single-file limit reduced from 50 MB to 25 MB; worst-case usage after rotation is about 50 MB"</string>
+    <string name="i18n_4344" formatted="false">"• Route page now uses animation option B: a three-node glow pipeline, a dark speed hero card (live output speed + equalizer animation), a 2x2 quota grid, and compact cards for other providers"</string>
+    <string name="i18n_4345" formatted="false">"Answered this question"</string>
+    <string name="i18n_4346" formatted="false">"Failed "</string>
+    <string name="i18n_4347" formatted="false">"Primary · Answering"</string>
+    <string name="i18n_4348" formatted="false">"Primary · Failed"</string>
+    <string name="i18n_4349" formatted="false">"Primary · Answered"</string>
 </resources>
