@@ -4417,6 +4417,13 @@ final class I18nCatalog {
         m.put("• App 更新弹窗「本次下载」上方新增小技巧提示：大陆用户下载慢时，可打开发布页复制链接发给豆包，用豆包工作模式下载后发给你", R.string.i18n_4333);
         m.put("发布页对应文件名：", R.string.i18n_4334);
         m.put("• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 上游服务-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件", R.string.i18n_4335);
+        m.put("收集 App 轨迹", R.string.i18n_4336);
+        m.put("收集网关日志（持久日志优先）", R.string.i18n_4337);
+        m.put("网关维护中: ", R.string.i18n_4338);
+        m.put("内置 bun 版: ", R.string.i18n_4339);
+        m.put("内核已安装: ", R.string.i18n_4340);
+        m.put("• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 magpie-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件", R.string.i18n_4341);
+        m.put("• 诊断增强：手工诊断包加入 App 轨迹与持久日志；AI 排查端口 /health 新增探活结果、维护锁、包类型与内核状态；/pack 与 state.json 补齐脱敏新字段与自动归档状态；App 更新、用量归档、脱敏保存与控制后台加载超时的失败会写入持久日志", R.string.i18n_4342);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -8823,6 +8830,13 @@ final class I18nCatalog {
         m.put("• App 更新弹窗「本次下载」上方新增小技巧提示：大陆用户下载慢时，可打开发布页复制链接发给豆包，用豆包工作模式下载后发给你", "• Added a tip above \"Downloading this time\" in the App update dialog: if downloads are slow in mainland China, open the release page, copy its link to Doubao, and let Doubao download the file in Work mode and send it to you");
         m.put("发布页对应文件名：", "Release page filename: ");
         m.put("• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 上游服务-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件", "• Added a \"Release page filename\" line below \"Downloading this time\" in the App update dialog (e.g. 上游服务-android-1.8.543-shell.apk), so you can pick the right file when downloading manually from the release page");
+        m.put("收集 App 轨迹", "Collecting App trace");
+        m.put("收集网关日志（持久日志优先）", "Collecting gateway log (persistent log first)");
+        m.put("网关维护中: ", "Gateway maintenance: ");
+        m.put("内置 bun 版: ", "Bundled Bun build: ");
+        m.put("内核已安装: ", "Kernel installed: ");
+        m.put("• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 magpie-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件", "• Added a \"Release page filename\" line below \"Downloading this time\" in the App update dialog (e.g. magpie-android-1.8.543-shell.apk), so you can pick the right file when downloading manually from the release page");
+        m.put("• 诊断增强：手工诊断包加入 App 轨迹与持久日志；AI 排查端口 /health 新增探活结果、维护锁、包类型与内核状态；/pack 与 state.json 补齐脱敏新字段与自动归档状态；App 更新、用量归档、脱敏保存与控制后台加载超时的失败会写入持久日志", "• Diagnostics improvements: the manual diagnostics zip now includes the App trace and persistent log; the AI troubleshooting port /health now reports probe results, maintenance lock, package variant and kernel state; /pack and state.json include the new masking fields and auto-archive state; failures in App updates, usage archiving, masking saves and console load timeouts are now written to the persistent log");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

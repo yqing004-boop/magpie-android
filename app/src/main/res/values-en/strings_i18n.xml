@@ -4336,4 +4336,11 @@
     <string name="i18n_4333" formatted="false">"• Added a tip above \"Downloading this time\" in the App update dialog: if downloads are slow in mainland China, open the release page, copy its link to Doubao, and let Doubao download the file in Work mode and send it to you"</string>
     <string name="i18n_4334" formatted="false">"Release page filename: "</string>
     <string name="i18n_4335" formatted="false">"• Added a \"Release page filename\" line below \"Downloading this time\" in the App update dialog (e.g. 上游服务-android-1.8.543-shell.apk), so you can pick the right file when downloading manually from the release page"</string>
+    <string name="i18n_4336" formatted="false">"Collecting App trace"</string>
+    <string name="i18n_4337" formatted="false">"Collecting gateway log (persistent log first)"</string>
+    <string name="i18n_4338" formatted="false">"Gateway maintenance: "</string>
+    <string name="i18n_4339" formatted="false">"Bundled Bun build: "</string>
+    <string name="i18n_4340" formatted="false">"Kernel installed: "</string>
+    <string name="i18n_4341" formatted="false">"• Added a \"Release page filename\" line below \"Downloading this time\" in the App update dialog (e.g. magpie-android-1.8.543-shell.apk), so you can pick the right file when downloading manually from the release page"</string>
+    <string name="i18n_4342" formatted="false">"• Diagnostics improvements: the manual diagnostics zip now includes the App trace and persistent log; the AI troubleshooting port /health now reports probe results, maintenance lock, package variant and kernel state; /pack and state.json include the new masking fields and auto-archive state; failures in App updates, usage archiving, masking saves and console load timeouts are now written to the persistent log"</string>
 </resources>

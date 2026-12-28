@@ -378,6 +378,10 @@ final class UsageArchive {
                 success = true;
             } catch (Exception e) {
                 AppTrace.add("storage", "archive: " + e.getClass().getSimpleName());
+                GatewayService.appendLog("[archive] "
+                        + (automatic ? "auto" : "manual")
+                        + " failed: " + e.getClass().getSimpleName()
+                        + " stage=" + stage);
                 if (compatFailure != null) {
                     message = L("用量归档格式与当前 App 不兼容，已跳过自动归档：", "Usage archive format is incompatible; auto-archiving skipped: ") + compatFailure;
                     try { sp(ctx).edit().putString(K_COMPAT, compatFailure).apply(); } catch (Throwable ignored) {}

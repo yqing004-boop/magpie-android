@@ -350,6 +350,15 @@ public final class DiagServer {
                     Prefs.browserHost(ctx), GatewayService.gatewayPort(ctx)));
             o.put("web_port_open", GatewayService.portOpen(
                     Prefs.browserHost(ctx), GatewayService.webPort(ctx)));
+            o.put("maintenance", GatewayMaintenance.isStoppingWrites());
+            o.put("bundled_bun", GatewayService.isBundledBun(ctx));
+            o.put("kernel_installed", GatewayService.kernelInstalled(ctx));
+            int probe = GatewayService.gatewayHttpState(ctx,
+                    GatewayService.webPort(ctx), 0L);
+            o.put("web_probe", probe == GatewayService.GW_PROBE_OK ? "ok"
+                    : probe == GatewayService.GW_PROBE_BAD_KEY ? "bad_key" : "fail");
+            String why = GatewayService.lastProbeWhy();
+            o.put("web_probe_why", why == null ? "" : why);
         } catch (Exception e) {
             try {
                 o.put("error", DiagnosticsPack.safe(e.getMessage()));
@@ -457,6 +466,10 @@ public final class DiagServer {
                     DiagnosticsPack.version(ctx)));
             o.put("log", maskedLog(1000));
             o.put("crash", DiagnosticsPack.crashLog());
+            try {
+                o.put("state", new JSONObject(DiagnosticsPack.stateSafe(ctx)));
+            } catch (Exception ignored) {
+            }
             o.put("plugins", DiagnosticsPack.pluginsSafe(ctx));
             o.put("plugins_state", DiagnosticsPack.pluginsStateSafe(ctx));
             o.put("files", DiagnosticsPack.filesTree(ctx));

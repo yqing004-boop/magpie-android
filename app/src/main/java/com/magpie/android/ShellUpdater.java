@@ -208,6 +208,8 @@ public final class ShellUpdater {
         if (msg.length() > 220) {
             msg = msg.substring(0, 220) + "…";
         }
+        AppTrace.add("update", "check failed: " + msg);
+        GatewayService.appendLog("[update] check failed: " + msg);
         return new Result("", "", "", msg);
     }
 

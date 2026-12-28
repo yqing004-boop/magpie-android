@@ -224,8 +224,13 @@ final class DiagnosticsPack {
             report(p, i++, "读取设备与版本信息");
             put(z, "info.txt", buildInfo(act, ver));
 
-            report(p, i++, "收集网关日志（3000 行）");
-            put(z, "magpie.log", safe(GatewayService.lastLog(3000)));
+            report(p, i++, "收集网关日志（持久日志优先）");
+            String persisted = GatewayService.logFileTail(400_000);
+            put(z, "magpie.log", safe(persisted == null || persisted.isEmpty()
+                    ? GatewayService.lastLog(3000) : persisted));
+
+            report(p, i++, "收集 App 轨迹");
+            put(z, "apptrace.txt", safe(AppTrace.dump()));
 
             report(p, i++, "读取崩溃日志");
             put(z, "crash.txt", crashLog());
@@ -318,6 +323,13 @@ final class DiagnosticsPack {
         sb.append("局域网共享: ").append(Prefs.lan(ctx) ? "开" : "关").append('\n');
         sb.append("保活: ").append(Prefs.autostart(ctx) ? "开机自启开" : "关").append('\n');
         sb.append("网关就绪: ").append(GatewayService.isReady() ? "是" : "否").append('\n');
+        try {
+            sb.append("网关维护中: ")
+                    .append(GatewayMaintenance.isStoppingWrites() ? "是" : "否").append('\n');
+        } catch (Throwable ignored) {
+        }
+        sb.append("内置 bun 版: ").append(GatewayService.isBundledBun(ctx) ? "是" : "否").append('\n');
+        sb.append("内核已安装: ").append(GatewayService.kernelInstalled(ctx) ? "是" : "否").append('\n');
         sb.append("内核更新中: ").append(Updater.isRunning() ? "是" : "否").append('\n');
         sb.append("UID: ").append(android.os.Process.myUid()).append('\n');
 
@@ -393,7 +405,7 @@ final class DiagnosticsPack {
         }
     }
 
-    private static String stateSafe(Context ctx) {
+    static String stateSafe(Context ctx) {
         try {
             MagpieApi.Result r = MagpieApi.stateLast(ctx);
             if (!r.ok()) {
@@ -408,7 +420,8 @@ final class DiagnosticsPack {
                 // 白名单：脱敏相关 + 语言 + 代理（无凭据）+ 模型选择
                 for (String k : new String[]{"redact", "redactPersonal", "redactModel",
                         "redactModelName", "redactModelOff", "redactShape",
-                        "redactWordsAnyCase", "lang", "proxy", "pluginProxy",
+                        "redactKinds", "redactWordsAnyCase", "redactWordsWhole",
+                        "lang", "proxy", "pluginProxy",
                         "lan", "gatewayMode", "theme", "noAutoUpdate",
                         "updateChannel", "vision", "trayUsageEvery", "dayStart"}) {
                     if (settings.has(k)) {
@@ -420,7 +433,24 @@ final class DiagnosticsPack {
                     // 只留数量，不留词内容
                     s.put("redactWordsCount", words.length());
                 }
+                JSONArray rules = settings.optJSONArray("redactRules");
+                if (rules != null) {
+                    // 规则内容可能含用户自定义正则，只留条数
+                    s.put("redactRulesCount", rules.length());
+                }
                 out.put("settings", s);
+            }
+            try {
+                JSONObject arch = new JSONObject();
+                arch.put("keepDays", UsageArchive.keepDays(ctx));
+                arch.put("autoEnabled", UsageArchive.autoEnabled(ctx));
+                arch.put("intervalDays", UsageArchive.autoIntervalDays(ctx));
+                arch.put("lastAuto", UsageArchive.lastAutoArchiveTs(ctx));
+                arch.put("lastCheck", UsageArchive.lastCheckTs(ctx));
+                arch.put("nextDue", UsageArchive.nextAutoDueTs(ctx));
+                arch.put("compatIssue", UsageArchive.compatIssue(ctx));
+                out.put("usageArchive", arch);
+            } catch (Throwable ignored) {
             }
             return out.toString(2);
         } catch (Exception e) {

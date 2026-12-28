@@ -393,6 +393,7 @@ final class ShellUpdateFlow {
                 } else {
                     error = e.getMessage();
                     Log.w(TAG, "下载 APK 失败: " + e);
+                    logUpdate("download failed: " + e);
                 }
             }
             final File file = apk;
@@ -435,6 +436,7 @@ final class ShellUpdateFlow {
                 ApkVerify.Result vr = ApkVerify.check(act, file);
                 if (!vr.ok) {
                     Log.w(TAG, "更新包校验不通过: " + vr.reason);
+                    logUpdate("verify failed: " + vr.reason);
                     deleteQuietly(file);
                     AlertDialog bad = new AlertDialog.Builder(act)
                             .setTitle(I18n.t("更新包校验不通过"))
@@ -482,8 +484,14 @@ final class ShellUpdateFlow {
             act.startActivity(i);
         } catch (Exception e) {
             Log.w(TAG, "拉起安装器失败: " + e);
+            logUpdate("install failed: " + e);
             I18n.toast(act, R.string.shell_install_failed, Toast.LENGTH_LONG).show();
         }
+    }
+
+    private static void logUpdate(String msg) {
+        AppTrace.add("update", msg);
+        GatewayService.appendLog("[update] " + msg);
     }
 
     /** 下载进度回调（have/total，total<=0 表示长度未知）。 */

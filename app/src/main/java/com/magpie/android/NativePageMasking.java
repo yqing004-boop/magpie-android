@@ -2070,6 +2070,7 @@ final class NativePageMasking extends NativePage {
                     refresh(true);
                 } else {
                     status.setText(I18n.t(L("保存失败：", "Save failed: ") + r.why()));
+                    logMasking("custom rules save failed: " + r.why());
                 }
             });
         });
@@ -2468,6 +2469,7 @@ final class NativePageMasking extends NativePage {
                     if (!r.ok() || r.json() == null) {
                         summary.setTextColor(ui.col(M3.ERROR));
                         summary.setText(I18n.t(L("测试失败：", "Test failed: ") + (r != null ? r.why() : "")));
+                        logMasking("sandbox failed: " + (r != null ? r.why() : "null"));
                         return;
                     }
                     org.json.JSONObject j = r.json();
@@ -2706,6 +2708,7 @@ final class NativePageMasking extends NativePage {
     private MagpieApi.Result postFullSettings(JSONObject localSettings, String key, Object value) {
         MagpieApi.Result fresh = MagpieApi.get(host, "/api/settings", 8000, 15000);
         if (!fresh.ok() || fresh.json() == null) {
+            logMasking("settings GET failed: " + (fresh == null ? "null" : fresh.why()));
             return fresh;
         }
         org.json.JSONObject base = fresh.json();
@@ -2724,7 +2727,16 @@ final class NativePageMasking extends NativePage {
                 base.put("redactWords", new org.json.JSONArray());
             }
         } catch (Exception ignored) {}
-        return MagpieApi.post(host, "/api/settings", base.toString(), 20000);
+        MagpieApi.Result res = MagpieApi.post(host, "/api/settings", base.toString(), 20000);
+        if (res != null && !res.ok()) {
+            logMasking("settings save failed: " + res.why());
+        }
+        return res;
+    }
+
+    private static void logMasking(String msg) {
+        AppTrace.add("masking", msg);
+        GatewayService.appendLog("[masking] " + msg);
     }
 
     private static String L(String zh, String en) {

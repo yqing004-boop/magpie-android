@@ -4336,4 +4336,11 @@
     <string name="i18n_4333" formatted="false">"• App 更新弹窗「本次下载」上方新增小技巧提示：大陆用户下载慢时，可打开发布页复制链接发给豆包，用豆包工作模式下载后发给你"</string>
     <string name="i18n_4334" formatted="false">"发布页对应文件名："</string>
     <string name="i18n_4335" formatted="false">"• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 上游服务-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件"</string>
+    <string name="i18n_4336" formatted="false">"收集 App 轨迹"</string>
+    <string name="i18n_4337" formatted="false">"收集网关日志（持久日志优先）"</string>
+    <string name="i18n_4338" formatted="false">"网关维护中: "</string>
+    <string name="i18n_4339" formatted="false">"内置 bun 版: "</string>
+    <string name="i18n_4340" formatted="false">"内核已安装: "</string>
+    <string name="i18n_4341" formatted="false">"• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 magpie-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件"</string>
+    <string name="i18n_4342" formatted="false">"• 诊断增强：手工诊断包加入 App 轨迹与持久日志；AI 排查端口 /health 新增探活结果、维护锁、包类型与内核状态；/pack 与 state.json 补齐脱敏新字段与自动归档状态；App 更新、用量归档、脱敏保存与控制后台加载超时的失败会写入持久日志"</string>
 </resources>

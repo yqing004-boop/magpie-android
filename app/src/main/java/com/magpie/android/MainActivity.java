@@ -2250,6 +2250,9 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                     ? "You can tap Retry, or restart the app and try again."
                     : "您可以点击重试，或重启软件后再重新进入。");
             final String out = sb.toString();
+            GatewayService.appendLog("[load-timeout] " + out.replace('\n', ' '));
+            AppTrace.add("ui", "load timeout: "
+                    + (out.length() > 300 ? out.substring(0, 300) : out));
             ui.post(() -> {
                 if (!isFinishing() && !isDestroyed() && loadTimeoutShown) statusBody.setText(out);
             });
