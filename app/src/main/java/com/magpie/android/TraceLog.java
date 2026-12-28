@@ -445,6 +445,20 @@ final class TraceLog {
             }
             sb.append(I18n.t(effort));
         }
+        long ttft = ttftOf(r);
+        if (ttft > 0) {
+            if (sb.length() > 0) {
+                sb.append(" · ");
+            }
+            sb.append("首字 ").append(NativeData.ms(ttft));
+        }
+        long speed = speedOfRow(r, ttft);
+        if (speed > 0) {
+            if (sb.length() > 0) {
+                sb.append(" · ");
+            }
+            sb.append(speed).append(" token/秒");
+        }
         int tokens = NativeData.num(r, "tokens");
         if (tokens > 0) {
             if (sb.length() > 0) {
@@ -497,6 +511,43 @@ final class TraceLog {
         hlp.topMargin = ui.dp(12);
         box.addView(hair, hlp);
         return box;
+    }
+
+    /** 首字耗时（毫秒）：优先 route.ttft，缺失时退到最后一条 try 的 ttft。 */
+    private static long ttftOf(JSONObject r) {
+        long v = NativeData.lng(r, "ttft");
+        if (v > 0) {
+            return v;
+        }
+        JSONArray tries = NativeData.arr(r, "tries");
+        for (int i = tries.length() - 1; i >= 0; i--) {
+            JSONObject t = tries.optJSONObject(i);
+            if (t != null) {
+                long tv = NativeData.lng(t, "ttft");
+                if (tv > 0) {
+                    return tv;
+                }
+            }
+        }
+        return 0;
+    }
+
+    /** 输出速度（token/秒）：近似网页算法，out / (ms - 首字耗时)。 */
+    private static long speedOfRow(JSONObject r, long ttft) {
+        long out = NativeData.lng(r, "out");
+        double ms = NativeData.dec(r, "ms");
+        if (out <= 0 || ms <= 0) {
+            return 0;
+        }
+        long w = (long) ms - ttft;
+        if (w < 100) {
+            return 0;
+        }
+        // 上限保护：异常数据（如 <100ms 的短请求）不显示离谱速度
+        if (out * 1000L > 10000L * w) {
+            return 0;
+        }
+        return Math.round(out * 1000.0 / w);
     }
     /** 垂直 LinearLayout 的子项必须显式给 WRAP_CONTENT，否则会和别的子项平分整屏高度。 */
     private LinearLayout.LayoutParams wrapLp() {

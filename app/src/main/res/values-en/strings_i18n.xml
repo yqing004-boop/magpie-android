@@ -4350,4 +4350,7 @@
     <string name="i18n_4347" formatted="false">"Primary · Answering"</string>
     <string name="i18n_4348" formatted="false">"Primary · Failed"</string>
     <string name="i18n_4349" formatted="false">"Primary · Answered"</string>
+    <string name="i18n_4350" formatted="false">" sessions"</string>
+    <string name="i18n_4351" formatted="false">"Session"</string>
+    <string name="i18n_4352" formatted="false">"• Route page now includes the console's session context-window cards (name, agent, tokens / window, percentage, progress bar; tap for context details) and request rows now show first-token latency and output speed in token/s"</string>
 </resources>

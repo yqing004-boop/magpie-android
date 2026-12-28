@@ -351,6 +351,12 @@ final class LivePanel {
         }
         // 决策树（按 provider 分组）；polished（方案 B）走深色主卡 + 轻卡布局
         main.addView(decisionTree(route));
+        if (ui.polished) {
+            View sess = sessionContextSection(list);
+            if (sess != null) {
+                main.addView(sess, wrapLp());
+            }
+        }
         // 底部决策解释
         main.addView(bottomExplain(route));
         // 这条请求的上下文窗口已经在账号卡里内联展示（CtxInline），
@@ -1085,6 +1091,142 @@ final class LivePanel {
             }
         }
         return 0;
+    }
+
+    /**
+     * 方案 B：各会话的上下文窗口（对应网页路由页的「各会话的上下文窗口」）。
+     * 取每条 route 的 prompt.window / prompt.tokens，按 agent + 会话 ID 去重，
+     * 每个会话显示 名称 / Agent · tokens / window · 百分比 / 进度条；点击打开该会话的上下文详情。
+     */
+    private View sessionContextSection(java.util.List<Entry> list) {
+        java.util.LinkedHashMap<String, JSONObject> byKey = new java.util.LinkedHashMap<>();
+        for (Entry e : list) {
+            if (e.route == null) {
+                continue;
+            }
+            JSONObject prompt = NativeData.obj(e.route, "prompt");
+            if (prompt == null || NativeData.num(prompt, "window") <= 0) {
+                continue;
+            }
+            String agent = NativeData.str(e.route, "agent", "");
+            String sess = NativeData.str(e.route, "parentSession",
+                    NativeData.str(e.route, "session",
+                            NativeData.str(e.route, "conv", "")));
+            String key = agent + "|" + sess;
+            if (!byKey.containsKey(key)) {
+                byKey.put(key, e.route);
+            }
+            if (byKey.size() >= 6) {
+                break;
+            }
+        }
+        if (byKey.isEmpty()) {
+            return null;
+        }
+        LinearLayout wrap = ui.column();
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(ui.dp(18), ui.dp(8), ui.dp(18), ui.dp(2));
+        wrap.setLayoutParams(lp);
+
+        LinearLayout head = ui.row();
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        TextView title = ui.text("上下文窗口", 12.5f, M3.ON_SURFACE, true);
+        head.addView(title);
+        TextView count = ui.text(" · " + byKey.size() + " 个会话", 10.5f,
+                M3.ON_SURFACE_VARIANT, false);
+        head.addView(count);
+        wrap.addView(head, wrapLp());
+
+        for (java.util.Map.Entry<String, JSONObject> en : byKey.entrySet()) {
+            JSONObject r = en.getValue();
+            JSONObject prompt = NativeData.obj(r, "prompt");
+            int window = NativeData.num(prompt, "window");
+            int tokens = NativeData.num(prompt, "tokens");
+            int pct = window > 0 ? Math.max(0, Math.min(100, Math.round(tokens * 100f / window))) : 0;
+            String agent = NativeData.str(r, "agent", "");
+            String name = sessionTitleOf(r);
+
+            LinearLayout card = ui.column();
+            card.setBackground(ui.roundStroke(ui.polishedInset(), 16f, ui.polishedLine(), 1f));
+            card.setPadding(ui.dp(13), ui.dp(10), ui.dp(13), ui.dp(9));
+            LinearLayout.LayoutParams clp = ui.matchWrap(0);
+            clp.topMargin = ui.dp(7);
+            card.setLayoutParams(clp);
+
+            LinearLayout row = ui.row();
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            TextView nm = ui.text(name, 11.5f, M3.ON_SURFACE, true);
+            nm.setSingleLine(true);
+            nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            row.addView(nm, new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            boolean live = !NativeData.flag(r, "done");
+            RouteAnim.PulseDotView dot = new RouteAnim.PulseDotView(host);
+            dot.setColor(live ? 0xFF0F9F6E : 0xFFC4CEDD);
+            row.addView(dot, new LinearLayout.LayoutParams(ui.dp(14), ui.dp(14)));
+            card.addView(row, wrapLp());
+
+            String sub = (agent.isEmpty() ? "Agent" : NativeData.pretty(agent))
+                    + " · " + NativeData.tokens(tokens) + " / " + NativeData.tokens(window)
+                    + " · " + pct + "%";
+            TextView st = ui.text(sub, 9.5f, M3.ON_SURFACE_VARIANT, false);
+            st.setSingleLine(true);
+            st.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams slp = ui.matchWrap(0);
+            slp.topMargin = ui.dp(4);
+            card.addView(st, slp);
+
+            LinearLayout track = new LinearLayout(host);
+            track.setOrientation(LinearLayout.HORIZONTAL);
+            track.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 999f));
+            LinearLayout.LayoutParams tlp = ui.matchWrap(0);
+            tlp.topMargin = ui.dp(7);
+            View fill = new View(host);
+            GradientDrawable fg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                    new int[]{0xFF2E7CF6, 0xFF38D9A9});
+            fg.setCornerRadius(ui.dp(4));
+            fill.setBackground(fg);
+            int p = Math.max(1, pct);
+            track.addView(fill, new LinearLayout.LayoutParams(0, ui.dp(5), (float) p));
+            if (p < 100) {
+                track.addView(new View(host), new LinearLayout.LayoutParams(0, ui.dp(5), (float) (100 - p)));
+            }
+            card.addView(track, tlp);
+
+            ui.clickable(card, ui.roundStroke(ui.polishedInset(), 16f, ui.polishedLine(), 1f));
+            final JSONObject mine = r;
+            card.setOnClickListener(v -> {
+                if (mine != null) {
+                    CtxSheet.show((android.app.Activity) host, ui, mine);
+                }
+            });
+            wrap.addView(card, wrapLp());
+        }
+        return wrap;
+    }
+
+    private String sessionTitleOf(JSONObject r) {
+        String t = NativeData.str(r, "sessionTitle", "");
+        if (t != null && !t.trim().isEmpty()) {
+            return t.trim();
+        }
+        String folder = NativeData.str(r, "folder", "");
+        if (folder != null && !folder.trim().isEmpty()) {
+            String f = folder.trim();
+            int slash = Math.max(f.lastIndexOf('/'), f.lastIndexOf('\\'));
+            if (slash >= 0 && slash + 1 < f.length()) {
+                return f.substring(slash + 1);
+            }
+            return f;
+        }
+        String sid = NativeData.str(r, "parentSession",
+                NativeData.str(r, "session", NativeData.str(r, "conv", "")));
+        if (sid != null && !sid.isEmpty()) {
+            return sid.length() > 8 ? sid.substring(0, 8) : sid;
+        }
+        String agent = NativeData.str(r, "agent", "");
+        return agent.isEmpty() ? "会话" : NativeData.pretty(agent);
     }
 
     /** 最后一个「成功」try 的 id（没有成功的就退回最后一条 try 的 id）。 */

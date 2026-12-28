@@ -4431,6 +4431,9 @@ final class I18nCatalog {
         m.put("首选 · 回答中", R.string.i18n_4347);
         m.put("首选 · 失败", R.string.i18n_4348);
         m.put("首选 · 已答", R.string.i18n_4349);
+        m.put(" 个会话", R.string.i18n_4350);
+        m.put("会话", R.string.i18n_4351);
+        m.put("• 路由页补齐后台路由页内容：各会话上下文窗口卡片（名称、Agent、tokens / 窗口、百分比、进度条，点击查看上下文详情）；请求列表补充首字耗时与输出速度 token/秒", R.string.i18n_4352);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -8851,6 +8854,9 @@ final class I18nCatalog {
         m.put("首选 · 回答中", "Primary · Answering");
         m.put("首选 · 失败", "Primary · Failed");
         m.put("首选 · 已答", "Primary · Answered");
+        m.put(" 个会话", " sessions");
+        m.put("会话", "Session");
+        m.put("• 路由页补齐后台路由页内容：各会话上下文窗口卡片（名称、Agent、tokens / 窗口、百分比、进度条，点击查看上下文详情）；请求列表补充首字耗时与输出速度 token/秒", "• Route page now includes the console's session context-window cards (name, agent, tokens / window, percentage, progress bar; tap for context details) and request rows now show first-token latency and output speed in token/s");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
