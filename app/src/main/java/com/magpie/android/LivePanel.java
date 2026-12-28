@@ -7,6 +7,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -483,55 +484,63 @@ final class LivePanel {
         return row;
     }
 
-    /** 方案 B：三段式流光管线（Agent → magpie → 路由组）+ 横向流光轨道。 */
+    /** 方案 C（淡蓝配色）：顶栏两个胶囊节点（Agent → magpie）+ 细虚线流动。 */
     private View agentToMagpiePolished(java.util.List<JSONObject> routes, JSONObject group) {
-        LinearLayout wrap = ui.column();
+        LinearLayout wrap = ui.row();
+        wrap.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(ui.dp(18), ui.dp(6), ui.dp(18), ui.dp(12));
+        lp.setMargins(ui.dp(18), ui.dp(8), ui.dp(18), ui.dp(10));
         wrap.setLayoutParams(lp);
-        wrap.setBackground(ui.roundStroke(ui.polishedInset(), 20f, ui.polishedLine(), 1f));
-        wrap.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(12));
-
         JSONObject r0 = routes.isEmpty() ? null : routes.get(0);
         String agent = r0 == null ? "" : NativeData.str(r0, "agent", "");
         String who = agent == null || agent.isEmpty() ? "等待请求" : NativeData.pretty(agent);
         String model = r0 == null ? "" : NativeData.str(r0, "model", "");
         String routing = group == null ? "" : NativeData.str(group, "routing", "");
-        int enabled = r0 == null ? 1 : enabledCount(group, r0);
-        String grpName = groupName(group);
-
-        LinearLayout nodesRow = ui.row();
-        nodesRow.setGravity(Gravity.CENTER_VERTICAL);
-        nodesRow.addView(pipeNode(initialOf(who, "A"), who,
-                model.isEmpty() ? "Agent" : shortModel(model), false, 0), ui.weight(1));
-        nodesRow.addView(pipeNode("M", "magpie",
-                (routing == null || routing.isEmpty() ? "网关" : routingLabel(routing)),
-                true, 0), ui.weight(1));
-        nodesRow.addView(pipeNode(String.valueOf(Math.max(1, enabled)), "路由组",
-                grpName, false, 1), ui.weight(1));
-        wrap.addView(nodesRow, wrapLp());
-
-        RouteAnim.FlowTrackView track = new RouteAnim.FlowTrackView(host);
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(8));
-        tlp.topMargin = ui.dp(10);
-        wrap.addView(track, tlp);
-
-        LinearLayout note = ui.row();
-        note.setGravity(Gravity.CENTER_VERTICAL);
-        TextView leftNote = ui.text(model == null || model.isEmpty() ? " " : model,
-                Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
-        leftNote.setSingleLine(true);
-        leftNote.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        note.addView(leftNote, ui.weight(1));
-        TextView rightNote = ui.mono(magpieNodeLabel(host), Ui.SP_TINY, M3.ON_SURFACE_VARIANT);
-        rightNote.setSingleLine(true);
-        note.addView(rightNote);
-        LinearLayout.LayoutParams nlp = ui.matchWrap(8);
-        nlp.topMargin = ui.dp(9);
-        wrap.addView(note, nlp);
+        wrap.addView(cNode(initialOf(who, "A"), who,
+                model.isEmpty() ? "Agent" : shortModel(model), false),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        RouteAnim.FlowTrackView link = new RouteAnim.FlowTrackView(host);
+        link.setTrackColor(0xFFE8EFFA);
+        LinearLayout.LayoutParams linkLp = new LinearLayout.LayoutParams(ui.dp(42), ui.dp(8));
+        linkLp.leftMargin = ui.dp(6);
+        linkLp.rightMargin = ui.dp(6);
+        wrap.addView(link, linkLp);
+        wrap.addView(cNode("M", "magpie",
+                (routing == null || routing.isEmpty() ? "网关" : routingLabel(routing)), true),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         return wrap;
+    }
+
+    /** 方案 C 的胶囊节点：小圆角图标 + 名称 + 副标题，淡蓝描边。 */
+    private View cNode(String badgeText, String title, String sub, boolean primary) {
+        LinearLayout box = ui.row();
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        box.setBackground(ui.roundStroke(primary ? ui.col(M3.PRIMARY_CONTAINER)
+                : ui.polishedInset(), 18f,
+                primary ? 0xFFBFD5FF : ui.polishedLine(), primary ? 1.5f : 1f));
+        box.setPadding(ui.dp(9), ui.dp(9), ui.dp(9), ui.dp(9));
+        TextView ico = ui.text(badgeText == null || badgeText.isEmpty() ? "?" : badgeText,
+                10.5f, primary ? M3.ON_PRIMARY : M3.PRIMARY, true);
+        ico.setGravity(Gravity.CENTER);
+        ico.setSingleLine(true);
+        ico.setBackground(ui.round(ui.col(primary ? M3.PRIMARY : M3.PRIMARY_CONTAINER), 11f));
+        box.addView(ico, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
+        LinearLayout texts = ui.column();
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        tlp.leftMargin = ui.dp(8);
+        TextView name = ui.text(title, 11.5f, M3.ON_SURFACE, true);
+        name.setSingleLine(true);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        texts.addView(name);
+        TextView st = ui.text(sub == null ? "" : sub, 9f, M3.ON_SURFACE_VARIANT, false);
+        st.setSingleLine(true);
+        st.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        st.setLayoutParams(ui.matchWrap(2));
+        texts.addView(st);
+        box.addView(texts, tlp);
+        return box;
     }
 
     /** 方案 B 的一个管线节点：圆角小方块 + 名称 + 副标题。 */
@@ -736,51 +745,62 @@ final class LivePanel {
             pickItems = ae.getValue();
         }
 
-        wrap.addView(bHeroCard(route, pickProv, pickItems, tries, answeredId), wrapLp());
+        // 方案 C：竖向时间线（淡蓝流光竖线 + 节点圆点 + 当前回答浅蓝框 + 其余候选轻行）
+        FrameLayout timeline = new FrameLayout(host);
+        LinearLayout tContent = ui.column();
+        timeline.addView(tContent, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        RouteAnim.TimelineView rail = new RouteAnim.TimelineView(host);
+        FrameLayout.LayoutParams railLp = new FrameLayout.LayoutParams(
+                ui.dp(3), ViewGroup.LayoutParams.MATCH_PARENT);
+        railLp.leftMargin = ui.dp(18);
+        railLp.topMargin = ui.dp(18);
+        railLp.bottomMargin = ui.dp(22);
+        timeline.addView(rail, railLp);
+
+        tContent.addView(timelineRow(bHeroCard(route, pickProv, pickItems, tries, answeredId), true), wrapLp());
+        // 当前请求的上下文窗口入口，挂在时间线下方
+        LinearLayout ctxWrap = ui.column();
+        ctxWrap.setPadding(ui.dp(40), 0, 0, 0);
         try {
-            View ctx = CtxInline.inline((android.app.Activity) host, ui, route);
-            LinearLayout.LayoutParams clp = ui.matchWrap(0);
-            clp.topMargin = ui.dp(8);
-            wrap.addView(ctx, clp);
+            ctxWrap.addView(CtxInline.inline((android.app.Activity) host, ui, route));
         } catch (Throwable ignored) {
         }
+        tContent.addView(ctxWrap, wrapLp());
 
-        // 其余供应商/账号做成轻卡，两列排布
-        LinearLayout grid = null;
-        int col = 0;
         for (java.util.Map.Entry<String, java.util.LinkedHashMap<String, java.util.List<JSONObject>>> pe
                 : byProv.entrySet()) {
             for (java.util.Map.Entry<String, java.util.List<JSONObject>> ae : pe.getValue().entrySet()) {
                 if (pe.getKey().equals(pickProv) && ae.getKey().equals(pickId)) {
                     continue;
                 }
-                if (grid == null || col == 0) {
-                    grid = ui.row();
-                    grid.setGravity(Gravity.TOP);
-                    LinearLayout.LayoutParams glp = ui.matchWrap(0);
-                    glp.topMargin = ui.dp(10);
-                    wrap.addView(grid, glp);
-                }
-                View card = bOtherCard(route, pe.getKey(), ae.getValue());
-                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(
-                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                cp.leftMargin = col == 1 ? ui.dp(8) : 0;
-                cp.rightMargin = col == 0 ? ui.dp(8) : 0;
-                grid.addView(card, cp);
-                col++;
-                if (col == 2) {
-                    col = 0;
-                }
+                tContent.addView(timelineRow(bOtherCard(route, pe.getKey(), ae.getValue()), false), wrapLp());
             }
         }
-        if (grid != null && col == 1) {
-            View filler = new View(host);
-            LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(
-                    0, ui.dp(1), 1f);
-            fp.leftMargin = ui.dp(8);
-            grid.addView(filler, fp);
-        }
+        wrap.addView(timeline, wrapLp());
         return wrap;
+    }
+
+    /** 时间线的一行：左侧 40dp 指示列（圆点）+ 右侧内容。 */
+    private View timelineRow(View content, boolean active) {
+        LinearLayout row = ui.row();
+        row.setGravity(Gravity.TOP);
+        LinearLayout indicator = ui.column();
+        indicator.setGravity(Gravity.CENTER_HORIZONTAL);
+        View dot = new View(host);
+        GradientDrawable dg = new GradientDrawable();
+        dg.setShape(GradientDrawable.OVAL);
+        dg.setColor(ui.col(active ? M3.PRIMARY : M3.OUTLINE_VARIANT));
+        dot.setBackground(dg);
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ui.dp(13), ui.dp(13));
+        dlp.topMargin = ui.dp(20);
+        indicator.addView(dot, dlp);
+        row.addView(indicator, new LinearLayout.LayoutParams(ui.dp(40), ViewGroup.LayoutParams.MATCH_PARENT));
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        clp.bottomMargin = ui.dp(14);
+        row.addView(content, clp);
+        return row;
     }
 
     /** 方案 B 深色主卡：当前回答供应商的速度、2×2 额度、回答状态。 */
@@ -798,16 +818,12 @@ final class LivePanel {
         final int status = NativeData.num(route, "status");
 
         LinearLayout card = ui.column();
-        GradientDrawable bg = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{0xFF162235, 0xFF1E304A});
-        bg.setCornerRadius(ui.dp(24));
-        card.setBackground(bg);
-        card.setPadding(ui.dp(16), ui.dp(15), ui.dp(16), ui.dp(13));
+        card.setBackground(ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 20f, 0xFFBFD5FF, 1.5f));
+        card.setPadding(ui.dp(14), ui.dp(13), ui.dp(14), ui.dp(11));
 
         LinearLayout top = ui.row();
         top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView name = ui.textColor(label, 14f, 0xFFFFFFFF, true);
+        TextView name = ui.text(label, 13.5f, M3.ON_SURFACE, true);
         name.setSingleLine(true);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         top.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -816,24 +832,24 @@ final class LivePanel {
         int tagColor;
         if (!done) {
             tagText = "首选 · 回答中";
-            tagColor = 0xFF38D9A9;
+            tagColor = 0xFF1F5FD0;
         } else if (status >= 400) {
             tagText = "首选 · 失败";
-            tagColor = 0xFFFF8A80;
+            tagColor = 0xFFC62F25;
         } else {
             tagText = "首选 · 已答";
-            tagColor = 0xFF38D9A9;
+            tagColor = 0xFF1F5FD0;
         }
         TextView tag = ui.textColor(tagText, 9.5f, tagColor, true);
         tag.setSingleLine(true);
-        tag.setBackground(ui.round(0x2238D9A9, 999f));
+        tag.setBackground(ui.round(0xFFDCEBFF, 999f));
         tag.setPadding(ui.dp(7), ui.dp(3), ui.dp(7), ui.dp(3));
         LinearLayout.LayoutParams tagLp = ui.wrap();
         tagLp.leftMargin = ui.dp(6);
         top.addView(tag, tagLp);
 
         if (!model.isEmpty()) {
-            TextView mt = ui.textColor(model, 9.5f, 0xFF93A8C9, false);
+            TextView mt = ui.text(model, 9.5f, M3.ON_SURFACE_VARIANT, false);
             mt.setSingleLine(true);
             mt.setEllipsize(android.text.TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams mlp = ui.wrap();
@@ -843,28 +859,6 @@ final class LivePanel {
         card.addView(top);
 
         long speed = speedOf(route);
-        LinearLayout mid = ui.row();
-        mid.setGravity(Gravity.BOTTOM);
-        LinearLayout.LayoutParams midLp = ui.matchWrap(0);
-        midLp.topMargin = ui.dp(12);
-        TextView lab = ui.textColor("输出速度", 10f, 0xFF93A8C9, false);
-        mid.addView(lab);
-        TextView num = ui.textColor(speed > 0 ? String.valueOf(speed) : "—",
-                34f, 0xFF38D9A9, true);
-        num.setFontFeatureSettings("tnum");
-        LinearLayout.LayoutParams numLp = ui.wrap();
-        numLp.leftMargin = ui.dp(8);
-        mid.addView(num, numLp);
-        TextView unit = ui.textColor(" token/秒", 11f, 0xFFB8C7DE, false);
-        LinearLayout.LayoutParams ulp = ui.wrap();
-        ulp.leftMargin = ui.dp(4);
-        ulp.bottomMargin = ui.dp(3);
-        mid.addView(unit, ulp);
-        RouteAnim.EqView eq = new RouteAnim.EqView(host);
-        LinearLayout.LayoutParams eqLp = new LinearLayout.LayoutParams(ui.dp(62), ui.dp(36));
-        eqLp.leftMargin = ui.dp(10);
-        mid.addView(eq, eqLp);
-        card.addView(mid, midLp);
 
         // 2×2 额度格
         if (!items.isEmpty()) {
@@ -900,7 +894,7 @@ final class LivePanel {
         LinearLayout.LayoutParams alp = ui.matchWrap(0);
         alp.topMargin = ui.dp(12);
         RouteAnim.PulseDotView dot = new RouteAnim.PulseDotView(host);
-        dot.setColor(done && status >= 400 ? 0xFFFF8A80 : 0xFF38D9A9);
+        dot.setColor(done && status >= 400 ? 0xFFC62F25 : 0xFF2E7CF6);
         ans.addView(dot, new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16)));
         String ansText;
         if (!done) {
@@ -910,7 +904,8 @@ final class LivePanel {
         } else {
             ansText = "回答了这个问题";
         }
-        TextView at = ui.textColor(ansText, 11.5f, done && status >= 400 ? 0xFFFF8A80 : 0xFF38D9A9, true);
+        TextView at = ui.text(ansText, 11.5f,
+                done && status >= 400 ? M3.ERROR : M3.PRIMARY, true);
         LinearLayout.LayoutParams atlp = ui.wrap();
         atlp.leftMargin = ui.dp(6);
         ans.addView(at, atlp);
@@ -922,7 +917,7 @@ final class LivePanel {
             tail = speed > 0 ? speed + " token/秒" : "";
         }
         if (!tail.isEmpty()) {
-            TextView rt = ui.textColor(tail, 9.5f, 0xFF93A8C9, false);
+            TextView rt = ui.text(tail, 9.5f, M3.ON_SURFACE_VARIANT, false);
             rt.setSingleLine(true);
             rt.setEllipsize(android.text.TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
@@ -931,7 +926,7 @@ final class LivePanel {
             ans.addView(rt, rlp);
         }
         card.addView(ans, alp);
-        ui.clickable(card, bg);
+        ui.clickable(card, ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 20f, 0xFFBFD5FF, 1.5f));
         final JSONObject mine = route;
         card.setOnClickListener(v -> {
             if (mine != null) {
@@ -941,13 +936,10 @@ final class LivePanel {
         return card;
     }
 
-    /** 深色主卡里的一格额度：标签、剩余百分比、进度条、数值。 */
+    /** 浅蓝主卡里的一格额度：白底小格 + 淡蓝进度条。 */
     private View bQuotaStat(JSONObject w) {
         LinearLayout box = ui.column();
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0x14FFFFFF);
-        bg.setCornerRadius(ui.dp(12));
-        box.setBackground(bg);
+        box.setBackground(ui.round(ui.col(M3.SURFACE), 12f));
         box.setPadding(ui.dp(10), ui.dp(8), ui.dp(10), ui.dp(7));
 
         double used = NativeData.dec(w, "used");
@@ -970,25 +962,22 @@ final class LivePanel {
 
         LinearLayout top = ui.row();
         top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView lt = ui.textColor(label, 9.5f, 0xFFB8C7DE, false);
+        TextView lt = ui.text(label, 9.5f, M3.ON_SURFACE_VARIANT, false);
         lt.setSingleLine(true);
         lt.setEllipsize(android.text.TextUtils.TruncateAt.END);
         top.addView(lt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView pct = ui.textColor(Math.round(remain) + "%", 11f, 0xFF38D9A9, true);
+        TextView pct = ui.text(Math.round(remain) + "%", 11f, M3.PRIMARY, true);
         pct.setFontFeatureSettings("tnum");
         top.addView(pct);
         box.addView(top, wrapLp());
 
         LinearLayout track = new LinearLayout(host);
         track.setOrientation(LinearLayout.HORIZONTAL);
-        track.setBackground(ui.round(0x26FFFFFF, 999f));
+        track.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 999f));
         LinearLayout.LayoutParams tlp = ui.matchWrap(0);
         tlp.topMargin = ui.dp(6);
         View fill = new View(host);
-        GradientDrawable fg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{0xFF2E7CF6, 0xFF38D9A9});
-        fg.setCornerRadius(ui.dp(4));
-        fill.setBackground(fg);
+        fill.setBackground(ui.round(ui.col(M3.PRIMARY), 4f));
         int p = Math.max(1, (int) Math.round(remain));
         track.addView(fill, new LinearLayout.LayoutParams(0, ui.dp(4), (float) p));
         if (p < 100) {
@@ -1009,7 +998,7 @@ final class LivePanel {
                 meta += " · " + u + "重置";
             }
         }
-        TextView mt = ui.textColor(meta, 8f, 0xFF93A8C9, false);
+        TextView mt = ui.text(meta, 8f, M3.ON_SURFACE_VARIANT, false);
         mt.setSingleLine(true);
         mt.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams mlp = ui.matchWrap(0);
@@ -1184,7 +1173,7 @@ final class LivePanel {
             tlp.topMargin = ui.dp(7);
             View fill = new View(host);
             GradientDrawable fg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                    new int[]{0xFF2E7CF6, 0xFF38D9A9});
+                    new int[]{0xFF2E7CF6, 0xFF7FB0FF});
             fg.setCornerRadius(ui.dp(4));
             fill.setBackground(fg);
             int p = Math.max(1, pct);

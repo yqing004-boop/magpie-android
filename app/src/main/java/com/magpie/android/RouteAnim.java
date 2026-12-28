@@ -174,6 +174,72 @@ final class RouteAnim {
         }
     }
 
+    /** 方案 C 的竖向时间线：淡蓝虚线沿时间线向下流动。 */
+    static final class TimelineView extends View {
+        private final Paint base = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint dash = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private ValueAnimator anim;
+        private float phase;
+
+        TimelineView(Context ctx) {
+            super(ctx);
+            base.setStyle(Paint.Style.STROKE);
+            base.setStrokeWidth(dp(2f));
+            base.setColor(0xFFDCE7F7);
+            dash.setStyle(Paint.Style.STROKE);
+            dash.setStrokeWidth(dp(2.5f));
+            dash.setStrokeCap(Paint.Cap.ROUND);
+            dash.setColor(0xFF7FB0FF);
+        }
+
+        @Override
+        protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            if (anim != null) {
+                return;
+            }
+            anim = ValueAnimator.ofFloat(0f, 1f);
+            anim.setDuration(1300L);
+            anim.setInterpolator(new LinearInterpolator());
+            anim.setRepeatCount(ValueAnimator.INFINITE);
+            anim.addUpdateListener(a -> {
+                phase = (Float) a.getAnimatedValue();
+                invalidate();
+            });
+            anim.start();
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            if (anim != null) {
+                anim.cancel();
+                anim = null;
+            }
+            super.onDetachedFromWindow();
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            float w = getWidth();
+            float h = getHeight();
+            if (w <= 0 || h <= 0) {
+                return;
+            }
+            float x = w / 2f;
+            canvas.drawLine(x, 0, x, h, base);
+            float step = dp(18f);
+            float off = phase * step;
+            float len = dp(9f);
+            for (float y = -step + off; y < h + step; y += step) {
+                canvas.drawLine(x, y, x, Math.min(h, y + len), dash);
+            }
+        }
+
+        private float dp(float v) {
+            return v * getResources().getDisplayMetrics().density;
+        }
+    }
+
     /** 呼吸脉冲圆点（用于「回答中」）。 */
     static final class PulseDotView extends View {
         private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);

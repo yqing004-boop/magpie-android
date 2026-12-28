@@ -4353,4 +4353,5 @@
     <string name="i18n_4350" formatted="false">" 个会话"</string>
     <string name="i18n_4351" formatted="false">"会话"</string>
     <string name="i18n_4352" formatted="false">"• 路由页补齐后台路由页内容：各会话上下文窗口卡片（名称、Agent、tokens / 窗口、百分比、进度条，点击查看上下文详情）；请求列表补充首字耗时与输出速度 token/秒"</string>
+    <string name="i18n_4353" formatted="false">"• 路由页界面改为方案 C（极简时间线 + 节点圆点 + 2×2 额度格），配色改为方案 A 的淡蓝主题"</string>
 </resources>
