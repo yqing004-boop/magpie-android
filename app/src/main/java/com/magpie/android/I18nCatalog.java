@@ -4415,6 +4415,8 @@ final class I18nCatalog {
         m.put("小技巧：", R.string.i18n_4331);
         m.put("大陆用户如果下载慢，打开发布页然后复制发布页链接发给豆包，打开豆包工作模式让豆包下载发给你！", R.string.i18n_4332);
         m.put("• App 更新弹窗「本次下载」上方新增小技巧提示：大陆用户下载慢时，可打开发布页复制链接发给豆包，用豆包工作模式下载后发给你", R.string.i18n_4333);
+        m.put("发布页对应文件名：", R.string.i18n_4334);
+        m.put("• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 上游服务-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件", R.string.i18n_4335);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -8819,6 +8821,8 @@ final class I18nCatalog {
         m.put("小技巧：", "Tip: ");
         m.put("大陆用户如果下载慢，打开发布页然后复制发布页链接发给豆包，打开豆包工作模式让豆包下载发给你！", "If you're in mainland China and downloads are slow, open the release page, copy the release page link and send it to Doubao; switch Doubao to Work mode and ask Doubao to download it and send it to you!");
         m.put("• App 更新弹窗「本次下载」上方新增小技巧提示：大陆用户下载慢时，可打开发布页复制链接发给豆包，用豆包工作模式下载后发给你", "• Added a tip above \"Downloading this time\" in the App update dialog: if downloads are slow in mainland China, open the release page, copy its link to Doubao, and let Doubao download the file in Work mode and send it to you");
+        m.put("发布页对应文件名：", "Release page filename: ");
+        m.put("• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 上游服务-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件", "• Added a \"Release page filename\" line below \"Downloading this time\" in the App update dialog (e.g. 上游服务-android-1.8.543-shell.apk), so you can pick the right file when downloading manually from the release page");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

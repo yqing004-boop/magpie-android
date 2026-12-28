@@ -229,6 +229,16 @@ final class ShellUpdateFlow {
                             ViewGroup.LayoutParams.WRAP_CONTENT);
                     plp.topMargin = ui.dp(10);
                     into.addView(pkg, plp);
+                    String fileName = fileNameOf(r.downloadUrl);
+                    if (!fileName.isEmpty()) {
+                        TextView file = ui.text("发布页对应文件名：" + fileName,
+                                11f, M3.ON_SURFACE_VARIANT, false);
+                        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.WRAP_CONTENT);
+                        flp.topMargin = ui.dp(4);
+                        into.addView(file, flp);
+                    }
                 }
                 TextView openPageBtn = ui.text(act.getString(R.string.shell_open_page),
                         13.5f, M3.PRIMARY, true);
@@ -275,6 +285,20 @@ final class ShellUpdateFlow {
 
     private static String pkgKindLabel(String url) {
         return isShellApk(url) ? "轻量包（不换内核）" : "完整包";
+    }
+
+    /** 从下载直链里取文件名（去掉查询串），例如 magpie-android-1.8.543-shell.apk。 */
+    private static String fileNameOf(String url) {
+        if (url == null) {
+            return "";
+        }
+        String u = url;
+        int q = u.indexOf('?');
+        if (q >= 0) {
+            u = u.substring(0, q);
+        }
+        int slash = u.lastIndexOf('/');
+        return slash >= 0 ? u.substring(slash + 1) : u;
     }
 
     private static void openPage(Activity act, String url) {
