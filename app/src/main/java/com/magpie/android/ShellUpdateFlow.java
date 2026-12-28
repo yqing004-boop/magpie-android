@@ -5,10 +5,15 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.util.Log;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -61,28 +66,9 @@ final class ShellUpdateFlow {
             final Dialog[] holder = new Dialog[1];
             holder[0] = PopDialogs.centerCard(act, ui,
                     act.getString(R.string.shell_update_title), null,
-                    act.getString(R.string.shell_update_auto_found, r.latestTag)
-                            + pkgNote(r),
+                    act.getString(R.string.shell_update_auto_found, r.latestTag),
                     act.getString(R.string.shell_download_install),
-                    new PopDialogs.Body() {
-                        @Override
-                        public void build(LinearLayout into) {
-                            TextView openPageBtn = ui.text(act.getString(R.string.shell_open_page),
-                                    13.5f, M3.PRIMARY, true);
-                            openPageBtn.setGravity(android.view.Gravity.CENTER);
-                            openPageBtn.setPadding(ui.dp(12), ui.dp(11), ui.dp(12), ui.dp(11));
-                            openPageBtn.setBackground(ui.roundStroke(
-                                    ui.col(M3.SURFACE_CONTAINER_HIGH), 12f,
-                                    ui.col(M3.OUTLINE_VARIANT), 1f));
-                            openPageBtn.setClickable(true);
-                            openPageBtn.setOnClickListener(v -> {
-                                if (holder[0] != null) holder[0].dismiss();
-                                openPage(act, r.page);
-                            });
-                            into.addView(openPageBtn, new LinearLayout.LayoutParams(
-                                    ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(42)));
-                        }
-                    },
+                    updateBody(act, ui, r, holder),
                     new Runnable() {
                         @Override public void run() {
                             if (r.hasApk()) {
@@ -198,28 +184,9 @@ final class ShellUpdateFlow {
         holder[0] = PopDialogs.centerCard(act, ui,
                 act.getString(R.string.shell_update_title), null,
                 act.getString(R.string.shell_update_available_download,
-                        r.latestTag, mirrorName) + pkgNote(r),
+                        r.latestTag, mirrorName),
                 act.getString(R.string.shell_download_install),
-                new PopDialogs.Body() {
-                    @Override
-                    public void build(LinearLayout into) {
-                        TextView openPageBtn = ui.text(act.getString(R.string.shell_open_page),
-                                13.5f, M3.PRIMARY, true);
-                        openPageBtn.setGravity(android.view.Gravity.CENTER);
-                        openPageBtn.setPadding(ui.dp(12), ui.dp(11), ui.dp(12), ui.dp(11));
-                        openPageBtn.setBackground(ui.roundStroke(
-                                ui.col(M3.SURFACE_CONTAINER_HIGH), 12f, ui.col(M3.OUTLINE_VARIANT), 1f));
-                        openPageBtn.setClickable(true);
-                        openPageBtn.setOnClickListener(v -> {
-                            if (holder[0] != null) {
-                                holder[0].dismiss();
-                            }
-                            openPage(act, r.page);
-                        });
-                        into.addView(openPageBtn, new LinearLayout.LayoutParams(
-                                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(42)));
-                    }
-                },
+                updateBody(act, ui, r, holder),
                 new Runnable() {
                     @Override public void run() {
                         downloadAndInstall(act, url, onStyle);
@@ -247,12 +214,59 @@ final class ShellUpdateFlow {
         dlg.show();
     }
 
-    /** 提示本次下载哪种包：轻量包（不换内核）/ 完整包。没有可下 APK 时返回空串。 */
-    private static String pkgNote(ShellUpdater.Result r) {
-        if (r == null || !r.hasApk()) {
-            return "";
-        }
-        return "\n\n本次下载：" + pkgKindLabel(r.downloadUrl);
+    /** 更新弹窗正文：小技巧提示 + 本次下载 + 打开发布页按钮。 */
+    private static PopDialogs.Body updateBody(final Activity act, final Ui ui,
+                                              final ShellUpdater.Result r, final Dialog[] holder) {
+        return new PopDialogs.Body() {
+            @Override
+            public void build(LinearLayout into) {
+                into.addView(tipView(ui));
+                if (r.hasApk()) {
+                    TextView pkg = ui.text("本次下载：" + pkgKindLabel(r.downloadUrl),
+                            12.5f, M3.ON_SURFACE_VARIANT, false);
+                    LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT);
+                    plp.topMargin = ui.dp(10);
+                    into.addView(pkg, plp);
+                }
+                TextView openPageBtn = ui.text(act.getString(R.string.shell_open_page),
+                        13.5f, M3.PRIMARY, true);
+                openPageBtn.setGravity(android.view.Gravity.CENTER);
+                openPageBtn.setPadding(ui.dp(12), ui.dp(11), ui.dp(12), ui.dp(11));
+                openPageBtn.setBackground(ui.roundStroke(
+                        ui.col(M3.SURFACE_CONTAINER_HIGH), 12f,
+                        ui.col(M3.OUTLINE_VARIANT), 1f));
+                openPageBtn.setClickable(true);
+                openPageBtn.setOnClickListener(v -> {
+                    if (holder[0] != null) holder[0].dismiss();
+                    openPage(act, r.page);
+                });
+                LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(42));
+                olp.topMargin = ui.dp(14);
+                into.addView(openPageBtn, olp);
+            }
+        };
+    }
+
+    /** 小技巧提示条（浅蓝底圆角，前缀主色加粗）。 */
+    private static TextView tipView(Ui ui) {
+        String head = I18n.t("小技巧：");
+        String body = I18n.t("大陆用户如果下载慢，打开发布页然后复制发布页链接发给豆包，打开豆包工作模式让豆包下载发给你！");
+        SpannableStringBuilder sb = new SpannableStringBuilder();
+        sb.append(head);
+        sb.setSpan(new ForegroundColorSpan(ui.col(M3.PRIMARY)), 0, head.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.setSpan(new StyleSpan(Typeface.BOLD), 0, head.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.append(body);
+        TextView tv = ui.text("", 11.5f, M3.ON_SURFACE_VARIANT, false);
+        tv.setText(sb);
+        tv.setLineSpacing(ui.dp(2), 1f);
+        tv.setBackground(ui.round(ui.col(M3.SECONDARY_CONTAINER), 12f));
+        tv.setPadding(ui.dp(13), ui.dp(11), ui.dp(13), ui.dp(11));
+        return tv;
     }
 
     private static boolean isShellApk(String url) {

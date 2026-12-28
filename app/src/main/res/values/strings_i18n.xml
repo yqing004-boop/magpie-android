@@ -4330,4 +4330,8 @@
     <string name="i18n_4327" formatted="false">"icons · 清了下次进账号页会重新拉图标（不参与自动清理）"</string>
     <string name="i18n_4328" formatted="false">"vision-cache.jsonl · 清了下次识图会重新算（不参与自动清理）"</string>
     <string name="i18n_4329" formatted="false">"插件运行时留下的临时工作区，超过 1MB 才列出（不参与自动清理）"</string>
+    <string name="i18n_4330" formatted="false">"本次下载："</string>
+    <string name="i18n_4331" formatted="false">"小技巧："</string>
+    <string name="i18n_4332" formatted="false">"大陆用户如果下载慢，打开发布页然后复制发布页链接发给豆包，打开豆包工作模式让豆包下载发给你！"</string>
+    <string name="i18n_4333" formatted="false">"• App 更新弹窗「本次下载」上方新增小技巧提示：大陆用户下载慢时，可打开发布页复制链接发给豆包，用豆包工作模式下载后发给你"</string>
 </resources>

@@ -4411,6 +4411,10 @@ final class I18nCatalog {
         m.put("icons · 清了下次进账号页会重新拉图标（不参与自动清理）", R.string.i18n_4327);
         m.put("vision-cache.jsonl · 清了下次识图会重新算（不参与自动清理）", R.string.i18n_4328);
         m.put("插件运行时留下的临时工作区，超过 1MB 才列出（不参与自动清理）", R.string.i18n_4329);
+        m.put("本次下载：", R.string.i18n_4330);
+        m.put("小技巧：", R.string.i18n_4331);
+        m.put("大陆用户如果下载慢，打开发布页然后复制发布页链接发给豆包，打开豆包工作模式让豆包下载发给你！", R.string.i18n_4332);
+        m.put("• App 更新弹窗「本次下载」上方新增小技巧提示：大陆用户下载慢时，可打开发布页复制链接发给豆包，用豆包工作模式下载后发给你", R.string.i18n_4333);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -8811,6 +8815,10 @@ final class I18nCatalog {
         m.put("icons · 清了下次进账号页会重新拉图标（不参与自动清理）", "icons · cleared icons are re-fetched the next time you open the Accounts page (not auto-cleaned)");
         m.put("vision-cache.jsonl · 清了下次识图会重新算（不参与自动清理）", "vision-cache.jsonl · cleared entries are recomputed on the next image analysis (not auto-cleaned)");
         m.put("插件运行时留下的临时工作区，超过 1MB 才列出（不参与自动清理）", "Temporary workspace left by plugin runtimes; listed only when larger than 1 MB (not auto-cleaned)");
+        m.put("本次下载：", "Downloading this time: ");
+        m.put("小技巧：", "Tip: ");
+        m.put("大陆用户如果下载慢，打开发布页然后复制发布页链接发给豆包，打开豆包工作模式让豆包下载发给你！", "If you're in mainland China and downloads are slow, open the release page, copy the release page link and send it to Doubao; switch Doubao to Work mode and ask Doubao to download it and send it to you!");
+        m.put("• App 更新弹窗「本次下载」上方新增小技巧提示：大陆用户下载慢时，可打开发布页复制链接发给豆包，用豆包工作模式下载后发给你", "• Added a tip above \"Downloading this time\" in the App update dialog: if downloads are slow in mainland China, open the release page, copy its link to Doubao, and let Doubao download the file in Work mode and send it to you");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -8838,7 +8846,6 @@ final class I18nCatalog {
         m.put("这是本机规则检查，可能有误报。确定仍然安装吗？", "This is a local rule check and may report false positives. Install anyway?");
         m.put("可以改用「打开系统省电设置」手动设成无限制。", "You can use \"Open system battery saver settings\" to set it to Unrestricted manually instead.");
         m.put("可换一个更新源（镜像）后重试。", "Switch to another update source (mirror) and try again.");
-        m.put("本次下载：", "Downloading this time: ");
         m.put("请在更新设置里换回官方源，或到 Release 页手动下载。", "Switch back to the official source in update settings, or download manually from the Release page.");
         m.put("可到 Release 页手动下载完整包（没装内核、或轻量包不适用时，请下完整包）。", "You can download the full package manually from the Release page (if no kernel is installed or the Lite package doesn't apply, download the full package).");
         m.put("这通常说明下载源被替换或文件损坏。", "This usually means the download source was replaced or the file is corrupted — ");

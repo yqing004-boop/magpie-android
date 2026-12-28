@@ -4330,4 +4330,8 @@
     <string name="i18n_4327" formatted="false">"icons · cleared icons are re-fetched the next time you open the Accounts page (not auto-cleaned)"</string>
     <string name="i18n_4328" formatted="false">"vision-cache.jsonl · cleared entries are recomputed on the next image analysis (not auto-cleaned)"</string>
     <string name="i18n_4329" formatted="false">"Temporary workspace left by plugin runtimes; listed only when larger than 1 MB (not auto-cleaned)"</string>
+    <string name="i18n_4330" formatted="false">"Downloading this time: "</string>
+    <string name="i18n_4331" formatted="false">"Tip: "</string>
+    <string name="i18n_4332" formatted="false">"If you're in mainland China and downloads are slow, open the release page, copy the release page link and send it to Doubao; switch Doubao to Work mode and ask Doubao to download it and send it to you!"</string>
+    <string name="i18n_4333" formatted="false">"• Added a tip above \"Downloading this time\" in the App update dialog: if downloads are slow in mainland China, open the release page, copy its link to Doubao, and let Doubao download the file in Work mode and send it to you"</string>
 </resources>
