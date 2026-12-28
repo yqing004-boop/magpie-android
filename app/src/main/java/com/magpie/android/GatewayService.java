@@ -1424,8 +1424,8 @@ public class GatewayService extends Service {
 
     private static final Object TAIL_LOCK = new Object();
 
-    /** 磁盘日志上限：50 MB。超了就把 magpie.log 改成 magpie.log.1（只留一份旧的）。 */
-    private static final long LOG_MAX = 50L * 1024 * 1024;
+    /** 磁盘日志上限：25 MB。超了就把 magpie.log 改成 magpie.log.1（只留一份旧的）。 */
+    private static final long LOG_MAX = 25L * 1024 * 1024;
     /** 当前 magpie.log 的大致字节数。-1 表示还没 stat 过。 */
     private static volatile long logSize = -1;
     private static final Object LOG_LOCK = new Object();
@@ -1478,7 +1478,7 @@ public class GatewayService extends Service {
      * 把当前的 magpie.log 改成 magpie.log.1，只留一份旧的。
      *
      * <p>以前这里只有 append，没有上限：日志从装 App 那天起只增不减。
-     * 现在 50 MB 一轮，最坏占用 100 MB（当前 + 上一份）。
+     * 现在 25 MB 一轮，最坏占用 50 MB（当前 + 上一份）。
      * 旧的 .1 先删再改名，避免 renameTo 在目标已存在时失败。
      */
     private static void rotateLog(File f) {
