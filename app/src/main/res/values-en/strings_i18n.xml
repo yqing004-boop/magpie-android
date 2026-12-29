@@ -4408,4 +4408,49 @@
     <string name="i18n_4405" formatted="false">"• Native UI and home-screen widget fonts now follow the system font by default (including fonts set by system themes; numbers follow too) instead of forcing stock Roboto. Tabular numbers (tnum) are kept for alignment; logs and code still use monospace fonts"</string>
     <string name="i18n_4406" formatted="false">"• In route page Ice blue mode, connector bars are now flowing dashed lines with small gliding sparks; the speed hero card's background gradient is removed in favor of a clean flat white background with a light blue border, and the inner quota box uses a flat pale blue tint (Aurora gradient kept)"</string>
     <string name="i18n_4407" formatted="false">"• Added an Account/Key badge below the provider name on the route page's active provider card: when a provider has multiple accounts or keys, it shows which one is actually being used (along with the plan name if present), in Timeline, Ice blue and Aurora modes"</string>
+    <string name="i18n_4408" formatted="false">"Could not create directory"</string>
+    <string name="i18n_4409" formatted="false">"Menus, Settings and other pages stay native and are not customizable.\n"</string>
+    <string name="i18n_4410" formatted="false">"/sdcard/Download/Magpie/自定义界面"</string>
+    <string name="i18n_4411" formatted="false">"the zip is empty"</string>
+    <string name="i18n_4412" formatted="false">"zip path escapes the folder"</string>
+    <string name="i18n_4413" formatted="false">"zip contains an illegal path: "</string>
+    <string name="i18n_4414" formatted="false">"the zip has no index.html entry"</string>
+    <string name="i18n_4415" formatted="false">"• New \"Custom interface (HTML theme package)\" (experimental): import a zip theme package from the theme panel and replace the 5 home pages (including top and bottom bars) with your own HTML/CSS/JS. Menus and Settings stay native and aren't customizable. Pages can read Magpie data with window.magpie.request('/api/…') (any /api/ GET works). 3 consecutive failed launches automatically switch back to the native interface"</string>
+    <string name="i18n_4416" formatted="false">"⏻ Native UI"</string>
+    <string name="i18n_4417" formatted="false">"A theme package is a .zip: put index.html + your css/js/images inside.\n"</string>
+    <string name="i18n_4418" formatted="false">"A theme package is a zip: index.html and the files it uses;"</string>
+    <string name="i18n_4419" formatted="false">"Load from /sdcard/Download/Magpie/自定义界面 folder"</string>
+    <string name="i18n_4420" formatted="false">"If you write HTML/CSS, you can replace the 5 home pages (top and bottom bars included) with your own theme package (experimental)."</string>
+    <string name="i18n_4421" formatted="false">"Use custom interface"</string>
+    <string name="i18n_4422" formatted="false">"Edit index.html in this folder, then tap \"Load from … folder\"."</string>
+    <string name="i18n_4423" formatted="false">"Only local /api/ endpoints are allowed"</string>
+    <string name="i18n_4424" formatted="false">"Response too large, truncated"</string>
+    <string name="i18n_4425" formatted="false">"Too large (&gt;"</string>
+    <string name="i18n_4426" formatted="false">"Import theme package (.zip)…"</string>
+    <string name="i18n_4427" formatted="false">"Export sample template to /sdcard/Download/Magpie/自定义界面 ↗"</string>
+    <string name="i18n_4428" formatted="false">"Theme package imported: "</string>
+    <string name="i18n_4429" formatted="false">"Exported: "</string>
+    <string name="i18n_4430" formatted="false">"Loaded: "</string>
+    <string name="i18n_4431" formatted="false">"Could not create "</string>
+    <string name="i18n_4432" formatted="false">"Could not create temp directory"</string>
+    <string name="i18n_4433" formatted="false">"Replace the 5 home pages (top and bottom bars included) with your own HTML/CSS/JS page (experimental)."</string>
+    <string name="i18n_4434" formatted="false">"Not found: "</string>
+    <string name="i18n_4435" formatted="false">"Keep using"</string>
+    <string name="i18n_4436" formatted="false">"Custom interface"</string>
+    <string name="i18n_4437" formatted="false">"Custom interface failed, returned to the native UI: "</string>
+    <string name="i18n_4438" formatted="false">"Custom interface is GET only (read-only)"</string>
+    <string name="i18n_4439" formatted="false">"Custom interface failed to launch repeatedly; switched back to the native interface"</string>
+    <string name="i18n_4440" formatted="false">"Custom interface (HTML theme package)…"</string>
+    <string name="i18n_4441" formatted="false">"Custom interface (HTML)"</string>
+    <string name="i18n_4442" formatted="false">"Custom interface (folder)"</string>
+    <string name="i18n_4443" formatted="false">"Load failed: "</string>
+    <string name="i18n_4444" formatted="false">"No theme package installed yet."</string>
+    <string name="i18n_4445" formatted="false">"Exit"</string>
+    <string name="i18n_4446" formatted="false">"Exit custom interface (back to native)"</string>
+    <string name="i18n_4447" formatted="false">"Exit the custom interface and return to the native interface?"</string>
+    <string name="i18n_4448" formatted="false">"Reload page"</string>
+    <string name="i18n_4449" formatted="false">"Page failed to open: "</string>
+    <string name="i18n_4450" formatted="false">"Page renderer crashed"</string>
+    <string name="i18n_4451" formatted="false">"In a page, use window.magpie.request(path) to read Magpie /api/ data."</string>
+    <string name="i18n_4452" formatted="false">"Use window.magpie.request('/api/…') in the page to read Magpie data."</string>
 </resources>

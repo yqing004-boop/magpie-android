@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magpie 自定义界面 · 示例</title>
+<style>
+  :root { --bg:#0E1520; --card:#1A2433; --text:#E8EEF7; --muted:#9FB0C4; --accent:#7FB0FF; --line:#2A3644; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:linear-gradient(160deg,#081221,#0E1520 45%,#111A2B); color:var(--text); font-family:system-ui,sans-serif; }
+  .wrap { padding:24px 18px 40px; }
+  .top { display:flex; align-items:center; gap:10px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#35D39A; }
+  h1 { font-size:22px; margin:0; }
+  .sub { color:var(--muted); font-size:12px; margin-top:4px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; margin-top:16px; }
+  .num { font-size:40px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--accent); }
+  .lab { color:var(--muted); font-size:12px; }
+  button { background:var(--accent); color:#081221; border:0; border-radius:12px; padding:10px 14px; font-weight:700; margin:4px 6px 0 0; }
+  pre { white-space:pre-wrap; word-break:break-all; font-size:11px; color:var(--muted); max-height:45vh; overflow:auto; }
+  .hint { font-size:11px; color:var(--muted); margin-top:14px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="dot"></div><h1>Magpie · 自定义界面示例</h1></div>
+  <div class="sub">这是 /sdcard/Download/Magpie/自定义界面/index.html —— 直接改它，再回主题面板「从…文件夹载入」</div>
+
+  <div class="card">
+    <div class="lab">今日 Token 用量</div>
+    <div class="num" id="tokens">—</div>
+    <div class="lab" id="meta">正在读取 /api/usage?period=today …</div>
+  </div>
+
+  <div class="card">
+    <button onclick="load()">重新读取 /api/usage</button>
+    <button onclick="loadQuotas()">读 /api/usage/quotas</button>
+    <button onclick="loadState()">读 /api/state</button>
+    <pre id="out"></pre>
+  </div>
+
+  <div class="hint">
+    JS 接口：<b>window.magpie.request(path)</b> → Promise&lt;JSON&gt;。<br>
+    只允许 /api/ 开头的 GET 接口（内核网页版能用的 /api 都能用，不用等 App 把它写进模板）。<br>
+    例子：<code>const s = await magpie.request('/api/usage?period=today')</code>
+  </div>
+</div>
+<script>
+function fmt(n){ return (n===undefined||n===null) ? '—' : String(n); }
+async function load(){
+  try {
+    const d = await window.magpie.request('/api/usage?period=today');
+    const t = d.total || d.totals || d;
+    var tokens = (t.tokens && (t.tokens.input||0)+(t.tokens.output||0)) || t.totalTokens || t.tokens || '';
+    document.getElementById('tokens').textContent = fmt(tokens || (d.totals && d.totals.tokens) || '—');
+    document.getElementById('meta').textContent = JSON.stringify(d).slice(0, 200);
+    document.getElementById('out').textContent = JSON.stringify(d, null, 2).slice(0, 6000);
+  } catch(e) { document.getElementById('out').textContent = '读取失败：' + e; }
+}
+async function loadQuotas(){ try { document.getElementById('out').textContent = JSON.stringify(await window.magpie.request('/api/usage/quotas'), null, 2).slice(0,6000); } catch(e) { alert(e); } }
+async function loadState(){ try { document.getElementById('out').textContent = JSON.stringify(await window.magpie.request('/api/state?last=1'), null, 2).slice(0,6000); } catch(e) { alert(e); } }
+window.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>

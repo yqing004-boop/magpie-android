@@ -118,6 +118,8 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     private static final long AUTO_REFRESH = 40_000L;
 
     Ui ui;
+    /** 已因「自定义界面（HTML）」跳走：本次实例不再走正常生命周期。 */
+    private boolean htmlRedirected;
 
     private final Handler uiHandler = new Handler(Looper.getMainLooper());
 
@@ -321,6 +323,12 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (HtmlTheme.isActive(this)) {
+            htmlRedirected = true;
+            startActivity(new Intent(this, HtmlThemeActivity.class));
+            finish();
+            return;
+        }
         DiagServer.currentActivity = this; // 供诊断端口 /views 抓视图树
         ui = new Ui(this);
         dashboard = Prefs.dashboardActive(this);
@@ -647,6 +655,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        if (htmlRedirected) return;
         setIntent(intent);
         if (intent != null && intent.getBooleanExtra(EXTRA_OPEN_MENU, false)) {
             intent.removeExtra(EXTRA_OPEN_MENU);
@@ -716,6 +725,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        if (htmlRedirected) return;
         out.putInt("tab", tab);
         out.putBoolean("minimal", minimal);
         // 各页自己的选择（周期 / 筛选 / 脱敏模式…）也一起存，
@@ -750,6 +760,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     @Override
     public void onConfigurationChanged(android.content.res.Configuration cfg) {
         super.onConfigurationChanged(cfg);
+        if (htmlRedirected) return;
         try {
             int w = cfg.screenWidthDp;
             float fs = cfg.fontScale;
@@ -778,6 +789,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     @Override
     protected void onResume() {
         super.onResume();
+        if (htmlRedirected) return;
         resumed = true;
         CURRENT = new java.lang.ref.WeakReference<>(this);
         DiagServer.currentActivity = this; // 回前台重新登记（覆盖可能残留的旧 Activity）
@@ -859,6 +871,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     @Override
     protected void onPause() {
         super.onPause();
+        if (htmlRedirected) return;
         resumed = false;
         NativeHome cur = CURRENT == null ? null : CURRENT.get();
         if (cur == this) {
@@ -882,6 +895,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     @Override
     protected void onStop() {
         super.onStop();
+        if (htmlRedirected) return;
         // 记下退后台的时间。只在「真的离开 App」时记：
         // 跳到本 App 里的设置页/网页页时 onStop 也会响，但进程仍在前台，
         // 系统不会冻结，不该算成后台。此刻自己的 onActivityStopped 还没跑，
@@ -906,6 +920,10 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
 
     @Override
     protected void onDestroy() {
+        if (htmlRedirected) {
+            super.onDestroy();
+            return;
+        }
         // 走到这里就是「正常结束」（含切主题重建）：标记一下，下次启动不会误报被杀
         Prefs.setRunCleanExit(this, true);
         if (DiagServer.currentActivity == this) {
@@ -920,6 +938,11 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (htmlRedirected) return;
+        if (requestCode == HtmlTheme.REQ_PICK_ZIP) {
+            HtmlTheme.handlePickResult(this, resultCode, data);
+            return;
+        }
         FloatingBallSheet.onActivityResult(this, requestCode, resultCode, data);
         if (requestCode == FileManager.REQ_IMPORT_FILE) {
             if (resultCode == RESULT_OK && data != null) {
@@ -941,6 +964,10 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
 
     @Override
     public void onBackPressed() {
+        if (htmlRedirected) {
+            super.onBackPressed();
+            return;
+        }
         if (tab != 0) {
             selectTab(0, true);
             return;

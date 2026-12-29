@@ -4408,4 +4408,49 @@
     <string name="i18n_4405" formatted="false">"• 原生界面与桌面小部件字体默认改为跟随系统字体（含系统主题商店更换的字体，数字也一起跟随），不再强制使用原版 Roboto；保留数字 tnum 等宽对齐，日志/代码等仍用等宽字体"</string>
     <string name="i18n_4406" formatted="false">"• 路由页冰蓝模式连接条由渐变彩条改为流动虚线 + 小光点滑动；速度主卡片去掉背景渐变，改为纯平白底 + 淡蓝描边，内嵌额度框用浅纯蓝底区分（极光模式渐变保留）"</string>
     <string name="i18n_4407" formatted="false">"• 路由页当前供应商卡片在名称下方新增「账号 / 密钥」标签：一个供应商有多个账号或密钥时，直接显示本次实际使用的是哪一个（如有套餐名一并显示），时间线/冰蓝/极光三种模式均生效"</string>
+    <string name="i18n_4408" formatted="false">"建不了目录"</string>
+    <string name="i18n_4409" formatted="false">"菜单、设置等页面保持原生，不受影响。\n"</string>
+    <string name="i18n_4410" formatted="false">"/sdcard/Download/Magpie/自定义界面"</string>
+    <string name="i18n_4411" formatted="false">"zip 是空的"</string>
+    <string name="i18n_4412" formatted="false">"zip 路径越界"</string>
+    <string name="i18n_4413" formatted="false">"zip 里有非法路径："</string>
+    <string name="i18n_4414" formatted="false">"zip 里没有 index.html（入口）"</string>
+    <string name="i18n_4415" formatted="false">"• 新增「自定义界面（HTML 主题包）」（实验性）：主题面板可导入 zip 主题包，用自己写的 HTML/CSS/JS 替换主页 5 个页面（含顶栏和底栏）；菜单与设置页保持原生不可自定义；页面可用 window.magpie.request('/api/…') 读 Magpie 数据（/api/ 开头的 GET 都可用）；连续 3 次启动失败会自动切回原生界面"</string>
+    <string name="i18n_4416" formatted="false">"⏻ 原生界面"</string>
+    <string name="i18n_4417" formatted="false">"主题包 = 一个 .zip：里面放 index.html + 你用的 css/js/图片。\n"</string>
+    <string name="i18n_4418" formatted="false">"主题包 = 一个 zip，里面放 index.html 和它用到的文件；"</string>
+    <string name="i18n_4419" formatted="false">"从 /sdcard/Download/Magpie/自定义界面 文件夹载入"</string>
+    <string name="i18n_4420" formatted="false">"会写 HTML/CSS 的可以把主页 5 个页面（含顶栏和底栏）换成自己做的主题包（实验性）。"</string>
+    <string name="i18n_4421" formatted="false">"使用自定义界面"</string>
+    <string name="i18n_4422" formatted="false">"写好可以直接改这个文件夹里的 index.html，再点「从…文件夹载入」。"</string>
+    <string name="i18n_4423" formatted="false">"只允许 /api/ 开头的本机接口"</string>
+    <string name="i18n_4424" formatted="false">"响应太大，已截断"</string>
+    <string name="i18n_4425" formatted="false">"太大了（&gt;"</string>
+    <string name="i18n_4426" formatted="false">"导入主题包（.zip）…"</string>
+    <string name="i18n_4427" formatted="false">"导出示例模板到 /sdcard/Download/Magpie/自定义界面 ↗"</string>
+    <string name="i18n_4428" formatted="false">"已导入主题包："</string>
+    <string name="i18n_4429" formatted="false">"已导出："</string>
+    <string name="i18n_4430" formatted="false">"已载入："</string>
+    <string name="i18n_4431" formatted="false">"建不了 "</string>
+    <string name="i18n_4432" formatted="false">"建不了临时目录"</string>
+    <string name="i18n_4433" formatted="false">"把主页 5 个页面（含顶栏和底栏）换成你自己写的 HTML/CSS/JS 页面（实验性）。"</string>
+    <string name="i18n_4434" formatted="false">"没找到 "</string>
+    <string name="i18n_4435" formatted="false">"继续用"</string>
+    <string name="i18n_4436" formatted="false">"自定义界面"</string>
+    <string name="i18n_4437" formatted="false">"自定义界面出错，已回原生界面："</string>
+    <string name="i18n_4438" formatted="false">"自定义界面只能 GET（只读）"</string>
+    <string name="i18n_4439" formatted="false">"自定义界面连续启动失败，已切回原生界面"</string>
+    <string name="i18n_4440" formatted="false">"自定义界面（HTML 主题包）…"</string>
+    <string name="i18n_4441" formatted="false">"自定义界面（HTML）"</string>
+    <string name="i18n_4442" formatted="false">"自定义界面（文件夹）"</string>
+    <string name="i18n_4443" formatted="false">"载入失败："</string>
+    <string name="i18n_4444" formatted="false">"还没有安装主题包。"</string>
+    <string name="i18n_4445" formatted="false">"退出"</string>
+    <string name="i18n_4446" formatted="false">"退出自定义界面（回原生）"</string>
+    <string name="i18n_4447" formatted="false">"退出自定义界面，回原生界面？"</string>
+    <string name="i18n_4448" formatted="false">"重载页面"</string>
+    <string name="i18n_4449" formatted="false">"页面打不开："</string>
+    <string name="i18n_4450" formatted="false">"页面渲染进程崩了"</string>
+    <string name="i18n_4451" formatted="false">"页面里可以用 window.magpie.request(path) 取 Magpie 的 /api/ 数据。"</string>
+    <string name="i18n_4452" formatted="false">"页面里用 window.magpie.request('/api/…') 读 Magpie 的数据。"</string>
 </resources>

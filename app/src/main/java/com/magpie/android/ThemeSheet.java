@@ -181,6 +181,26 @@ final class ThemeSheet {
         foot.setLayoutParams(flp);
         root.addView(foot);
 
+        // ---- 三、自定义界面（HTML 主题包，实验性） ----
+        root.addView(ui.groupTitle(R.drawable.ic_layout_dashboard, "自定义界面（HTML）"));
+        TextView customDesc = ui.text(
+                "会写 HTML/CSS 的可以把主页 5 个页面（含顶栏和底栏）换成自己做的主题包（实验性）。"
+                        + "菜单、设置等页面保持原生，不受影响。\n"
+                        + "主题包 = 一个 zip，里面放 index.html 和它用到的文件；"
+                        + "页面里用 window.magpie.request('/api/…') 读 Magpie 的数据。",
+                Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+        customDesc.setLineSpacing(ui.dp(1), 1f);
+        customDesc.setLayoutParams(ui.matchWrap(8));
+        root.addView(customDesc);
+        TextView customBtn = optionButton(ui, "自定义界面（HTML 主题包）…", false);
+        customBtn.setOnClickListener(v -> {
+            if (dlgHolder[0] != null) {
+                dlgHolder[0].dismiss();
+            }
+            HtmlTheme.showDialog(act, ui);
+        });
+        root.addView(customBtn, ui.matchWrap(6));
+
         // 关闭按钮放在内容末尾（不再用 AlertDialog 底部按钮栏）：
         // 内容较高时底部按钮会被窗口边缘裁掉一半，放进滚动内容里就不会裁切。
         LinearLayout closeRow = ui.row();
