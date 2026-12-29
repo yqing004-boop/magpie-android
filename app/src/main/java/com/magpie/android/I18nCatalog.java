@@ -36,6 +36,7 @@ final class I18nCatalog {
         fill19(m);
         fill20(m);
         fill21(m);
+        fill22(m);
     }
 
     private static void fill0(HashMap<String, Integer> m) {
@@ -4480,6 +4481,12 @@ final class I18nCatalog {
         m.put("冰蓝", R.string.i18n_4396);
         m.put("极光", R.string.i18n_4397);
         m.put("时间线", R.string.i18n_4398);
+        m.put("当前内核版本 %s 不支持用量归档（需要 0.1.6687 及以上），已跳过。", R.string.i18n_4399);
+    }
+    private static void fill22(HashMap<String, Integer> m) {
+        m.put("• 用量归档增加内核版本检查：内核低于 0.1.6687 不支持读取 usage-archive，自动归档直接跳过且不再反复重启网关；手动归档会提示「当前内核版本 x 不支持用量归档，需要 0.1.6687 及以上」，不再显示含糊的格式不兼容", R.string.i18n_4400);
+        m.put("• 管线底部模型后显示思考强度（如 deepseek-v4.1-flash • max，需求与实际档位不同时显示 a → b）", R.string.i18n_4401);
+        m.put("• 路由页管线卡片调整：渐变彩条移到三个图标之间显示为两段流光连接条，中间图标换成 Magpie 应用图标，路由组图标改显示当前供应商图标（没有图标时显示供应商名称首字母）", R.string.i18n_4402);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -8950,9 +8957,13 @@ final class I18nCatalog {
         m.put("冰蓝", "Ice blue");
         m.put("极光", "Aurora");
         m.put("时间线", "Timeline");
-        m.put("设备码：", "Device code — ");
+        m.put("当前内核版本 %s 不支持用量归档（需要 0.1.6687 及以上），已跳过。", "Kernel %s does not support usage archiving (0.1.6687+ required); skipped.");
     }
     private static void fillPhrases22(HashMap<String, String> m) {
+        m.put("• 用量归档增加内核版本检查：内核低于 0.1.6687 不支持读取 usage-archive，自动归档直接跳过且不再反复重启网关；手动归档会提示「当前内核版本 x 不支持用量归档，需要 0.1.6687 及以上」，不再显示含糊的格式不兼容", "• Usage archiving now checks the kernel version: kernels older than 0.1.6687 cannot read usage-archive, so auto-archiving is skipped without repeatedly restarting the gateway; manual archiving shows \"Kernel x does not support usage archiving (0.1.6687+ required)\" instead of a vague incompatibility message");
+        m.put("• 管线底部模型后显示思考强度（如 deepseek-v4.1-flash • max，需求与实际档位不同时显示 a → b）", "• The pipe-bottom model label now shows reasoning effort (e.g. deepseek-v4.1-flash • max; shows a → b when the requested and actual levels differ)");
+        m.put("• 路由页管线卡片调整：渐变彩条移到三个图标之间显示为两段流光连接条，中间图标换成 Magpie 应用图标，路由组图标改显示当前供应商图标（没有图标时显示供应商名称首字母）", "• Route page pipeline card updated: the gradient bar moved between the three icons as two flowing connector bars, the middle icon is now the Magpie app icon, and the route-group icon shows the current provider's icon (or the provider name's first letter if it has none)");
+        m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
         m.put("删掉之后无法找回。", "Deleted backups can't be recovered.");

@@ -4399,4 +4399,8 @@
     <string name="i18n_4396" formatted="false">"冰蓝"</string>
     <string name="i18n_4397" formatted="false">"极光"</string>
     <string name="i18n_4398" formatted="false">"时间线"</string>
+    <string name="i18n_4399" formatted="false">"当前内核版本 %s 不支持用量归档（需要 0.1.6687 及以上），已跳过。"</string>
+    <string name="i18n_4400" formatted="false">"• 用量归档增加内核版本检查：内核低于 0.1.6687 不支持读取 usage-archive，自动归档直接跳过且不再反复重启网关；手动归档会提示「当前内核版本 x 不支持用量归档，需要 0.1.6687 及以上」，不再显示含糊的格式不兼容"</string>
+    <string name="i18n_4401" formatted="false">"• 管线底部模型后显示思考强度（如 deepseek-v4.1-flash • max，需求与实际档位不同时显示 a → b）"</string>
+    <string name="i18n_4402" formatted="false">"• 路由页管线卡片调整：渐变彩条移到三个图标之间显示为两段流光连接条，中间图标换成 Magpie 应用图标，路由组图标改显示当前供应商图标（没有图标时显示供应商名称首字母）"</string>
 </resources>

@@ -691,23 +691,32 @@ final class LivePanel {
         int enabled = r0 == null ? 1 : Math.max(1, enabledCount(group, r0));
 
         LinearLayout nodesRow = ui.row();
-        nodesRow.setGravity(Gravity.CENTER_VERTICAL);
+        nodesRow.setGravity(Gravity.TOP);
         nodesRow.addView(pipeNode(initialOf(who, "A"), who,
-                model.isEmpty() ? "Agent" : shortModel(model), false, 0), ui.weight(1));
-        nodesRow.addView(pipeNode("M", "magpie", routingLabel(routing), true, 0), ui.weight(1));
-        nodesRow.addView(pipeNode(String.valueOf(enabled), "路由组",
-                groupName(group), false, 1), ui.weight(1));
+                model.isEmpty() ? "Agent" : shortModel(model), false, 0),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        RouteAnim.ConnectorBarView c1 = new RouteAnim.ConnectorBarView(host);
+        LinearLayout.LayoutParams c1lp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(5));
+        c1lp.topMargin = ui.dp(17.5f);
+        nodesRow.addView(c1, c1lp);
+        nodesRow.addView(pipeAppNode("magpie", routingLabel(routing)),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        RouteAnim.ConnectorBarView c2 = new RouteAnim.ConnectorBarView(host);
+        LinearLayout.LayoutParams c2lp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(5));
+        c2lp.topMargin = ui.dp(17.5f);
+        nodesRow.addView(c2, c2lp);
+        nodesRow.addView(pipeProviderNode(r0, "路由组", groupName(group)),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         wrap.addView(nodesRow, wrapLp());
-
-        RouteAnim.FlowTrackView track = new RouteAnim.FlowTrackView(host);
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(6));
-        tlp.topMargin = ui.dp(10);
-        wrap.addView(track, tlp);
 
         LinearLayout note = ui.row();
         note.setGravity(Gravity.CENTER_VERTICAL);
-        TextView leftNote = ui.text(model == null || model.isEmpty() ? " " : model,
+        String modelLine = model == null || model.isEmpty() ? " " : model;
+        String effort = NativeData.effortLabel(r0);
+        if (effort != null && !effort.isEmpty()) {
+            modelLine = modelLine + " • " + effort;
+        }
+        TextView leftNote = ui.text(modelLine,
                 Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
         leftNote.setSingleLine(true);
         leftNote.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -716,7 +725,7 @@ final class LivePanel {
         rightNote.setSingleLine(true);
         note.addView(rightNote);
         LinearLayout.LayoutParams nlp = ui.matchWrap(0);
-        nlp.topMargin = ui.dp(8);
+        nlp.topMargin = ui.dp(10);
         wrap.addView(note, nlp);
         return wrap;
     }
@@ -754,15 +763,59 @@ final class LivePanel {
 
     /** 方案 B 的一个管线节点：圆角小方块 + 名称 + 副标题。 */
     private View pipeNode(String badgeText, String title, String sub, boolean primary, int kind) {
-        LinearLayout col = ui.column();
-        col.setGravity(Gravity.CENTER_HORIZONTAL);
-        col.setPadding(0, 0, 0, 0);
         TextView bubble = ui.text(badgeText == null || badgeText.isEmpty() ? "?" : badgeText,
                 14f, primary ? M3.ON_PRIMARY : (kind == 1 ? M3.ON_TERTIARY_CONTAINER : M3.PRIMARY), true);
         bubble.setGravity(Gravity.CENTER);
         bubble.setSingleLine(true);
         bubble.setBackground(ui.round(ui.col(primary ? M3.PRIMARY
                 : (kind == 1 ? M3.TERTIARY_CONTAINER : M3.SURFACE_CONTAINER_HIGH)), 13f));
+        return pipeNodeWithBubble(bubble, title, sub);
+    }
+
+    /** 中间节点：用 App 图标（随深浅主题切换）。 */
+    private View pipeAppNode(String title, String sub) {
+        android.widget.ImageView iv = new android.widget.ImageView(host);
+        iv.setImageResource(appLogoRes());
+        iv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+        iv.setContentDescription(I18n.t("Magpie 图标"));
+        return pipeNodeWithBubble(iv, title, sub);
+    }
+
+    /** 路由组节点：显示当前选中供应商的图标；没有图标就显示供应商名首字母。 */
+    private View pipeProviderNode(JSONObject route, String title, String sub) {
+        JSONObject w = pickedOrderItem(route);
+        String provKey = w == null ? "" : NativeData.str(w, "provider",
+                NativeData.str(w, "name", ""));
+        android.graphics.drawable.Drawable icon = null;
+        if (w != null) {
+            icon = ProviderIcons.drawable(host,
+                    NativeData.str(w, "icon", ""),
+                    NativeData.str(w, "provider", ""),
+                    NativeData.str(w, "preset", ""));
+        }
+        if (icon == null && provKey != null && !provKey.isEmpty()) {
+            icon = ProviderIcons.drawable(host, "", provKey, "");
+        }
+        if (icon != null) {
+            android.widget.ImageView iv = new android.widget.ImageView(host);
+            iv.setImageDrawable(icon);
+            iv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+            return pipeNodeWithBubble(iv, title, sub);
+        }
+        String name = (w == null || provKey == null || provKey.isEmpty())
+                ? sub : providerDisplay(provKey, w);
+        TextView bubble = ui.text(ProviderIcons.initial(name), 16f,
+                M3.ON_TERTIARY_CONTAINER, true);
+        bubble.setGravity(Gravity.CENTER);
+        bubble.setSingleLine(true);
+        bubble.setBackground(ui.round(ui.col(M3.TERTIARY_CONTAINER), 13f));
+        return pipeNodeWithBubble(bubble, title, sub);
+    }
+
+    private View pipeNodeWithBubble(View bubble, String title, String sub) {
+        LinearLayout col = ui.column();
+        col.setGravity(Gravity.CENTER_HORIZONTAL);
+        col.setPadding(0, 0, 0, 0);
         col.addView(bubble, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
         TextView name = ui.text(title, 11f, M3.ON_SURFACE, true);
         name.setGravity(Gravity.CENTER);
@@ -776,6 +829,35 @@ final class LivePanel {
         subTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
         col.addView(subTv, ui.matchWrap(2));
         return col;
+    }
+
+    /** 当前回答/排首位的供应商 order 项；都没有时 null。 */
+    private JSONObject pickedOrderItem(JSONObject route) {
+        if (route == null) {
+            return null;
+        }
+        JSONArray order = NativeData.arr(route, "order");
+        if (order.length() == 0) {
+            return null;
+        }
+        String answeredId = lastAnsweredId(NativeData.arr(route, "tries"));
+        if (answeredId != null && !answeredId.isEmpty()) {
+            for (int i = 0; i < order.length(); i++) {
+                JSONObject w = order.optJSONObject(i);
+                if (w != null && answeredId.equals(NativeData.str(w, "id", ""))) {
+                    return w;
+                }
+            }
+        }
+        return order.optJSONObject(0);
+    }
+
+    /** App 图标：与 NativeHome 顶栏一致，按页面底色亮度选深浅版。 */
+    private int appLogoRes() {
+        int c = ui.pageBg();
+        int lum = (((c >> 16) & 0xFF) * 299 + ((c >> 8) & 0xFF) * 587
+                + (c & 0xFF) * 114) / 1000;
+        return lum < 128 ? R.drawable.ic_header_logo_dark : R.drawable.ic_launcher_legacy;
     }
 
     private static String initialOf(String s, String fallback) {

@@ -327,6 +327,73 @@ final class RouteAnim {
         }
     }
 
+    /** 节点图标之间的短流光连接条：整条渐变 + 白色高光循环扫过。 */
+    static final class ConnectorBarView extends View {
+        private final Paint bar = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint shine = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF rect = new RectF();
+        private final Path clip = new Path();
+        private ValueAnimator anim;
+        private float phase;
+
+        ConnectorBarView(Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            if (anim != null) {
+                return;
+            }
+            anim = ValueAnimator.ofFloat(0f, 1f);
+            anim.setDuration(1900L);
+            anim.setInterpolator(new LinearInterpolator());
+            anim.setRepeatCount(ValueAnimator.INFINITE);
+            anim.addUpdateListener(a -> {
+                phase = (Float) a.getAnimatedValue();
+                invalidate();
+            });
+            anim.start();
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            if (anim != null) {
+                anim.cancel();
+                anim = null;
+            }
+            super.onDetachedFromWindow();
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            float w = getWidth();
+            float h = getHeight();
+            if (w <= 0 || h <= 0) {
+                return;
+            }
+            float r = h / 2f;
+            rect.set(0, 0, w, h);
+            bar.setShader(new LinearGradient(0, 0, w, 0,
+                    new int[]{0xFF93C5FD, 0xFF2E7CF6, 0xFF34D399, 0xFF8B5CF6},
+                    new float[]{0f, 0.42f, 0.74f, 1f}, Shader.TileMode.CLAMP));
+            canvas.drawRoundRect(rect, r, r, bar);
+
+            clip.reset();
+            clip.addRoundRect(rect, r, r, Path.Direction.CW);
+            float band = w * 0.42f;
+            float left = phase * (w + band * 2f) - band;
+            shine.setShader(new LinearGradient(left, 0, left + band, 0,
+                    new int[]{0x00FFFFFF, 0xB8FFFFFF, 0x00FFFFFF},
+                    new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+            canvas.save();
+            canvas.clipPath(clip);
+            canvas.drawRect(left, 0, left + band, h, shine);
+            canvas.restore();
+        }
+    }
+
     /** 呼吸脉冲圆点（用于「回答中」）。 */
     static final class PulseDotView extends View {
         private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);

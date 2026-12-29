@@ -33,6 +33,8 @@ final class UsageArchive {
     private static final int MAX_FAILS_PER_DAY = 5;
     private static final int MAX_INTERVAL_DAYS = 730;
     private static final int DEFAULT_KEEP_DAYS = 14;
+    /** usage-archive/ 由内核 0.1.6687 起支持读取；更老的内核只读 usage.jsonl。 */
+    private static final int[] MIN_ARCHIVE_KERNEL = {0, 1, 6687};
     private static final AtomicBoolean autoRunning = new AtomicBoolean();
 
     private UsageArchive() {}
@@ -43,6 +45,15 @@ final class UsageArchive {
 
     private static String L(String zh, String en, Object... args) {
         return String.format(Locale.US, I18n.isEnglish() ? en : zh, args);
+    }
+
+    private static boolean kernelTooOldForArchive(String version) {
+        int[] v = Updater.semver(version);
+        if (v == null) return false; // 读不出版本时不拦，交给归档后的总量校验兜底
+        for (int i = 0; i < 3; i++) {
+            if (v[i] != MIN_ARCHIVE_KERNEL[i]) return v[i] < MIN_ARCHIVE_KERNEL[i];
+        }
+        return false;
     }
 
     static int keepDays(Context ctx) {
@@ -314,7 +325,18 @@ final class UsageArchive {
                     }
                 }
 
+                boolean kernelOld = false;
                 if (pending || estimate > 0) {
+                    String kv = Updater.localVersion(ctx);
+                    if (kernelTooOldForArchive(kv)) {
+                        kernelOld = true;
+                        success = true;
+                        message = L("当前内核版本 %s 不支持用量归档（需要 0.1.6687 及以上），已跳过。",
+                                "Kernel %s does not support usage archiving (0.1.6687+ required); skipped.", kv);
+                    }
+                }
+
+                if ((pending || estimate > 0) && !kernelOld) {
                     JSONObject beforeUsage = null;
                     if (!pending) {
                         beforeUsage = waitUsageSnapshot(ctx, 12000);
