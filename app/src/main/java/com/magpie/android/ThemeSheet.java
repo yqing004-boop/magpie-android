@@ -2,9 +2,13 @@ package com.magpie.android;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -28,7 +32,7 @@ final class ThemeSheet {
     static void show(final Activity act, final Ui ui) {
         // 供点击回调先关掉本弹窗，再交给 ThemeSwitch 做「淡出→重建→淡入」，
         // 不然弹窗会一直盖在淡出动画上面，看起来还是「啪一下变了」。
-        final AlertDialog[] dlgHolder = new AlertDialog[1];
+        final Dialog[] dlgHolder = new Dialog[1];
         ScrollView scroll = new ScrollView(act);
         scroll.setVerticalScrollBarEnabled(false);
 
@@ -218,18 +222,30 @@ final class ThemeSheet {
         closeRow.addView(closeBtn);
         root.addView(closeRow);
 
-        Ui.capScrollHeight(act, scroll, 0.66f);
-        AlertDialog dlg = new AlertDialog.Builder(act)
-                .setView(scroll)
-                .create();
+        // 全屏：外层容器铺满整屏（状态栏 → 导航条），内容区可滚动。
+        LinearLayout screen = new LinearLayout(act);
+        screen.setOrientation(LinearLayout.VERTICAL);
+        screen.setBackgroundColor(ui.pageBg());
+        screen.addView(scroll, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        Dialog dlg = new Dialog(act, R.style.Theme_Magpie_Sheet);
+        dlg.setContentView(screen);
         dlgHolder[0] = dlg;
         try {
-            if (dlg.getWindow() != null) {
-                dlg.getWindow().setBackgroundDrawable(ui.dialogBg());
+            Window w = dlg.getWindow();
+            if (w != null) {
+                w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(ui.pageBg()));
+                w.setGravity(Gravity.TOP);
+                w.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+                w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT);
             }
         } catch (Exception ignored) {
         }
+        Ui.setupImmersiveDialog(dlg, ui);
         dlg.show();
+        Ui.installDialogInsets(screen, ui, 0, 0, 0);
     }
 
     /** 面板里的选项按钮：带描边和轻微阴影，按下有缩放，不再像平铺色片。 */

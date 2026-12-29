@@ -4537,6 +4537,7 @@ final class I18nCatalog {
         m.put("页面渲染进程崩了", R.string.i18n_4450);
         m.put("页面里可以用 window.magpie.request(path) 取 Magpie 的 /api/ 数据。", R.string.i18n_4451);
         m.put("页面里用 window.magpie.request('/api/…') 读 Magpie 的数据。", R.string.i18n_4452);
+        m.put("• 界面主题弹窗改为全屏显示（原来只占 2/3 屏高、底部内容要滚）", R.string.i18n_4453);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -9063,6 +9064,7 @@ final class I18nCatalog {
         m.put("页面渲染进程崩了", "Page renderer crashed");
         m.put("页面里可以用 window.magpie.request(path) 取 Magpie 的 /api/ 数据。", "In a page, use window.magpie.request(path) to read Magpie /api/ data.");
         m.put("页面里用 window.magpie.request('/api/…') 读 Magpie 的数据。", "Use window.magpie.request('/api/…') in the page to read Magpie data.");
+        m.put("• 界面主题弹窗改为全屏显示（原来只占 2/3 屏高、底部内容要滚）", "• The Interface theme dialog is now full screen (it used to take only 2/3 of the screen height with bottom content requiring scrolling)");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

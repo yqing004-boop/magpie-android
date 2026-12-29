@@ -4453,4 +4453,5 @@
     <string name="i18n_4450" formatted="false">"页面渲染进程崩了"</string>
     <string name="i18n_4451" formatted="false">"页面里可以用 window.magpie.request(path) 取 Magpie 的 /api/ 数据。"</string>
     <string name="i18n_4452" formatted="false">"页面里用 window.magpie.request('/api/…') 读 Magpie 的数据。"</string>
+    <string name="i18n_4453" formatted="false">"• 界面主题弹窗改为全屏显示（原来只占 2/3 屏高、底部内容要滚）"</string>
 </resources>

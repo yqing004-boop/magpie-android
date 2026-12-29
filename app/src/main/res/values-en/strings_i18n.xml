@@ -4453,4 +4453,5 @@
     <string name="i18n_4450" formatted="false">"Page renderer crashed"</string>
     <string name="i18n_4451" formatted="false">"In a page, use window.magpie.request(path) to read Magpie /api/ data."</string>
     <string name="i18n_4452" formatted="false">"Use window.magpie.request('/api/…') in the page to read Magpie data."</string>
+    <string name="i18n_4453" formatted="false">"• The Interface theme dialog is now full screen (it used to take only 2/3 of the screen height with bottom content requiring scrolling)"</string>
 </resources>
