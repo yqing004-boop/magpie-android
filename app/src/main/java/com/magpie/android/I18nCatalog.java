@@ -4538,6 +4538,14 @@ final class I18nCatalog {
         m.put("页面里可以用 window.magpie.request(path) 取 Magpie 的 /api/ 数据。", R.string.i18n_4451);
         m.put("页面里用 window.magpie.request('/api/…') 读 Magpie 的数据。", R.string.i18n_4452);
         m.put("• 界面主题弹窗改为全屏显示（原来只占 2/3 屏高、底部内容要滚）", R.string.i18n_4453);
+        m.put("• 自定义界面去掉「⏻ 原生界面」悬浮按钮；改成在屏幕底部底栏位置长按弹出原生菜单（不依赖 HTML 主题自己实现）", R.string.i18n_4454);
+        m.put("• 自定义界面退出后主题包仍保存：主题面板会显示已保存的主题包和「继续使用自定义界面」按钮，不用重新导入", R.string.i18n_4455);
+        m.put("已保存的主题包：", R.string.i18n_4456);
+        m.put("继续使用自定义界面", R.string.i18n_4457);
+        m.put("（不用重新导入）", R.string.i18n_4458);
+        m.put("/Magpie/自定义界面", R.string.i18n_4459);
+        m.put("/sdcard/Download/Magpie/自定义界面/index.html", R.string.i18n_4460);
+        m.put("没权限写 ", R.string.i18n_4461);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -9065,6 +9073,14 @@ final class I18nCatalog {
         m.put("页面里可以用 window.magpie.request(path) 取 Magpie 的 /api/ 数据。", "In a page, use window.magpie.request(path) to read Magpie /api/ data.");
         m.put("页面里用 window.magpie.request('/api/…') 读 Magpie 的数据。", "Use window.magpie.request('/api/…') in the page to read Magpie data.");
         m.put("• 界面主题弹窗改为全屏显示（原来只占 2/3 屏高、底部内容要滚）", "• The Interface theme dialog is now full screen (it used to take only 2/3 of the screen height with bottom content requiring scrolling)");
+        m.put("• 自定义界面去掉「⏻ 原生界面」悬浮按钮；改成在屏幕底部底栏位置长按弹出原生菜单（不依赖 HTML 主题自己实现）", "• Custom interface: removed the floating \"⏻ Native UI\" button; long-press the bottom bar area now opens the native menu (the HTML theme does not need to implement it)");
+        m.put("• 自定义界面退出后主题包仍保存：主题面板会显示已保存的主题包和「继续使用自定义界面」按钮，不用重新导入", "• A custom interface theme package stays saved after leaving: the theme panel shows the saved package with a \"Continue using custom interface\" button, no re-import needed");
+        m.put("已保存的主题包：", "Saved theme package: ");
+        m.put("继续使用自定义界面", "Continue using custom interface");
+        m.put("（不用重新导入）", " (no re-import needed)");
+        m.put("/Magpie/自定义界面", "/Magpie/自定义界面");
+        m.put("/sdcard/Download/Magpie/自定义界面/index.html", "/sdcard/Download/Magpie/自定义界面/index.html");
+        m.put("没权限写 ", "No permission to write ");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

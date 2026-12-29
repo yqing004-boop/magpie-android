@@ -323,7 +323,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (HtmlTheme.isActive(this)) {
+        if (HtmlTheme.isActive(this) && !HtmlTheme.consumeSkipRedirect()) {
             htmlRedirected = true;
             startActivity(new Intent(this, HtmlThemeActivity.class));
             finish();

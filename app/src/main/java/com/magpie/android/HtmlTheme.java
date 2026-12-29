@@ -2,9 +2,15 @@ package com.magpie.android;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
 import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.provider.OpenableColumns;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -46,6 +52,8 @@ final class HtmlTheme {
     private static final String KEY_NAME = "html_theme_name";
     private static final String KEY_FAIL = "html_theme_fail";
     private static final String KEY_PENDING = "html_theme_pending";
+    /** 临时放行一次 NativeHome 的 html 重定向：用来从自定义界面打开原生菜单。 */
+    private static boolean skipRedirectOnce;
     /** 手动放到手机目录的主题包（不用先压缩）：<此目录>/index.html。 */
     static final String EXTERNAL_DIR = "/sdcard/Download/Magpie/自定义界面";
 
@@ -73,6 +81,27 @@ final class HtmlTheme {
 
     static boolean installed(Context ctx) {
         return entry(ctx).isFile();
+    }
+
+    /** 取一次「放行这次 NativeHome 初始化」的令牌（消费后立即清零）。 */
+    static boolean consumeSkipRedirect() {
+        if (!skipRedirectOnce) return false;
+        skipRedirectOnce = false;
+        return true;
+    }
+
+    /** 自定义界面里长按底栏 → 回 NativeHome 弹原生菜单（只临时放行这一下）。 */
+    static void openNativeMenu(Activity act) {
+        try {
+            skipRedirectOnce = true;
+            android.content.Intent i = new android.content.Intent(act, NativeHome.class);
+            i.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            i.putExtra(NativeHome.EXTRA_OPEN_MENU, true);
+            i.putExtra(NativeHome.EXTRA_NONCE, NativeHome.issueNonce());
+            act.startActivity(i);
+        } catch (Throwable ignored) {
+        }
     }
 
     static void setActive(Context ctx, boolean on) {
@@ -117,6 +146,17 @@ final class HtmlTheme {
 
     /** 导入 zip；成功返回主题名（写进 prefs），失败抛异常给调用方 toast。 */
     static String installZip(Context ctx, Uri uri) throws Exception {
+        // 显示名取自系统的 DISPLAY_NAME（用户选的 zip 原名），不是我们缓存临时名
+        String display = null;
+        try (Cursor c = ctx.getContentResolver().query(uri,
+                new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) display = c.getString(0);
+        } catch (Throwable ignored) {
+        }
+        if (display == null || display.isEmpty()) {
+            String last = uri.getLastPathSegment();
+            display = last == null ? "html-theme-import.zip" : last;
+        }
         File tmp = new File(ctx.getCacheDir(), "html-theme-import.zip");
         try (InputStream in = ctx.getContentResolver().openInputStream(uri)) {
             if (in == null) throw new IOException("读不到这个文件");
@@ -125,13 +165,13 @@ final class HtmlTheme {
             }
         }
         try {
-            return installZipFile(ctx, tmp);
+            return installZipFile(ctx, tmp, display);
         } finally {
             tmp.delete();
         }
     }
 
-    private static String installZipFile(Context ctx, File zip) throws Exception {
+    private static String installZipFile(Context ctx, File zip, String displayName) throws Exception {
         File tmpDir = new File(ctx.getCacheDir(), "html-theme-unzip");
         deleteTree(tmpDir);
         if (!tmpDir.mkdirs()) throw new IOException("建不了临时目录");
@@ -162,8 +202,10 @@ final class HtmlTheme {
             copyTree(tmpDir, dst);
             deleteTree(tmpDir);
         }
+        String nm = displayName == null || displayName.isEmpty()
+                ? zip.getName() : displayName;
         Prefs.shared(ctx).edit().putString(KEY_ENTRY, foundIndex)
-                .putString(KEY_NAME, zip.getName().replaceAll("(?i)\\.zip$", "")).commit();
+                .putString(KEY_NAME, nm.replaceAll("(?i)\\.zip$", "")).commit();
         setActive(ctx, false);
         return name(ctx);
     }
@@ -279,16 +321,54 @@ final class HtmlTheme {
         dlg[0].show();
     }
 
-    /** 把示例模板写到 /sdcard/Download/Magpie/自定义界面/。 */
-    static File exportSample(Context ctx) throws Exception {
-        File dir = new File(EXTERNAL_DIR);
-        if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("建不了 " + dir);
-        File f = new File(dir, "index.html");
-        try (InputStream in = ctx.getAssets().open("html-theme-sample.html");
-             FileOutputStream out = new FileOutputStream(f)) {
-            copy(in, out, MAX_BYTES);
+    /** 把示例模板写到 /sdcard/Download/Magpie/自定义界面/ 或 MediaStore 的 Downloads 下。 */
+    static File exportSample(Activity act) throws Exception {
+        byte[] data;
+        try (InputStream in = act.getAssets().open("html-theme-sample.html")) {
+            java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+            copy(in, bos, MAX_BYTES);
+            data = bos.toByteArray();
         }
-        return f;
+        File dir = new File(EXTERNAL_DIR);
+        File f = new File(dir, "index.html");
+        try {
+            if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("建不了 " + dir);
+            try (FileOutputStream out = new FileOutputStream(f)) {
+                out.write(data);
+            }
+            return f;
+        } catch (Throwable directFail) {
+            // 目录/文件是别的 uid 建的（老版本用 adb 放进去的），App 写不进 → 走 MediaStore
+            if (Build.VERSION.SDK_INT >= 29) {
+                try {
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.Downloads.DISPLAY_NAME, "index.html");
+                    v.put(MediaStore.Downloads.MIME_TYPE, "text/html");
+                    v.put(MediaStore.Downloads.RELATIVE_PATH,
+                            Environment.DIRECTORY_DOWNLOADS + "/Magpie/自定义界面");
+                    v.put(MediaStore.Downloads.IS_PENDING, 1);
+                    Uri uri = act.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                    if (uri != null) {
+                        try (OutputStream os = act.getContentResolver().openOutputStream(uri)) {
+                            if (os == null) throw new IOException("openOutputStream null");
+                            os.write(data);
+                        }
+                        ContentValues done = new ContentValues();
+                        done.put(MediaStore.Downloads.IS_PENDING, 0);
+                        act.getContentResolver().update(uri, done, null, null);
+                        String path = null;
+                        try (Cursor c = act.getContentResolver().query(uri,
+                                new String[]{MediaStore.MediaColumns.DATA}, null, null, null)) {
+                            if (c != null && c.moveToFirst()) path = c.getString(0);
+                        } catch (Throwable ignored) {
+                        }
+                        return path != null ? new File(path) : new File("/sdcard/Download/Magpie/自定义界面/index.html");
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            throw new IOException("没权限写 " + f + "（" + directFail.getMessage() + "）");
+        }
     }
 
     // ------------------------------------------------------------------

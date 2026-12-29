@@ -7,7 +7,10 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.TypedValue;
+import android.view.MotionEvent;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -113,21 +116,6 @@ public class HtmlThemeActivity extends Activity {
             }
         });
 
-        // 悬浮的「退出」小按钮：不管页面画了什么，都能回来
-        TextView exit = new TextView(this);
-        exit.setText("⏻ 原生界面");
-        exit.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        exit.setTextColor(0xCCFFFFFF);
-        exit.setPadding(dp(8), dp(4), dp(8), dp(4));
-        exit.setBackgroundColor(0x66000000);
-        exit.setOnClickListener(v -> menu());
-        FrameLayout.LayoutParams elp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.TOP | Gravity.END);
-        elp.topMargin = dp(28);
-        elp.rightMargin = dp(8);
-        root.addView(exit, elp);
-
         setContentView(root);
         try {
             Window w = getWindow();
@@ -174,14 +162,45 @@ public class HtmlThemeActivity extends Activity {
         finish();
     }
 
-    private void menu() {
-        new AlertDialog.Builder(this)
-                .setItems(new String[]{"重载页面", "设置", "退出自定义界面（回原生）"}, (d, w) -> {
-                    if (w == 0) web.reload();
-                    else if (w == 1) startActivity(new android.content.Intent(this, SettingsActivity.class));
-                    else HtmlTheme.exitToNative(this);
-                })
-                .show();
+    // ------------------------------------------------------------------
+    // 长按底栏位置 → 打开原生菜单（不管 HTML 主题自己有没有实现）
+    // ------------------------------------------------------------------
+
+    private static final long LONG_PRESS_MS = 500L;
+    private float touchDownX, touchDownY;
+    private boolean inBarArea, longPressFired;
+    private final Handler touchHandler = new Handler(Looper.getMainLooper());
+    private final Runnable longPressRunnable = () -> {
+        if (!inBarArea) return;
+        inBarArea = false;
+        longPressFired = true;
+        HtmlTheme.openNativeMenu(this);
+    };
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        int a = ev.getActionMasked();
+        if (a == MotionEvent.ACTION_DOWN) {
+            touchDownX = ev.getRawX();
+            touchDownY = ev.getRawY();
+            inBarArea = touchDownY >= getResources().getDisplayMetrics().heightPixels - dp(72);
+            longPressFired = false;
+            if (inBarArea) touchHandler.postDelayed(longPressRunnable, LONG_PRESS_MS);
+        } else if (a == MotionEvent.ACTION_MOVE) {
+            if (inBarArea && (Math.abs(ev.getRawX() - touchDownX) > dp(18)
+                    || Math.abs(ev.getRawY() - touchDownY) > dp(18))) {
+                inBarArea = false;
+                touchHandler.removeCallbacks(longPressRunnable);
+            }
+        } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+            touchHandler.removeCallbacks(longPressRunnable);
+            if (longPressFired) {
+                longPressFired = false;
+                return true;
+            }
+            inBarArea = false;
+        }
+        return super.dispatchTouchEvent(ev);
     }
 
     @Override
@@ -197,6 +216,7 @@ public class HtmlThemeActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        try { touchHandler.removeCallbacksAndMessages(null); } catch (Throwable ignored) { }
         try { if (web != null) { web.removeJavascriptInterface("magpieBridge"); web.destroy(); } } catch (Throwable ignored) { }
         super.onDestroy();
     }

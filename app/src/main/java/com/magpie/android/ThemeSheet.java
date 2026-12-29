@@ -196,6 +196,21 @@ final class ThemeSheet {
         customDesc.setLineSpacing(ui.dp(1), 1f);
         customDesc.setLayoutParams(ui.matchWrap(8));
         root.addView(customDesc);
+        if (HtmlTheme.installed(act)) {
+            TextView saved = ui.text("已保存的主题包：" + HtmlTheme.name(act) + "（不用重新导入）",
+                    Ui.SP_CAPTION, M3.TERTIARY, false);
+            saved.setLayoutParams(ui.matchWrap(6));
+            root.addView(saved);
+            TextView contBtn = optionButton(ui, "继续使用自定义界面", true);
+            contBtn.setOnClickListener(v -> {
+                if (dlgHolder[0] != null) {
+                    dlgHolder[0].dismiss();
+                }
+                HtmlTheme.setActive(act, true);
+                ThemeSwitch.recreate(act);
+            });
+            root.addView(contBtn, ui.matchWrap(6));
+        }
         TextView customBtn = optionButton(ui, "自定义界面（HTML 主题包）…", false);
         customBtn.setOnClickListener(v -> {
             if (dlgHolder[0] != null) {
