@@ -219,7 +219,7 @@ public final class Toggle extends CompoundButton {
             textPaint.setTextAlign(Paint.Align.LEFT);
             android.graphics.Typeface tf = getTypeface();
             textPaint.setTypeface(tf != null ? tf
-                    : android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
+                    : Ui.sansTypeface(false));
             float labelY = cy - (textPaint.descent() + textPaint.ascent()) / 2f;
             canvas.drawText(label.toString(), getPaddingLeft(), labelY, textPaint);
         }

@@ -210,8 +210,7 @@ final class UsageFilterView {
             TextView label = ui.text(periodTrackLabel(value), 12.5f, M3.ON_SURFACE_VARIANT, false);
             // 设计稿 font-weight:600；Android 的 bold=true 是 700 偏重、false 是 400 偏细，
             // sans-serif-medium(500) 最接近。
-            label.setTypeface(android.graphics.Typeface.create("sans-serif-medium",
-                    android.graphics.Typeface.NORMAL));
+            label.setTypeface(Ui.sansTypeface(false));
             label.setSingleLine(true);
             label.setMaxLines(1);
             label.setIncludeFontPadding(false);
@@ -420,8 +419,7 @@ final class UsageFilterView {
 
         TextView label = ui.text(display, Ui.SP_BODY_LG,
                 picked ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE_VARIANT, false);
-        label.setTypeface(android.graphics.Typeface.create("sans-serif-medium",
-                android.graphics.Typeface.NORMAL));
+        label.setTypeface(Ui.sansTypeface(false));
         label.setSingleLine(true);
         label.setEllipsize(android.text.TextUtils.TruncateAt.END);
         btn.addView(label, new LinearLayout.LayoutParams(
@@ -619,8 +617,7 @@ final class UsageFilterView {
                 boolean on = vals.get(i).equals(sel[0]);
                 TextView l = labels.get(i);
                 l.setTextColor(ui.col(on ? M3.PRIMARY : M3.ON_SURFACE_VARIANT));
-                l.setTypeface(android.graphics.Typeface.create("sans-serif",
-                        on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
+                l.setTypeface(Ui.sansTypeface(on));
                 LinearLayout item = items.get(i);
                 if (on) {
                     item.setBackground(ui.round(ui.polishedCardFill(), 999f));
@@ -868,8 +865,7 @@ final class UsageFilterView {
         b.addView(ic, ilp);
 
         TextView label = ui.text(display, 12.5f, picked ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE, false);
-        label.setTypeface(android.graphics.Typeface.create("sans-serif-medium",
-                android.graphics.Typeface.NORMAL));
+        label.setTypeface(Ui.sansTypeface(false));
         label.setSingleLine(true);
         label.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -884,4 +880,3 @@ final class UsageFilterView {
         return b;
     }
 }
-

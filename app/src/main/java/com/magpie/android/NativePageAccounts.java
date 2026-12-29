@@ -1055,8 +1055,7 @@ final class NativePageAccounts extends NativePage {
         btn.addView(chip, clp);
 
         TextView t = ui.text(text, Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
-        t.setTypeface(android.graphics.Typeface.create("sans-serif-medium",
-                android.graphics.Typeface.NORMAL));
+        t.setTypeface(Ui.sansTypeface(false));
         t.setSingleLine(true);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         btn.addView(t, new LinearLayout.LayoutParams(

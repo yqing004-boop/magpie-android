@@ -163,8 +163,7 @@ final class PopDialogs {
 
             TextView name = ui.text(label, 13f, on ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE, on);
             if (!on) {
-                name.setTypeface(android.graphics.Typeface.create("sans-serif-medium",
-                        android.graphics.Typeface.NORMAL));
+                name.setTypeface(Ui.sansTypeface(false));
             }
             name.setSingleLine(true);
             name.setEllipsize(TextUtils.TruncateAt.END);

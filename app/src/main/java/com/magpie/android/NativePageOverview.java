@@ -618,8 +618,7 @@ final class NativePageOverview extends NativePage {
 
         // ---- 主读数：请求数 ----
         android.widget.TextView eyebrow = ui.text("请求数", Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
-        eyebrow.setTypeface(android.graphics.Typeface.create("sans-serif-medium",
-                android.graphics.Typeface.NORMAL));
+        eyebrow.setTypeface(Ui.sansTypeface(false));
         eyebrow.setLetterSpacing(0.06f);
         card.addView(eyebrow);
 

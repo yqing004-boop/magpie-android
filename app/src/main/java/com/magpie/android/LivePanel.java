@@ -177,7 +177,7 @@ final class LivePanel {
             boolean on = i == cur;
             b.setTextColor(ui.col(on ? M3.ON_PRIMARY : M3.ON_SURFACE_VARIANT));
             b.setBackground(on ? ui.round(ui.col(M3.PRIMARY), 999f) : null);
-            b.setTypeface(android.graphics.Typeface.create("sans-serif", on
+            b.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, on
                     ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
         }
     }

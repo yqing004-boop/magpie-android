@@ -249,7 +249,7 @@ final class PolishedViews {
         b.setPadding(bigText ? ui.dp(6) : ui.dp(8), 0, bigText ? ui.dp(6) : ui.dp(8), 0);
         b.setBackground(ui.roundStroke(ui.polishedCardFill(), 10f, ui.polishedLine(), 1f));
         TextView t = ui.text(label, 12f, M3.ON_SURFACE_VARIANT, false);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(Ui.sansTypeface(false));
         if (bigText) {
             t.setSingleLine(false);
             t.setMaxLines(2);
@@ -309,11 +309,11 @@ final class PolishedViews {
         c.setMinimumHeight(ui.dp(124));
 
         TextView l = ui.text(label, 12.5f, M3.ON_SURFACE_VARIANT, false);
-        l.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        l.setTypeface(Ui.sansTypeface(false));
         c.addView(l);
 
         TextView b = ui.text(big, 33, M3.ON_SURFACE, true);
-        b.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        b.setTypeface(Ui.sansTypeface(true));
         b.setFontFeatureSettings("tnum");
         b.setSingleLine(true);
         b.setEllipsize(TextUtils.TruncateAt.END);
@@ -834,14 +834,14 @@ final class PolishedViews {
 
         LinearLayout c1 = ui.column();
         TextView n1 = ui.text(String.valueOf(accounts.length()), 27, M3.ON_SURFACE, true);
-        n1.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        n1.setTypeface(Ui.sansTypeface(true));
         c1.addView(n1);
         c1.addView(ui.text("个账号", 12f, M3.ON_SURFACE_VARIANT, false), ui.matchWrap(5));
         row.addView(c1, lpW(1f));
 
         LinearLayout c2 = ui.column();
         TextView n2 = ui.text(String.valueOf(providers), 27, M3.ON_SURFACE, true);
-        n2.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        n2.setTypeface(Ui.sansTypeface(true));
         c2.addView(n2);
         c2.addView(ui.text("家供应商", 12f, M3.ON_SURFACE_VARIANT, false), ui.matchWrap(5));
         LinearLayout.LayoutParams c2lp = lpW(1f);
@@ -851,7 +851,7 @@ final class PolishedViews {
         LinearLayout c3 = ui.column();
         float thirdSize = totValue != null && totValue.length() > 8 ? 19f : 23f;
         TextView n3 = ui.text(totValue, thirdSize, M3.ON_SURFACE, true);
-        n3.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        n3.setTypeface(Ui.sansTypeface(true));
         n3.setSingleLine(true);
         n3.setEllipsize(TextUtils.TruncateAt.END);
         c3.addView(n3);
@@ -953,7 +953,7 @@ final class PolishedViews {
         iclp.rightMargin = ui.dp(4);
         maskBtn.addView(maskIc, iclp);
         TextView mt = ui.text("打码", 12f, M3.ON_SURFACE_VARIANT, false);
-        mt.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        mt.setTypeface(Ui.sansTypeface(false));
         mt.setSingleLine(true);
         maskBtn.addView(mt);
         maskHit.addView(maskBtn, new LinearLayout.LayoutParams(
@@ -1171,7 +1171,7 @@ final class PolishedViews {
         ilp.rightMargin = ui.dp(5);
         b.addView(ic, ilp);
         TextView t = ui.text(text, 12.5f, M3.ON_SURFACE, true);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(Ui.sansTypeface(false));
         t.setSingleLine(true);
         b.addView(t);
         b.setOnClickListener(v -> run.run());

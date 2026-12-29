@@ -361,8 +361,7 @@ public class SettingsActivity extends I18nActivity {
         TextView stTitle = ((TextView) findViewById(R.id.settings_title));
         stTitle.setTextColor(c[M3.ON_SURFACE]);
         stTitle.setTextSize(22f);
-        stTitle.setTypeface(android.graphics.Typeface.create("sans-serif",
-                android.graphics.Typeface.BOLD));
+        stTitle.setTypeface(Ui.sansTypeface(true));
         applySansToTree(findViewById(R.id.settings_root));
 
         int[] cards = {R.id.card_port, R.id.card_background,
@@ -444,7 +443,7 @@ public class SettingsActivity extends I18nActivity {
                 bold = true;
             }
             ((TextView) v).setTypeface(android.graphics.Typeface.create(
-                    "sans-serif", bold ? android.graphics.Typeface.BOLD
+                    android.graphics.Typeface.DEFAULT, bold ? android.graphics.Typeface.BOLD
                             : android.graphics.Typeface.NORMAL));
         }
         if (v instanceof android.view.ViewGroup) {

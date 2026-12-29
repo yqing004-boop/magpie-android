@@ -338,17 +338,17 @@ public class SkillHubActivity extends I18nActivity {
         if (tab == 0) {
             tabStore.setBackground(ui.round(ui.col(M3.SURFACE), 11f));
             tabStore.setTextColor(ui.col(M3.PRIMARY));
-            tabStore.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+            tabStore.setTypeface(Ui.sansTypeface(true));
             tabInstalled.setBackground(null);
             tabInstalled.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
-            tabInstalled.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
+            tabInstalled.setTypeface(Ui.sansTypeface(false));
         } else {
             tabStore.setBackground(null);
             tabStore.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
-            tabStore.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
+            tabStore.setTypeface(Ui.sansTypeface(false));
             tabInstalled.setBackground(ui.round(ui.col(M3.SURFACE), 11f));
             tabInstalled.setTextColor(ui.col(M3.PRIMARY));
-            tabInstalled.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+            tabInstalled.setTypeface(Ui.sansTypeface(true));
         }
     }
 

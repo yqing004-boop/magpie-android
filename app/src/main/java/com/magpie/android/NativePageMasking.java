@@ -1904,8 +1904,7 @@ final class NativePageMasking extends NativePage {
         add.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(64), ui.dp(30)));
         add.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), 10f));
         TextView addT = ui.text("添加", 12f, M3.ON_PRIMARY_CONTAINER, true);
-        addT.setTypeface(android.graphics.Typeface.create("sans-serif-medium",
-                android.graphics.Typeface.NORMAL));
+        addT.setTypeface(Ui.sansTypeface(false));
         add.addView(addT);
         add.setClickable(true);
         add.setFocusable(true);

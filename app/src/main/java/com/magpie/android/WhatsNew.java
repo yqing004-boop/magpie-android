@@ -488,6 +488,10 @@ final class WhatsNew {
                 "• 移除概览页网关卡片里的「测速与健康」按钮（已由模型连通性卡片替代）",
                 "• 模型连通性卡片按参考 App 重做视觉：大号连通测试 / 流式探测按钮、节点搜索按钮、抽屉卡片选项与搜索框",
         });
+        NOTES.put(18544016, new String[]{
+                "调整",
+                "• 原生界面与桌面小部件字体默认改为跟随系统字体（含系统主题商店更换的字体，数字也一起跟随），不再强制使用原版 Roboto；保留数字 tnum 等宽对齐，日志/代码等仍用等宽字体",
+        });
         NOTES.put(18544015, new String[]{
                 "修复",
                 "• 原生账号页供应商图标改为从本机内核图标接口动态加载并缓存（支持内置 SVG/PNG 和用户上传的图标），内核有图标的供应商不再只显示首字母；取不到图标时仍显示首字母",
@@ -1166,8 +1170,7 @@ final class WhatsNew {
                                 boolean fix = line.contains("修复") || line.contains("修");
                                 TextView tag = u.text(shown, 10.5f,
                                         fix ? M3.ON_TERTIARY_CONTAINER : M3.ON_PRIMARY_CONTAINER, true);
-                                tag.setTypeface(android.graphics.Typeface.create("sans-serif",
-                                        android.graphics.Typeface.BOLD));
+                                tag.setTypeface(Ui.sansTypeface(true));
                                 tag.setSingleLine(true);
                                 tag.setBackground(u.round(u.col(fix ? M3.TERTIARY_CONTAINER
                                         : M3.PRIMARY_CONTAINER), 6f));

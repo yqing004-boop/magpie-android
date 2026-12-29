@@ -133,7 +133,7 @@ final class PolishedMasking {
         LinearLayout bigRow = ui.row();
         bigRow.setGravity(Gravity.BOTTOM);
         TextView big = ui.text(NativeData.count(n), 40, M3.ON_SURFACE, true);
-        big.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        big.setTypeface(Ui.sansTypeface(true));
         big.setLetterSpacing(-0.03f);
         bigRow.addView(big);
         TextView unit = ui.text("处已脱敏", 13f, M3.ON_SURFACE_VARIANT, true);
@@ -282,7 +282,7 @@ final class PolishedMasking {
                 if (vals[i] > 0) canvas.drawRoundRect(new android.graphics.RectF(left, bottom - bh, right, bottom),
                         ui.dp(6), ui.dp(6), p);
                 textP.setColor(isToday ? ui.col(M3.PRIMARY) : ui.col(M3.ON_SURFACE_VARIANT));
-                textP.setTypeface(Typeface.create("sans-serif",
+                textP.setTypeface(Typeface.create(android.graphics.Typeface.DEFAULT,
                         isToday ? Typeface.BOLD : Typeface.NORMAL));
                 canvas.drawText(I18n.t(labels[i]), left + barW / 2f, h - ui.dp(4), textP);
             }
@@ -307,7 +307,7 @@ final class PolishedMasking {
             lineP.setStyle(Paint.Style.STROKE);
             lineP.setStrokeCap(Paint.Cap.ROUND);
             nameP.setColor(ui.col(M3.ON_SURFACE));
-            nameP.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+            nameP.setTypeface(Ui.sansTypeface(true));
             numP.setColor(ui.col(M3.PRIMARY));
             numP.setTypeface(Typeface.MONOSPACE);
         }
@@ -402,7 +402,7 @@ final class PolishedMasking {
             capTxt.setColor(ui.col(M3.ON_PRIMARY_CONTAINER));
             capTxt.setTextSize(Ui.spPxOf(ui.ctx, 11f));
             capTxt.setTextAlign(Paint.Align.CENTER);
-            capTxt.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+            capTxt.setTypeface(Ui.sansTypeface(true));
         canvas.drawText(I18n.t("脱敏"), midX, midY + ui.dp(4), capTxt);
         }
 

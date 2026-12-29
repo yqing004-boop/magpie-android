@@ -41,7 +41,7 @@ final class PortLanDialog {
             portIn.setSingleLine(true);
             portIn.setText(String.valueOf(Prefs.port(act)));
             portIn.setTextSize(14f);
-            portIn.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+            portIn.setTypeface(Ui.sansTypeface(false));
             portIn.setTextColor(ui.col(M3.ON_SURFACE));
             portIn.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
             portIn.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGH), 12f, 0x00000000, 0f));

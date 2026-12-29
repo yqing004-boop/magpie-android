@@ -2624,15 +2624,13 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                 if (titleId > 0) {
                     TextView title = dlg.findViewById(titleId);
                     if (title != null) {
-                        title.setTypeface(android.graphics.Typeface.create(
-                                "sans-serif", android.graphics.Typeface.BOLD));
+                        title.setTypeface(Ui.sansTypeface(true));
                         title.setTextColor(ui.col(M3.ON_SURFACE));
                     }
                 }
                 TextView msg = dlg.findViewById(android.R.id.message);
                 if (msg != null) {
-                    msg.setTypeface(android.graphics.Typeface.create(
-                            "sans-serif", android.graphics.Typeface.NORMAL));
+                    msg.setTypeface(Ui.sansTypeface(false));
                 }
             } catch (Throwable ignored) {
             }
@@ -2659,7 +2657,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                             ? ui.round(ui.col(M3.PRIMARY), 14f)
                             : ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGH), 14f,
                                     ui.col(M3.OUTLINE_VARIANT), 1f));
-                    b.setTypeface(android.graphics.Typeface.create("sans-serif",
+                    b.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT,
                             primary ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
                     b.setTextSize(14f);
                     b.setMinHeight(ui.dp(42));
