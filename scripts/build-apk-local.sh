@@ -340,11 +340,6 @@ with zipfile.ZipFile(base) as zin, zipfile.ZipFile(out, 'w') as zout:
     if os.path.exists(adb_lic):
         with open(adb_lic, 'rb') as f:
             zout.writestr(zipfile.ZipInfo('assets/ADB_LICENSES.txt', (2026, 1, 1, 0, 0, 0)), f.read(), zipfile.ZIP_DEFLATED)
-    # 自定义界面（HTML 主题包）的示例模板（HtmlTheme.exportSample 从 assets 读）
-    html_sample = os.path.join(root, 'app/src/main/assets/html-theme-sample.html')
-    if os.path.exists(html_sample):
-        with open(html_sample, 'rb') as f:
-            zout.writestr(zipfile.ZipInfo('assets/html-theme-sample.html', (2026, 1, 1, 0, 0, 0)), f.read(), zipfile.ZIP_DEFLATED)
     # 二进制：不压缩，首启是拷贝而不是解压（aaptOptions noCompress "bin" 同义）
     # Shizuku 之外的本机无线 ADB 依赖：spake2 JNI（供 libadb-android 配对用）
     jni_root = os.path.join(root, 'app/libs/spake2-jni')

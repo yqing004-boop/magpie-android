@@ -4546,6 +4546,7 @@ final class I18nCatalog {
         m.put("/Magpie/自定义界面", R.string.i18n_4459);
         m.put("/sdcard/Download/Magpie/自定义界面/index.html", R.string.i18n_4460);
         m.put("没权限写 ", R.string.i18n_4461);
+        m.put("• 回退「自定义界面（HTML 主题包）」相关功能（1.8.544-dev.19～21）；界面主题弹窗全屏显示保留", R.string.i18n_4462);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -9081,6 +9082,7 @@ final class I18nCatalog {
         m.put("/Magpie/自定义界面", "/Magpie/自定义界面");
         m.put("/sdcard/Download/Magpie/自定义界面/index.html", "/sdcard/Download/Magpie/自定义界面/index.html");
         m.put("没权限写 ", "No permission to write ");
+        m.put("• 回退「自定义界面（HTML 主题包）」相关功能（1.8.544-dev.19～21）；界面主题弹窗全屏显示保留", "• Reverted the \"Custom interface (HTML theme package)\" feature work (1.8.544-dev.19–21); the full-screen Interface theme dialog is kept");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
