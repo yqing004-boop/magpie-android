@@ -4356,4 +4356,19 @@
     <string name="i18n_4353" formatted="false">"• Route page switched to option C (minimal timeline, node dots, 2x2 quota grid) with option A's light-blue theme"</string>
     <string name="i18n_4354" formatted="false">"• Replaced the colored bar between the two route-page top nodes with a thin flowing light-blue dashed line"</string>
     <string name="i18n_4355" formatted="false">"• The console back key now relies on the kernel's built-in web history handling (webback.js) to step back; removed the old injected overlay-closing logic to avoid double-handling back events"</string>
+    <string name="i18n_4356" formatted="false">"• Optimized the route-page provider card quota area: a single quota now spans the full width instead of leaving half the card blank, and an odd last item also fills the row"</string>
+    <string name="i18n_4357" formatted="false">"Servers overloaded"</string>
+    <string name="i18n_4358" formatted="false">"Retrying soon"</string>
+    <string name="i18n_4359" formatted="false">"Rate limited"</string>
+    <string name="i18n_4360" formatted="false">"• Fixed the route page not showing backend errors (e.g. 502 server overload, rate limits, quota exhaustion recovery countdown) and still saying \"Answering/Answered\": it now shows the paused/recovering state, the exact error and the recovery countdown on a red card, and returns to normal once recovery/retry finishes"</string>
+    <string name="i18n_4361" formatted="false">"• Fixed the route-page credit remaining percentage showing 0% (wrong usage field), and fixed a single quota leaving half of the provider card blank: a single quota now fills the full row"</string>
+    <string name="i18n_4362" formatted="false">"Proxy unreachable"</string>
+    <string name="i18n_4363" formatted="false">"Failed · Retrying"</string>
+    <string name="i18n_4364" formatted="false">"Server unreachable"</string>
+    <string name="i18n_4365" formatted="false">"Recovering"</string>
+    <string name="i18n_4366" formatted="false">"Network down"</string>
+    <string name="i18n_4367" formatted="false">"Refused (safety filter)"</string>
+    <string name="i18n_4368" formatted="false">"Too long for model"</string>
+    <string name="i18n_4369" formatted="false">"Verification needed"</string>
+    <string name="i18n_4370" formatted="false">"Quota used up"</string>
 </resources>

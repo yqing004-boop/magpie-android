@@ -4356,4 +4356,19 @@
     <string name="i18n_4353" formatted="false">"• 路由页界面改为方案 C（极简时间线 + 节点圆点 + 2×2 额度格），配色改为方案 A 的淡蓝主题"</string>
     <string name="i18n_4354" formatted="false">"• 路由页顶部两个节点之间的彩色进度条改为淡蓝细虚线流动效果"</string>
     <string name="i18n_4355" formatted="false">"• 控制后台返回键改为交给内核自带的网页历史处理（webback.js）逐级返回，移除旧的注入式关闭弹层逻辑，避免与内核返回事件重复处理"</string>
+    <string name="i18n_4356" formatted="false">"• 路由页当前供应商卡片额度区优化：只有 1 项额度时独占整行，不再留一半空白；奇数项收尾时最后一格同样撑满整行"</string>
+    <string name="i18n_4357" formatted="false">"服务器过载"</string>
+    <string name="i18n_4358" formatted="false">"稍后重试"</string>
+    <string name="i18n_4359" formatted="false">"频率限制"</string>
+    <string name="i18n_4360" formatted="false">"• 修复路由页后台已报错（如 502 服务器过载、限流、额度用完进入恢复倒计时）但原生仍显示「回答中/已答」的问题：现在同步显示暂停恢复状态、具体报错与恢复倒计时，卡片变为红色提醒；恢复重试结束后自动恢复"</string>
+    <string name="i18n_4361" formatted="false">"• 修复路由页积分剩余百分比显示为 0% 的问题（原先用错用量字段），并优化只有 1 项额度时卡片右侧留一半空白的情况，单项自动撑满整行"</string>
+    <string name="i18n_4362" formatted="false">"代理不可达"</string>
+    <string name="i18n_4363" formatted="false">"失败 · 重试中"</string>
+    <string name="i18n_4364" formatted="false">"无法连接服务器"</string>
+    <string name="i18n_4365" formatted="false">"暂停恢复中"</string>
+    <string name="i18n_4366" formatted="false">"网络断开"</string>
+    <string name="i18n_4367" formatted="false">"被安全策略拒绝"</string>
+    <string name="i18n_4368" formatted="false">"超出上下文长度"</string>
+    <string name="i18n_4369" formatted="false">"需要验证"</string>
+    <string name="i18n_4370" formatted="false">"额度已用完"</string>
 </resources>

@@ -816,9 +816,25 @@ final class LivePanel {
         final String model = shortModel(NativeData.str(w0, "model", ""));
         final boolean done = NativeData.flag(route, "done");
         final int status = NativeData.num(route, "status");
+        final JSONObject rest = activeRest(w0, tries);
+        final boolean restNow = rest != null;
+        JSONObject failedTryObj = null;
+        {
+            java.util.Set<String> oneId = new java.util.HashSet<>();
+            oneId.add(NativeData.str(w0, "id", ""));
+            JSONObject lt = lastTryOf(oneId, tries);
+            if (lt != null && NativeData.flag(lt, "done")
+                    && (NativeData.num(lt, "status") >= 400 || !NativeData.str(lt, "fail", "").isEmpty())) {
+                failedTryObj = lt;
+            }
+        }
+        final JSONObject failedTry = failedTryObj;
+        final boolean failedNow = restNow || failedTry != null;
 
         LinearLayout card = ui.column();
-        card.setBackground(ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 20f, 0xFFBFD5FF, 1.5f));
+        card.setBackground(ui.roundStroke(
+                failedNow ? ui.col(M3.ERROR_CONTAINER) : ui.col(M3.PRIMARY_CONTAINER), 20f,
+                failedNow ? ui.col(M3.ERROR) : 0xFFBFD5FF, 1.5f));
         card.setPadding(ui.dp(14), ui.dp(13), ui.dp(14), ui.dp(11));
 
         LinearLayout top = ui.row();
@@ -830,19 +846,25 @@ final class LivePanel {
 
         String tagText;
         int tagColor;
-        if (!done) {
+        if (restNow) {
+            tagText = "暂停恢复中";
+            tagColor = M3.ERROR;
+        } else if (failedNow && !done) {
+            tagText = "失败 · 重试中";
+            tagColor = M3.ERROR;
+        } else if (!done) {
             tagText = "首选 · 回答中";
-            tagColor = 0xFF1F5FD0;
+            tagColor = M3.PRIMARY;
         } else if (status >= 400) {
             tagText = "首选 · 失败";
-            tagColor = 0xFFC62F25;
+            tagColor = M3.ERROR;
         } else {
             tagText = "首选 · 已答";
-            tagColor = 0xFF1F5FD0;
+            tagColor = M3.PRIMARY;
         }
         TextView tag = ui.textColor(tagText, 9.5f, tagColor, true);
         tag.setSingleLine(true);
-        tag.setBackground(ui.round(0xFFDCEBFF, 999f));
+        tag.setBackground(ui.round(failedNow ? 0xFFF8D7D3 : 0xFFDCEBFF, 999f));
         tag.setPadding(ui.dp(7), ui.dp(3), ui.dp(7), ui.dp(3));
         LinearLayout.LayoutParams tagLp = ui.wrap();
         tagLp.leftMargin = ui.dp(6);
@@ -860,12 +882,14 @@ final class LivePanel {
 
         long speed = speedOf(route);
 
-        // 2×2 额度格
+        // 2×2 额度格：只有 1 项时独占整行（不再补一个隐形占位格留出半屏空白）；
+        // 奇数项收尾时最后一格同样撑满整行。
         if (!items.isEmpty()) {
             LinearLayout row = null;
             int col = 0;
             int max = Math.min(items.size(), 4);
             for (int i = 0; i < max; i++) {
+                boolean fullRow = max == 1 || (max % 2 == 1 && i == max - 1);
                 if (row == null || col == 0) {
                     row = ui.row();
                     LinearLayout.LayoutParams rlp = ui.matchWrap(0);
@@ -875,47 +899,62 @@ final class LivePanel {
                 View stat = bQuotaStat(items.get(i));
                 LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
                         0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                sp.leftMargin = col == 1 ? ui.dp(5) : 0;
-                sp.rightMargin = col == 0 ? ui.dp(5) : 0;
+                if (!fullRow) {
+                    sp.leftMargin = col == 1 ? ui.dp(5) : 0;
+                    sp.rightMargin = col == 0 ? ui.dp(5) : 0;
+                }
                 row.addView(stat, sp);
                 col++;
                 if (col == 2) {
                     col = 0;
                 }
             }
-            if (row != null && col == 1) {
-                row.addView(new View(host), new LinearLayout.LayoutParams(0, 1, 1f));
-            }
         }
 
-        // 底部回答状态
+        // 底部回答 / 失败状态（优先显示休息/报错信息，与后台一致）
         LinearLayout ans = ui.row();
         ans.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams alp = ui.matchWrap(0);
         alp.topMargin = ui.dp(12);
         RouteAnim.PulseDotView dot = new RouteAnim.PulseDotView(host);
-        dot.setColor(done && status >= 400 ? 0xFFC62F25 : 0xFF2E7CF6);
+        dot.setColor(failedNow || (done && status >= 400) ? 0xFFC62F25 : 0xFF2E7CF6);
         ans.addView(dot, new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16)));
         String ansText;
-        if (!done) {
+        String tail = "";
+        if (restNow) {
+            ansText = restSay(rest);
+            if (!done) {
+                tail = I18n.t("稍后重试");
+            }
+        } else if (failedTry != null) {
+            int st = NativeData.num(failedTry, "status");
+            String fw = failWord(NativeData.str(failedTry, "fail", ""), rest);
+            ansText = (st > 0 ? st + " · " : "") + fw;
+            if (!done) {
+                tail = I18n.t("稍后重试");
+            }
+        } else if (!done) {
             ansText = "回答中…";
+            tail = answeringTail(route);
+            if (tail != null && tail.startsWith(" · ")) {
+                tail = tail.substring(3);
+            }
+            if (tail == null || tail.isEmpty()) {
+                tail = speed > 0 ? speed + " token/秒" : "";
+            }
         } else if (status >= 400) {
             ansText = "回答失败 " + status;
         } else {
             ansText = "回答了这个问题";
+            tail = speed > 0 ? speed + " token/秒" : "";
         }
-        TextView at = ui.text(ansText, 11.5f,
-                done && status >= 400 ? M3.ERROR : M3.PRIMARY, true);
+        boolean redState = failedNow || (done && status >= 400);
+        TextView at = ui.text(ansText, 11.5f, redState ? M3.ERROR : M3.PRIMARY, true);
+        at.setSingleLine(true);
+        at.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams atlp = ui.wrap();
         atlp.leftMargin = ui.dp(6);
         ans.addView(at, atlp);
-        String tail = !done ? answeringTail(route) : "";
-        if (tail != null && tail.startsWith(" · ")) {
-            tail = tail.substring(3);
-        }
-        if (tail == null || tail.isEmpty()) {
-            tail = speed > 0 ? speed + " token/秒" : "";
-        }
         if (!tail.isEmpty()) {
             TextView rt = ui.text(tail, 9.5f, M3.ON_SURFACE_VARIANT, false);
             rt.setSingleLine(true);
@@ -926,7 +965,9 @@ final class LivePanel {
             ans.addView(rt, rlp);
         }
         card.addView(ans, alp);
-        ui.clickable(card, ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 20f, 0xFFBFD5FF, 1.5f));
+        ui.clickable(card, ui.roundStroke(
+                failedNow ? ui.col(M3.ERROR_CONTAINER) : ui.col(M3.PRIMARY_CONTAINER), 20f,
+                failedNow ? ui.col(M3.ERROR) : 0xFFBFD5FF, 1.5f));
         final JSONObject mine = route;
         card.setOnClickListener(v -> {
             if (mine != null) {
@@ -945,19 +986,14 @@ final class LivePanel {
         double used = NativeData.dec(w, "used");
         double amount = NativeData.dec(w, "amount");
         double limit = NativeData.dec(w, "limit");
-        double remain;
-        if (used > 0) {
-            remain = 100.0 - used;
-        } else if (limit > 0) {
-            remain = amount * 100.0 / limit;
-        } else {
-            remain = 0;
-        }
-        remain = Math.max(0, Math.min(100, remain));
+        double remain = Math.max(0, Math.min(100, 100.0 - used));
         String unit = Zh.of(NativeData.str(w, "unit", ""));
         String label = unit.isEmpty() ? "额度" : unit;
         if (label.length() > 12) {
             label = label.substring(0, 12) + "…";
+        }
+        if (w.has("balance") && !w.isNull("balance")) {
+            label = unit.isEmpty() ? I18n.t("余额") : unit + I18n.t("余额");
         }
 
         LinearLayout top = ui.row();
@@ -986,10 +1022,14 @@ final class LivePanel {
         box.addView(track, tlp);
 
         String meta;
-        if (limit > 0) {
-            meta = brief(amount) + " / " + brief(limit) + (unit.isEmpty() ? "" : " " + unit);
+        if (w.has("balance") && !w.isNull("balance")) {
+            meta = brief(NativeData.dec(w, "balance")) + (unit.isEmpty() ? "" : " " + unit);
+        } else if (limit > 0) {
+            double leftAmt = amount > 0 ? amount : limit * remain / 100.0;
+            meta = brief(leftAmt) + " / " + brief(limit) + (unit.isEmpty() ? "" : " " + unit);
+            meta += " · " + (I18n.isEnglish() ? "left " : "剩余 ") + Math.round(remain) + "%";
         } else {
-            meta = "已用 " + NativeData.percent(used);
+            meta = (I18n.isEnglish() ? "left " : "剩余 ") + Math.round(remain) + "%";
         }
         JSONArray renews = NativeData.arr(w, "renews");
         if (renews.length() > 0) {
@@ -1043,7 +1083,15 @@ final class LivePanel {
         if (quota != null && !quota.isEmpty()) {
             sub = sub.isEmpty() ? quota : sub + " · " + quota;
         }
-        TextView st = ui.text(sub, 9.5f, M3.ON_SURFACE_VARIANT, false);
+        // 其余候选若在报错休息中，也直接显示恢复信息
+        java.util.Set<String> oneId = new java.util.HashSet<>();
+        oneId.add(NativeData.str(w, "id", ""));
+        JSONObject lt0 = lastTryOf(oneId, NativeData.arr(route, "tries"));
+        boolean passRest = restActive(w.optJSONObject("rest"), System.currentTimeMillis())
+                || (lt0 != null && restActive(lt0.optJSONObject("rest"), System.currentTimeMillis()));
+        TextView st = ui.text(passRest && w.optJSONObject("rest") != null
+                        ? restSay(w.optJSONObject("rest")) : sub,
+                9.5f, passRest ? M3.ERROR : M3.ON_SURFACE_VARIANT, passRest);
         st.setSingleLine(true);
         st.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams slp = ui.matchWrap(0);
@@ -1057,6 +1105,108 @@ final class LivePanel {
             }
         });
         return card;
+    }
+
+    /** 若该账号/密钥仍在因失败休息中（rest.until 晚于当前时间），返回 rest 对象，否则 null。 */
+    private JSONObject activeRest(JSONObject w, JSONArray tries) {
+        long now = System.currentTimeMillis();
+        JSONObject r = w.optJSONObject("rest");
+        if (restActive(r, now)) {
+            return r;
+        }
+        String id = NativeData.str(w, "id", "");
+        java.util.Set<String> one = new java.util.HashSet<>();
+        one.add(id);
+        JSONObject lt = lastTryOf(one, tries);
+        if (lt != null) {
+            r = lt.optJSONObject("rest");
+            if (restActive(r, now)) {
+                return r;
+            }
+        }
+        return null;
+    }
+
+    private static boolean restActive(JSONObject rest, long now) {
+        if (rest == null) {
+            return false;
+        }
+        long until = NativeData.parseTime(NativeData.str(rest, "until", ""));
+        return until <= 0 || until > now;
+    }
+
+    /** 与内核网页一致的失败原因文案（rest.by=overloaded 等复合判定）。 */
+    private String failWord(String why, JSONObject rest) {
+        String w = why == null ? "" : why;
+        if ("quota".equals(w) && rest != null && rest.optBoolean("rate", false)) {
+            return I18n.t("频率限制");
+        }
+        if ("other".equals(w) && rest != null && "overloaded".equals(rest.optString("by", ""))) {
+            return I18n.t("服务器过载");
+        }
+        if (w.isEmpty()) {
+            return I18n.t("失败");
+        }
+        String known = failKnown(w);
+        if (known != null) {
+            return I18n.t(known);
+        }
+        return I18n.t("失败");
+    }
+
+    private static String failKnown(String w) {
+        if ("rate".equals(w)) return "频率限制";
+        if ("credit".equals(w)) return "余额不足";
+        if ("quota".equals(w)) return "额度已用完";
+        if ("auth".equals(w)) return "需要重新登录";
+        if ("canceled".equals(w)) return "已取消";
+        if ("overloaded".equals(w)) return "服务器过载";
+        if ("verify".equals(w)) return "需要验证";
+        if ("refused".equals(w)) return "被安全策略拒绝";
+        if ("overflow".equals(w)) return "超出上下文长度";
+        if ("proxy".equals(w)) return "代理不可达";
+        if ("unreached".equals(w)) return "无法连接服务器";
+        if ("offline".equals(w)) return "网络断开";
+        if ("other".equals(w)) return "失败";
+        return null;
+    }
+
+    /** 休息行文本，如 `502 · 服务器过载 · 15 秒后恢复`（与内核网页 restSay 一致）。 */
+    private String restSay(JSONObject rest) {
+        String why = NativeData.str(rest, "why", "");
+        int st = NativeData.num(rest, "status");
+        boolean named = failKnown(why) != null && !"other".equals(why);
+        StringBuilder sb = new StringBuilder();
+        if (!named && st > 0) {
+            sb.append(st).append(" · ");
+        }
+        sb.append(failWord(why, rest));
+        long until = NativeData.parseTime(NativeData.str(rest, "until", ""));
+        long left = until - System.currentTimeMillis();
+        if (until > 0 && left > 0) {
+            sb.append(" · ");
+            if (I18n.isEnglish()) {
+                sb.append("back in ").append(durText(left));
+            } else {
+                sb.append(durText(left)).append("后恢复");
+            }
+        }
+        return sb.toString();
+    }
+
+    private String durText(long ms) {
+        long sec = Math.max(1, Math.round(ms / 1000.0));
+        boolean en = I18n.isEnglish();
+        if (sec < 60) {
+            return sec + (en ? "s" : " 秒");
+        }
+        long min = Math.max(1, Math.round(sec / 60.0));
+        if (min < 60) {
+            return min + (en ? "m" : " 分钟");
+        }
+        long h = min / 60;
+        long m = min % 60;
+        return en ? (h + "h " + m + "m") : (h + "小时" + m + "分");
     }
 
     /** 当前速度：进行中用实时估算，完成后用最后一次 try 的耗时估算。 */
@@ -1644,7 +1794,10 @@ final class LivePanel {
         java.util.Set<String> one = new java.util.HashSet<>();
         one.add(id);
         TextView stateBadge;
-        if (ui.polished) {
+        JSONObject restNowAcc = activeRest(w, tries);
+        if (restNowAcc != null) {
+            stateBadge = badge(restSay(restNowAcc), ui.col(M3.ERROR_CONTAINER), ui.col(M3.ERROR));
+        } else if (ui.polished) {
             stateBadge = picked ? badge("当前路由", ui.col(M3.PRIMARY_CONTAINER), ui.col(M3.ON_PRIMARY_CONTAINER))
                     : badge("备用", ui.col(M3.TERTIARY_CONTAINER), ui.col(M3.ON_TERTIARY_CONTAINER));
         } else {

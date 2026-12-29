@@ -4437,6 +4437,21 @@ final class I18nCatalog {
         m.put("• 路由页界面改为方案 C（极简时间线 + 节点圆点 + 2×2 额度格），配色改为方案 A 的淡蓝主题", R.string.i18n_4353);
         m.put("• 路由页顶部两个节点之间的彩色进度条改为淡蓝细虚线流动效果", R.string.i18n_4354);
         m.put("• 控制后台返回键改为交给内核自带的网页历史处理（webback.js）逐级返回，移除旧的注入式关闭弹层逻辑，避免与内核返回事件重复处理", R.string.i18n_4355);
+        m.put("• 路由页当前供应商卡片额度区优化：只有 1 项额度时独占整行，不再留一半空白；奇数项收尾时最后一格同样撑满整行", R.string.i18n_4356);
+        m.put("服务器过载", R.string.i18n_4357);
+        m.put("稍后重试", R.string.i18n_4358);
+        m.put("频率限制", R.string.i18n_4359);
+        m.put("• 修复路由页后台已报错（如 502 服务器过载、限流、额度用完进入恢复倒计时）但原生仍显示「回答中/已答」的问题：现在同步显示暂停恢复状态、具体报错与恢复倒计时，卡片变为红色提醒；恢复重试结束后自动恢复", R.string.i18n_4360);
+        m.put("• 修复路由页积分剩余百分比显示为 0% 的问题（原先用错用量字段），并优化只有 1 项额度时卡片右侧留一半空白的情况，单项自动撑满整行", R.string.i18n_4361);
+        m.put("代理不可达", R.string.i18n_4362);
+        m.put("失败 · 重试中", R.string.i18n_4363);
+        m.put("无法连接服务器", R.string.i18n_4364);
+        m.put("暂停恢复中", R.string.i18n_4365);
+        m.put("网络断开", R.string.i18n_4366);
+        m.put("被安全策略拒绝", R.string.i18n_4367);
+        m.put("超出上下文长度", R.string.i18n_4368);
+        m.put("需要验证", R.string.i18n_4369);
+        m.put("额度已用完", R.string.i18n_4370);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -4462,6 +4477,7 @@ final class I18nCatalog {
         fillPhrases19(m);
         fillPhrases20(m);
         fillPhrases21(m);
+        fillPhrases22(m);
     }
 
     private static void fillPhrases0(HashMap<String, String> m) {
@@ -8863,6 +8879,21 @@ final class I18nCatalog {
         m.put("• 路由页界面改为方案 C（极简时间线 + 节点圆点 + 2×2 额度格），配色改为方案 A 的淡蓝主题", "• Route page switched to option C (minimal timeline, node dots, 2x2 quota grid) with option A's light-blue theme");
         m.put("• 路由页顶部两个节点之间的彩色进度条改为淡蓝细虚线流动效果", "• Replaced the colored bar between the two route-page top nodes with a thin flowing light-blue dashed line");
         m.put("• 控制后台返回键改为交给内核自带的网页历史处理（webback.js）逐级返回，移除旧的注入式关闭弹层逻辑，避免与内核返回事件重复处理", "• The console back key now relies on the kernel's built-in web history handling (webback.js) to step back; removed the old injected overlay-closing logic to avoid double-handling back events");
+        m.put("• 路由页当前供应商卡片额度区优化：只有 1 项额度时独占整行，不再留一半空白；奇数项收尾时最后一格同样撑满整行", "• Optimized the route-page provider card quota area: a single quota now spans the full width instead of leaving half the card blank, and an odd last item also fills the row");
+        m.put("服务器过载", "Servers overloaded");
+        m.put("稍后重试", "Retrying soon");
+        m.put("频率限制", "Rate limited");
+        m.put("• 修复路由页后台已报错（如 502 服务器过载、限流、额度用完进入恢复倒计时）但原生仍显示「回答中/已答」的问题：现在同步显示暂停恢复状态、具体报错与恢复倒计时，卡片变为红色提醒；恢复重试结束后自动恢复", "• Fixed the route page not showing backend errors (e.g. 502 server overload, rate limits, quota exhaustion recovery countdown) and still saying \"Answering/Answered\": it now shows the paused/recovering state, the exact error and the recovery countdown on a red card, and returns to normal once recovery/retry finishes");
+        m.put("• 修复路由页积分剩余百分比显示为 0% 的问题（原先用错用量字段），并优化只有 1 项额度时卡片右侧留一半空白的情况，单项自动撑满整行", "• Fixed the route-page credit remaining percentage showing 0% (wrong usage field), and fixed a single quota leaving half of the provider card blank: a single quota now fills the full row");
+        m.put("代理不可达", "Proxy unreachable");
+        m.put("失败 · 重试中", "Failed · Retrying");
+        m.put("无法连接服务器", "Server unreachable");
+        m.put("暂停恢复中", "Recovering");
+        m.put("网络断开", "Network down");
+        m.put("被安全策略拒绝", "Refused (safety filter)");
+        m.put("超出上下文长度", "Too long for model");
+        m.put("需要验证", "Verification needed");
+        m.put("额度已用完", "Quota used up");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -8892,6 +8923,8 @@ final class I18nCatalog {
         m.put("可换一个更新源（镜像）后重试。", "Switch to another update source (mirror) and try again.");
         m.put("请在更新设置里换回官方源，或到 Release 页手动下载。", "Switch back to the official source in update settings, or download manually from the Release page.");
         m.put("可到 Release 页手动下载完整包（没装内核、或轻量包不适用时，请下完整包）。", "You can download the full package manually from the Release page (if no kernel is installed or the Lite package doesn't apply, download the full package).");
+    }
+    private static void fillPhrases22(HashMap<String, String> m) {
         m.put("这通常说明下载源被替换或文件损坏。", "This usually means the download source was replaced or the file is corrupted — ");
         m.put("守护脚本：", "Guard script: ");
         m.put("后台策略：", "Background policy: ");
