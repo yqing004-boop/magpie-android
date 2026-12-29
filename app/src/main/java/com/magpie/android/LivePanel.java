@@ -76,8 +76,8 @@ final class LivePanel {
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
         LinearLayout head = ui.row();
-        if (ui.polished) {
-            root.setBackground(ui.round(ui.polishedCardFill(), 22f));
+        if (routeAnimStyle()) {
+            root.setBackground(ui.card(22));
             head.setPadding(ui.dp(18), ui.dp(16), ui.dp(18), ui.dp(4));
             head.addView(PolishedViews.headLeft(ui, R.drawable.ic_route, "s",
                     "实时 · 网关正在做的决定"), ui.weight(1));
@@ -287,7 +287,7 @@ final class LivePanel {
         // 组头：<组名> · 启用 N 个        [收起/展开]
         LinearLayout header = ui.row();
         header.setGravity(Gravity.CENTER_VERTICAL);
-        if (ui.polished) {
+        if (routeAnimStyle()) {
             header.setPadding(ui.dp(18), ui.dp(8), ui.dp(18), ui.dp(4));
         } else {
             header.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(4));
@@ -306,10 +306,11 @@ final class LivePanel {
         titleWrap.addView(grpCount);
         header.addView(titleWrap, ui.weight(1));
         final TextView toggle = ui.text(treeCollapsed ? "展开" : "收起", Ui.SP_BODY, M3.PRIMARY, true);
-        if (ui.polished) {
+        if (routeAnimStyle()) {
             toggle.setTextSize(11.5f);
             toggle.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
-            toggle.setBackground(ui.roundStroke(ui.polishedCardFill(), 10f, ui.polishedLine(), 1f));
+            toggle.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOW), 10f,
+                    ui.col(M3.OUTLINE_VARIANT), 1f));
             toggle.setPadding(ui.dp(12), ui.dp(5), ui.dp(12), ui.dp(5));
         } else {
             toggle.setPadding(ui.dp(8), ui.dp(4), ui.dp(4), ui.dp(4));
@@ -325,7 +326,7 @@ final class LivePanel {
         body.addView(header, wrapLp());
 
         // 策略说明（方案 B 精简时放到组件下方的小字里，不再单独占一行）
-        if (!ui.polished) {
+        if (!routeAnimStyle()) {
             main.addView(policyNote(group));
         }
         // Agent → magpie
@@ -346,13 +347,13 @@ final class LivePanel {
         }
         main.addView(agentToMagpie(agentRoutes, group));
         JSONArray triesTree = NativeData.arr(route, "tries");
-        if (!ui.polished) {
+        if (!routeAnimStyle()) {
             main.addView(connector(lastAnsweredId(triesTree) != null,
                     NativeData.flag(route, "done"), NativeData.num(route, "status")));
         }
         // 决策树（按 provider 分组）；polished（方案 B）走深色主卡 + 轻卡布局
         main.addView(decisionTree(route));
-        if (ui.polished) {
+        if (routeAnimStyle()) {
             View sess = sessionContextSection(list);
             if (sess != null) {
                 main.addView(sess, wrapLp());
@@ -371,6 +372,12 @@ final class LivePanel {
     // ------------------------------------------------------------------
     // 分层决策树（Phase 1）
     // ------------------------------------------------------------------
+
+    /** 玻璃(0)、仪器(2)、墨(3)、天光(4) 用新版路由卡片；原版(1) 保持经典布局。 */
+    private boolean routeAnimStyle() {
+        int idx = M3.themeIndex(host);
+        return idx == 0 || idx >= 2;
+    }
 
     private String groupName(JSONObject group) {
         if (group == null) {
@@ -412,33 +419,46 @@ final class LivePanel {
 
     private String routingExplain(String routing) {
         String r = routing == null ? "" : routing.toLowerCase(java.util.Locale.US);
-        if (r.contains("pace")) {
-            return "额度优先：余额最先重置的账号排前面，避免额度在重置时作废；"
-                    + "用到 90% 以上的留到其他都无法响应时才用；失败后休息中的排最后。";
-        }
         if (r.contains("smart")) {
             return "智能：按可用额度、模型匹配与历史成功率综合排序，优先选能直接回答的账号。";
         }
-        if (r.isEmpty()) {
-            return "按可用额度与匹配度排序：能直接回答的账号排前面，失败/暂停的排后面。";
+        if (r.equals("order")) return "顺序优先：第一个账号一直回答，直到它不可用或失败，再按顺序换下一个。";
+        if (r.equals("drain")) return "用尽切换：一个账号一直回答直到额度用尽，再切下一个；即使前一个额度重置了也不换回去。";
+        if (r.equals("pace-drain")) return "到期前逐个用：先用每小时可剩余额度最多、快过期的账号，用完或失败后按同样规则选下一个。";
+        if (r.equals("rotate")) return "轮流使用：每发一条新消息就换下一个账号轮转，同一轮里的工具调用仍留在原账号。";
+        if (r.equals("usage")) return "余量多用优先：剩余可用额度最多的账号排前面（密钥按近期发送 token 数排序）。";
+        if (r.equals("manual")) return "手动指定：所有请求都固定发往该组卡片上选定的模型。";
+        if (r.equals("weight")) return "按权重：按各账号/密钥配置的权重比例分摊请求；失败的休息账号暂时跳过。";
+        if (r.equals("free")) return "免费优先：优先使用不消耗订阅额度或积分的免费模型，免费模型不可用才用付费模型。";
+        if (r.equals("cheap")) return "价格最低：优先使用当前每百万 token 价格最低的模型。";
+        if (r.equals("expiring")) return "免费额度先用：优先使用免费套餐或快到期作废的免费额度，付费模型只在免费额度用尽后接手。";
+        if (r.isEmpty() || r.contains("pace")) {
+            return "额度优先：余额最先重置的账号排前面，避免额度在重置时作废；"
+                    + "用到 90% 以上的留到其他都无法响应时才用；失败后休息中的排最后。";
         }
         return "路由策略：" + routing + "（按可用额度与匹配度排序，失败/暂停的排后面）。";
     }
 
     private String routingLabel(String routing) {
         String r = routing == null ? "" : routing.toLowerCase(java.util.Locale.US);
-        if (r.contains("pace")) {
-            return "额度优先";
-        }
-        if (r.contains("smart")) {
-            return "智能";
-        }
-        return (routing == null || routing.isEmpty()) ? "路由" : routing;
+        if (r.isEmpty() || r.contains("pace")) return "额度优先";
+        if (r.contains("smart")) return "智能";
+        if (r.equals("order")) return "顺序优先";
+        if (r.equals("drain")) return "用尽切换";
+        if (r.equals("pace-drain")) return "到期前逐个用";
+        if (r.equals("rotate")) return "轮流使用";
+        if (r.equals("usage")) return "余量多用优先";
+        if (r.equals("manual")) return "手动指定";
+        if (r.equals("weight")) return "按权重";
+        if (r.equals("free")) return "免费优先";
+        if (r.equals("cheap")) return "价格最低";
+        if (r.equals("expiring")) return "免费额度先用";
+        return r;
     }
 
     /** 多个活跃 Agent 卡 竖排 → 各一条青色虚线 → 右侧一个 magpie 卡。 */
     private View agentToMagpie(java.util.List<JSONObject> routes, JSONObject group) {
-        if (ui.polished) {
+        if (routeAnimStyle()) {
             return agentToMagpiePolished(routes, group);
         }
         LinearLayout row = ui.row();
@@ -496,9 +516,10 @@ final class LivePanel {
         String agent = r0 == null ? "" : NativeData.str(r0, "agent", "");
         String who = agent == null || agent.isEmpty() ? "等待请求" : NativeData.pretty(agent);
         String model = r0 == null ? "" : NativeData.str(r0, "model", "");
-        String routing = group == null ? "" : NativeData.str(group, "routing", "");
+        String routing = effectiveRouting(r0, group);
+        String rLabel = routingLabel(routing);
         wrap.addView(cNode(initialOf(who, "A"), who,
-                model.isEmpty() ? "Agent" : shortModel(model), false),
+                model.isEmpty() ? "Agent" : shortModel(model), false, null, null),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         RouteAnim.DashLineView link = new RouteAnim.DashLineView(host);
         link.setColor(ui.col(M3.PRIMARY));
@@ -506,22 +527,26 @@ final class LivePanel {
         linkLp.leftMargin = ui.dp(6);
         linkLp.rightMargin = ui.dp(6);
         wrap.addView(link, linkLp);
-        wrap.addView(cNode("M", "magpie",
-                (routing == null || routing.isEmpty() ? "网关" : routingLabel(routing)), true),
+        // magpie 节点下方补「路由规则 ›」胶囊，点击弹出该规则的说明
+        wrap.addView(cNode("M", "magpie", magpieNodeLabel(host), true, rLabel + " ›", v -> {
+            showRoutingRuleDialog(routing, group);
+        }),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         return wrap;
     }
 
     /** 方案 C 的胶囊节点：小圆角图标 + 名称 + 副标题，淡蓝描边。 */
-    private View cNode(String badgeText, String title, String sub, boolean primary) {
+    private View cNode(String badgeText, String title, String sub, boolean primary,
+                       String pillText, View.OnClickListener pillClick) {
         LinearLayout box = ui.row();
         box.setGravity(Gravity.CENTER_VERTICAL);
-        box.setBackground(ui.roundStroke(primary ? ui.col(M3.PRIMARY_CONTAINER)
-                : ui.polishedInset(), 18f,
-                primary ? 0xFFBFD5FF : ui.polishedLine(), primary ? 1.5f : 1f));
+        GradientDrawable boxBg = ui.roundStroke(primary ? ui.col(M3.PRIMARY_CONTAINER)
+                        : ui.col(M3.SURFACE_CONTAINER_LOW), 18f,
+                primary ? ui.col(M3.PRIMARY) : ui.col(M3.OUTLINE_VARIANT), primary ? 1.5f : 1f);
+        box.setBackground(boxBg);
         box.setPadding(ui.dp(9), ui.dp(9), ui.dp(9), ui.dp(9));
         TextView ico = ui.text(badgeText == null || badgeText.isEmpty() ? "?" : badgeText,
-                10.5f, primary ? M3.ON_PRIMARY : M3.PRIMARY, true);
+                10.5f, primary ? M3.ON_PRIMARY : M3.ON_PRIMARY_CONTAINER, true);
         ico.setGravity(Gravity.CENTER);
         ico.setSingleLine(true);
         ico.setBackground(ui.round(ui.col(primary ? M3.PRIMARY : M3.PRIMARY_CONTAINER), 11f));
@@ -539,8 +564,55 @@ final class LivePanel {
         st.setEllipsize(android.text.TextUtils.TruncateAt.END);
         st.setLayoutParams(ui.matchWrap(2));
         texts.addView(st);
+        if (pillText != null && !pillText.isEmpty()) {
+            TextView pill = ui.text(pillText, 9f, M3.SURFACE, true);
+            pill.setGravity(Gravity.CENTER);
+            pill.setSingleLine(true);
+            pill.setBackground(ui.round(ui.col(M3.ON_SURFACE), 999f));
+            pill.setPadding(ui.dp(7), ui.dp(3), ui.dp(7), ui.dp(3));
+            LinearLayout.LayoutParams plp = ui.matchWrap(0);
+            plp.topMargin = ui.dp(6);
+            texts.addView(pill, plp);
+            if (pillClick != null) {
+                box.setClickable(true);
+                box.setFocusable(true);
+                Motion.press(box);
+                box.setOnClickListener(pillClick);
+            }
+        }
         box.addView(texts, tlp);
         return box;
+    }
+
+    /** 当前生效的路由方式：先看组配置，缺失时取 order 第一项的 provider routing。 */
+    private String effectiveRouting(JSONObject route, JSONObject group) {
+        String r = group == null ? "" : NativeData.str(group, "routing", "");
+        if (r != null && !r.isEmpty()) {
+            return r;
+        }
+        JSONArray order = route == null ? null : NativeData.arr(route, "order");
+        if (order != null) {
+            for (int i = 0; i < order.length(); i++) {
+                JSONObject w = order.optJSONObject(i);
+                if (w != null) {
+                    String wr = NativeData.str(w, "routing", "");
+                    if (!wr.isEmpty()) {
+                        return wr;
+                    }
+                }
+            }
+        }
+        return "";
+    }
+
+    private void showRoutingRuleDialog(String routing, JSONObject group) {
+        String title = "路由规则：" + routingLabel(routing);
+        String body = routingExplain(routing);
+        String grp = groupName(group);
+        if (grp != null && !grp.isEmpty() && !"路由组".equals(grp)) {
+            body = body + "\n\n" + I18n.t("当前分组：") + grp;
+        }
+        PopDialogs.centerCard(host, ui, title, null, body, I18n.t("知道了"), null, null);
     }
 
     /** 方案 B 的一个管线节点：圆角小方块 + 名称 + 副标题。 */
@@ -623,7 +695,7 @@ final class LivePanel {
 
     /** 决策树主体：order[] 按 provider 分组，每组一行供应商 + 其下可展开的账号行。 */
     private View decisionTree(JSONObject route) {
-        if (ui.polished) {
+        if (routeAnimStyle()) {
             return decisionTreeB(route);
         }
         LinearLayout wrap = ui.column();
@@ -751,6 +823,7 @@ final class LivePanel {
         timeline.addView(tContent, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         RouteAnim.TimelineView rail = new RouteAnim.TimelineView(host);
+        rail.setColors(ui.col(M3.OUTLINE_VARIANT), ui.col(M3.PRIMARY));
         FrameLayout.LayoutParams railLp = new FrameLayout.LayoutParams(
                 ui.dp(3), ViewGroup.LayoutParams.MATCH_PARENT);
         railLp.leftMargin = ui.dp(18);
@@ -834,7 +907,7 @@ final class LivePanel {
         LinearLayout card = ui.column();
         card.setBackground(ui.roundStroke(
                 failedNow ? ui.col(M3.ERROR_CONTAINER) : ui.col(M3.PRIMARY_CONTAINER), 20f,
-                failedNow ? ui.col(M3.ERROR) : 0xFFBFD5FF, 1.5f));
+                failedNow ? ui.col(M3.ERROR) : ui.col(M3.PRIMARY), 1.5f));
         card.setPadding(ui.dp(14), ui.dp(13), ui.dp(14), ui.dp(11));
 
         LinearLayout top = ui.row();
@@ -845,26 +918,26 @@ final class LivePanel {
         top.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         String tagText;
-        int tagColor;
+        int tagRole;
         if (restNow) {
             tagText = "暂停恢复中";
-            tagColor = M3.ERROR;
+            tagRole = M3.ERROR;
         } else if (failedNow && !done) {
             tagText = "失败 · 重试中";
-            tagColor = M3.ERROR;
+            tagRole = M3.ERROR;
         } else if (!done) {
             tagText = "首选 · 回答中";
-            tagColor = M3.PRIMARY;
+            tagRole = M3.ON_PRIMARY_CONTAINER;
         } else if (status >= 400) {
             tagText = "首选 · 失败";
-            tagColor = M3.ERROR;
+            tagRole = M3.ERROR;
         } else {
             tagText = "首选 · 已答";
-            tagColor = M3.PRIMARY;
+            tagRole = M3.ON_PRIMARY_CONTAINER;
         }
-        TextView tag = ui.textColor(tagText, 9.5f, tagColor, true);
+        TextView tag = ui.text(tagText, 9.5f, tagRole, true);
         tag.setSingleLine(true);
-        tag.setBackground(ui.round(failedNow ? 0xFFF8D7D3 : 0xFFDCEBFF, 999f));
+        tag.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_LOWEST), 999f));
         tag.setPadding(ui.dp(7), ui.dp(3), ui.dp(7), ui.dp(3));
         LinearLayout.LayoutParams tagLp = ui.wrap();
         tagLp.leftMargin = ui.dp(6);
@@ -917,7 +990,7 @@ final class LivePanel {
         LinearLayout.LayoutParams alp = ui.matchWrap(0);
         alp.topMargin = ui.dp(12);
         RouteAnim.PulseDotView dot = new RouteAnim.PulseDotView(host);
-        dot.setColor(failedNow || (done && status >= 400) ? 0xFFC62F25 : 0xFF2E7CF6);
+        dot.setColor(failedNow || (done && status >= 400) ? ui.col(M3.ERROR) : ui.col(M3.PRIMARY));
         ans.addView(dot, new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16)));
         String ansText;
         String tail = "";
@@ -967,7 +1040,7 @@ final class LivePanel {
         card.addView(ans, alp);
         ui.clickable(card, ui.roundStroke(
                 failedNow ? ui.col(M3.ERROR_CONTAINER) : ui.col(M3.PRIMARY_CONTAINER), 20f,
-                failedNow ? ui.col(M3.ERROR) : 0xFFBFD5FF, 1.5f));
+                failedNow ? ui.col(M3.ERROR) : ui.col(M3.PRIMARY), 1.5f));
         final JSONObject mine = route;
         card.setOnClickListener(v -> {
             if (mine != null) {
@@ -980,7 +1053,7 @@ final class LivePanel {
     /** 浅蓝主卡里的一格额度：白底小格 + 淡蓝进度条。 */
     private View bQuotaStat(JSONObject w) {
         LinearLayout box = ui.column();
-        box.setBackground(ui.round(ui.col(M3.SURFACE), 12f));
+        box.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_LOWEST), 12f));
         box.setPadding(ui.dp(10), ui.dp(8), ui.dp(10), ui.dp(7));
 
         double used = NativeData.dec(w, "used");
@@ -1058,7 +1131,7 @@ final class LivePanel {
         }
         String who = NativeData.str(w, "who", "");
         LinearLayout card = ui.column();
-        card.setBackground(ui.roundStroke(ui.polishedInset(), 16f, ui.polishedLine(), 1f));
+        card.setBackground(ui.card(16));
         card.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
 
         LinearLayout top = ui.row();
@@ -1097,7 +1170,7 @@ final class LivePanel {
         LinearLayout.LayoutParams slp = ui.matchWrap(0);
         slp.topMargin = ui.dp(5);
         card.addView(st, slp);
-        ui.clickable(card, ui.roundStroke(ui.polishedInset(), 16f, ui.polishedLine(), 1f));
+        ui.clickable(card, ui.card(16));
         final JSONObject mine = route;
         card.setOnClickListener(v -> {
             if (mine != null) {
@@ -1287,7 +1360,7 @@ final class LivePanel {
             String name = sessionTitleOf(r);
 
             LinearLayout card = ui.column();
-            card.setBackground(ui.roundStroke(ui.polishedInset(), 16f, ui.polishedLine(), 1f));
+            card.setBackground(ui.card(16));
             card.setPadding(ui.dp(13), ui.dp(10), ui.dp(13), ui.dp(9));
             LinearLayout.LayoutParams clp = ui.matchWrap(0);
             clp.topMargin = ui.dp(7);
@@ -1322,10 +1395,7 @@ final class LivePanel {
             LinearLayout.LayoutParams tlp = ui.matchWrap(0);
             tlp.topMargin = ui.dp(7);
             View fill = new View(host);
-            GradientDrawable fg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                    new int[]{0xFF2E7CF6, 0xFF7FB0FF});
-            fg.setCornerRadius(ui.dp(4));
-            fill.setBackground(fg);
+            fill.setBackground(ui.round(ui.col(M3.PRIMARY), 4f));
             int p = Math.max(1, pct);
             track.addView(fill, new LinearLayout.LayoutParams(0, ui.dp(5), (float) p));
             if (p < 100) {
@@ -1333,7 +1403,7 @@ final class LivePanel {
             }
             card.addView(track, tlp);
 
-            ui.clickable(card, ui.roundStroke(ui.polishedInset(), 16f, ui.polishedLine(), 1f));
+            ui.clickable(card, ui.card(16));
             final JSONObject mine = r;
             card.setOnClickListener(v -> {
                 if (mine != null) {

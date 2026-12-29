@@ -73,7 +73,8 @@ final class NativePageRoutes extends NativePage {
         box.setOrientation(LinearLayout.VERTICAL);
 
         live = new LivePanel(host, ui);
-        if (ui.polished) {
+        int ti = M3.themeIndex(host);
+        if (ui.polished || ti >= 2) {
             LinearLayout liveWrap = ui.column();
             liveWrap.addView(live.view(), wrapLp());
             LinearLayout.LayoutParams wlp = wrapLp();

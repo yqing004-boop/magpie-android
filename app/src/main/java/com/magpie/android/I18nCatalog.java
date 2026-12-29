@@ -4452,6 +4452,30 @@ final class I18nCatalog {
         m.put("超出上下文长度", R.string.i18n_4368);
         m.put("需要验证", R.string.i18n_4369);
         m.put("额度已用完", R.string.i18n_4370);
+        m.put("• 路由页 magpie 节点下方补回「路由规则 ›」胶囊（如「额度优先 ›」），点击可查看当前路由规则说明", R.string.i18n_4371);
+        m.put("• 路由页新版界面（流光时间线、各会话上下文窗口、报错与恢复倒计时、额度进度格）扩展到「仪器」「墨」「天光」三种主题（各自跟随主题强调色；「原版」保持经典布局）", R.string.i18n_4372);
+        m.put("价格最低", R.string.i18n_4373);
+        m.put("价格最低：优先使用当前每百万 token 价格最低的模型。", R.string.i18n_4374);
+        m.put("余量多用优先", R.string.i18n_4375);
+        m.put("余量多用优先：剩余可用额度最多的账号排前面（密钥按近期发送 token 数排序）。", R.string.i18n_4376);
+        m.put("免费优先", R.string.i18n_4377);
+        m.put("免费优先：优先使用不消耗订阅额度或积分的免费模型，免费模型不可用才用付费模型。", R.string.i18n_4378);
+        m.put("免费额度先用", R.string.i18n_4379);
+        m.put("免费额度先用：优先使用免费套餐或快到期作废的免费额度，付费模型只在免费额度用尽后接手。", R.string.i18n_4380);
+        m.put("到期前逐个用", R.string.i18n_4381);
+        m.put("到期前逐个用：先用每小时可剩余额度最多、快过期的账号，用完或失败后按同样规则选下一个。", R.string.i18n_4382);
+        m.put("手动指定", R.string.i18n_4383);
+        m.put("手动指定：所有请求都固定发往该组卡片上选定的模型。", R.string.i18n_4384);
+        m.put("按权重", R.string.i18n_4385);
+        m.put("按权重：按各账号/密钥配置的权重比例分摊请求；失败的休息账号暂时跳过。", R.string.i18n_4386);
+        m.put("用尽切换", R.string.i18n_4387);
+        m.put("用尽切换：一个账号一直回答直到额度用尽，再切下一个；即使前一个额度重置了也不换回去。", R.string.i18n_4388);
+        m.put("路由规则：", R.string.i18n_4389);
+        m.put("轮流使用", R.string.i18n_4390);
+        m.put("轮流使用：每发一条新消息就换下一个账号轮转，同一轮里的工具调用仍留在原账号。", R.string.i18n_4391);
+        m.put("顺序优先", R.string.i18n_4392);
+        m.put("顺序优先：第一个账号一直回答，直到它不可用或失败，再按顺序换下一个。", R.string.i18n_4393);
+        m.put("当前分组：", R.string.i18n_4394);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -8894,11 +8918,37 @@ final class I18nCatalog {
         m.put("超出上下文长度", "Too long for model");
         m.put("需要验证", "Verification needed");
         m.put("额度已用完", "Quota used up");
+        m.put("• 路由页 magpie 节点下方补回「路由规则 ›」胶囊（如「额度优先 ›」），点击可查看当前路由规则说明", "• Added back the routing-rule pill (e.g. \"Quota first ›\") under the magpie node on the route page; tap to view the current routing rule description");
+        m.put("• 路由页新版界面（流光时间线、各会话上下文窗口、报错与恢复倒计时、额度进度格）扩展到「仪器」「墨」「天光」三种主题（各自跟随主题强调色；「原版」保持经典布局）", "• The new route-page layout (flowing timeline, per-session context windows, error & recovery countdown, quota grid) now also applies to the Instrument, Ink and Daylight themes (following each theme accent; Original keeps the classic layout)");
+        m.put("价格最低", "Cheapest first");
+        m.put("价格最低：优先使用当前每百万 token 价格最低的模型。", "Cheapest first: prefers the model with the lowest price per million tokens right now.");
+        m.put("余量多用优先", "Least used first");
+        m.put("余量多用优先：剩余可用额度最多的账号排前面（密钥按近期发送 token 数排序）。", "Least used first: accounts with the most remaining allowance go first (keys sorted by recently sent tokens).");
+        m.put("免费优先", "Free first");
+        m.put("免费优先：优先使用不消耗订阅额度或积分的免费模型，免费模型不可用才用付费模型。", "Free first: prefers free models that spend no subscription quota or credits, using paid models only when free ones cannot answer.");
+        m.put("免费额度先用", "Free quota by expiry");
+        m.put("免费额度先用：优先使用免费套餐或快到期作废的免费额度，付费模型只在免费额度用尽后接手。", "Free quota by expiry: prefers free-plan accounts or free quota about to expire; paid ones take over only after free quota is exhausted.");
+        m.put("到期前逐个用", "Before expiry, one by one");
+        m.put("到期前逐个用：先用每小时可剩余额度最多、快过期的账号，用完或失败后按同样规则选下一个。", "Before expiry, one by one: picks the account with the most remaining per hour before expiry; when used up or failed, picks the next the same way.");
+        m.put("手动指定", "Manual");
+        m.put("手动指定：所有请求都固定发往该组卡片上选定的模型。", "Manual: every request goes to the model selected on the group card.");
+        m.put("按权重", "By weight");
+        m.put("按权重：按各账号/密钥配置的权重比例分摊请求；失败的休息账号暂时跳过。", "By weight: spreads requests across accounts/keys by their configured weights; resting accounts are skipped for now.");
+        m.put("用尽切换", "Until used up");
+        m.put("用尽切换：一个账号一直回答直到额度用尽，再切下一个；即使前一个额度重置了也不换回去。", "Until used up: one account answers until its quota is used up, then switches to the next; it does not switch back even if the previous one renews.");
+        m.put("路由规则：", "Routing rule: ");
+        m.put("轮流使用", "In turn");
+        m.put("轮流使用：每发一条新消息就换下一个账号轮转，同一轮里的工具调用仍留在原账号。", "In turn: each new message rotates to the next account; tool calls in the same turn stay on the same account.");
+        m.put("顺序优先", "In order");
+        m.put("顺序优先：第一个账号一直回答，直到它不可用或失败，再按顺序换下一个。", "In order: the first account answers everything until it cannot answer or fails, then moves to the next.");
+        m.put("当前分组：", "Current group: ");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
         m.put("删掉之后无法找回。", "Deleted backups can't be recovered.");
         m.put("在电脑的 magpie → 同步与备份 → 导入 里选它", "Select it in magpie → Sync & Backup → Import on the computer");
+    }
+    private static void fillPhrases22(HashMap<String, String> m) {
         m.put("含 magpie.bak：删了就少一个内核回滚点。", "Includes magpie.bak: deleting it removes a kernel rollback point.");
         m.put("—— 运行状态 ——\n", "—— Running state ——\n");
         m.put("# 进程名对照（pid -> name）\n", "# Process name map (pid -> name)\n");
@@ -8923,8 +8973,6 @@ final class I18nCatalog {
         m.put("可换一个更新源（镜像）后重试。", "Switch to another update source (mirror) and try again.");
         m.put("请在更新设置里换回官方源，或到 Release 页手动下载。", "Switch back to the official source in update settings, or download manually from the Release page.");
         m.put("可到 Release 页手动下载完整包（没装内核、或轻量包不适用时，请下完整包）。", "You can download the full package manually from the Release page (if no kernel is installed or the Lite package doesn't apply, download the full package).");
-    }
-    private static void fillPhrases22(HashMap<String, String> m) {
         m.put("这通常说明下载源被替换或文件损坏。", "This usually means the download source was replaced or the file is corrupted — ");
         m.put("守护脚本：", "Guard script: ");
         m.put("后台策略：", "Background policy: ");

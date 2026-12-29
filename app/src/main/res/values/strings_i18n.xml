@@ -4371,4 +4371,28 @@
     <string name="i18n_4368" formatted="false">"超出上下文长度"</string>
     <string name="i18n_4369" formatted="false">"需要验证"</string>
     <string name="i18n_4370" formatted="false">"额度已用完"</string>
+    <string name="i18n_4371" formatted="false">"• 路由页 magpie 节点下方补回「路由规则 ›」胶囊（如「额度优先 ›」），点击可查看当前路由规则说明"</string>
+    <string name="i18n_4372" formatted="false">"• 路由页新版界面（流光时间线、各会话上下文窗口、报错与恢复倒计时、额度进度格）扩展到「仪器」「墨」「天光」三种主题（各自跟随主题强调色；「原版」保持经典布局）"</string>
+    <string name="i18n_4373" formatted="false">"价格最低"</string>
+    <string name="i18n_4374" formatted="false">"价格最低：优先使用当前每百万 token 价格最低的模型。"</string>
+    <string name="i18n_4375" formatted="false">"余量多用优先"</string>
+    <string name="i18n_4376" formatted="false">"余量多用优先：剩余可用额度最多的账号排前面（密钥按近期发送 token 数排序）。"</string>
+    <string name="i18n_4377" formatted="false">"免费优先"</string>
+    <string name="i18n_4378" formatted="false">"免费优先：优先使用不消耗订阅额度或积分的免费模型，免费模型不可用才用付费模型。"</string>
+    <string name="i18n_4379" formatted="false">"免费额度先用"</string>
+    <string name="i18n_4380" formatted="false">"免费额度先用：优先使用免费套餐或快到期作废的免费额度，付费模型只在免费额度用尽后接手。"</string>
+    <string name="i18n_4381" formatted="false">"到期前逐个用"</string>
+    <string name="i18n_4382" formatted="false">"到期前逐个用：先用每小时可剩余额度最多、快过期的账号，用完或失败后按同样规则选下一个。"</string>
+    <string name="i18n_4383" formatted="false">"手动指定"</string>
+    <string name="i18n_4384" formatted="false">"手动指定：所有请求都固定发往该组卡片上选定的模型。"</string>
+    <string name="i18n_4385" formatted="false">"按权重"</string>
+    <string name="i18n_4386" formatted="false">"按权重：按各账号/密钥配置的权重比例分摊请求；失败的休息账号暂时跳过。"</string>
+    <string name="i18n_4387" formatted="false">"用尽切换"</string>
+    <string name="i18n_4388" formatted="false">"用尽切换：一个账号一直回答直到额度用尽，再切下一个；即使前一个额度重置了也不换回去。"</string>
+    <string name="i18n_4389" formatted="false">"路由规则："</string>
+    <string name="i18n_4390" formatted="false">"轮流使用"</string>
+    <string name="i18n_4391" formatted="false">"轮流使用：每发一条新消息就换下一个账号轮转，同一轮里的工具调用仍留在原账号。"</string>
+    <string name="i18n_4392" formatted="false">"顺序优先"</string>
+    <string name="i18n_4393" formatted="false">"顺序优先：第一个账号一直回答，直到它不可用或失败，再按顺序换下一个。"</string>
+    <string name="i18n_4394" formatted="false">"当前分组："</string>
 </resources>

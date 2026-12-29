@@ -192,6 +192,12 @@ final class RouteAnim {
             dash.setColor(0xFF7FB0FF);
         }
 
+        void setColors(int baseColor, int dashColor) {
+            base.setColor(baseColor);
+            dash.setColor(dashColor);
+            invalidate();
+        }
+
         @Override
         protected void onAttachedToWindow() {
             super.onAttachedToWindow();

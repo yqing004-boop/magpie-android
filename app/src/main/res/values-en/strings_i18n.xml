@@ -4371,4 +4371,28 @@
     <string name="i18n_4368" formatted="false">"Too long for model"</string>
     <string name="i18n_4369" formatted="false">"Verification needed"</string>
     <string name="i18n_4370" formatted="false">"Quota used up"</string>
+    <string name="i18n_4371" formatted="false">"• Added back the routing-rule pill (e.g. \"Quota first ›\") under the magpie node on the route page; tap to view the current routing rule description"</string>
+    <string name="i18n_4372" formatted="false">"• The new route-page layout (flowing timeline, per-session context windows, error &amp; recovery countdown, quota grid) now also applies to the Instrument, Ink and Daylight themes (following each theme accent; Original keeps the classic layout)"</string>
+    <string name="i18n_4373" formatted="false">"Cheapest first"</string>
+    <string name="i18n_4374" formatted="false">"Cheapest first: prefers the model with the lowest price per million tokens right now."</string>
+    <string name="i18n_4375" formatted="false">"Least used first"</string>
+    <string name="i18n_4376" formatted="false">"Least used first: accounts with the most remaining allowance go first (keys sorted by recently sent tokens)."</string>
+    <string name="i18n_4377" formatted="false">"Free first"</string>
+    <string name="i18n_4378" formatted="false">"Free first: prefers free models that spend no subscription quota or credits, using paid models only when free ones cannot answer."</string>
+    <string name="i18n_4379" formatted="false">"Free quota by expiry"</string>
+    <string name="i18n_4380" formatted="false">"Free quota by expiry: prefers free-plan accounts or free quota about to expire; paid ones take over only after free quota is exhausted."</string>
+    <string name="i18n_4381" formatted="false">"Before expiry, one by one"</string>
+    <string name="i18n_4382" formatted="false">"Before expiry, one by one: picks the account with the most remaining per hour before expiry; when used up or failed, picks the next the same way."</string>
+    <string name="i18n_4383" formatted="false">"Manual"</string>
+    <string name="i18n_4384" formatted="false">"Manual: every request goes to the model selected on the group card."</string>
+    <string name="i18n_4385" formatted="false">"By weight"</string>
+    <string name="i18n_4386" formatted="false">"By weight: spreads requests across accounts/keys by their configured weights; resting accounts are skipped for now."</string>
+    <string name="i18n_4387" formatted="false">"Until used up"</string>
+    <string name="i18n_4388" formatted="false">"Until used up: one account answers until its quota is used up, then switches to the next; it does not switch back even if the previous one renews."</string>
+    <string name="i18n_4389" formatted="false">"Routing rule: "</string>
+    <string name="i18n_4390" formatted="false">"In turn"</string>
+    <string name="i18n_4391" formatted="false">"In turn: each new message rotates to the next account; tool calls in the same turn stay on the same account."</string>
+    <string name="i18n_4392" formatted="false">"In order"</string>
+    <string name="i18n_4393" formatted="false">"In order: the first account answers everything until it cannot answer or fails, then moves to the next."</string>
+    <string name="i18n_4394" formatted="false">"Current group: "</string>
 </resources>
