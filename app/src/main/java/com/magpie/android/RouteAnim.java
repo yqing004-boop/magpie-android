@@ -109,9 +109,17 @@ final class RouteAnim {
         private final Paint bar = new Paint(Paint.ANTI_ALIAS_FLAG);
         private ValueAnimator anim;
         private float phase;
+        private int colorA = 0xFF38D9A9;
+        private int colorB = 0xFF2E7CF6;
 
         EqView(Context ctx) {
             super(ctx);
+        }
+
+        void setColors(int a, int b) {
+            colorA = a;
+            colorB = b;
+            invalidate();
         }
 
         @Override
@@ -163,7 +171,7 @@ final class RouteAnim {
                         phase * Math.PI * 2.0 + i * 1.05));
                 float bh = (float) (h * s);
                 float x = i * (bw + gap);
-                bar.setColor(i % 2 == 0 ? 0xFF38D9A9 : 0xFF2E7CF6);
+                bar.setColor(i % 2 == 0 ? colorA : colorB);
                 float rr = Math.min(bw / 2f, dp(4f));
                 canvas.drawRoundRect(new RectF(x, h - bh, x + bw, h), rr, rr, bar);
             }

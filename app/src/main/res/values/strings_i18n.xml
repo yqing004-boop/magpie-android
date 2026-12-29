@@ -4395,4 +4395,8 @@
     <string name="i18n_4392" formatted="false">"顺序优先"</string>
     <string name="i18n_4393" formatted="false">"顺序优先：第一个账号一直回答，直到它不可用或失败，再按顺序换下一个。"</string>
     <string name="i18n_4394" formatted="false">"当前分组："</string>
+    <string name="i18n_4395" formatted="false">"• 路由页「实时」卡片右上角新增显示效果切换（时间线 / 冰蓝 / 极光）：保留现有时间线样式，新增 B1「冰蓝白」与 B2「极光浅彩玻璃」两款速度面板效果，选择自动记忆，报错恢复提示在各模式下均生效"</string>
+    <string name="i18n_4396" formatted="false">"冰蓝"</string>
+    <string name="i18n_4397" formatted="false">"极光"</string>
+    <string name="i18n_4398" formatted="false">"时间线"</string>
 </resources>

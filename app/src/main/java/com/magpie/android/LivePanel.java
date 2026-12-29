@@ -86,6 +86,9 @@ final class LivePanel {
             head.addView(Pastel.sectionHeader(host, ui, R.drawable.ic_route,
                     "实时 · 网关正在做的决定", Pastel.TEAL, null), ui.weight(1));
         }
+        if (routeAnimStyle()) {
+            buildStyleSwitch(head);
+        }
         root.addView(head, wrapLp());
 
         // 顶部只保留标题；「请求/改道/错误」计数与提示语都移到面板底部（见 syncBody/renderEmpty）。
@@ -94,6 +97,89 @@ final class LivePanel {
         root.addView(body, wrapLp());
 
         renderEmpty();
+    }
+
+    // 路由主卡三种显示样式：0=时间线（当前）、1=冰蓝白（B1）、2=极光玻璃（B2）
+    private static final String PREF_ROUTE_CARD = "route_card_style";
+    private static final String KEY_ROUTE_CARD_MODE = "mode";
+    private TextView[] styleSwitchBtns;
+
+    private int styleMode() {
+        try {
+            int m = host.getSharedPreferences(PREF_ROUTE_CARD, 0)
+                    .getInt(KEY_ROUTE_CARD_MODE, 0);
+            return m >= 0 && m <= 2 ? m : 0;
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    private void setStyleMode(int m) {
+        try {
+            host.getSharedPreferences(PREF_ROUTE_CARD, 0)
+                    .edit().putInt(KEY_ROUTE_CARD_MODE, m).apply();
+        } catch (Throwable ignored) {
+        }
+        paintStyleSwitch();
+        lastRenderedSig = "";
+        if (entries.isEmpty()) {
+            renderEmpty();
+        } else {
+            syncBody();
+        }
+    }
+
+    private void buildStyleSwitch(LinearLayout head) {
+        LinearLayout track = ui.row();
+        track.setGravity(Gravity.CENTER_VERTICAL);
+        track.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 999f));
+        track.setPadding(ui.dp(2), ui.dp(2), ui.dp(2), ui.dp(2));
+        String[] labels = {"时间线", "冰蓝", "极光"};
+        styleSwitchBtns = new TextView[labels.length];
+        for (int i = 0; i < labels.length; i++) {
+            final int mode = i;
+            TextView b = ui.text(labels[i], 10f, M3.ON_SURFACE_VARIANT, false);
+            b.setGravity(Gravity.CENTER);
+            b.setSingleLine(true);
+            b.setPadding(ui.dp(7), ui.dp(4), ui.dp(7), ui.dp(4));
+            b.setClickable(true);
+            b.setFocusable(true);
+            b.setOnClickListener(v -> {
+                if (styleMode() != mode) {
+                    setStyleMode(mode);
+                }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (i > 0) {
+                lp.leftMargin = ui.dp(1);
+            }
+            track.addView(b, lp);
+            styleSwitchBtns[i] = b;
+        }
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tlp.leftMargin = ui.dp(8);
+        head.addView(track, tlp);
+        paintStyleSwitch();
+    }
+
+    private void paintStyleSwitch() {
+        if (styleSwitchBtns == null) {
+            return;
+        }
+        int cur = styleMode();
+        for (int i = 0; i < styleSwitchBtns.length; i++) {
+            TextView b = styleSwitchBtns[i];
+            if (b == null) {
+                continue;
+            }
+            boolean on = i == cur;
+            b.setTextColor(ui.col(on ? M3.ON_PRIMARY : M3.ON_SURFACE_VARIANT));
+            b.setBackground(on ? ui.round(ui.col(M3.PRIMARY), 999f) : null);
+            b.setTypeface(android.graphics.Typeface.create("sans-serif", on
+                    ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
+        }
     }
 
     /** 一格计数：上面大数字（tnum 等宽，数字跳不抖），下面小标签。 */
@@ -506,6 +592,9 @@ final class LivePanel {
 
     /** 方案 C（淡蓝配色）：顶栏两个胶囊节点（Agent → magpie）+ 细虚线流动。 */
     private View agentToMagpiePolished(java.util.List<JSONObject> routes, JSONObject group) {
+        if (styleMode() != 0) {
+            return bPipeBar(routes, group);
+        }
         LinearLayout wrap = ui.row();
         wrap.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -582,6 +671,54 @@ final class LivePanel {
         }
         box.addView(texts, tlp);
         return box;
+    }
+
+    /** B1/B2 顶部三段流光管线：Agent → magpie → 路由组。 */
+    private View bPipeBar(java.util.List<JSONObject> routes, JSONObject group) {
+        LinearLayout wrap = ui.column();
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(ui.dp(18), ui.dp(6), ui.dp(18), ui.dp(12));
+        wrap.setLayoutParams(lp);
+        wrap.setBackground(ui.card(18));
+        wrap.setPadding(ui.dp(14), ui.dp(13), ui.dp(14), ui.dp(11));
+
+        JSONObject r0 = routes.isEmpty() ? null : routes.get(0);
+        String agent = r0 == null ? "" : NativeData.str(r0, "agent", "");
+        String who = agent == null || agent.isEmpty() ? "等待请求" : NativeData.pretty(agent);
+        String model = r0 == null ? "" : NativeData.str(r0, "model", "");
+        String routing = effectiveRouting(r0, group);
+        int enabled = r0 == null ? 1 : Math.max(1, enabledCount(group, r0));
+
+        LinearLayout nodesRow = ui.row();
+        nodesRow.setGravity(Gravity.CENTER_VERTICAL);
+        nodesRow.addView(pipeNode(initialOf(who, "A"), who,
+                model.isEmpty() ? "Agent" : shortModel(model), false, 0), ui.weight(1));
+        nodesRow.addView(pipeNode("M", "magpie", routingLabel(routing), true, 0), ui.weight(1));
+        nodesRow.addView(pipeNode(String.valueOf(enabled), "路由组",
+                groupName(group), false, 1), ui.weight(1));
+        wrap.addView(nodesRow, wrapLp());
+
+        RouteAnim.FlowTrackView track = new RouteAnim.FlowTrackView(host);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(6));
+        tlp.topMargin = ui.dp(10);
+        wrap.addView(track, tlp);
+
+        LinearLayout note = ui.row();
+        note.setGravity(Gravity.CENTER_VERTICAL);
+        TextView leftNote = ui.text(model == null || model.isEmpty() ? " " : model,
+                Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+        leftNote.setSingleLine(true);
+        leftNote.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        note.addView(leftNote, ui.weight(1));
+        TextView rightNote = ui.mono(magpieNodeLabel(host), Ui.SP_TINY, M3.ON_SURFACE_VARIANT);
+        rightNote.setSingleLine(true);
+        note.addView(rightNote);
+        LinearLayout.LayoutParams nlp = ui.matchWrap(0);
+        nlp.topMargin = ui.dp(8);
+        wrap.addView(note, nlp);
+        return wrap;
     }
 
     /** 当前生效的路由方式：先看组配置，缺失时取 order 第一项的 provider routing。 */
@@ -817,7 +954,56 @@ final class LivePanel {
             pickItems = ae.getValue();
         }
 
-        // 方案 C：竖向时间线（淡蓝流光竖线 + 节点圆点 + 当前回答浅蓝框 + 其余候选轻行）
+        if (styleMode() != 0) {
+            // B1/B2：上方流光管线（agentToMagpiePolished 已画），这里放速度主卡 + 上下文 + 双列其它供应商
+            View hero = bHeroCard(route, pickProv, pickItems, tries, answeredId);
+            LinearLayout.LayoutParams hlp = ui.matchWrap(0);
+            wrap.addView(hero, hlp);
+            try {
+                View ctx = CtxInline.inline((android.app.Activity) host, ui, route);
+                LinearLayout.LayoutParams clp = ui.matchWrap(0);
+                clp.topMargin = ui.dp(8);
+                wrap.addView(ctx, clp);
+            } catch (Throwable ignored) {
+            }
+            LinearLayout grid = null;
+            int col = 0;
+            for (java.util.Map.Entry<String, java.util.LinkedHashMap<String, java.util.List<JSONObject>>> pe
+                    : byProv.entrySet()) {
+                for (java.util.Map.Entry<String, java.util.List<JSONObject>> ae : pe.getValue().entrySet()) {
+                    if (pe.getKey().equals(pickProv) && ae.getKey().equals(pickId)) {
+                        continue;
+                    }
+                    if (grid == null || col == 0) {
+                        grid = ui.row();
+                        grid.setGravity(Gravity.TOP);
+                        LinearLayout.LayoutParams glp = ui.matchWrap(0);
+                        glp.topMargin = ui.dp(10);
+                        wrap.addView(grid, glp);
+                    }
+                    View card = bOtherCard(route, pe.getKey(), ae.getValue());
+                    LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(
+                            0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                    cp.leftMargin = col == 1 ? ui.dp(8) : 0;
+                    cp.rightMargin = col == 0 ? ui.dp(8) : 0;
+                    grid.addView(card, cp);
+                    col++;
+                    if (col == 2) {
+                        col = 0;
+                    }
+                }
+            }
+            if (grid != null && col == 1) {
+                View filler = new View(host);
+                LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(
+                        0, ui.dp(1), 1f);
+                fp.leftMargin = ui.dp(8);
+                grid.addView(filler, fp);
+            }
+            return wrap;
+        }
+
+        // 时间线（当前默认）：流光竖线 + 节点圆点 + 当前回答浅蓝框 + 其余候选轻行
         FrameLayout timeline = new FrameLayout(host);
         LinearLayout tContent = ui.column();
         timeline.addView(tContent, new FrameLayout.LayoutParams(
@@ -903,12 +1089,11 @@ final class LivePanel {
         }
         final JSONObject failedTry = failedTryObj;
         final boolean failedNow = restNow || failedTry != null;
+        final int mode = styleMode();
 
         LinearLayout card = ui.column();
-        card.setBackground(ui.roundStroke(
-                failedNow ? ui.col(M3.ERROR_CONTAINER) : ui.col(M3.PRIMARY_CONTAINER), 20f,
-                failedNow ? ui.col(M3.ERROR) : ui.col(M3.PRIMARY), 1.5f));
-        card.setPadding(ui.dp(14), ui.dp(13), ui.dp(14), ui.dp(11));
+        card.setBackground(heroDrawable(failedNow, mode));
+        card.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(12));
 
         LinearLayout top = ui.row();
         top.setGravity(Gravity.CENTER_VERTICAL);
@@ -936,8 +1121,11 @@ final class LivePanel {
             tagRole = M3.ON_PRIMARY_CONTAINER;
         }
         TextView tag = ui.text(tagText, 9.5f, tagRole, true);
+        if (!failedNow && mode == 2 && !M3.dark(host)) {
+            tag.setTextColor(0xFF6D28D9);
+        }
         tag.setSingleLine(true);
-        tag.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_LOWEST), 999f));
+        tag.setBackground(ui.round(tagBgColor(failedNow, mode), 999f));
         tag.setPadding(ui.dp(7), ui.dp(3), ui.dp(7), ui.dp(3));
         LinearLayout.LayoutParams tagLp = ui.wrap();
         tagLp.leftMargin = ui.dp(6);
@@ -954,6 +1142,45 @@ final class LivePanel {
         card.addView(top);
 
         long speed = speedOf(route);
+        if (mode != 0) {
+            // B1 / B2 大号输出速度 + 右侧均衡器跳动
+            LinearLayout mid = ui.row();
+            mid.setGravity(Gravity.BOTTOM);
+            LinearLayout.LayoutParams midLp = ui.matchWrap(0);
+            midLp.topMargin = ui.dp(12);
+            TextView lab = ui.text("输出速度", 10.5f, M3.ON_SURFACE_VARIANT, false);
+            mid.addView(lab);
+            TextView num;
+            if (M3.dark(host)) {
+                num = ui.text(speed > 0 ? String.valueOf(speed) : "—", 34f, M3.PRIMARY, true);
+            } else if (mode == 2) {
+                num = ui.textColor(speed > 0 ? String.valueOf(speed) : "—", 34f, 0xFF3B36E0, true);
+            } else {
+                num = ui.text(speed > 0 ? String.valueOf(speed) : "—", 34f, M3.PRIMARY, true);
+            }
+            num.setFontFeatureSettings("tnum");
+            LinearLayout.LayoutParams numLp = ui.wrap();
+            numLp.leftMargin = ui.dp(10);
+            mid.addView(num, numLp);
+            TextView unit = ui.text(" token/秒", 11.5f, M3.ON_SURFACE_VARIANT, false);
+            LinearLayout.LayoutParams ulp = ui.wrap();
+            ulp.leftMargin = ui.dp(6);
+            ulp.bottomMargin = ui.dp(3);
+            mid.addView(unit, ulp);
+            mid.addView(new View(host), ui.weight(1));
+            RouteAnim.EqView eq = new RouteAnim.EqView(host);
+            if (mode == 2) {
+                eq.setColors(M3.dark(host) ? ui.col(M3.PRIMARY) : 0xFF34D399,
+                        M3.dark(host) ? ui.col(M3.PRIMARY) : 0xFF6366F1);
+            } else {
+                eq.setColors(M3.dark(host) ? ui.col(M3.PRIMARY) : 0xFF5EC2FF, ui.col(M3.PRIMARY));
+            }
+            LinearLayout.LayoutParams eqLp = new LinearLayout.LayoutParams(ui.dp(58), ui.dp(34));
+            eqLp.leftMargin = ui.dp(10);
+            eqLp.bottomMargin = ui.dp(2);
+            mid.addView(eq, eqLp);
+            card.addView(mid, midLp);
+        }
 
         // 2×2 额度格：只有 1 项时独占整行（不再补一个隐形占位格留出半屏空白）；
         // 奇数项收尾时最后一格同样撑满整行。
@@ -1038,9 +1265,7 @@ final class LivePanel {
             ans.addView(rt, rlp);
         }
         card.addView(ans, alp);
-        ui.clickable(card, ui.roundStroke(
-                failedNow ? ui.col(M3.ERROR_CONTAINER) : ui.col(M3.PRIMARY_CONTAINER), 20f,
-                failedNow ? ui.col(M3.ERROR) : ui.col(M3.PRIMARY), 1.5f));
+        ui.clickable(card, heroDrawable(failedNow, mode));
         final JSONObject mine = route;
         card.setOnClickListener(v -> {
             if (mine != null) {
@@ -1050,10 +1275,47 @@ final class LivePanel {
         return card;
     }
 
-    /** 浅蓝主卡里的一格额度：白底小格 + 淡蓝进度条。 */
+    private GradientDrawable heroDrawable(boolean failedNow, int mode) {
+        if (failedNow) {
+            return ui.roundStroke(ui.col(M3.ERROR_CONTAINER), 20f, ui.col(M3.ERROR), 1.5f);
+        }
+        if (mode == 1 && !M3.dark(host)) {
+            GradientDrawable gd = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                    new int[]{0xFFEFF7FF, 0xFFFFFFFF, 0xFFF4FAFF});
+            gd.setCornerRadius(ui.dp(20));
+            gd.setStroke(ui.dp(1.5f), 0xFFCFE3FF);
+            return gd;
+        }
+        if (mode == 2 && !M3.dark(host)) {
+            GradientDrawable gd = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                    new int[]{0xFFEAF2FF, 0xFFF4EEFF, 0xFFE9FBF2});
+            gd.setCornerRadius(ui.dp(20));
+            gd.setStroke(ui.dp(1.5f), 0xFFDFD8FA);
+            return gd;
+        }
+        return ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 20f, ui.col(M3.PRIMARY), 1.5f);
+    }
+
+    private int tagBgColor(boolean failedNow, int mode) {
+        if (failedNow) {
+            return ui.col(M3.SURFACE_CONTAINER_LOWEST);
+        }
+        if (mode != 0 && !M3.dark(host)) {
+            return mode == 2 ? 0xFFECE4FF : 0xFFDCEBFF;
+        }
+        return ui.col(M3.SURFACE_CONTAINER_LOWEST);
+    }
+
+    /** 主卡里的一格额度：白底小格 + 进度条（按当前显示样式换渐变）。 */
     private View bQuotaStat(JSONObject w) {
         LinearLayout box = ui.column();
-        box.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_LOWEST), 12f));
+        int mode = styleMode();
+        if (mode != 0 && !M3.dark(host)) {
+            box.setBackground(ui.roundStroke(0xFFFFFFFF, 12f,
+                    mode == 2 ? 0xFFFFFFFF : 0xFFE3EEFF, mode == 2 ? 1f : 1.5f));
+        } else {
+            box.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_LOWEST), 12f));
+        }
         box.setPadding(ui.dp(10), ui.dp(8), ui.dp(10), ui.dp(7));
 
         double used = NativeData.dec(w, "used");
@@ -1086,7 +1348,14 @@ final class LivePanel {
         LinearLayout.LayoutParams tlp = ui.matchWrap(0);
         tlp.topMargin = ui.dp(6);
         View fill = new View(host);
-        fill.setBackground(ui.round(ui.col(M3.PRIMARY), 4f));
+        if (mode != 0 && !M3.dark(host)) {
+            GradientDrawable fg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                    mode == 2 ? new int[]{0xFF6366F1, 0xFF2E7CF6} : new int[]{0xFF2E7CF6, 0xFF38BDF8});
+            fg.setCornerRadius(ui.dp(4));
+            fill.setBackground(fg);
+        } else {
+            fill.setBackground(ui.round(ui.col(M3.PRIMARY), 4f));
+        }
         int p = Math.max(1, (int) Math.round(remain));
         track.addView(fill, new LinearLayout.LayoutParams(0, ui.dp(4), (float) p));
         if (p < 100) {

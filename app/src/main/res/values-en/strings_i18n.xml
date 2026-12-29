@@ -4395,4 +4395,8 @@
     <string name="i18n_4392" formatted="false">"In order"</string>
     <string name="i18n_4393" formatted="false">"In order: the first account answers everything until it cannot answer or fails, then moves to the next."</string>
     <string name="i18n_4394" formatted="false">"Current group: "</string>
+    <string name="i18n_4395" formatted="false">"• Added a style switcher at the top-right of the route-page Live card (Timeline / Ice blue / Aurora): keeps the current timeline style and adds the B1 ice-blue and B2 aurora glass speed-panel styles; your choice is remembered, and error/recovery messages work in every style"</string>
+    <string name="i18n_4396" formatted="false">"Ice blue"</string>
+    <string name="i18n_4397" formatted="false">"Aurora"</string>
+    <string name="i18n_4398" formatted="false">"Timeline"</string>
 </resources>

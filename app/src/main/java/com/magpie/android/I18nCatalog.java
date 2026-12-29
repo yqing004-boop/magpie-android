@@ -4476,6 +4476,10 @@ final class I18nCatalog {
         m.put("顺序优先", R.string.i18n_4392);
         m.put("顺序优先：第一个账号一直回答，直到它不可用或失败，再按顺序换下一个。", R.string.i18n_4393);
         m.put("当前分组：", R.string.i18n_4394);
+        m.put("• 路由页「实时」卡片右上角新增显示效果切换（时间线 / 冰蓝 / 极光）：保留现有时间线样式，新增 B1「冰蓝白」与 B2「极光浅彩玻璃」两款速度面板效果，选择自动记忆，报错恢复提示在各模式下均生效", R.string.i18n_4395);
+        m.put("冰蓝", R.string.i18n_4396);
+        m.put("极光", R.string.i18n_4397);
+        m.put("时间线", R.string.i18n_4398);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -8942,13 +8946,17 @@ final class I18nCatalog {
         m.put("顺序优先", "In order");
         m.put("顺序优先：第一个账号一直回答，直到它不可用或失败，再按顺序换下一个。", "In order: the first account answers everything until it cannot answer or fails, then moves to the next.");
         m.put("当前分组：", "Current group: ");
+        m.put("• 路由页「实时」卡片右上角新增显示效果切换（时间线 / 冰蓝 / 极光）：保留现有时间线样式，新增 B1「冰蓝白」与 B2「极光浅彩玻璃」两款速度面板效果，选择自动记忆，报错恢复提示在各模式下均生效", "• Added a style switcher at the top-right of the route-page Live card (Timeline / Ice blue / Aurora): keeps the current timeline style and adds the B1 ice-blue and B2 aurora glass speed-panel styles; your choice is remembered, and error/recovery messages work in every style");
+        m.put("冰蓝", "Ice blue");
+        m.put("极光", "Aurora");
+        m.put("时间线", "Timeline");
         m.put("设备码：", "Device code — ");
+    }
+    private static void fillPhrases22(HashMap<String, String> m) {
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
         m.put("删掉之后无法找回。", "Deleted backups can't be recovered.");
         m.put("在电脑的 magpie → 同步与备份 → 导入 里选它", "Select it in magpie → Sync & Backup → Import on the computer");
-    }
-    private static void fillPhrases22(HashMap<String, String> m) {
         m.put("含 magpie.bak：删了就少一个内核回滚点。", "Includes magpie.bak: deleting it removes a kernel rollback point.");
         m.put("—— 运行状态 ——\n", "—— Running state ——\n");
         m.put("# 进程名对照（pid -> name）\n", "# Process name map (pid -> name)\n");
