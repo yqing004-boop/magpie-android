@@ -500,9 +500,9 @@ final class LivePanel {
         wrap.addView(cNode(initialOf(who, "A"), who,
                 model.isEmpty() ? "Agent" : shortModel(model), false),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        RouteAnim.FlowTrackView link = new RouteAnim.FlowTrackView(host);
-        link.setTrackColor(0xFFE8EFFA);
-        LinearLayout.LayoutParams linkLp = new LinearLayout.LayoutParams(ui.dp(42), ui.dp(8));
+        RouteAnim.DashLineView link = new RouteAnim.DashLineView(host);
+        link.setColor(ui.col(M3.PRIMARY));
+        LinearLayout.LayoutParams linkLp = new LinearLayout.LayoutParams(ui.dp(46), ui.dp(10));
         linkLp.leftMargin = ui.dp(6);
         linkLp.rightMargin = ui.dp(6);
         wrap.addView(link, linkLp);

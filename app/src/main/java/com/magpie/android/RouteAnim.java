@@ -240,6 +240,79 @@ final class RouteAnim {
         }
     }
 
+    /** 两个节点之间的横向流动虚线：细虚线沿水平方向循环流动。 */
+    static final class DashLineView extends View {
+        private final Paint dash = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private ValueAnimator anim;
+        private float phase;
+        private int color = 0xFF7FB0FF;
+
+        DashLineView(Context ctx) {
+            super(ctx);
+            dash.setStyle(Paint.Style.STROKE);
+            dash.setStrokeWidth(dp(2.5f));
+            dash.setStrokeCap(Paint.Cap.ROUND);
+            dash.setColor(color);
+        }
+
+        void setColor(int c) {
+            color = c;
+            dash.setColor(c);
+            invalidate();
+        }
+
+        @Override
+        protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            if (anim != null) {
+                return;
+            }
+            anim = ValueAnimator.ofFloat(0f, 1f);
+            anim.setDuration(1100L);
+            anim.setInterpolator(new LinearInterpolator());
+            anim.setRepeatCount(ValueAnimator.INFINITE);
+            anim.addUpdateListener(a -> {
+                phase = (Float) a.getAnimatedValue();
+                invalidate();
+            });
+            anim.start();
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            if (anim != null) {
+                anim.cancel();
+                anim = null;
+            }
+            super.onDetachedFromWindow();
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            float w = getWidth();
+            float h = getHeight();
+            if (w <= 0 || h <= 0) {
+                return;
+            }
+            float y = h / 2f;
+            float dashLen = dp(8f);
+            float gap = dp(6f);
+            float period = dashLen + gap;
+            float start = -period + phase * period;
+            for (float x = start; x < w; x += period) {
+                float x0 = Math.max(0, x);
+                float x1 = Math.min(w, x + dashLen);
+                if (x1 > x0) {
+                    canvas.drawLine(x0, y, x1, y, dash);
+                }
+            }
+        }
+
+        private float dp(float v) {
+            return v * getResources().getDisplayMetrics().density;
+        }
+    }
+
     /** 呼吸脉冲圆点（用于「回答中」）。 */
     static final class PulseDotView extends View {
         private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
