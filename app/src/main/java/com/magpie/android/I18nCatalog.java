@@ -4490,6 +4490,7 @@ final class I18nCatalog {
         m.put("• 原生账号页供应商图标改为从本机内核图标接口动态加载并缓存（支持内置 SVG/PNG 和用户上传的图标），内核有图标的供应商不再只显示首字母；取不到图标时仍显示首字母", R.string.i18n_4403);
         m.put("• 路由页管线右侧节点文字由「路由组」改为对应的供应商名称和模型名；下方各会话上下文窗口卡片宽度改为与上方卡片对齐", R.string.i18n_4404);
         m.put("• 原生界面与桌面小部件字体默认改为跟随系统字体（含系统主题商店更换的字体，数字也一起跟随），不再强制使用原版 Roboto；保留数字 tnum 等宽对齐，日志/代码等仍用等宽字体", R.string.i18n_4405);
+        m.put("• 路由页冰蓝模式连接条由渐变彩条改为流动虚线 + 小光点滑动；速度主卡片去掉背景渐变，改为纯平白底 + 淡蓝描边，内嵌额度框用浅纯蓝底区分（极光模式渐变保留）", R.string.i18n_4406);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -8969,6 +8970,7 @@ final class I18nCatalog {
         m.put("• 原生账号页供应商图标改为从本机内核图标接口动态加载并缓存（支持内置 SVG/PNG 和用户上传的图标），内核有图标的供应商不再只显示首字母；取不到图标时仍显示首字母", "• Provider icons on the native Accounts page are now loaded dynamically from the local kernel icon endpoints and cached (supporting built-in SVG/PNG and user-uploaded icons); providers whose icons exist in the kernel no longer fall back to a single letter, and a letter is still shown when no icon can be fetched");
         m.put("• 路由页管线右侧节点文字由「路由组」改为对应的供应商名称和模型名；下方各会话上下文窗口卡片宽度改为与上方卡片对齐", "• The right node label in the route page pipeline now shows the provider name and model instead of \"Routing group\"; the session context-window cards below now align in width with the cards above");
         m.put("• 原生界面与桌面小部件字体默认改为跟随系统字体（含系统主题商店更换的字体，数字也一起跟随），不再强制使用原版 Roboto；保留数字 tnum 等宽对齐，日志/代码等仍用等宽字体", "• Native UI and home-screen widget fonts now follow the system font by default (including fonts set by system themes; numbers follow too) instead of forcing stock Roboto. Tabular numbers (tnum) are kept for alignment; logs and code still use monospace fonts");
+        m.put("• 路由页冰蓝模式连接条由渐变彩条改为流动虚线 + 小光点滑动；速度主卡片去掉背景渐变，改为纯平白底 + 淡蓝描边，内嵌额度框用浅纯蓝底区分（极光模式渐变保留）", "• In route page Ice blue mode, connector bars are now flowing dashed lines with small gliding sparks; the speed hero card's background gradient is removed in favor of a clean flat white background with a light blue border, and the inner quota box uses a flat pale blue tint (Aurora gradient kept)");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

@@ -706,14 +706,20 @@ final class LivePanel {
                 model.isEmpty() ? "Agent" : shortModel(model), false, 0),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         RouteAnim.ConnectorBarView c1 = new RouteAnim.ConnectorBarView(host);
-        LinearLayout.LayoutParams c1lp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(5));
-        c1lp.topMargin = ui.dp(17.5f);
+        c1.setColors(ui.col(M3.PRIMARY), ui.col(M3.OUTLINE_VARIANT));
+        LinearLayout.LayoutParams c1lp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(14));
+        c1lp.topMargin = ui.dp(13);
+        c1lp.leftMargin = ui.dp(2);
+        c1lp.rightMargin = ui.dp(2);
         nodesRow.addView(c1, c1lp);
         nodesRow.addView(pipeAppNode("magpie", routingLabel(routing)),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         RouteAnim.ConnectorBarView c2 = new RouteAnim.ConnectorBarView(host);
-        LinearLayout.LayoutParams c2lp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(5));
-        c2lp.topMargin = ui.dp(17.5f);
+        c2.setColors(ui.col(M3.PRIMARY), ui.col(M3.OUTLINE_VARIANT));
+        LinearLayout.LayoutParams c2lp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(14));
+        c2lp.topMargin = ui.dp(13);
+        c2lp.leftMargin = ui.dp(2);
+        c2lp.rightMargin = ui.dp(2);
         nodesRow.addView(c2, c2lp);
         nodesRow.addView(pipeProviderNode(r0, provTitle, provSub),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -1370,11 +1376,7 @@ final class LivePanel {
             return ui.roundStroke(ui.col(M3.ERROR_CONTAINER), 20f, ui.col(M3.ERROR), 1.5f);
         }
         if (mode == 1 && !M3.dark(host)) {
-            GradientDrawable gd = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                    new int[]{0xFFEFF7FF, 0xFFFFFFFF, 0xFFF4FAFF});
-            gd.setCornerRadius(ui.dp(20));
-            gd.setStroke(ui.dp(1.5f), 0xFFCFE3FF);
-            return gd;
+            return ui.roundStroke(0xFFFFFFFF, 20f, 0xFFCFE3FF, 1.5f);
         }
         if (mode == 2 && !M3.dark(host)) {
             GradientDrawable gd = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
@@ -1401,8 +1403,9 @@ final class LivePanel {
         LinearLayout box = ui.column();
         int mode = styleMode();
         if (mode != 0 && !M3.dark(host)) {
-            box.setBackground(ui.roundStroke(0xFFFFFFFF, 12f,
-                    mode == 2 ? 0xFFFFFFFF : 0xFFE3EEFF, mode == 2 ? 1f : 1.5f));
+            int fillBg = mode == 1 ? 0xFFF5F9FF : 0xFFFFFFFF;
+            int line = mode == 1 ? 0xFFE3EEFF : 0xFFFFFFFF;
+            box.setBackground(ui.roundStroke(fillBg, 12f, line, 1f));
         } else {
             box.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_LOWEST), 12f));
         }

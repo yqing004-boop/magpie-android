@@ -327,17 +327,23 @@ final class RouteAnim {
         }
     }
 
-    /** 节点图标之间的短流光连接条：整条渐变 + 白色高光循环扫过。 */
+    /** 节点图标之间的连接条：细蓝流动虚线 + 小光点沿方向滑动。 */
     static final class ConnectorBarView extends View {
         private final Paint bar = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint shine = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final RectF rect = new RectF();
-        private final Path clip = new Path();
+        private final Paint spark = new Paint(Paint.ANTI_ALIAS_FLAG);
         private ValueAnimator anim;
         private float phase;
+        private int dashColor = 0xFF2E7CF6;
+        private int baseColor = 0xFFDCE8F8;
 
         ConnectorBarView(Context ctx) {
             super(ctx);
+        }
+
+        void setColors(int dash, int base) {
+            dashColor = dash;
+            baseColor = base;
+            invalidate();
         }
 
         @Override
@@ -347,7 +353,7 @@ final class RouteAnim {
                 return;
             }
             anim = ValueAnimator.ofFloat(0f, 1f);
-            anim.setDuration(1900L);
+            anim.setDuration(1400L);
             anim.setInterpolator(new LinearInterpolator());
             anim.setRepeatCount(ValueAnimator.INFINITE);
             anim.addUpdateListener(a -> {
@@ -373,24 +379,44 @@ final class RouteAnim {
             if (w <= 0 || h <= 0) {
                 return;
             }
-            float r = h / 2f;
-            rect.set(0, 0, w, h);
-            bar.setShader(new LinearGradient(0, 0, w, 0,
-                    new int[]{0xFF93C5FD, 0xFF2E7CF6, 0xFF34D399, 0xFF8B5CF6},
-                    new float[]{0f, 0.42f, 0.74f, 1f}, Shader.TileMode.CLAMP));
-            canvas.drawRoundRect(rect, r, r, bar);
+            float cy = h / 2f;
+            float sw = dp(2.5f);
+            bar.setStyle(Paint.Style.STROKE);
+            bar.setStrokeWidth(sw);
+            bar.setStrokeCap(Paint.Cap.ROUND);
 
-            clip.reset();
-            clip.addRoundRect(rect, r, r, Path.Direction.CW);
-            float band = w * 0.42f;
-            float left = phase * (w + band * 2f) - band;
-            shine.setShader(new LinearGradient(left, 0, left + band, 0,
-                    new int[]{0x00FFFFFF, 0xB8FFFFFF, 0x00FFFFFF},
-                    new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
-            canvas.save();
-            canvas.clipPath(clip);
-            canvas.drawRect(left, 0, left + band, h, shine);
-            canvas.restore();
+            // 极淡的底线（让间隙也不散），再画流动虚线
+            bar.setColor(baseColor);
+            bar.setAlpha(90);
+            canvas.drawLine(0, cy, w, cy, bar);
+            bar.setAlpha(255);
+
+            bar.setColor(dashColor);
+            float dash = dp(8f);
+            float gap = dp(6.5f);
+            float period = dash + gap;
+            float start = -period + phase * period;
+            for (float x = start; x < w; x += period) {
+                float x0 = Math.max(0, x);
+                float x1 = Math.min(w, x + dash);
+                if (x1 > x0 + 0.5f) {
+                    canvas.drawLine(x0, cy, x1, cy, bar);
+                }
+            }
+
+            // 两颗错位 0.5 周期的小光点沿方向移动，首尾淡入淡出
+            for (int i = 0; i < 2; i++) {
+                float t = (phase + i * 0.5f) % 1f;
+                float px = dp(1f) + t * Math.max(0f, w - dp(2f));
+                int alpha = (int) (255 * Math.min(1f, Math.min(t, 1f - t) / 0.15f));
+                spark.setColor(i == 0 ? dashColor : 0xFF38BDF8);
+                spark.setAlpha(Math.max(0, Math.min(255, alpha)));
+                canvas.drawCircle(px, cy, dp(i == 0 ? 2.1f : 1.8f), spark);
+            }
+        }
+
+        private float dp(float v) {
+            return v * getResources().getDisplayMetrics().density;
         }
     }
 
