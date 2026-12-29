@@ -1237,6 +1237,41 @@ final class LivePanel {
         }
         card.addView(top);
 
+        // 具体使用的账号/密钥（一个供应商有多个账号或密钥时，直接看出本次用的是哪一个）
+        String who = NativeData.str(w0, "who", "");
+        if (who.isEmpty()) {
+            who = NativeData.str(w0, "user", "");
+        }
+        if (!who.isEmpty()) {
+            String kind = NativeData.str(w0, "kind", "");
+            String accLabel = "key".equals(kind) ? I18n.t("密钥") : I18n.t("账号");
+            LinearLayout accRow = ui.row();
+            accRow.setGravity(Gravity.CENTER_VERTICAL);
+            accRow.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_LOW), 9f));
+            accRow.setPadding(ui.dp(9), ui.dp(3), ui.dp(10), ui.dp(3));
+            TextView lb = ui.text(accLabel, 10f, M3.ON_SURFACE_VARIANT, false);
+            accRow.addView(lb);
+            TextView val = ui.text(who, 11f, M3.ON_SURFACE, true);
+            val.setSingleLine(true);
+            val.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
+            val.setMaxWidth(ui.dp(190));
+            LinearLayout.LayoutParams vlp = ui.wrap();
+            vlp.leftMargin = ui.dp(7);
+            accRow.addView(val, vlp);
+            String plan = NativeData.str(w0, "plan", "");
+            if (plan != null && !plan.isEmpty()) {
+                TextView pl = ui.text(plan, 9.5f, M3.ON_SURFACE_VARIANT, false);
+                pl.setSingleLine(true);
+                LinearLayout.LayoutParams plp = ui.wrap();
+                plp.leftMargin = ui.dp(7);
+                accRow.addView(pl, plp);
+            }
+            LinearLayout.LayoutParams alpl = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            alpl.topMargin = ui.dp(8);
+            card.addView(accRow, alpl);
+        }
+
         long speed = speedOf(route);
         if (mode != 0) {
             // B1 / B2 大号输出速度 + 右侧均衡器跳动
