@@ -4403,4 +4403,6 @@
     <string name="i18n_4400" formatted="false">"• 用量归档增加内核版本检查：内核低于 0.1.6687 不支持读取 usage-archive，自动归档直接跳过且不再反复重启网关；手动归档会提示「当前内核版本 x 不支持用量归档，需要 0.1.6687 及以上」，不再显示含糊的格式不兼容"</string>
     <string name="i18n_4401" formatted="false">"• 管线底部模型后显示思考强度（如 deepseek-v4.1-flash • max，需求与实际档位不同时显示 a → b）"</string>
     <string name="i18n_4402" formatted="false">"• 路由页管线卡片调整：渐变彩条移到三个图标之间显示为两段流光连接条，中间图标换成 Magpie 应用图标，路由组图标改显示当前供应商图标（没有图标时显示供应商名称首字母）"</string>
+    <string name="i18n_4403" formatted="false">"• 原生账号页供应商图标改为从本机内核图标接口动态加载并缓存（支持内置 SVG/PNG 和用户上传的图标），内核有图标的供应商不再只显示首字母；取不到图标时仍显示首字母"</string>
+    <string name="i18n_4404" formatted="false">"• 路由页管线右侧节点文字由「路由组」改为对应的供应商名称和模型名；下方各会话上下文窗口卡片宽度改为与上方卡片对齐"</string>
 </resources>

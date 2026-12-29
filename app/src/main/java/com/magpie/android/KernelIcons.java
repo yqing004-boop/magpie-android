@@ -143,6 +143,71 @@ final class KernelIcons {
         return box;
     }
 
+    /**
+     * 和 {@link #tile} 一样（首字母垫底 + 内核图标异步加载），但内核取不到图标时
+     * 保留首字母兜底（不画 generic 占位）；用于供应商图标：有图标显示图标，没有就显示首字母。
+     */
+    static View tileLetter(Context ctx, Ui ui, String icon, String name, int sizeDp) {
+        int px = ui.dp(sizeDp);
+        FrameLayout box = new FrameLayout(ctx);
+        box.setLayoutParams(new LinearLayout.LayoutParams(px, px));
+
+        TextView letter = ui.text(ProviderIcons.initial(name),
+                Math.max(9f, sizeDp * 0.42f), M3.ON_PRIMARY_CONTAINER, true);
+        letter.setGravity(Gravity.CENTER);
+        letter.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), sizeDp / 2f));
+        box.addView(letter, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        ImageView iv = new ImageView(ctx);
+        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        box.addView(iv, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        loadIntoLetter(ctx, iv, icon, ui.dp(Math.max(48, sizeDp + 14)),
+                ui.col(M3.ON_SURFACE_VARIANT), letter);
+        return box;
+    }
+
+    /** 同 {@link #loadInto}，但取不到图/不支持的名字时保留首字母，不兜底 generic。 */
+    static void loadIntoLetter(final Context ctx, final ImageView iv, final String icon,
+                               final int sizePx, final int monoColor, final View letter) {
+        final String name = icon == null ? "" : icon.trim();
+        if (name.isEmpty() || "generic".equals(name)) {
+            return;
+        }
+        if (!name.startsWith("file:")
+                && (name.indexOf(':') >= 0 || name.indexOf('/') >= 0)) {
+            return;
+        }
+        final String key = memKey(name, sizePx, monoColor);
+        Bitmap cached = MEM.get(key);
+        if (cached != null) {
+            iv.setImageBitmap(cached);
+            if (letter != null) {
+                letter.setVisibility(View.GONE);
+            }
+            return;
+        }
+        iv.setTag(key);
+        final Context app = ctx.getApplicationContext();
+        POOL.execute(() -> {
+            Bitmap bm = bitmap(app, name, sizePx, monoColor);
+            if (bm == null) {
+                return; // 保留首字母兜底
+            }
+            MEM.put(key, bm);
+            final Bitmap out = bm;
+            MAIN.post(() -> {
+                if (key.equals(iv.getTag())) {
+                    iv.setImageBitmap(out);
+                    if (letter != null) {
+                        letter.setVisibility(View.GONE);
+                    }
+                }
+            });
+        });
+    }
+
     // ------------------------------------------------------------------
     // 对外：把图标绑到 ImageView 上（异步 / 内存缓存命中即同步）
     // ------------------------------------------------------------------

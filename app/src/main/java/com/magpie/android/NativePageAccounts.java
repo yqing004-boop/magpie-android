@@ -70,6 +70,8 @@ final class NativePageAccounts extends NativePage {
     }
 
     private final Map<String, String> offProviders = new LinkedHashMap<>();
+    /** provider id → icon 字段（/api/providers 里的原始值，如 file:xxx / workbuddy-color）。 */
+    private final Map<String, String> providerIcons = new LinkedHashMap<>();
 
     /** 签到的 /api/state 快照（开关+今日状态），签到动作后刷新。 */
     private volatile org.json.JSONObject checkinState;
@@ -146,12 +148,14 @@ final class NativePageAccounts extends NativePage {
         }
         JSONObject o = prov.json();
         JSONArray arr = NativeData.arr(o, "providers");
+        providerIcons.clear();
         for (int i = 0; i < arr.length(); i++) {
             JSONObject p = NativeData.at(arr, i);
             if (p == null) {
                 continue;
             }
             String id = NativeData.str(p, "id", "");
+            providerIcons.put(id, NativeData.str(p, "icon", ""));
             if (NativeData.flag(p, "off")) {
                 off.put(id, NativeData.str(p, "name", ""));
             }
@@ -330,11 +334,14 @@ final class NativePageAccounts extends NativePage {
         if (prov.ok()) {
             JSONObject o = prov.json();
             JSONArray arr = NativeData.arr(o, "providers");
+            providerIcons.clear();
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject p = NativeData.at(arr, i);
                 if (p == null) {
                     continue;
                 }
+                providerIcons.put(NativeData.str(p, "id", ""),
+                        NativeData.str(p, "icon", ""));
                 if (NativeData.flag(p, "off")) {
                     off.put(NativeData.str(p, "id", ""),
                             NativeData.str(p, "name", ""));
@@ -2233,6 +2240,20 @@ final class NativePageAccounts extends NativePage {
                 break;
             }
         }
+        if (icon.isEmpty()) {
+            String hint = providerIcons.get(providerId);
+            if (hint != null) {
+                icon = hint;
+            }
+        }
+        String name = NativeData.pretty(providerId);
+        for (JSONObject q : list) {
+            String n = NativeData.str(q, "name", "");
+            if (!n.isEmpty()) {
+                name = n;
+                break;
+            }
+        }
         // 额度卡里没有 preset，靠 provider id 命中映射表就够。
         // 先看用户自己上传的图标（file:xxx），再退回内置矢量/PNG。
         android.graphics.drawable.Drawable d =
@@ -2243,19 +2264,10 @@ final class NativePageAccounts extends NativePage {
             iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
             return iv;
         }
-        String name = NativeData.pretty(providerId);
-        for (JSONObject q : list) {
-            String n = NativeData.str(q, "name", "");
-            if (!n.isEmpty()) {
-                name = n;
-                break;
-            }
-        }
-        TextView t = ui.text(ProviderIcons.initial(name), sizeDp * 0.42f,
-                M3.ON_PRIMARY_CONTAINER, true);
-        t.setGravity(Gravity.CENTER);
-        t.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), sizeDp / 2f));
-        return t;
+        // 内置映射里没有的图标（如插件/新厂商、用户上传的 SVG 等）：按内核网页同一
+        // 口径从本机内核图标接口动态取并缓存；取不到就保留首字母兜底。
+        String dynIcon = icon.isEmpty() ? providerId : icon;
+        return KernelIcons.tileLetter(host, ui, dynIcon, name, sizeDp);
     }
 
     // ------------------------------------------------------------------

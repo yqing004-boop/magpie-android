@@ -442,7 +442,8 @@ final class LivePanel {
         if (routeAnimStyle()) {
             View sess = sessionContextSection(list);
             if (sess != null) {
-                main.addView(sess, wrapLp());
+                main.addView(sess, sess.getLayoutParams() == null
+                        ? wrapLp() : sess.getLayoutParams());
             }
         }
         // 底部决策解释
@@ -689,6 +690,15 @@ final class LivePanel {
         String model = r0 == null ? "" : NativeData.str(r0, "model", "");
         String routing = effectiveRouting(r0, group);
         int enabled = r0 == null ? 1 : Math.max(1, enabledCount(group, r0));
+        JSONObject pickW = pickedOrderItem(r0);
+        String provKey = pickW == null ? "" : NativeData.str(pickW, "provider",
+                NativeData.str(pickW, "name", ""));
+        String provTitle = (pickW == null || provKey.isEmpty())
+                ? "路由组" : providerDisplay(provKey, pickW);
+        String provSub = pickW == null ? "" : shortModel(NativeData.str(pickW, "model", ""));
+        if (provSub == null || provSub.isEmpty()) {
+            provSub = groupName(group);
+        }
 
         LinearLayout nodesRow = ui.row();
         nodesRow.setGravity(Gravity.TOP);
@@ -705,7 +715,7 @@ final class LivePanel {
         LinearLayout.LayoutParams c2lp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(5));
         c2lp.topMargin = ui.dp(17.5f);
         nodesRow.addView(c2, c2lp);
-        nodesRow.addView(pipeProviderNode(r0, "路由组", groupName(group)),
+        nodesRow.addView(pipeProviderNode(r0, provTitle, provSub),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         wrap.addView(nodesRow, wrapLp());
 
@@ -786,14 +796,17 @@ final class LivePanel {
         JSONObject w = pickedOrderItem(route);
         String provKey = w == null ? "" : NativeData.str(w, "provider",
                 NativeData.str(w, "name", ""));
+        String iconName = w == null ? "" : NativeData.str(w, "icon", "");
+        String name = (w == null || provKey.isEmpty())
+                ? sub : providerDisplay(provKey, w);
         android.graphics.drawable.Drawable icon = null;
         if (w != null) {
             icon = ProviderIcons.drawable(host,
-                    NativeData.str(w, "icon", ""),
+                    iconName,
                     NativeData.str(w, "provider", ""),
                     NativeData.str(w, "preset", ""));
         }
-        if (icon == null && provKey != null && !provKey.isEmpty()) {
+        if (icon == null && !provKey.isEmpty()) {
             icon = ProviderIcons.drawable(host, "", provKey, "");
         }
         if (icon != null) {
@@ -802,14 +815,9 @@ final class LivePanel {
             iv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
             return pipeNodeWithBubble(iv, title, sub);
         }
-        String name = (w == null || provKey == null || provKey.isEmpty())
-                ? sub : providerDisplay(provKey, w);
-        TextView bubble = ui.text(ProviderIcons.initial(name), 16f,
-                M3.ON_TERTIARY_CONTAINER, true);
-        bubble.setGravity(Gravity.CENTER);
-        bubble.setSingleLine(true);
-        bubble.setBackground(ui.round(ui.col(M3.TERTIARY_CONTAINER), 13f));
-        return pipeNodeWithBubble(bubble, title, sub);
+        String dynIcon = iconName.isEmpty() ? provKey : iconName;
+        return pipeNodeWithBubble(KernelIcons.tileLetter(host, ui, dynIcon, name, 40),
+                title, sub);
     }
 
     private View pipeNodeWithBubble(View bubble, String title, String sub) {
