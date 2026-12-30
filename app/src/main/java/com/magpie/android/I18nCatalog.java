@@ -4554,6 +4554,8 @@ final class I18nCatalog {
         m.put("供应商 · 账号", R.string.i18n_4467);
         m.put("请求模型", R.string.i18n_4468);
         m.put("速度", R.string.i18n_4469);
+        m.put("• 路由页请求卡片补上「供应商·账号」的接入与协议徽标（如 订阅账号 / API / Chat → Responses / · WS），数据取自内核 /api/usage/requests 台账", R.string.i18n_4470);
+        m.put("订阅账号", R.string.i18n_4471);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -9097,6 +9099,8 @@ final class I18nCatalog {
         m.put("供应商 · 账号", "Provider · account");
         m.put("请求模型", "Requested model");
         m.put("速度", "Speed");
+        m.put("• 路由页请求卡片补上「供应商·账号」的接入与协议徽标（如 订阅账号 / API / Chat → Responses / · WS），数据取自内核 /api/usage/requests 台账", "• Added access and protocol badges to the provider · account line of route page request cards (e.g. Subscription / API / Chat → Responses / · WS), using data from the kernel /api/usage/requests ledger");
+        m.put("订阅账号", "Subscription");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

@@ -4470,4 +4470,6 @@
     <string name="i18n_4467" formatted="false">"供应商 · 账号"</string>
     <string name="i18n_4468" formatted="false">"请求模型"</string>
     <string name="i18n_4469" formatted="false">"速度"</string>
+    <string name="i18n_4470" formatted="false">"• 路由页请求卡片补上「供应商·账号」的接入与协议徽标（如 订阅账号 / API / Chat → Responses / · WS），数据取自内核 /api/usage/requests 台账"</string>
+    <string name="i18n_4471" formatted="false">"订阅账号"</string>
 </resources>

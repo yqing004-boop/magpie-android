@@ -65,6 +65,12 @@ final class TraceLog {
     /** 已经自动从「实时」切到最近有记录的一天，只切一次。 */
     private boolean fallbackDone;
 
+    /** route id → /api/usage/requests 的行（取 ep 协议转换、access、ws 徽标用）。 */
+    private final java.util.Map<Long, JSONObject> usageMeta =
+            new java.util.concurrent.ConcurrentHashMap<>();
+    private volatile boolean metaFetching;
+    private volatile long metaFetchedAt;
+
     TraceLog(NativeHome host, Ui ui) {
         this.host = host;
         this.ui = ui;
@@ -138,6 +144,7 @@ final class TraceLog {
                     break;
                 }
             }
+            fetchUsageMetaFor(null);
             host.post(() -> {
                 days.clear();
                 days.addAll(out);
@@ -148,6 +155,70 @@ final class TraceLog {
                     selected = days.get(0)[0];
                     paintTabs();
                     loadDay(selected);
+                } else if (selected == null) {
+                    render();
+                }
+            });
+        });
+    }
+
+    /** 后台线程：拉用量台账行，按 route_id 记下协议/接入方式徽标数据；失败忽略。 */
+    private void fetchUsageMetaFor(String day) {
+        try {
+            String path = day == null
+                    ? "/api/usage/requests?period=today&limit=500"
+                    : "/api/usage/requests?period=30d&limit=500&day=" + android.net.Uri.encode(day);
+            MagpieApi.Result r = MagpieApi.get(host, path, 8000, 25000);
+            if (!r.ok()) {
+                return;
+            }
+            JSONObject o = r.json();
+            JSONArray rows = NativeData.arr(o, "rows");
+            for (int i = 0; i < rows.length(); i++) {
+                JSONObject x = rows.optJSONObject(i);
+                if (x == null) {
+                    continue;
+                }
+                long rid = NativeData.lng(x, "route_id");
+                if (rid != 0) {
+                    usageMeta.put(rid, x);
+                }
+            }
+            metaFetchedAt = System.currentTimeMillis();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 实时标签：有路由缺徽标数据时后台补拉（节流）；拉完重画实时列表。 */
+    private void maybeFetchLiveMeta() {
+        if (metaFetching) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - metaFetchedAt < 4000) {
+            return;
+        }
+        boolean missing = false;
+        for (int i = 0; i < liveRoutes.length(); i++) {
+            JSONObject r = liveRoutes.optJSONObject(i);
+            if (r != null && !usageMeta.containsKey(r.optLong("id", 0))) {
+                missing = true;
+                break;
+            }
+        }
+        if (!missing) {
+            return;
+        }
+        metaFetching = true;
+        host.bg(() -> {
+            try {
+                fetchUsageMetaFor(null);
+            } finally {
+                metaFetching = false;
+            }
+            host.post(() -> {
+                if (selected == null) {
+                    render();
                 }
             });
         });
@@ -181,6 +252,7 @@ final class TraceLog {
         }
         if (selected == null) {
             render();
+            maybeFetchLiveMeta();
         }
     }
 
@@ -339,6 +411,7 @@ final class TraceLog {
                 });
                 return;
             }
+            fetchUsageMetaFor(day);
             host.post(() -> {
                 if (myGen != dayGen || selected == null || !day.equals(selected)) return;
                 list.removeAllViews();
@@ -489,6 +562,19 @@ final class TraceLog {
         if (!effort.isEmpty()) {
             whoFlow.addView(badge(effort, false));
         }
+        JSONObject meta = usageMeta.get(r.optLong("id", 0));
+        if (meta != null) {
+            String access = NativeData.str(meta, "access", "");
+            if ("subscription".equals(access)) {
+                whoFlow.addView(badge(I18n.t("订阅账号"), false));
+            } else if ("api".equals(access)) {
+                whoFlow.addView(badge("API", false));
+            }
+            String proto = protoBadge(meta);
+            if (!proto.isEmpty()) {
+                whoFlow.addView(badge(proto, false));
+            }
+        }
         box.addView(whoFlow);
 
         // ---- 数值行：输入/输出/费用/耗时/首字/速度（放不下自动换行） ----
@@ -562,6 +648,52 @@ final class TraceLog {
         box.addView(nums);
 
         return box;
+    }
+
+    /** 协议名：/v1/messages → Anthropic；/v1/responses → Responses；/v1/chat/completions → Chat；generateContent → Gemini。 */
+    private static String protoOf(String path) {
+        if (path == null) {
+            return "";
+        }
+        String p = path.toLowerCase(java.util.Locale.US);
+        if (p.contains("/messages")) {
+            return "Anthropic";
+        }
+        if (p.contains("/responses")) {
+            return "Responses";
+        }
+        if (p.contains("/chat/completions")) {
+            return "Chat";
+        }
+        if (p.contains("generatecontent") || p.contains("/generate")) {
+            return "Gemini";
+        }
+        return "";
+    }
+
+    /** 协议徽标文案：与网页 usage 请求表一致（Chat → Responses、· WS 等）。 */
+    private static String protoBadge(JSONObject meta) {
+        if (meta == null || "log".equals(NativeData.str(meta, "source", ""))) {
+            return "";
+        }
+        String ep = NativeData.str(meta, "ep", "");
+        if (ep.isEmpty()) {
+            return "";
+        }
+        String[] parts = ep.split(" → ");
+        String from = protoOf(parts[0]);
+        String to = parts.length > 1 ? protoOf(parts[1]) : from;
+        if (to.isEmpty()) {
+            return "";
+        }
+        if (from.isEmpty()) {
+            from = to;
+        }
+        String s = from.equals(to) ? to : from + " → " + to;
+        if (NativeData.flag(meta, "ws")) {
+            s += " · WS";
+        }
+        return s;
     }
 
     /** 小标签：K-V 列（label 上，value 下，value 可换行）。 */

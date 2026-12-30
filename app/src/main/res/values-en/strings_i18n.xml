@@ -4470,4 +4470,6 @@
     <string name="i18n_4467" formatted="false">"Provider · account"</string>
     <string name="i18n_4468" formatted="false">"Requested model"</string>
     <string name="i18n_4469" formatted="false">"Speed"</string>
+    <string name="i18n_4470" formatted="false">"• Added access and protocol badges to the provider · account line of route page request cards (e.g. Subscription / API / Chat → Responses / · WS), using data from the kernel /api/usage/requests ledger"</string>
+    <string name="i18n_4471" formatted="false">"Subscription"</string>
 </resources>
