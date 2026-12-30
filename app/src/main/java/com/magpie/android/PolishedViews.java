@@ -936,7 +936,7 @@ final class PolishedViews {
         stlp.leftMargin = ui.dp(7);
         barRow.addView(st, stlp);
 
-        // 操作行：打码 / 签到站 / 设置 三枚同高同样式胶囊，等宽均分整行（不再无框眼睛漂在左边）
+        // 操作行：打码 / 签到日志 / 设置 三枚同高同样式胶囊，等宽均分整行（不再无框眼睛漂在左边）
         final boolean maskedNow = Prefs.accountsMasked(ui.ctx);
         LinearLayout maskHit = ui.row();
         maskHit.setGravity(Gravity.CENTER);
@@ -964,7 +964,7 @@ final class PolishedViews {
         Motion.press(maskHit, 0.97f, false);
         maskHit.setOnClickListener(v -> { if (onAccountMask != null) onAccountMask.run(); });
 
-        LinearLayout wb = btnFixed(ui, "签到站", 68, 38, v -> onWbCenter.run());
+        LinearLayout wb = btnFixed(ui, "签到日志", 68, 38, v -> onWbCenter.run());
         LinearLayout set = btnFixed(ui, "设置", 68, 38, v -> onCheckinSettings.run());
         LinearLayout actRow = ui.row();
         actRow.setGravity(Gravity.CENTER_VERTICAL);

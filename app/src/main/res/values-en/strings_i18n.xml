@@ -4480,4 +4480,18 @@
     <string name="i18n_4477" formatted="false">"History connection filled in; tap \"Save and enable\" to switch"</string>
     <string name="i18n_4478" formatted="false">"Current connection"</string>
     <string name="i18n_4479" formatted="false">"No saved key"</string>
+    <string name="i18n_4480" formatted="false">"Check-in log"</string>
+    <string name="i18n_4481" formatted="false">"One entry per account per day (Beijing time)"</string>
+    <string name="i18n_4482" formatted="false">"Reading check-in records…"</string>
+    <string name="i18n_4483" formatted="false">"No check-in records yet"</string>
+    <string name="i18n_4484" formatted="false">"After a daily automatic or manual check-in, rewards in credits or quota will appear here"</string>
+    <string name="i18n_4485" formatted="false">"One latest entry per account per day; up to 1,000 recent entries are kept"</string>
+    <string name="i18n_4486" formatted="false">"Captcha required"</string>
+    <string name="i18n_4487" formatted="false">"Check in from the official app"</string>
+    <string name="i18n_4488" formatted="false">"Manual action required"</string>
+    <string name="i18n_4489" formatted="false">"Sign-in expired"</string>
+    <string name="i18n_4490" formatted="false">"Sign in again"</string>
+    <string name="i18n_4491" formatted="false">"Not eligible"</string>
+    <string name="i18n_4492" formatted="false">"Not available"</string>
+    <string name="i18n_4493" formatted="false">"• The Accounts page \"Check-in station\" button is now \"Check-in log\": tap it to see each account's daily check-in result and reward (time, provider, masked account, checked in with +N credits; failures show in red with the reason)"</string>
 </resources>

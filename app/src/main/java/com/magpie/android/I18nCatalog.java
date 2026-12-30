@@ -4564,6 +4564,20 @@ final class I18nCatalog {
         m.put("已填入历史连接，点「保存并启用」切换", R.string.i18n_4477);
         m.put("当前连接", R.string.i18n_4478);
         m.put("未保存密钥", R.string.i18n_4479);
+        m.put("签到日志", R.string.i18n_4480);
+        m.put("按北京时间，每天每个账号一条记录", R.string.i18n_4481);
+        m.put("正在读取签到记录…", R.string.i18n_4482);
+        m.put("还没有签到记录", R.string.i18n_4483);
+        m.put("每天自动签到或手动签到后，这里会显示获得积分或额度的记录", R.string.i18n_4484);
+        m.put("同一天同一账号只保留最新一条；最多保留最近 1000 条", R.string.i18n_4485);
+        m.put("需验证码", R.string.i18n_4486);
+        m.put("需在官方 App 签到", R.string.i18n_4487);
+        m.put("需手动处理", R.string.i18n_4488);
+        m.put("登录已过期", R.string.i18n_4489);
+        m.put("需重新登录", R.string.i18n_4490);
+        m.put("不符合条件", R.string.i18n_4491);
+        m.put("未开放", R.string.i18n_4492);
+        m.put("• 账号页「签到站」改为「签到日志」：点进去查看每天每个账号的签到结果和奖励（时间、供应商、脱敏账号、已签到及 +N 积分；失败标红并显示原因）", R.string.i18n_4493);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -9117,6 +9131,20 @@ final class I18nCatalog {
         m.put("已填入历史连接，点「保存并启用」切换", "History connection filled in; tap \"Save and enable\" to switch");
         m.put("当前连接", "Current connection");
         m.put("未保存密钥", "No saved key");
+        m.put("签到日志", "Check-in log");
+        m.put("按北京时间，每天每个账号一条记录", "One entry per account per day (Beijing time)");
+        m.put("正在读取签到记录…", "Reading check-in records…");
+        m.put("还没有签到记录", "No check-in records yet");
+        m.put("每天自动签到或手动签到后，这里会显示获得积分或额度的记录", "After a daily automatic or manual check-in, rewards in credits or quota will appear here");
+        m.put("同一天同一账号只保留最新一条；最多保留最近 1000 条", "One latest entry per account per day; up to 1,000 recent entries are kept");
+        m.put("需验证码", "Captcha required");
+        m.put("需在官方 App 签到", "Check in from the official app");
+        m.put("需手动处理", "Manual action required");
+        m.put("登录已过期", "Sign-in expired");
+        m.put("需重新登录", "Sign in again");
+        m.put("不符合条件", "Not eligible");
+        m.put("未开放", "Not available");
+        m.put("• 账号页「签到站」改为「签到日志」：点进去查看每天每个账号的签到结果和奖励（时间、供应商、脱敏账号、已签到及 +N 积分；失败标红并显示原因）", "• The Accounts page \"Check-in station\" button is now \"Check-in log\": tap it to see each account's daily check-in result and reward (time, provider, masked account, checked in with +N credits; failures show in red with the reason)");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

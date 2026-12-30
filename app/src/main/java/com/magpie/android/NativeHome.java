@@ -204,6 +204,8 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     private int pollFailCount;
     private long pollRetryAt;
     private boolean resumed;
+    /** 上次把内核签到记录并进本地签到日志的时间（毫秒）。 */
+    private long lastCheckinLogSync = 0L;
     /** 上次处理过的「从网页返回」时间戳，避免重复触发。 */
     private long lastHandledWebReturn = 0;
 
@@ -840,8 +842,21 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         } else if (gatewayReady) {
             p.refresh(false); // 切 Tab 走 TTL（30s 内不重复拉）
         }
-        // 签到站已下线：回前台不再做自动执行
+        // 签到日志：回前台把内核新落盘的签到记录并进本地日志（跨天保留超过 7 天的历史）
         if (!dashboard) {
+            try {
+                long nowMs = System.currentTimeMillis();
+                if (nowMs - lastCheckinLogSync > 10 * 60 * 1000L) {
+                    lastCheckinLogSync = nowMs;
+                    bg(() -> {
+                        try {
+                            CheckinLog.sync(this, null);
+                        } catch (Throwable ignored) {
+                        }
+                    });
+                }
+            } catch (Throwable ignored) {
+            }
             // 隔了很久才回来：探一次网关，判断是否被冻结/被杀
             try {
                 RunHealth.onForeground(this);

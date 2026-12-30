@@ -1045,6 +1045,16 @@ public final class Prefs {
         sp(ctx).edit().putString("wbLog", json == null ? "" : json).apply();
     }
 
+    /** 签到日志（JSON 数组，每次签到结果一条；本地累积，跨版本保留）。 */
+    public static String checkinLog(Context ctx) {
+        String v = sp(ctx).getString("checkinLog", "");
+        return v == null ? "" : v;
+    }
+
+    public static void setCheckinLog(Context ctx, String json) {
+        sp(ctx).edit().putString("checkinLog", json == null ? "" : json).commit();
+    }
+
     /**
      * 自动任务「今日已全部成功」的日期（yyyyMMdd）。
      *
