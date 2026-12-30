@@ -137,12 +137,14 @@ final class LiveOutput {
      */
     private String concurrencyText() {
         if (runningCount <= 0) {
-            return "并发：无";
+            return I18n.isRussian() ? "Нет активных запросов" : "并发：无";
         }
         if (stuckCount > 0) {
-            return "并发：" + runningCount + "（" + stuckCount + " 个超时）";
+            return I18n.isRussian()
+                    ? "Параллельно: " + runningCount + " · зависло: " + stuckCount
+                    : "并发：" + runningCount + "（" + stuckCount + " 个超时）";
         }
-        return "并发：" + runningCount;
+        return I18n.isRussian() ? "Параллельно: " + runningCount : "并发：" + runningCount;
     }
 
     /** 把一批路由并进来：留下最新那条「还没结束」的。 */
@@ -303,6 +305,7 @@ final class LiveOutput {
             rlp.bottomMargin = asCard ? ui.dp(12) : 0;
         }
 
+        final boolean ru = I18n.isRussian();
         LinearLayout head = ui.row();
         head.setGravity(Gravity.CENTER_VERTICAL);
         // 整行往右挪一点，别贴着卡片左边
@@ -326,29 +329,52 @@ final class LiveOutput {
             Motion.startPulse(dot);   // 有请求在生成：呼吸
         }
 
-        TextView title = ui.text("实时输出", Ui.SP_BODY_LG, M3.ON_SURFACE, true);
-        head.addView(title);
+        TextView title = ui.text(ru ? "Вывод" : "实时输出", Ui.SP_BODY_LG,
+                M3.ON_SURFACE, true);
+        if (ru) {
+            title.setSingleLine(true);
+            title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            head.addView(title, new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        } else {
+            head.addView(title);
+        }
 
         if (live != null) {
-            TextView badge = ui.text("回答中", Ui.SP_TINY, M3.ON_PRIMARY, true);
+            TextView badge = ui.text(ru ? "Активен" : "回答中", Ui.SP_TINY, M3.ON_PRIMARY, true);
             badge.setBackground(ui.round(ui.col(M3.PRIMARY), 999));
             int px = ui.dp(7), py = ui.dp(2);
             badge.setPadding(px, py, px, py);
+            badge.setSingleLine(true);
+            badge.setEllipsize(android.text.TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams blp = ui.wrap();
             blp.leftMargin = ui.dp(8);
             head.addView(badge, blp);
         } else {
-            TextView idle = ui.text("空闲", Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+            TextView idle = ui.text(ru ? "Готов" : "空闲", Ui.SP_TINY,
+                    M3.ON_SURFACE_VARIANT, false);
+            idle.setSingleLine(true);
             LinearLayout.LayoutParams ilp = ui.wrap();
             ilp.leftMargin = ui.dp(8);
             head.addView(idle, ilp);
         }
-        // 右侧「并发：N / 并发：无」：靠右贴边，状态实时跟着 trace 变
-        head.addView(new View(host), new LinearLayout.LayoutParams(0, 1, 1f));
         tvRunning = ui.text(concurrencyText(), 10.5f,
                 runningCount > 0 ? M3.ON_SURFACE_VARIANT : M3.OUTLINE, false);
-        head.addView(tvRunning, ui.wrap());
+        tvRunning.setSingleLine(true);
+        tvRunning.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        if (!ru) {
+            // 中文 / 韩语 / English 延续原来的同排右对齐布局。
+            head.addView(new View(host), new LinearLayout.LayoutParams(0, 1, 1f));
+            head.addView(tvRunning, ui.wrap());
+        }
         card.addView(head);
+        if (ru) {
+            // 俄语并发状态独占第二行，避免挤压左侧实时状态胶囊。
+            LinearLayout concurrentRow = ui.row();
+            concurrentRow.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+            concurrentRow.addView(tvRunning, ui.wrap());
+            card.addView(concurrentRow, ui.matchWrap(3));
+        }
 
         if (live == null) {
             TextView hint = ui.text("经 agent 发出请求后，这里显示它正在用的模型、实时速度和首字时间。",
@@ -458,7 +484,21 @@ final class LiveOutput {
     /** 「标签在上、等宽读数在下」的一格，挂到 row 上并返回那个读数 TextView。 */
     private TextView stat(LinearLayout row, String label, String value, int valueRole) {
         LinearLayout box = ui.column();
-        TextView l = ui.text(label, Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+        String shownLabel = label;
+        if (I18n.isRussian()) {
+            if ("当前速度".equals(label)) {
+                shownLabel = "Скорость";
+            } else if ("首字时间".equals(label)) {
+                shownLabel = "Первый токен";
+            } else if ("已答".equals(label)) {
+                shownLabel = "Время";
+            }
+        }
+        TextView l = ui.text(shownLabel, Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+        if (I18n.isRussian()) {
+            l.setMaxLines(2);
+            l.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        }
         box.addView(l);
         TextView v = ui.mono(value, Ui.SP_CAPTION, valueRole);
         v.setSingleLine(true);

@@ -4497,4 +4497,5 @@
     <string name="i18n_4494" formatted="false">"• 俄语界面排版适配：底部导航改短标签、顶栏胶囊更紧凑、字距归零、字号略收，仅在俄语界面生效；中文 / English / 한국어 保持原样"</string>
     <string name="i18n_4495" formatted="false">"• 修复俄语界面布局：路由卡片标题与模式切换器分行，避免标题被挤成竖排；俄语正文收紧字距并略缩字号，不影响中文、English、한국어"</string>
     <string name="i18n_4496" formatted="false">"• 继续修正俄语界面：本地模型列表名称与状态分层换行；脱敏统计改为全宽两行，流向标题也分行，避免长词互相挤压；仅俄语布局变化"</string>
+    <string name="i18n_4497" formatted="false">"• 继续修正俄语概览卡片：实时输出标题与状态缩短，状态/并发信息分行；输出速度卡片的首字计时放到标题下方，避免窄胶囊和图标遮挡；仅俄语布局变化"</string>
 </resources>

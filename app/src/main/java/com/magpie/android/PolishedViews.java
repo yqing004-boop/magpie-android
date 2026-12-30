@@ -424,9 +424,21 @@ final class PolishedViews {
             card = ui.card();
             card.setPadding(ui.dp(20), ui.dp(16), ui.dp(20), ui.dp(16));
         }
+        boolean ru = I18n.isRussian();
+        // 俄语计时说明过长，放在卡头右侧会把左侧徽标/标题压成一条窄缝；改为标题独占卡头，
+        // 计时说明移到下一行并允许两行。其它语言保持原来的同排卡头。
+        View timing = rightText == null || rightText.isEmpty() ? null
+                : ui.text(rightText, ru ? 10.5f : 11.5f, M3.ON_SURFACE_VARIANT, false);
         card.addView(cardHead(ui, R.drawable.ic_gauge, "b", "输出速度",
-                ui.text(rightText == null ? "" : rightText, 11.5f,
-                        M3.ON_SURFACE_VARIANT, false)));
+                ru ? null : timing));
+        if (ru && timing instanceof TextView) {
+            TextView t = (TextView) timing;
+            t.setMaxLines(2);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams tlp = ui.matchWrap(4);
+            tlp.leftMargin = ui.dp(43); // 徽标宽度 + 标题间距，对齐标题文字而非卡边
+            card.addView(t, tlp);
+        }
         LinearLayout row = ui.row();
         LinearLayout.LayoutParams lp = ui.matchWrap(12);
         row.setLayoutParams(lp);
