@@ -60,9 +60,9 @@ public final class Prefs {
     public static final String UNIT_MODE = "unit_mode";
     /** 主题模式：0=跟随系统，1=深色，2=浅色。 */
     public static final String THEME_MODE = "theme_mode";
-    /** UI language: 0=follow system, 1=Chinese, 2=English. */
+    /** UI language: 0=follow system, 1=Chinese, 2=English, 3=Russian, 4=Korean. */
     public static final String LANGUAGE = "language_mode";
-    public static final int LANG_SYSTEM = 0, LANG_ZH = 1, LANG_EN = 2;
+    public static final int LANG_SYSTEM = 0, LANG_ZH = 1, LANG_EN = 2, LANG_RU = 3, LANG_KO = 4;
     /** 界面风格下标：0=经典，1=紧凑（对应 M3.THEMES）。 */
     public static final String THEME_STYLE = "theme_style";
     /** 极简模式：true = 独立四页极简界面（下次启动生效）。 */
@@ -214,11 +214,11 @@ public final class Prefs {
 
     public static int languageMode(Context ctx) {
         int m = sp(ctx).getInt(LANGUAGE, LANG_SYSTEM);
-        return m >= LANG_ZH && m <= LANG_EN ? m : LANG_SYSTEM;
+        return m >= LANG_ZH && m <= LANG_KO ? m : LANG_SYSTEM;
     }
 
     public static void setLanguageMode(Context ctx, int m) {
-        if (m < LANG_SYSTEM || m > LANG_EN) {
+        if (m < LANG_SYSTEM || m > LANG_KO) {
             m = LANG_SYSTEM;
         }
         sp(ctx).edit().putInt(LANGUAGE, m).apply();

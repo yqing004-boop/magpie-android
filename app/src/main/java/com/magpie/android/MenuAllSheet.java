@@ -320,6 +320,12 @@ final class MenuAllSheet {
         if (mode == Prefs.LANG_EN) {
             return act.getString(R.string.language_en);
         }
+        if (mode == Prefs.LANG_RU) {
+            return "Русский";
+        }
+        if (mode == Prefs.LANG_KO) {
+            return "한국어";
+        }
         return act.getString(R.string.language_system);
     }
 
@@ -337,16 +343,21 @@ final class MenuAllSheet {
                                            final Dialog parentDialog) {
         final Dialog[] holder = new Dialog[1];
         final int cur = Prefs.languageMode(act);
-        final int[] modes = {Prefs.LANG_SYSTEM, Prefs.LANG_ZH, Prefs.LANG_EN};
+        final int[] modes = {Prefs.LANG_SYSTEM, Prefs.LANG_ZH, Prefs.LANG_EN,
+                Prefs.LANG_RU, Prefs.LANG_KO};
         final String[] labels = {
                 act.getString(R.string.language_system),
                 act.getString(R.string.language_zh),
                 act.getString(R.string.language_en),
+                "Русский",
+                "한국어",
         };
         final String[] hints = {
                 act.getString(R.string.language_system_sub),
                 "",
                 "",
+                "Русский язык интерфейса",
+                "한국어 인터페이스",
         };
         holder[0] = PopDialogs.centerCard(act, ui,
                 act.getString(R.string.settings_language), null,

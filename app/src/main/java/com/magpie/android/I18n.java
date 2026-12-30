@@ -15,14 +15,15 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Per-app language + English lookup for legacy hard-coded UI copy.
+ * Per-app language + lookup for legacy hard-coded UI copy.
  *
- * <p>Long-term the app's copy lives in {@code strings.xml} / {@code values-en}.
+ * <p>Long-term the app's copy lives in {@code strings.xml} / {@code values-en/ru/ko}.
  * Until every legacy Java literal is migrated, this class resolves those
  * literals through the generated {@link I18nCatalog} (key = Chinese runtime
- * text, value = R.string.i18n_*) and a small phrase table for strings that
+ * text, value = R.string.i18n_*) and a phrase table for strings that
  * were assembled with {@code +}/{@code append}. The translation text itself
- * is still stored in Android string resources.
+ * is stored in Android string resources (values / values-en / values-ru /
+ * values-ko), so the same R.string id resolves to the current language.
  *
  * <p>Chinese mode (default / system-Chinese) is a no-op and does not even load
  * the catalog.
@@ -30,8 +31,9 @@ import java.util.concurrent.ConcurrentHashMap;
 final class I18n {
 
     private static volatile Context appContext;
-    private static volatile boolean english;
-    private static volatile Context englishContext;
+    /** Current UI language code: "zh", "en", "ru" or "ko". */
+    private static volatile String lang = "zh";
+    private static volatile Context localizedContext;
     private static volatile boolean initialised;
 
     private static volatile Map<String, Integer> index;
@@ -40,11 +42,11 @@ final class I18n {
 
     private static final class Phrase {
         final String zh;
-        final String en;
+        final String text;
 
-        Phrase(String zh, String en) {
+        Phrase(String zh, String text) {
             this.zh = zh;
-            this.en = en;
+            this.text = text;
         }
     }
 
@@ -68,43 +70,71 @@ final class I18n {
             appContext = ctx;
         }
         int mode = appContext == null ? Prefs.LANG_SYSTEM : Prefs.languageMode(appContext);
-        boolean en;
+        String next;
         if (mode == Prefs.LANG_EN) {
-            en = true;
+            next = "en";
+        } else if (mode == Prefs.LANG_RU) {
+            next = "ru";
+        } else if (mode == Prefs.LANG_KO) {
+            next = "ko";
         } else if (mode == Prefs.LANG_ZH) {
-            en = false;
+            next = "zh";
         } else {
             Locale sys = null;
             try {
                 sys = Resources.getSystem().getConfiguration().getLocales().get(0);
             } catch (Throwable ignored) {
             }
-            en = sys != null && !"zh".equals(sys.getLanguage());
+            String l = sys == null ? "zh" : sys.getLanguage();
+            if ("zh".equals(l)) {
+                next = "zh";
+            } else if ("ru".equals(l)) {
+                next = "ru";
+            } else if ("ko".equals(l)) {
+                next = "ko";
+            } else {
+                next = "en";
+            }
         }
-        if (en != english) {
-            english = en;
-            englishContext = null;
+        if (!next.equals(lang)) {
+            lang = next;
+            localizedContext = null;
+            phrases = null;
             CACHE.clear();
         }
         initialised = true;
     }
 
+    /** UI language is not Chinese (used by callers that fall back to English). */
     static boolean isEnglish() {
-        return english;
+        return !"zh".equals(lang);
     }
 
     static String langCode() {
-        return english ? "en" : "zh";
+        return lang;
+    }
+
+    private static Locale locale() {
+        switch (lang) {
+            case "ru":
+                return new Locale("ru", "RU");
+            case "ko":
+                return Locale.KOREAN;
+            case "zh":
+                return Locale.SIMPLIFIED_CHINESE;
+            default:
+                return Locale.ENGLISH;
+        }
     }
 
     /** Java locale for dates/numbers that follow the selected app language. */
     static Locale javaLocale() {
-        return english ? Locale.ENGLISH : Locale.SIMPLIFIED_CHINESE;
+        return locale();
     }
 
     /** Format a y-m-d triple for the selected UI language. */
     static String date(String y, String m, String d) {
-        return english ? y + "-" + m + "-" + d : y + "年" + m + "月" + d + "日";
+        return "zh".equals(lang) ? y + "年" + m + "月" + d + "日" : y + "-" + m + "-" + d;
     }
 
     /**
@@ -119,7 +149,7 @@ final class I18n {
         if (!initialised) {
             init(base);
         }
-        Locale loc = english ? Locale.ENGLISH : Locale.SIMPLIFIED_CHINESE;
+        Locale loc = locale();
         try {
             Configuration cfg = new Configuration(base.getResources().getConfiguration());
             cfg.setLocale(loc);
@@ -132,15 +162,15 @@ final class I18n {
         }
     }
 
-    private static Context englishContext() {
-        Context c = englishContext;
+    private static Context localizedContext() {
+        Context c = localizedContext;
         if (c == null) {
             Context a = appContext;
             if (a == null) {
                 return null;
             }
             c = wrap(a);
-            englishContext = c;
+            localizedContext = c;
         }
         return c;
     }
@@ -168,7 +198,7 @@ final class I18n {
                 m = phrases;
                 if (m == null) {
                     HashMap<String, String> tmp = new HashMap<>(2048);
-                    I18nCatalog.fillPhrases(tmp);
+                    I18nCatalog.fillPhrases(tmp, lang);
                     HashMap<Character, List<Phrase>> built = new HashMap<>();
                     for (Map.Entry<String, String> e : tmp.entrySet()) {
                         String zh = e.getKey();
@@ -211,7 +241,7 @@ final class I18n {
         if (s == null) {
             return null;
         }
-        if (!english) {
+        if ("zh".equals(lang)) {
             return s.toString();
         }
         String z = s.toString();
@@ -219,13 +249,13 @@ final class I18n {
             return z;
         }
         String hit = CACHE.get(z);
-        if (hit != null) {
-            return hit;
-        }
+                    if (hit != null) {
+                        return hit;
+                    }
         String out = z;
         Integer id = index().get(z);
         if (id != null) {
-            Context c = englishContext();
+            Context c = localizedContext();
             if (c != null) {
                 try {
                     out = c.getResources().getString(id);
@@ -274,7 +304,7 @@ final class I18n {
                         }
                     }
                     matched = p.zh.length();
-                    replacement = p.en;
+                    replacement = p.text;
                     break;
                 }
             }

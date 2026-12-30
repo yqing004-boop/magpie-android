@@ -23,14 +23,15 @@ public class App extends Application {
     private static int started;
 
     private static Context ctx;
-    private static boolean surfacesEnglish;
+    /** 上一次刷新系统界面时的语言代码（zh/en/ru/ko），换语言才需要重建通知与小组件。 */
+    private static String surfacesLang;
 
     @Override
     public void onCreate() {
         super.onCreate();
         ctx = getApplicationContext();
         I18n.init(this);
-        surfacesEnglish = I18n.isEnglish();
+        surfacesLang = I18n.langCode();
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(Activity a, Bundle b) {
@@ -93,7 +94,7 @@ public class App extends Application {
         super.onConfigurationChanged(config);
         // 只有后台服务在运行时不会有 Activity.attachBaseContext 来同步语言。
         I18n.refresh(this);
-        if (surfacesEnglish != I18n.isEnglish()) {
+        if (!I18n.langCode().equals(surfacesLang)) {
             refreshLanguageSurfaces(this);
         }
     }
@@ -101,7 +102,7 @@ public class App extends Application {
     /** 手选语言和系统切换共用；只刷新系统界面，不启动服务或重新发提醒。 */
     static void refreshLanguageSurfaces(Context context) {
         Context app = context.getApplicationContext();
-        surfacesEnglish = I18n.isEnglish();
+        surfacesLang = I18n.langCode();
         // 一个系统组件不可用时，不能让其它组件也停在旧语言。
         try {
             GatewayService.refreshLanguage(app);
