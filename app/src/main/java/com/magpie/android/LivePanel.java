@@ -134,7 +134,10 @@ final class LivePanel {
         track.setGravity(Gravity.CENTER_VERTICAL);
         track.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 999f));
         track.setPadding(ui.dp(2), ui.dp(2), ui.dp(2), ui.dp(2));
-        String[] labels = {"时间线", "冰蓝", "极光"};
+        // 俄语：分段控件只有一小条宽度，用短标签（Шкала / Синий / Сияние）；其它语言保持原词。
+        String[] labels = I18n.isRussian()
+                ? new String[]{"Шкала", "Синий", "Сияние"}
+                : new String[]{"时间线", "冰蓝", "极光"};
         styleSwitchBtns = new TextView[labels.length];
         for (int i = 0; i < labels.length; i++) {
             final int mode = i;

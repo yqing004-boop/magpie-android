@@ -396,7 +396,7 @@ final class SpeedTestSheet {
         for (Map.Entry<String, List<Raw>> e : groups.entrySet()) {
             TextView head = st.ui.text(e.getKey() + " · " + e.getValue().size() + " 个模型",
                     Ui.SP_CAPTION, M3.PRIMARY, true);
-            head.setLetterSpacing(0.02f);
+            head.setLetterSpacing(st.ui.track(0.02f));
             head.setPadding(st.ui.dp(4), st.ui.dp(12), 0, st.ui.dp(4));
             st.listBox.addView(head);
 

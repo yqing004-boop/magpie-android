@@ -417,7 +417,7 @@ final class DashboardSheet {
 
     private static TextView sectionLabel(Ui ui, String s) {
         TextView t = ui.text(s, Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, true);
-        t.setLetterSpacing(0.04f);
+        t.setLetterSpacing(ui.track(0.04f));
         t.setPadding(ui.dp(4), ui.dp(8), 0, ui.dp(6));
         return t;
     }

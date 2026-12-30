@@ -104,7 +104,9 @@ final class Ui {
             }
         } catch (Throwable ignored) {
         }
-        return clampText(textBaseOf(ctx) * fontScale);
+        float s = clampText(textBaseOf(ctx) * fontScale);
+        // 俄语字长偏长：整体字号略收 4%，只在俄语界面生效。
+        return I18n.isRussian() ? s * 0.96f : s;
     }
 
     /** 令牌字号 → 实际像素（静态版）。 */
@@ -195,11 +197,20 @@ final class Ui {
      * 它跟着放大只会把标题挤掉，所以这里锁住，只保留随屏幕宽度的等比。
      */
     float spPxFixed(float sp) {
-        return sp * density * uiScale;
+        return sp * density * uiScale * (I18n.isRussian() ? 0.96f : 1f);
     }
 
     static float spPxFixedOf(Context ctx, float sp) {
-        return sp * ctx.getResources().getDisplayMetrics().density * uiScaleOf(ctx);
+        return sp * ctx.getResources().getDisplayMetrics().density * uiScaleOf(ctx)
+                * (I18n.isRussian() ? 0.96f : 1f);
+    }
+
+    /**
+     * 字距适配：正字距（0.06 这类标题/分组字距）在俄语下归零。
+     * 西里尔字母加字距会显得更散更长；中文/英文/韩语保持原值，负字距也不动。
+     */
+    float track(float v) {
+        return (v > 0f && I18n.isRussian()) ? 0f : v;
     }
 
     /** 屏幕适配因子（静态版）。 */
@@ -1394,13 +1405,13 @@ final class Ui {
         }
         TextView t = text(title, 11f, M3.ON_SURFACE_VARIANT, false);
         t.setTypeface(Ui.sansTypeface(false));
-        t.setLetterSpacing(0.06f);
+        t.setLetterSpacing(track(0.06f));
         head.addView(t);
         box.addView(head);
 
         if (sub != null && !sub.isEmpty()) {
             TextView s = text(sub, 10.5f, M3.OUTLINE, false);
-            s.setLetterSpacing(0.04f);
+            s.setLetterSpacing(track(0.04f));
             s.setLayoutParams(matchWrap(5));
             box.addView(s);
         }
@@ -1414,7 +1425,7 @@ final class Ui {
 
         TextView l = text(label, 10f, M3.ON_SURFACE_VARIANT, false);
         l.setTypeface(Ui.sansTypeface(false));
-        l.setLetterSpacing(0.06f);
+        l.setLetterSpacing(track(0.06f));
         box.addView(l);
 
         TextView v = text(value, 15f, M3.ON_SURFACE, false);
@@ -1644,7 +1655,7 @@ final class Ui {
     /** 小标题：页面里分组用的那种，全大写风格的灰字。 */
     TextView section(String s) {
         TextView t = text(s, 12, M3.ON_SURFACE_VARIANT, true);
-        t.setLetterSpacing(0.06f);
+        t.setLetterSpacing(track(0.06f));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.setMargins(dp(20), dp(16), dp(20), dp(4));

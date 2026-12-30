@@ -625,7 +625,7 @@ final class MenuAllSheet {
             }
             any = true;
             TextView gh = ui.text(s.title, Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, true);
-            gh.setLetterSpacing(0.06f);
+            gh.setLetterSpacing(ui.track(0.06f));
             LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             glp.setMargins(ui.dp(8), ui.dp(first ? 2 : 14), 0, ui.dp(8));

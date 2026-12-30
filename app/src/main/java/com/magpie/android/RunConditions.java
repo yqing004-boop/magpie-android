@@ -346,7 +346,7 @@ final class RunConditions {
 
         // 品牌专属路径
         TextView gh = ui.text("按你这台手机，需要确认这些", Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, true);
-        gh.setLetterSpacing(0.06f);
+        gh.setLetterSpacing(ui.track(0.06f));
         LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         glp.setMargins(ui.dp(8), ui.dp(16), 0, ui.dp(8));

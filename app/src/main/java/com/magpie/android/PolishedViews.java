@@ -964,7 +964,8 @@ final class PolishedViews {
         Motion.press(maskHit, 0.97f, false);
         maskHit.setOnClickListener(v -> { if (onAccountMask != null) onAccountMask.run(); });
 
-        LinearLayout wb = btnFixed(ui, "签到日志", 68, 38, v -> onWbCenter.run());
+        LinearLayout wb = btnFixed(ui, I18n.isRussian() ? "Журнал" : "签到日志", 68, 38,
+                v -> onWbCenter.run());
         LinearLayout set = btnFixed(ui, "设置", 68, 38, v -> onCheckinSettings.run());
         LinearLayout actRow = ui.row();
         actRow.setGravity(Gravity.CENTER_VERTICAL);

@@ -4494,4 +4494,5 @@
     <string name="i18n_4491" formatted="false">"Not eligible"</string>
     <string name="i18n_4492" formatted="false">"Not available"</string>
     <string name="i18n_4493" formatted="false">"• The Accounts page \"Check-in station\" button is now \"Check-in log\": tap it to see each account's daily check-in result and reward (time, provider, masked account, checked in with +N credits; failures show in red with the reason)"</string>
+    <string name="i18n_4494" formatted="false">"• Russian layout adaptation: shorter bottom-tab labels, tighter top-bar pills, zero letter-spacing and slightly smaller text, applied only to Russian; Chinese / English / Korean stay unchanged"</string>
 </resources>

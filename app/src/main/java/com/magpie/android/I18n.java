@@ -110,6 +110,11 @@ final class I18n {
         return !"zh".equals(lang);
     }
 
+    /** Current UI language is Russian (layout adapts for longer Cyrillic copy). */
+    static boolean isRussian() {
+        return "ru".equals(lang);
+    }
+
     static String langCode() {
         return lang;
     }

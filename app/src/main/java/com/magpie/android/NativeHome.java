@@ -1421,6 +1421,8 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         bar.setLayoutParams(blp);
 
         String[] names = {"概览", "路由", "用量", "请求"};
+        String[] ruNames = {"Обзор", "Маршрут", "Расход", "Запросы"};
+        boolean ruTabs = I18n.isRussian();
         int[] glyphs = {R.drawable.ic_layout_dashboard, R.drawable.ic_route,
                 R.drawable.ic_chart_column, R.drawable.ic_terminal};
         tabViews.clear();
@@ -1442,9 +1444,13 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
             glyph.setScaleType(ImageView.ScaleType.FIT_CENTER);
             item.addView(glyph, new LinearLayout.LayoutParams(ui.dp(21), ui.dp(21)));
 
-            TextView t = ui.textColor(names[i], 11f, Minimal.sub(this), false);
+            TextView t = ui.textColor(ruTabs ? ruNames[i] : names[i], ruTabs ? 10f : 11f,
+                    Minimal.sub(this), false);
             t.setGravity(Gravity.CENTER);
             t.setIncludeFontPadding(false);
+            if (ruTabs) {
+                t.setSingleLine(true);
+            }
             LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             tlp.topMargin = ui.dp(3);
@@ -1490,6 +1496,10 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         // 胶囊一多/字体一大就把 ⋮ 挤出屏幕。
         TopBarView bar = new TopBarView(this);
         topBar = bar;
+        // 俄语字长偏长：顶栏胶囊字号略小、左右内边距收紧，只在俄语界面生效。
+        final boolean ruHeader = I18n.isRussian();
+        final float pillSp = ruHeader ? 11f : Ui.SP_CAPTION;
+        final int pillPadH = ruHeader ? 8 : 10;
 
         avatar = new ImageView(this);
         // 左上角品牌头像与桌面图标统一：浅底用奶白图标，深底自动换深炭蓝底萌鹊图标避免刺眼
@@ -1519,9 +1529,9 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                 M3.ON_SURFACE_VARIANT, false);
         bar.setLeading(avatar, title, stateDot, stateText, Prefs.topbarTitleOn(this), ui);
 
-        gwPill = ui.textFixed(gatewayLabel(), Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+        gwPill = ui.textFixed(gatewayLabel(), pillSp, M3.ON_SURFACE_VARIANT, false);
         ui.pastelPill(gwPill, R.drawable.ic_gauge, Pastel.SKY);
-        gwPill.setPadding(ui.dp(10), ui.dp(5), ui.dp(10), ui.dp(5));
+        gwPill.setPadding(ui.dp(pillPadH), ui.dp(5), ui.dp(pillPadH), ui.dp(5));
         gwPill.setGravity(Gravity.CENTER);
         gwPill.setSingleLine(true);
         gwPill.setVisibility(android.view.View.VISIBLE);
@@ -1543,9 +1553,9 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         // 中间的「插件」胶囊：和「局域网」同一套样式，点一下直接开网页的
         // 插件页（插件安装、登录、开关都在那里，原生做不完）。
         // 与「网关」胶囊同款：SURFACE 底 + OUTLINE_VARIANT 描边，三个按钮颜色一致
-        pluginPill = ui.textFixed("插件", Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+        pluginPill = ui.textFixed("插件", pillSp, M3.ON_SURFACE_VARIANT, false);
         ui.pastelPill(pluginPill, R.drawable.ic_plug, Pastel.VIOLET);
-        pluginPill.setPadding(ui.dp(10), ui.dp(5), ui.dp(10), ui.dp(5));
+        pluginPill.setPadding(ui.dp(pillPadH), ui.dp(5), ui.dp(pillPadH), ui.dp(5));
         pluginPill.setGravity(Gravity.CENTER);
         Motion.press(pluginPill);
         pluginPill.setOnClickListener(v -> openWebView("plugins"));
@@ -1554,9 +1564,9 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         }
 
         lanPill = ui.textFixed(dashboard ? "看板" : (Prefs.lan(this) ? "局域网" : "本机"),
-                Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+                pillSp, M3.ON_SURFACE_VARIANT, false);
         ui.pastelPill(lanPill, R.drawable.ic_radio, Pastel.MINT);
-        lanPill.setPadding(ui.dp(10), ui.dp(5), ui.dp(10), ui.dp(5));
+        lanPill.setPadding(ui.dp(pillPadH), ui.dp(5), ui.dp(pillPadH), ui.dp(5));
         lanPill.setGravity(Gravity.CENTER);
         Motion.press(lanPill);
         lanPill.setOnClickListener(v -> showLanDialog());
@@ -1568,10 +1578,10 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         // 文案只用两个字：顶栏四个胶囊并排，四个字会把「局域网」挤出去。
         // 配色和另外三个一致（pastelPill + 色相），不用旧的灰底灰字。
         if (Prefs.topbarOn(this, Prefs.TOP_CONSOLE)) {
-            TextView consolePill = ui.textFixed("后台", Ui.SP_CAPTION,
+            TextView consolePill = ui.textFixed("后台", pillSp,
                     M3.ON_SURFACE_VARIANT, false);
             ui.pastelPill(consolePill, R.drawable.ic_monitor_cog, Pastel.SAND);
-            consolePill.setPadding(ui.dp(10), ui.dp(5), ui.dp(10), ui.dp(5));
+            consolePill.setPadding(ui.dp(pillPadH), ui.dp(5), ui.dp(pillPadH), ui.dp(5));
             consolePill.setGravity(Gravity.CENTER);
             Motion.press(consolePill);
             consolePill.setOnClickListener(v -> openWebUi());
@@ -1677,6 +1687,9 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         wrap.addView(row, rlp);
 
         String[] names = {"概览", "用量", "账号", "脱敏", "路由"};
+        // 俄语：底部 1/5 宽度放不下长词，改用短标签（只影响 ru；其它语言仍用原 names）
+        String[] ruNames = {"Обзор", "Расход", "Акк.", "Маски", "Маршрут"};
+        boolean ruTabs = I18n.isRussian();
         int[] glyphs = {R.drawable.ic_layout_dashboard, R.drawable.ic_chart_column,
                 R.drawable.ic_circle_user_round, R.drawable.ic_shield_check,
                 R.drawable.ic_route};
@@ -1722,9 +1735,13 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
             bblp.topMargin = ui.dp(8);   // 中心基准 y=28，加 translationY 后精确落位
             item.addView(badgeBox, bblp);
 
-            TextView t = ui.textFixed(names[i], Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, true);
+            TextView t = ui.textFixed(ruTabs ? ruNames[i] : names[i],
+                    ruTabs ? 10f : Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, true);
             t.setGravity(Gravity.CENTER);
             t.setIncludeFontPadding(false);
+            if (ruTabs) {
+                t.setSingleLine(true);
+            }
             FrameLayout.LayoutParams tlp = new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             tlp.topMargin = ui.dp(43);

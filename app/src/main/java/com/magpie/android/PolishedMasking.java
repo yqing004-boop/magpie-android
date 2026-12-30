@@ -319,7 +319,19 @@ final class PolishedMasking {
             int pn = Math.min(providers.length(), 5);
             float midX = w * 0.5f;
             float midY = h * 0.5f;
-            float pillW = ui.dp(46), pillH = ui.dp(34);
+            // 中间胶囊文字：俄语用短词 «Маски»，并按实际文字宽度撑开胶囊，避免溢出。
+            String capLabel = I18n.isRussian() ? "Маски" : I18n.t("脱敏");
+            Paint capTxt = new Paint(Paint.ANTI_ALIAS_FLAG);
+            capTxt.setColor(ui.col(M3.ON_PRIMARY_CONTAINER));
+            capTxt.setTextSize(Ui.spPxOf(ui.ctx, 11f));
+            capTxt.setTextAlign(Paint.Align.CENTER);
+            capTxt.setTypeface(Ui.sansTypeface(true));
+            float pillW = ui.dp(46);
+            if (I18n.isRussian()) {
+                // 仅俄语按实际文字宽度撑开（中文/英文/韩语保持原来的固定宽度）
+                pillW = Math.max(pillW, capTxt.measureText(capLabel) + ui.dp(18));
+            }
+            float pillH = ui.dp(34);
 
             nameP.setTextSize(Ui.spPxOf(ui.ctx, 11f));
             numP.setTextSize(Ui.spPxOf(ui.ctx, 9.5f));
@@ -398,12 +410,7 @@ final class PolishedMasking {
                     midX + pillW / 2f, midY + pillH / 2f);
             canvas.drawRoundRect(r, pillH / 2f, pillH / 2f, capBg);
             canvas.drawRoundRect(r, pillH / 2f, pillH / 2f, capStroke);
-            Paint capTxt = new Paint(Paint.ANTI_ALIAS_FLAG);
-            capTxt.setColor(ui.col(M3.ON_PRIMARY_CONTAINER));
-            capTxt.setTextSize(Ui.spPxOf(ui.ctx, 11f));
-            capTxt.setTextAlign(Paint.Align.CENTER);
-            capTxt.setTypeface(Ui.sansTypeface(true));
-        canvas.drawText(I18n.t("脱敏"), midX, midY + ui.dp(4), capTxt);
+            canvas.drawText(capLabel, midX, midY + ui.dp(4), capTxt);
         }
 
         private String fitText(Paint paint, String s, float maxW) {
