@@ -62,7 +62,7 @@
     <string name="language_zh">简体中文</string>
     <string name="language_en">English</string>
     <string name="settings_currency">货币符号</string>
-    <string name="settings_currency_hint">只换显示的符号，不做汇率换算（内核计价本身是美元）</string>
+    <string name="settings_currency_hint">按内核提供的汇率换算成人民币（内核计价本身是美元）</string>
     <string name="tile_label">Magpie 网关</string>
     <string name="fgs_desc">本地 AI 网关：在前台保持 Magpie 进程与端口存活</string>
 

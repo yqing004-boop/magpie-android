@@ -4463,4 +4463,5 @@
     <string name="i18n_4460" formatted="false">"/sdcard/Download/Magpie/自定义界面/index.html"</string>
     <string name="i18n_4461" formatted="false">"No permission to write "</string>
     <string name="i18n_4462" formatted="false">"• Reverted the \"Custom interface (HTML theme package)\" feature work (1.8.544-dev.19–21); the full-screen Interface theme dialog is kept"</string>
+    <string name="i18n_4463" formatted="false">"• With the ¥ CNY currency chosen, costs are now converted to CNY at the kernel /api/state fx rate (the same rate the web UI uses) instead of only swapping the symbol; falls back to the kernel default 7.2 when no rate is available"</string>
 </resources>

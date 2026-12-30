@@ -4463,4 +4463,5 @@
     <string name="i18n_4460" formatted="false">"/sdcard/Download/Magpie/自定义界面/index.html"</string>
     <string name="i18n_4461" formatted="false">"没权限写 "</string>
     <string name="i18n_4462" formatted="false">"• 回退「自定义界面（HTML 主题包）」相关功能（1.8.544-dev.19～21）；界面主题弹窗全屏显示保留"</string>
+    <string name="i18n_4463" formatted="false">"• 货币选「¥ 人民币」后，费用按内核 /api/state 的 fx 汇率换算成人民币显示（和网页版同一汇率），不再只换符号不换算；拿不到汇率时用内核默认 7.2"</string>
 </resources>

@@ -4547,6 +4547,7 @@ final class I18nCatalog {
         m.put("/sdcard/Download/Magpie/自定义界面/index.html", R.string.i18n_4460);
         m.put("没权限写 ", R.string.i18n_4461);
         m.put("• 回退「自定义界面（HTML 主题包）」相关功能（1.8.544-dev.19～21）；界面主题弹窗全屏显示保留", R.string.i18n_4462);
+        m.put("• 货币选「¥ 人民币」后，费用按内核 /api/state 的 fx 汇率换算成人民币显示（和网页版同一汇率），不再只换符号不换算；拿不到汇率时用内核默认 7.2", R.string.i18n_4463);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -9083,6 +9084,7 @@ final class I18nCatalog {
         m.put("/sdcard/Download/Magpie/自定义界面/index.html", "/sdcard/Download/Magpie/自定义界面/index.html");
         m.put("没权限写 ", "No permission to write ");
         m.put("• 回退「自定义界面（HTML 主题包）」相关功能（1.8.544-dev.19～21）；界面主题弹窗全屏显示保留", "• Reverted the \"Custom interface (HTML theme package)\" feature work (1.8.544-dev.19–21); the full-screen Interface theme dialog is kept");
+        m.put("• 货币选「¥ 人民币」后，费用按内核 /api/state 的 fx 汇率换算成人民币显示（和网页版同一汇率），不再只换符号不换算；拿不到汇率时用内核默认 7.2", "• With the ¥ CNY currency chosen, costs are now converted to CNY at the kernel /api/state fx rate (the same rate the web UI uses) instead of only swapping the symbol; falls back to the kernel default 7.2 when no rate is available");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

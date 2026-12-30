@@ -70,8 +70,10 @@ public final class Prefs {
     /** 本机 MCP 技能服务开关（默认关闭）与访问 token。 */
     public static final String SKILL_MCP_ENABLED = "skill_mcp_enabled";
     public static final String SKILL_MCP_TOKEN = "skill_mcp_token";
-    /** 费用显示的币种符号：0 = $（美元），1 = ¥（人民币）。只换符号不改数值。 */
+    /** 费用显示的币种：0 = $（美元），1 = ¥（人民币，按内核 fx 汇率换算）。 */
     public static final String CURRENCY = "currency_symbol";
+    /** 上次从内核 /api/state 的 fx.rate 读到的美元→人民币汇率。 */
+    public static final String FX_RATE = "fx_rate";
     /** 按压缩动的触感反馈：默认开。有人不喜欢震动，给个总开关。 */
     public static final String HAPTIC = "haptic_feedback";
     /** 脱敏总开关（壳自己的闸）：false = 已把三个子开关全写 false 到 magpie。 */
@@ -181,11 +183,24 @@ public final class Prefs {
     public static void setCurrencyMode(Context ctx, int mode) {
         sp(ctx).edit().putInt(CURRENCY, mode).apply();
         NativeData.setCurrency(mode == 1 ? "¥" : "$");
+        NativeData.setCurrencyRate(fxRate(ctx));
     }
 
-    /** 启动时把持久化的币种灌进 NativeData（那边是静态字段，进程重建会丢）。 */
+    /** 启动时把持久化的币种/汇率灌进 NativeData（那边是静态字段，进程重建会丢）。 */
     public static void applyCurrency(Context ctx) {
         NativeData.setCurrency(currencyMode(ctx) == 1 ? "¥" : "$");
+        NativeData.setCurrencyRate(fxRate(ctx));
+    }
+
+    /** 上次缓存的内核美元→人民币汇率（0 = 还没读到）。 */
+    public static float fxRate(Context ctx) {
+        return sp(ctx).getFloat(FX_RATE, 0f);
+    }
+
+    public static void setFxRate(Context ctx, double rate) {
+        if (rate > 0 && rate < 100) {
+            sp(ctx).edit().putFloat(FX_RATE, (float) rate).apply();
+        }
     }
 
     public static int themeMode(Context ctx) {

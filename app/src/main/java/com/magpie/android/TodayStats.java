@@ -83,7 +83,7 @@ final class TodayStats {
     private static void applyFormats(Context ctx) {
         try {
             NativeData.setUnitMode(Prefs.unitMode(ctx));
-            NativeData.setCurrency(Prefs.currencyMode(ctx) == 1 ? "¥" : "$");
+            Prefs.applyCurrency(ctx);
         } catch (Throwable ignored) {
         }
     }

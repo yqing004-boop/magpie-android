@@ -380,6 +380,16 @@ final class MagpieApi {
         try {
             if (r != null && r.ok() && r.body != null && !r.reading) {
                 PageCache.put(ctx, cacheKey(ctx, path), r.body);
+                // /api/state 带内核的美元→人民币汇率（fx.rate），缓存给 NativeData.cost 换算
+                if (path != null && path.startsWith("/api/state") && r.body.contains("\"fx\"")) {
+                    JSONObject o = new JSONObject(r.body);
+                    JSONObject fx = o.optJSONObject("fx");
+                    double rate = fx == null ? 0 : fx.optDouble("rate", 0);
+                    if (rate > 0 && rate < 100) {
+                        NativeData.setCurrencyRate(rate);
+                        Prefs.setFxRate(ctx, rate);
+                    }
+                }
             }
         } catch (Throwable ignored) {
         }

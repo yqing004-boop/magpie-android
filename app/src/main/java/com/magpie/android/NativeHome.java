@@ -1992,6 +1992,20 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                         // 网关就绪后把壳里的局域网开关推给 magpie（幂等）
                         LanSync.pushIfNeeded(this);
                         currentPage().refresh(false); // 网关就绪走 TTL（30s 内不重复拉）
+                        // 读一次内核汇率（/api/state 的 fx.rate），人民币显示换算用；读到后刷新当前页
+                        bg(() -> {
+                            try {
+                                MagpieApi.Result sr = MagpieApi.stateLast(this);
+                                if (sr != null && sr.ok()) {
+                                    post(() -> {
+                                        if (myGen == pollGen && !isDestroyed() && !isFinishing()) {
+                                            currentPage().refresh(true);
+                                        }
+                                    });
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        });
                     });
                     return;
                 }

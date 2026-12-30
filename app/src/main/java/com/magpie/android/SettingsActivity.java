@@ -107,8 +107,7 @@ public class SettingsActivity extends I18nActivity {
                     NativeData.setUnitMode(mode);
                 }));
 
-        // 货币符号：$ ↔ ¥。只换符号不换数值 —— 内核计价是美元，
-        // 真要换算得接汇率，那是另一件事。
+        // 货币：$ ↔ ¥。内核计价是美元，选 ¥ 时按内核 /api/state 的 fx.rate 换算。
         LinearLayout currencySlot = findViewById(R.id.currency_slot);
         currencySlot.addView(new Ui(this).segmented(
                 new String[]{"$ 美元", "¥ 人民币"},
