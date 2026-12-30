@@ -1388,7 +1388,7 @@
     <string name="i18n_1385" formatted="false">"최근"</string>
     <string name="i18n_1386" formatted="false">"ADB 스크립트 감시 (무선 디버깅)"</string>
     <string name="i18n_1387" formatted="false">"Shizuku 불필요"</string>
-    <string name="i18n_1388" formatted="false">"Shizuku 유지 (ADB 권한)"</string>
+    <string name="i18n_1388" formatted="false">"Shizuku 백그라운드 유지(ADB 권한)"</string>
     <string name="i18n_1389" formatted="false">"root 불필요"</string>
     <string name="i18n_1390" formatted="false">"백그라운드 유지 정책 실험실"</string>
     <string name="i18n_1391" formatted="false">"필요 시 켜기"</string>
@@ -2614,9 +2614,9 @@
     <string name="i18n_2611" formatted="false">"유휴 후 몇 분 뒤에 해제할지"</string>
     <string name="i18n_2612" formatted="false">"대가: 화면이 꺼진 동안 첫 요청이 조금 느릴 수 있습니다 (CPU가 깨어나기를 기다림). 간헐적으로 시간 초과되면 한 번 다시 시도하면 됩니다."</string>
     <string name="i18n_2613" formatted="false">"동결 방지 (실험적)"</string>
-    <string name="i18n_2614" formatted="false">"무음 오디오 활성 유지"</string>
-    <string name="i18n_2615" formatted="false">"무음 오디오 유지가 꺼졌습니다"</string>
-    <string name="i18n_2616" formatted="false">"무음 오디오 유지가 켜졌습니다"</string>
+    <string name="i18n_2614" formatted="false">"무음 오디오 백그라운드 유지"</string>
+    <string name="i18n_2615" formatted="false">"무음 오디오 백그라운드 유지가 꺼졌습니다"</string>
+    <string name="i18n_2616" formatted="false">"무음 오디오 백그라운드 유지가 켜졌습니다"</string>
     <string name="i18n_2617" formatted="false">"오디오 채널 하나를 계속 점유하며 전력을 조금 소모합니다. 음악 재생이나 통화가 감지되면 자동으로 양보하므로 방해되지 않습니다."</string>
     <string name="i18n_2618" formatted="false">"접근성 동결 방지 채널 (화면 읽기 없음)"</string>
     <string name="i18n_2619" formatted="false">"시스템 설정에서 켜기"</string>
@@ -4073,9 +4073,9 @@
     <string name="i18n_4070" formatted="false">"권한 리스너 등록 실패: "</string>
     <string name="i18n_4071" formatted="false">"Shizuku exec 실패: "</string>
     <string name="i18n_4072" formatted="false">"Shizuku 열기 실패: "</string>
-    <string name="i18n_4073" formatted="false">"무음 오디오 유지 시작됨"</string>
-    <string name="i18n_4074" formatted="false">"무음 오디오 유지 시작 실패:"</string>
-    <string name="i18n_4075" formatted="false">"무음 오디오 유지 중지됨"</string>
+    <string name="i18n_4073" formatted="false">"무음 오디오 백그라운드 유지 시작됨"</string>
+    <string name="i18n_4074" formatted="false">"무음 오디오 백그라운드 유지 시작 실패:"</string>
+    <string name="i18n_4075" formatted="false">"무음 오디오 백그라운드 유지 중지됨"</string>
     <string name="i18n_4076" formatted="false">"AudioTrack 준비됨: STATIC 8000"</string>
     <string name="i18n_4077" formatted="false">"AudioTrack 준비됨: STATIC 44100"</string>
     <string name="i18n_4078" formatted="false">"AudioTrack 준비됨: STATIC 48000"</string>
