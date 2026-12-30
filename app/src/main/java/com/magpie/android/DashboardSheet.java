@@ -203,6 +203,7 @@ final class DashboardSheet {
             Prefs.setDashboardUrl(act, url);
             Prefs.setDashboardKey(act, key);
             Prefs.setDashboardMode(act, true);
+            Prefs.rememberDashboardConnection(act, url, key);
             try { AutoRevive.apply(act); } catch (Throwable ignored) {}
             // 先停掉本机网关，再冷重启进入看板模式
             try {
@@ -216,6 +217,67 @@ final class DashboardSheet {
         btns.addView(save, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
         body.addView(btns);
+
+        // ===== 历史连接：保留最近连接的远端地址+密钥，点一下填入切换，右侧删除 =====
+        final LinearLayout historyWrap = ui.column();
+        body.addView(historyWrap, ui.matchWrap(0));
+        final Runnable[] renderHistory = new Runnable[1];
+        renderHistory[0] = () -> {
+            historyWrap.removeAllViews();
+            java.util.List<org.json.JSONObject> hist = Prefs.dashboardHistory(act);
+            if (hist.isEmpty()) {
+                return;
+            }
+            historyWrap.addView(divider(act, ui));
+            historyWrap.addView(sectionLabel(ui, "历史连接（点一下填入，右侧可删除）"));
+            final String cur = Prefs.dashboardUrl(act);
+            for (org.json.JSONObject o : hist) {
+                final String hu = NativeData.str(o, "url", "");
+                final String hk = NativeData.str(o, "key", "");
+                if (hu.isEmpty()) {
+                    continue;
+                }
+                LinearLayout row = ui.row();
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(ui.dp(12), ui.dp(10), ui.dp(6), ui.dp(10));
+                row.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOWEST), 12,
+                        ui.col(M3.OUTLINE_VARIANT), 1f));
+                LinearLayout texts = ui.column();
+                TextView name = ui.text(hu, Ui.SP_BODY, M3.ON_SURFACE, true);
+                name.setSingleLine(true);
+                name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                texts.addView(name);
+                String sub = hk.isEmpty() ? I18n.t("未保存密钥") : I18n.t("密钥已保存");
+                if (cur.equals(hu)) {
+                    sub = I18n.t("当前连接") + " · " + sub;
+                }
+                TextView subv = ui.text(sub, Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+                subv.setSingleLine(true);
+                texts.addView(subv, ui.matchWrap(2));
+                row.addView(texts, ui.weight(1f));
+                TextView del = ui.text("删除", Ui.SP_CAPTION, M3.ERROR, true);
+                del.setPadding(ui.dp(10), ui.dp(8), ui.dp(10), ui.dp(8));
+                del.setClickable(true);
+                del.setFocusable(true);
+                del.setOnClickListener(v -> {
+                    Prefs.removeDashboardConnection(act, hu);
+                    renderHistory[0].run();
+                    status.setText(I18n.t("已从历史删除"));
+                    status.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
+                });
+                row.addView(del);
+                row.setClickable(true);
+                row.setFocusable(true);
+                row.setOnClickListener(v -> {
+                    urlIn.setText(hu);
+                    keyIn.setText(hk);
+                    status.setText(I18n.t("已填入历史连接，点「保存并启用」切换"));
+                    status.setTextColor(ui.col(M3.ON_SURFACE_VARIANT));
+                });
+                historyWrap.addView(row, ui.matchWrap(8));
+            }
+        };
+        renderHistory[0].run();
 
         if (Prefs.dashboardActive(act)) {
             final TextView off = footButton(ui, "关闭看板模式（回到本机网关）", false);

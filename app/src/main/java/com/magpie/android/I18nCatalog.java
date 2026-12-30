@@ -4556,6 +4556,14 @@ final class I18nCatalog {
         m.put("速度", R.string.i18n_4469);
         m.put("• 路由页请求卡片补上「供应商·账号」的接入与协议徽标（如 订阅账号 / API / Chat → Responses / · WS），数据取自内核 /api/usage/requests 台账", R.string.i18n_4470);
         m.put("订阅账号", R.string.i18n_4471);
+        m.put("• 看板模式保留历史连接：保存过的远端地址和密钥留档，点一下填入切换，右侧「删除」可移除单条历史", R.string.i18n_4472);
+        m.put("• 路由页请求卡片的数值行补上「缓存命中」百分比", R.string.i18n_4473);
+        m.put("历史连接（点一下填入，右侧可删除）", R.string.i18n_4474);
+        m.put("密钥已保存", R.string.i18n_4475);
+        m.put("已从历史删除", R.string.i18n_4476);
+        m.put("已填入历史连接，点「保存并启用」切换", R.string.i18n_4477);
+        m.put("当前连接", R.string.i18n_4478);
+        m.put("未保存密钥", R.string.i18n_4479);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -9101,6 +9109,14 @@ final class I18nCatalog {
         m.put("速度", "Speed");
         m.put("• 路由页请求卡片补上「供应商·账号」的接入与协议徽标（如 订阅账号 / API / Chat → Responses / · WS），数据取自内核 /api/usage/requests 台账", "• Added access and protocol badges to the provider · account line of route page request cards (e.g. Subscription / API / Chat → Responses / · WS), using data from the kernel /api/usage/requests ledger");
         m.put("订阅账号", "Subscription");
+        m.put("• 看板模式保留历史连接：保存过的远端地址和密钥留档，点一下填入切换，右侧「删除」可移除单条历史", "• Dashboard mode now keeps a history of connections: saved remote URLs and keys are remembered; tap one to fill it in and switch, tap \"Delete\" on the right to remove one entry");
+        m.put("• 路由页请求卡片的数值行补上「缓存命中」百分比", "• Added the \"Cache hit\" percentage to the metrics row of route page request cards");
+        m.put("历史连接（点一下填入，右侧可删除）", "History connections (tap to fill in; Delete on the right)");
+        m.put("密钥已保存", "Key saved");
+        m.put("已从历史删除", "Removed from history");
+        m.put("已填入历史连接，点「保存并启用」切换", "History connection filled in; tap \"Save and enable\" to switch");
+        m.put("当前连接", "Current connection");
+        m.put("未保存密钥", "No saved key");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

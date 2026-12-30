@@ -607,9 +607,11 @@ final class TraceLog {
         long speed = speedOfRow(r, ttft);
         double cost = NativeData.dec(r, "cost");
 
+        double hit = CacheHit.pct(u0);
         if (bad) {
             nums.addView(metric("输入（含缓存）", "—", M3.ON_SURFACE));
             nums.addView(metric("输出", "—", M3.ON_SURFACE));
+            nums.addView(metric("缓存命中", "—", M3.ON_SURFACE));
             nums.addView(metric("费用", "—", M3.ON_SURFACE));
             nums.addView(metric("耗时", "—", M3.ON_SURFACE));
             StringBuilder note = new StringBuilder();
@@ -628,6 +630,7 @@ final class TraceLog {
         } else {
             nums.addView(metric("输入（含缓存）", inWhole > 0 ? NativeData.tokens(inWhole) : "—", M3.ON_SURFACE));
             nums.addView(metric("输出", outTok > 0 ? NativeData.count(outTok) : "—", M3.ON_SURFACE));
+            nums.addView(metric("缓存命中", hit >= 0 ? NativeData.percent(hit) : "—", M3.TERTIARY_TEXT));
             nums.addView(metric("费用", cost > 0 ? NativeData.cost(cost) : "—", M3.TERTIARY_TEXT));
             LinearLayout timeItem = ui.row();
             TextView tk = ui.text("耗时", Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);

@@ -4472,4 +4472,12 @@
     <string name="i18n_4469" formatted="false">"速度"</string>
     <string name="i18n_4470" formatted="false">"• 路由页请求卡片补上「供应商·账号」的接入与协议徽标（如 订阅账号 / API / Chat → Responses / · WS），数据取自内核 /api/usage/requests 台账"</string>
     <string name="i18n_4471" formatted="false">"订阅账号"</string>
+    <string name="i18n_4472" formatted="false">"• 看板模式保留历史连接：保存过的远端地址和密钥留档，点一下填入切换，右侧「删除」可移除单条历史"</string>
+    <string name="i18n_4473" formatted="false">"• 路由页请求卡片的数值行补上「缓存命中」百分比"</string>
+    <string name="i18n_4474" formatted="false">"历史连接（点一下填入，右侧可删除）"</string>
+    <string name="i18n_4475" formatted="false">"密钥已保存"</string>
+    <string name="i18n_4476" formatted="false">"已从历史删除"</string>
+    <string name="i18n_4477" formatted="false">"已填入历史连接，点「保存并启用」切换"</string>
+    <string name="i18n_4478" formatted="false">"当前连接"</string>
+    <string name="i18n_4479" formatted="false">"未保存密钥"</string>
 </resources>

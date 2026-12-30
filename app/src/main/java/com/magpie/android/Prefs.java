@@ -284,6 +284,68 @@ public final class Prefs {
         return dashboardMode(ctx) && !dashboardUrl(ctx).isEmpty();
     }
 
+    /** 看板模式历史连接（JSON 数组 [{url,key,at}]，最近使用在前，最多 20 条）。 */
+    public static java.util.List<org.json.JSONObject> dashboardHistory(Context ctx) {
+        java.util.List<org.json.JSONObject> out = new java.util.ArrayList<>();
+        String raw = sp(ctx).getString("dashboard_history", "");
+        if (raw == null || raw.isEmpty()) {
+            return out;
+        }
+        try {
+            org.json.JSONArray arr = new org.json.JSONArray(raw);
+            for (int i = 0; i < arr.length(); i++) {
+                org.json.JSONObject o = arr.optJSONObject(i);
+                if (o != null && !o.optString("url", "").trim().isEmpty()) {
+                    out.add(o);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return out;
+    }
+
+    /** 记住一条看板连接（按 url 去重、置顶，最多 20 条）。 */
+    public static void rememberDashboardConnection(Context ctx, String url, String key) {
+        String u = url == null ? "" : url.trim();
+        if (u.isEmpty()) {
+            return;
+        }
+        org.json.JSONArray arr = new org.json.JSONArray();
+        try {
+            org.json.JSONObject item = new org.json.JSONObject();
+            item.put("url", u);
+            item.put("key", key == null ? "" : key.trim());
+            item.put("at", System.currentTimeMillis());
+            arr.put(item);
+            int n = 1;
+            for (org.json.JSONObject o : dashboardHistory(ctx)) {
+                if (n >= 20) {
+                    break;
+                }
+                if (u.equals(o.optString("url", "").trim())) {
+                    continue;
+                }
+                arr.put(o);
+                n++;
+            }
+        } catch (Throwable ignored) {
+        }
+        sp(ctx).edit().putString("dashboard_history", arr.toString()).commit();
+    }
+
+    /** 删除一条看板历史连接。 */
+    public static void removeDashboardConnection(Context ctx, String url) {
+        String u = url == null ? "" : url.trim();
+        org.json.JSONArray arr = new org.json.JSONArray();
+        for (org.json.JSONObject o : dashboardHistory(ctx)) {
+            if (u.equals(o.optString("url", "").trim())) {
+                continue;
+            }
+            arr.put(o);
+        }
+        sp(ctx).edit().putString("dashboard_history", arr.toString()).commit();
+    }
+
     /** MCP 技能服务是否开启。 */
     public static boolean skillMcpEnabled(Context ctx) {
         return sp(ctx).getBoolean(SKILL_MCP_ENABLED, false);
