@@ -1498,7 +1498,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         topBar = bar;
         // 俄语字长偏长：顶栏胶囊字号略小、左右内边距收紧，只在俄语界面生效。
         final boolean ruHeader = I18n.isRussian();
-        final float pillSp = ruHeader ? 11f : Ui.SP_CAPTION;
+        final float pillSp = ruHeader ? 10.5f : Ui.SP_CAPTION;
         final int pillPadH = ruHeader ? 8 : 10;
 
         avatar = new ImageView(this);

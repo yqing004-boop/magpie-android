@@ -4495,4 +4495,5 @@
     <string name="i18n_4492" formatted="false">"未开放"</string>
     <string name="i18n_4493" formatted="false">"• 账号页「签到站」改为「签到日志」：点进去查看每天每个账号的签到结果和奖励（时间、供应商、脱敏账号、已签到及 +N 积分；失败标红并显示原因）"</string>
     <string name="i18n_4494" formatted="false">"• 俄语界面排版适配：底部导航改短标签、顶栏胶囊更紧凑、字距归零、字号略收，仅在俄语界面生效；中文 / English / 한국어 保持原样"</string>
+    <string name="i18n_4495" formatted="false">"• 修复俄语界面布局：路由卡片标题与模式切换器分行，避免标题被挤成竖排；俄语正文收紧字距并略缩字号，不影响中文、English、한국어"</string>
 </resources>

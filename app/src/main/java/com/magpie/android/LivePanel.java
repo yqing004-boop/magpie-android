@@ -75,12 +75,19 @@ final class LivePanel {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        LinearLayout head = ui.row();
+        boolean ruHeader = routeAnimStyle() && I18n.isRussian();
+        // 俄语标题与三段样式切换器分行；原来同排抢宽，标题被挤到只剩窄竖条。
+        LinearLayout head = ruHeader ? ui.column() : ui.row();
         if (routeAnimStyle()) {
             root.setBackground(ui.card(22));
             head.setPadding(ui.dp(18), ui.dp(16), ui.dp(18), ui.dp(4));
-            head.addView(PolishedViews.headLeft(ui, R.drawable.ic_route, "s",
-                    "实时 · 网关正在做的决定"), ui.weight(1));
+            View title = PolishedViews.headLeft(ui, R.drawable.ic_route, "s",
+                    "实时 · 网关正在做的决定");
+            if (ruHeader) {
+                head.addView(title, ui.matchWrap(0));
+            } else {
+                head.addView(title, ui.weight(1));
+            }
         } else {
             head.setPadding(ui.dp(20), ui.dp(16), ui.dp(20), ui.dp(2));
             head.addView(Pastel.sectionHeader(host, ui, R.drawable.ic_route,
@@ -130,6 +137,7 @@ final class LivePanel {
     }
 
     private void buildStyleSwitch(LinearLayout head) {
+        final boolean ru = I18n.isRussian();
         LinearLayout track = ui.row();
         track.setGravity(Gravity.CENTER_VERTICAL);
         track.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_HIGH), 999f));
@@ -153,16 +161,24 @@ final class LivePanel {
                 }
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            if (i > 0) {
+                    ru ? 0 : ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ru ? 1f : 0f);
+            if (!ru && i > 0) {
                 lp.leftMargin = ui.dp(1);
             }
             track.addView(b, lp);
             styleSwitchBtns[i] = b;
         }
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tlp.leftMargin = ui.dp(8);
+        LinearLayout.LayoutParams tlp = ru
+                ? new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT)
+                : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT);
+        if (!ru) {
+            tlp.leftMargin = ui.dp(8);
+        } else {
+            tlp.topMargin = ui.dp(8);
+        }
         head.addView(track, tlp);
         paintStyleSwitch();
     }

@@ -105,8 +105,8 @@ final class Ui {
         } catch (Throwable ignored) {
         }
         float s = clampText(textBaseOf(ctx) * fontScale);
-        // 俄语字长偏长：整体字号略收 4%，只在俄语界面生效。
-        return I18n.isRussian() ? s * 0.96f : s;
+        // 俄语字长偏长：整体字号略收，且在基础 TextView 上显式收紧字距；只在俄语界面生效。
+        return I18n.isRussian() ? s * 0.90f : s;
     }
 
     /** 令牌字号 → 实际像素（静态版）。 */
@@ -197,12 +197,12 @@ final class Ui {
      * 它跟着放大只会把标题挤掉，所以这里锁住，只保留随屏幕宽度的等比。
      */
     float spPxFixed(float sp) {
-        return sp * density * uiScale * (I18n.isRussian() ? 0.96f : 1f);
+        return sp * density * uiScale * (I18n.isRussian() ? 0.90f : 1f);
     }
 
     static float spPxFixedOf(Context ctx, float sp) {
         return sp * ctx.getResources().getDisplayMetrics().density * uiScaleOf(ctx)
-                * (I18n.isRussian() ? 0.96f : 1f);
+                * (I18n.isRussian() ? 0.90f : 1f);
     }
 
     /**
@@ -1606,6 +1606,10 @@ final class Ui {
         // 全站 UI 文字跟随系统默认字体；数字用 tnum 等宽（支持时数字等宽不跳动）。
         t.setTypeface(sansTypeface(bold));
         t.setFontFeatureSettings("tnum");
+        if (I18n.isRussian()) {
+            // 本地 ROM 字体的西里尔回退常显得过松；用轻微负字距抵消，其他语言不碰。
+            t.setLetterSpacing(-0.035f);
+        }
         t.setIncludeFontPadding(false);
         return t;
     }
