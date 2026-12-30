@@ -28,7 +28,7 @@
     <string name="act_settings">"Настройки"</string>
     <string name="about_upstream">"Официальный проект Magpie"</string>
     <string name="about_author">"Автор APK-порта"</string>
-    <string name="about_author_name_text">"Coolapk @TutuMeiErduo"</string>
+    <string name="about_author_name_text">"Coolapk @图图没耳朵"</string>
     <string name="about_license_text">"Ядро Magpie: Copyright © 2026 yetone · MIT License"</string>
     <string name="about_unofficial">"Неофициальный порт, с yetone не связан. Если что-то не работает, сначала посмотрите лог в меню"</string>
     <string name="about_ai">"Сделано с помощью ИИ"</string>
@@ -72,7 +72,7 @@
     <string name="act_marvis_paste">"Вставьте колбэк авторизации Marvis"</string>
     <string name="plugin_importing">"Импорт плагинов…"</string>
     <string name="plugin_import_failed">"Не удалось импортировать: %1$s"</string>
-    <string name="plugin_confirm_title">"Импорт плагина"</string>
+    <string name="plugin_confirm_title">"Импорт локального плагина"</string>
     <string name="plugin_confirm_msg">"Импортировать папку «%1$s»? Она будет скопирована в песочницу приложения и передана Magpie для загрузки."</string>
     <string name="plugin_confirm_ok">"Импортировать"</string>
     <string name="plugin_pick_title">"Выберите плагины для импорта"</string>

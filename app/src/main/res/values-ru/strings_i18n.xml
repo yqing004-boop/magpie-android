@@ -337,7 +337,7 @@
     <string name="i18n_0334" formatted="false">"Хост Enterprise"</string>
     <string name="i18n_0335" formatted="false">"Вставьте итоговый адрес из браузера или код со страницы"</string>
     <string name="i18n_0336" formatted="false">"Вставить callback / код"</string>
-    <string name="i18n_0337" formatted="false">"Отправить код"</string>
+    <string name="i18n_0337" formatted="false">"Отправить вставленное содержимое"</string>
     <string name="i18n_0338" formatted="false">"Сначала начните вход, затем вставьте"</string>
     <string name="i18n_0339" formatted="false">"Отправлено, ждём подтверждения ядра…"</string>
     <string name="i18n_0340" formatted="false">"Не удалось отправить: "</string>
@@ -374,7 +374,7 @@
     <string name="i18n_0371" formatted="false">"Установить"</string>
     <string name="i18n_0372" formatted="false">"Сначала укажите имя пакета или github:owner/repo"</string>
     <string name="i18n_0373" formatted="false">"Поиск npm"</string>
-    <string name="i18n_0374" formatted="false">"Импорт плагина"</string>
+    <string name="i18n_0374" formatted="false">"Импорт локального плагина"</string>
     <string name="i18n_0375" formatted="false">"Поиск npm: "</string>
     <string name="i18n_0376" formatted="false">"Попробуйте другой запрос или укажите имя пакета для установки"</string>
     <string name="i18n_0377" formatted="false">"Нет результатов"</string>
@@ -512,7 +512,7 @@
     <string name="i18n_0509" formatted="false">"месяц"</string>
     <string name="i18n_0510" formatted="false">"Плагин не дал описание, или его не удалось прочитать: "</string>
     <string name="i18n_0511" formatted="false">"\n…(описание слишком длинное, обрезано)"</string>
-    <string name="i18n_0512" formatted="false">"Не удалось поставить отметку: "</string>
+    <string name="i18n_0512" formatted="false">"Не удалось поставить лайк: "</string>
     <string name="i18n_0513" formatted="false">"Автообновление выключено"</string>
     <string name="i18n_0514" formatted="false">"Автообновление включено"</string>
     <string name="i18n_0515" formatted="false">"Последняя проверка"</string>
@@ -565,7 +565,7 @@
     <string name="i18n_0562" formatted="false">"Проверка не удалась: "</string>
     <string name="i18n_0563" formatted="false">"[Автовосстановление] Не удалось запланировать Job: "</string>
     <string name="i18n_0564" formatted="false">"[Автовосстановление] Не удалось запланировать Alarm: "</string>
-    <string name="i18n_0565" formatted="false">"[Автовосстановление] Проверка по будильнику не ответила, восстановление передано службе"</string>
+    <string name="i18n_0565" formatted="false">"[Автовосстановление] При проверке по сигналу будильника ответ не получен, восстановление передано службе"</string>
     <string name="i18n_0566" formatted="false">"[Автовосстановление] Не удалось передать службе: "</string>
     <string name="i18n_0567" formatted="false">"Шлюз не отвечает, и заново запустить его не удалось: "</string>
     <string name="i18n_0568" formatted="false">"Автовосстановление не удалось"</string>
@@ -892,9 +892,9 @@
     <string name="i18n_0889" formatted="false">"Как закрепить k (чтобы не искать каждый раз)"</string>
     <string name="i18n_0890" formatted="false">"• Перед запуском magpie задайте переменную окружения MAGPIE_WEB_KEY=ваш-ключ (не менее 16 символов,"</string>
     <string name="i18n_0891" formatted="false">"допускаются только буквы, цифры и - . _ ~), затем перезапустите magpie.\n"</string>
-    <string name="i18n_0892" formatted="false">"• Windows (PowerShell): setx MAGPIE_WEB_KEY «ваш-ключ»,"</string>
+    <string name="i18n_0892" formatted="false">"• Windows (PowerShell): setx MAGPIE_WEB_KEY \"ваш-ключ\","</string>
     <string name="i18n_0893" formatted="false">"заново откройте терминал и перезапустите magpie.\n"</string>
-    <string name="i18n_0894" formatted="false">"• Linux/macOS: MAGPIE_WEB_KEY=«ваш-ключ» magpie serve ...;"</string>
+    <string name="i18n_0894" formatted="false">"• Linux/macOS: MAGPIE_WEB_KEY=\"ваш-ключ\" magpie serve ...;"</string>
     <string name="i18n_0895" formatted="false">"для службы systemd добавьте Environment=MAGPIE_WEB_KEY=ваш-ключ;"</string>
     <string name="i18n_0896" formatted="false">"для Docker добавьте -e MAGPIE_WEB_KEY=ваш-ключ.\n"</string>
     <string name="i18n_0897" formatted="false">"• После закрепления укажите выше адрес компьютера и этот закреплённый k и сохраните — больше менять не придётся."</string>
@@ -967,44 +967,44 @@
     <string name="i18n_0964" formatted="false">"Найдена новая версия "</string>
     <string name="i18n_0965" formatted="false">", подготовка загрузки…"</string>
     <string name="i18n_0966" formatted="false">"Для этой версии нет пакета для прямой загрузки, открываем страницу Release"</string>
-    <string name="i18n_0967" formatted="false">"{«error»:«bad key»,«hint»:«Добавьте в адрес ?key=…, показанный в диалоге»}"</string>
-    <string name="i18n_0968" formatted="false">"{«error»:«канал выполнения не включён»,"</string>
-    <string name="i18n_0969" formatted="false">"«hint»:«Временно включите в настройках приложения → Диагностика (10 минут)»}"</string>
+    <string name="i18n_0967" formatted="false">"{\"error\":\"bad key\",\"hint\":\"Добавьте в адрес ?key=…, показанный в диалоге\"}"</string>
+    <string name="i18n_0968" formatted="false">"{\"error\":\"канал выполнения не включён\","</string>
+    <string name="i18n_0969" formatted="false">"\"hint\":\"Временно включите в настройках приложения → Диагностика (10 минут)\"}"</string>
     <string name="i18n_0970" formatted="false">"Код выхода"</string>
     <string name="i18n_0971" formatted="false">"Автоперезапуск"</string>
     <string name="i18n_0972" formatted="false">"Код выхода 159=Bad system call(SIGSYS), чаще всего системный seccomp блокирует статический бинарник;"</string>
     <string name="i18n_0973" formatted="false">"139=SIGSEGV ошибка сегментации; 143=SIGTERM штатное завершение"</string>
-    <string name="i18n_0974" formatted="false">"{«type»:«views»,«error»:«Текущая Activity не зарегистрирована (приложение не на переднем плане?)»}"</string>
+    <string name="i18n_0974" formatted="false">"{\"type\":\"views\",\"error\":\"Текущая Activity не зарегистрирована (приложение не на переднем плане?)\"}"</string>
     <string name="i18n_0975" formatted="false">"Ошибка обхода: "</string>
-    <string name="i18n_0976" formatted="false">"{«type»:«views»,«error»:«UI-поток занят, не получено за 3 с»}"</string>
-    <string name="i18n_0977" formatted="false">"{«type»:«views»,«error»:«Прервано»}"</string>
+    <string name="i18n_0976" formatted="false">"{\"type\":\"views\",\"error\":\"UI-поток занят, не получено за 3 с\"}"</string>
+    <string name="i18n_0977" formatted="false">"{\"type\":\"views\",\"error\":\"Прервано\"}"</string>
     <string name="i18n_0978" formatted="false">"Нет decorView"</string>
     <string name="i18n_0979" formatted="false">"Ошибка чтения state"</string>
     <string name="i18n_0980" formatted="false">"Отражает только сегодня; пропущенные ранее чек-ины смотрите в history"</string>
     <string name="i18n_0981" formatted="false">"path не в белом списке"</string>
     <string name="i18n_0982" formatted="false">" В ядре нет close_range(436), bun при запуске сразу SIGSYS"</string>
-    <string name="i18n_0983" formatted="false">"{«error»:«Требуется ?cmd=»}"</string>
-    <string name="i18n_0984" formatted="false">"{«error»:«action может быть только start|stop|restart»}"</string>
+    <string name="i18n_0983" formatted="false">"{\"error\":\"Требуется ?cmd=\"}"</string>
+    <string name="i18n_0984" formatted="false">"{\"error\":\"action может быть только start|stop|restart\"}"</string>
     <string name="i18n_0985" formatted="false">"Перезапуск занимает около 3–10 секунд; готовность смотрите в /health"</string>
     <string name="i18n_0986" formatted="false">"Для обрезки истории используйте панель «Анализ хранилища» в приложении (сначала сделает резервную копию в Download)"</string>
-    <string name="i18n_0987" formatted="false">"{«error»:«what может быть только bun|index|cache|history»}"</string>
-    <string name="i18n_0988" formatted="false">"«/health»:«Состояние ядра и портов»,"</string>
-    <string name="i18n_0989" formatted="false">"«/log?n=200»:«Хвост журнала ядра»,"</string>
-    <string name="i18n_0990" formatted="false">"«/crash»:«Картина сбоя (код выхода + подозрительные строки)»,"</string>
-    <string name="i18n_0991" formatted="false">"«/files»:«Структура каталога данных»,"</string>
-    <string name="i18n_0992" formatted="false">"«/plugins»:«Список плагинов»,"</string>
-    <string name="i18n_0993" formatted="false">"«/plugins-state»:«Состояние загрузки плагинов»,"</string>
-    <string name="i18n_0994" formatted="false">"«/system»:«Система и ресурсы»,"</string>
-    <string name="i18n_0995" formatted="false">"«/pack»:«Всё вышеперечисленное (AI получает сразу всё)»,"</string>
-    <string name="i18n_0996" formatted="false">"«/checkin?days=7»:«Кто не отметился сегодня / история за последние N дней»,"</string>
-    <string name="i18n_0997" formatted="false">"«/storage?path=&amp;depth=2»:«Анализ размера каталогов»,"</string>
-    <string name="i18n_0998" formatted="false">"«/net»:«Проверка сетевых интерфейсов/DNS/TCP-связности»,"</string>
-    <string name="i18n_0999" formatted="false">"«/procs»:«Процессы и память этого приложения»,"</string>
-    <string name="i18n_1000" formatted="false">"«/prefs»:«Настройки приложения (чувствительные значения замаскированы)»,"</string>
-    <string name="i18n_1001" formatted="false">"«/logs?n=300»:«Хвост журнала ядра»,"</string>
-    <string name="i18n_1002" formatted="false">"«/exec?cmd=sh команда»:«Выполнить команду от имени приложения»,"</string>
-    <string name="i18n_1003" formatted="false">"«/gw?action=restart»:«Перезапустить/остановить шлюз»,"</string>
-    <string name="i18n_1004" formatted="false">"«/clean?what=bun|index|cache»:«Очистить восстанавливаемый кэш»"</string>
+    <string name="i18n_0987" formatted="false">"{\"error\":\"what может быть только bun|index|cache|history\"}"</string>
+    <string name="i18n_0988" formatted="false">"\"/health\":\"Состояние ядра и портов\","</string>
+    <string name="i18n_0989" formatted="false">"\"/log?n=200\":\"Хвост журнала ядра\","</string>
+    <string name="i18n_0990" formatted="false">"\"/crash\":\"Картина сбоя (код выхода + подозрительные строки)\","</string>
+    <string name="i18n_0991" formatted="false">"\"/files\":\"Структура каталога данных\","</string>
+    <string name="i18n_0992" formatted="false">"\"/plugins\":\"Список плагинов\","</string>
+    <string name="i18n_0993" formatted="false">"\"/plugins-state\":\"Состояние загрузки плагинов\","</string>
+    <string name="i18n_0994" formatted="false">"\"/system\":\"Система и ресурсы\","</string>
+    <string name="i18n_0995" formatted="false">"\"/pack\":\"Всё вышеперечисленное (AI получает сразу всё)\","</string>
+    <string name="i18n_0996" formatted="false">"\"/checkin?days=7\":\"Кто не отметился сегодня / история за последние N дней\","</string>
+    <string name="i18n_0997" formatted="false">"\"/storage?path=&amp;depth=2\":\"Анализ размера каталогов\","</string>
+    <string name="i18n_0998" formatted="false">"\"/net\":\"Проверка сетевых интерфейсов/DNS/TCP-связности\","</string>
+    <string name="i18n_0999" formatted="false">"\"/procs\":\"Процессы и память этого приложения\","</string>
+    <string name="i18n_1000" formatted="false">"\"/prefs\":\"Настройки приложения (чувствительные значения замаскированы)\","</string>
+    <string name="i18n_1001" formatted="false">"\"/logs?n=300\":\"Хвост журнала ядра\","</string>
+    <string name="i18n_1002" formatted="false">"\"/exec?cmd=sh команда\":\"Выполнить команду от имени приложения\","</string>
+    <string name="i18n_1003" formatted="false">"\"/gw?action=restart\":\"Перезапустить/остановить шлюз\","</string>
+    <string name="i18n_1004" formatted="false">"\"/clean?what=bun|index|cache\":\"Очистить восстанавливаемый кэш\""</string>
     <string name="i18n_1005" formatted="false">"Общая папка загрузок (Файловый менеджер → Download)"</string>
     <string name="i18n_1006" formatted="false">"Приватная папка приложения (Android/data/com.magpie.android/files/Download)"</string>
     <string name="i18n_1007" formatted="false">"Чтение данных об устройстве и версии"</string>
@@ -1057,7 +1057,7 @@
     <string name="i18n_1054" formatted="false">"# Если magpie передаёт трафик, здесь видно, к какому IP:порту он подключается и какой pid за это отвечает\n"</string>
     <string name="i18n_1055" formatted="false">"(Сейчас нет внешних соединений)\n"</string>
     <string name="i18n_1056" formatted="false">"\n# Соответствие имён процессов (pid -&gt; name)\n"</string>
-    <string name="i18n_1057" formatted="false">"{«note»: «Нет plugins.json»}"</string>
+    <string name="i18n_1057" formatted="false">"{\"note\": \"Нет plugins.json\"}"</string>
     <string name="i18n_1058" formatted="false">"# Каталог data magpie (два уровня, только &gt; 1MB, сортировка по размеру)\n\n"</string>
     <string name="i18n_1059" formatted="false">"Общий размер data/: "</string>
     <string name="i18n_1060" formatted="false">"== Каталоги (по размеру) ==\n"</string>
@@ -1181,11 +1181,11 @@
     <string name="i18n_1178" formatted="false">"Утащили за экран и не достать? Нажмите, чтобы вернуть в позицию по умолчанию"</string>
     <string name="i18n_1179" formatted="false">"Возвращено в позицию по умолчанию"</string>
     <string name="i18n_1180" formatted="false">"Почти невидимое маленькое окно, созданное для защиты от заморозки"</string>
-    <string name="i18n_1181" formatted="false">"Окно удержания"</string>
-    <string name="i18n_1182" formatted="false">"Включить окно удержания"</string>
+    <string name="i18n_1181" formatted="false">"Окно поддержания работы в фоне"</string>
+    <string name="i18n_1182" formatted="false">"Включить окно поддержания работы в фоне"</string>
     <string name="i18n_1183" formatted="false">"Размер окна"</string>
     <string name="i18n_1184" formatted="false">"1 dp почти невидим; некоторые системы замораживают очень маленькие окна"</string>
-    <string name="i18n_1185" formatted="false">"Окно удержания (dp)"</string>
+    <string name="i18n_1185" formatted="false">"Окно поддержания работы в фоне (dp)"</string>
     <string name="i18n_1186" formatted="false">"Не удалось включить: "</string>
     <string name="i18n_1187" formatted="false">"Готово"</string>
     <string name="i18n_1188" formatted="false">"Сначала разрешите «Поверх других приложений», затем вернитесь и включите"</string>
@@ -1223,7 +1223,7 @@
     <string name="i18n_1220" formatted="false">"Шлюз уже работает (оба порта на одном ядре), повторный запуск пропущен"</string>
     <string name="i18n_1221" formatted="false">" занят другим ядром (pid="</string>
     <string name="i18n_1222" formatted="false">"); очищаю и запускаю заново"</string>
-    <string name="i18n_1223" formatted="false">" занят ядром, оставшимся с прошлого раза; очистка автоматически"</string>
+    <string name="i18n_1223" formatted="false">" занят ядром, оставшимся с прошлого раза; выполняется автоматическая очистка"</string>
     <string name="i18n_1224" formatted="false">"Порт "</string>
     <string name="i18n_1225" formatted="false">" остаточных процесс(ов); ожидание освобождения порта"</string>
     <string name="i18n_1226" formatted="false">" всё ещё не освобождён"</string>
@@ -1252,7 +1252,7 @@
     <string name="i18n_1249" formatted="false">"Старое ядро всё ещё держит порт шлюза; перехват уже пробовали, автоматический перезапуск больше не выполняется"</string>
     <string name="i18n_1250" formatted="false">"Старое ядро всё ещё держит порт шлюза; выполняется перехват"</string>
     <string name="i18n_1251" formatted="false">"Новое ядро перехватило шлюз, конфликт портов устранён"</string>
-    <string name="i18n_1252" formatted="false">"Новое ядро не перехватило шлюз автоматически; перезапуск один раз"</string>
+    <string name="i18n_1252" formatted="false">"Новое ядро не перехватило шлюз автоматически; будет выполнен один перезапуск"</string>
     <string name="i18n_1253" formatted="false">"Проверка webkey пройдена: "</string>
     <string name="i18n_1254" formatted="false">"Фактический ключ magpie отличается от локального; выравнивание выполнено автоматически: "</string>
     <string name="i18n_1255" formatted="false">"Не удалось разобрать ключ magpie: "</string>
@@ -1295,19 +1295,19 @@
     <string name="i18n_1292" formatted="false">" перехвачен нашим ядром"</string>
     <string name="i18n_1293" formatted="false">"Очистка остаточного процесса magpie pid="</string>
     <string name="i18n_1294" formatted="false">"          // На Android нет Chromium для spawn: ждём, пока оболочка приложения запишет вставленный пользователем callback-адрес в файл.\n"</string>
-    <string name="i18n_1295" formatted="false">"              throw new Error(«Процесс входа устарел (не найден идентификатор устройства для этого входа). Начните вход заново.»)\n"</string>
+    <string name="i18n_1295" formatted="false">"              throw new Error(\"Процесс входа устарел (не найден идентификатор устройства для этого входа). Начните вход заново.\")\n"</string>
     <string name="i18n_1296" formatted="false">"// Оболочка пишет вставленный callback-адрес в HOME/marvis-login-url.txt и удаляет его после чтения.\n"</string>
-    <string name="i18n_1297" formatted="false">"    if (signal &amp;&amp; signal.aborted) throw new Error(«Вход отменён»)\n"</string>
+    <string name="i18n_1297" formatted="false">"    if (signal &amp;&amp; signal.aborted) throw new Error(\"Вход отменён\")\n"</string>
     <string name="i18n_1298" formatted="false">"      /* Ещё не записано */\n"</string>
-    <string name="i18n_1299" formatted="false">"  throw new Error(«Превышено время ожидания callback-авторизации Marvis (10 минут). Начните вход заново.»)\n"</string>
-    <string name="i18n_1300" formatted="false">"    const hint = browserEnv ? `Установите Chrome / Edge или задайте ${browserEnv}.` : «Установите Chrome / Edge и повторите.»\n"</string>
-    <string name="i18n_1301" formatted="false">"    return { type: «failed», error: `Браузер Chromium не найден. ${hint}` }\n"</string>
-    <string name="i18n_1302" formatted="false">"    try { stored = JSON.parse(raw) } catch { return { type: «failed», error: «Неверный формат login-токена» } }\n"</string>
-    <string name="i18n_1303" formatted="false">"    if (!tok) return { type: «failed», error: «Токен не найден; нажмите «Вход» в приложении ещё раз» }\n"</string>
-    <string name="i18n_1304" formatted="false">"    if (!verification?.ok) return { type: «failed», error: String(verification?.message ?? «Ошибка проверки токена») }\n"</string>
+    <string name="i18n_1299" formatted="false">"  throw new Error(\"Превышено время ожидания callback-авторизации Marvis (10 минут). Начните вход заново.\")\n"</string>
+    <string name="i18n_1300" formatted="false">"    const hint = browserEnv ? `Установите Chrome / Edge или задайте ${browserEnv}.` : \"Установите Chrome / Edge и повторите.\"\n"</string>
+    <string name="i18n_1301" formatted="false">"    return { type: \"failed\", error: `Браузер Chromium не найден. ${hint}` }\n"</string>
+    <string name="i18n_1302" formatted="false">"    try { stored = JSON.parse(raw) } catch { return { type: \"failed\", error: \"Неверный формат login-токена\" } }\n"</string>
+    <string name="i18n_1303" formatted="false">"    if (!tok) return { type: \"failed\", error: \"Токен не найден; нажмите «Вход» в приложении ещё раз\" }\n"</string>
+    <string name="i18n_1304" formatted="false">"    if (!verification?.ok) return { type: \"failed\", error: String(verification?.message ?? \"Ошибка проверки токена\") }\n"</string>
     <string name="i18n_1305" formatted="false">"// Оболочка пишет токен, полученный при веб-входе, в HOME/magpie-browser-login-token.txt и удаляет его после чтения.\n"</string>
     <string name="i18n_1306" formatted="false">"  // provider: определяется по host страницы входа; оболочка решает, читать localStorage или cookie\n"</string>
-    <string name="i18n_1307" formatted="false">"  throw new Error(«Превышено время ожидания веб-входа в приложении (10 минут). Начните вход заново.»)\n"</string>
+    <string name="i18n_1307" formatted="false">"  throw new Error(\"Превышено время ожидания веб-входа в приложении (10 минут). Начните вход заново.\")\n"</string>
     <string name="i18n_1308" formatted="false">"    throw new Error('Текущий сеанс Linux не имеет графического интерфейса (DISPLAY / WAYLAND_DISPLAY не заданы), поэтому окно браузерного входа MClaw открыть нельзя; запустите magpie в локальном сеансе с графическим интерфейсом.')\n"</string>
     <string name="i18n_1309" formatted="false">"    // Android без Chromium / без графического интерфейса: здесь не падаем, передаём в startBrowserHarvest для входа через WebView в приложении\n"</string>
     <string name="i18n_1310" formatted="false">"Обновление патча плагина: magpie-yuankongai v1 → откатано, готов к повторному применению v2 (с файлом запроса)"</string>
@@ -1369,7 +1369,7 @@
     <string name="i18n_1366" formatted="false">"Не удалось открыть браузер, откройте вручную:\n"</string>
     <string name="i18n_1367" formatted="false">"(ещё не выполнен вход)"</string>
     <string name="i18n_1368" formatted="false">" файлов конфигурации)"</string>
-    <string name="i18n_1369" formatted="false">"Центр фонового удержания"</string>
+    <string name="i18n_1369" formatted="false">"Центр поддержания работы в фоне"</string>
     <string name="i18n_1370" formatted="false">"Проверить сейчас"</string>
     <string name="i18n_1371" formatted="false">"Сохранить шлюз в фоне"</string>
     <string name="i18n_1372" formatted="false">"Если системные разрешения или политики энергосбережения не дают работать, при уходе из переднего плана связь легко обрывается. Ниже пункты разделены по признаку «можно ли проверить автоматически»"</string>
@@ -1381,7 +1381,7 @@
     <string name="i18n_1378" formatted="false">"Блокировка пробуждения"</string>
     <string name="i18n_1379" formatted="false">"По требованию"</string>
     <string name="i18n_1380" formatted="false">"Политика"</string>
-    <string name="i18n_1381" formatted="false">"Аудиоудержание"</string>
+    <string name="i18n_1381" formatted="false">"Поддержание аудио в фоне"</string>
     <string name="i18n_1382" formatted="false">"Проверка состояния"</string>
     <string name="i18n_1383" formatted="false">"Не проверено"</string>
     <string name="i18n_1384" formatted="false">"Ошибка"</string>
@@ -1390,7 +1390,7 @@
     <string name="i18n_1387" formatted="false">"Без Shizuku"</string>
     <string name="i18n_1388" formatted="false">"Удержание Shizuku (права ADB)"</string>
     <string name="i18n_1389" formatted="false">"Без root"</string>
-    <string name="i18n_1390" formatted="false">"Лаборатория политик удержания"</string>
+    <string name="i18n_1390" formatted="false">"Лаборатория стратегий поддержания работы в фоне"</string>
     <string name="i18n_1391" formatted="false">"По требованию"</string>
     <string name="i18n_1392" formatted="false">"Эксперимент"</string>
     <string name="i18n_1393" formatted="false">"Плавающий шар"</string>
@@ -1399,7 +1399,7 @@
     <string name="i18n_1396" formatted="false">"Уведомление об обрыве"</string>
     <string name="i18n_1397" formatted="false">"Показывать диалог при обрыве связи со шлюзом"</string>
     <string name="i18n_1398" formatted="false">"Показывается один раз, если система выгрузила шлюз или при возврате в передний план он не запущен. Если выключить, напоминаний не будет; если включено, нажатие «ОК» также скрывает его до конца дня"</string>
-    <string name="i18n_1399" formatted="false">"Полное удержание с Root"</string>
+    <string name="i18n_1399" formatted="false">"Полное поддержание работы в фоне с Root"</string>
     <string name="i18n_1400" formatted="false">"Опционально · нужен root"</string>
     <string name="i18n_1401" formatted="false">"Не проверено"</string>
     <string name="i18n_1402" formatted="false">"Уровень A · Системный белый список"</string>
@@ -1440,7 +1440,7 @@
     <string name="i18n_1437" formatted="false">"Разрешение беспроводной отладки"</string>
     <string name="i18n_1438" formatted="false">"Откройте Параметры разработчика → Отладка по Wi-Fi, выполните сопряжение и введите порт и 6-значный код сопряжения; Shizuku не нужен"</string>
     <string name="i18n_1439" formatted="false">"Разрешить"</string>
-    <string name="i18n_1440" formatted="false">"Включить удержание ADB"</string>
+    <string name="i18n_1440" formatted="false">"Включить поддержание работы в фоне через ADB"</string>
     <string name="i18n_1441" formatted="false">"Применяет фоновые политики и запускает сторожевой shell-скрипт (каждые 30 секунд проверяет GatewayService и запускает его, если он не работает)"</string>
     <string name="i18n_1442" formatted="false">"Сначала разрешите беспроводную отладку"</string>
     <string name="i18n_1443" formatted="false">"Применение удержания ADB…"</string>
@@ -1475,7 +1475,7 @@
     <string name="i18n_1472" formatted="false">"Shizuku разрешён: "</string>
     <string name="i18n_1473" formatted="false">"Shizuku разрешён"</string>
     <string name="i18n_1474" formatted="false">"В разрешении Shizuku отказано"</string>
-    <string name="i18n_1475" formatted="false">"Включить удержание Shizuku"</string>
+    <string name="i18n_1475" formatted="false">"Включить поддержание работы в фоне через Shizuku"</string>
     <string name="i18n_1476" formatted="false">"Применяет фоновые политики Doze / AppOps / категории ожидания и запускает сторожевой shell-скрипт (каждые 30 секунд проверяет и пытается запустить шлюз)"</string>
     <string name="i18n_1477" formatted="false">"Применение удержания Shizuku…"</string>
     <string name="i18n_1478" formatted="false">"Удержание Shizuku включено"</string>
@@ -1647,8 +1647,8 @@
     <string name="i18n_1644" formatted="false">"Статистика за сегодня · обновлено "</string>
     <string name="i18n_1645" formatted="false">"Ожидание синхронизации данных шлюза…"</string>
     <string name="i18n_1646" formatted="false">"Шлюз не запущен · нажмите, чтобы открыть"</string>
-    <string name="i18n_1647" formatted="false">"var b=d.querySelector('[aria-label*=Закрыть],[aria-label*=lose],"</string>
-    <string name="i18n_1648" formatted="false">"if(/^(Закрыть|Close|Отмена|Cancel)$/.test(all[i].textContent.trim()))"</string>
+    <string name="i18n_1647" formatted="false">"var b=d.querySelector('[aria-label*=\"关闭\"],[aria-label*=\"Закрыть\"],[aria-label*=\"닫기\"],[aria-label*=\"lose\"],"</string>
+    <string name="i18n_1648" formatted="false">"if(/^(关闭|Close|取消|Cancel|Закрыть|닫기|Отмена|취소)$/.test(all[i].textContent.trim()))"</string>
     <string name="i18n_1649" formatted="false">"веб env: top="</string>
     <string name="i18n_1650" formatted="false">"b.title='Нативное меню';b.setAttribute('aria-label','Нативное меню');"</string>
     <string name="i18n_1651" formatted="false">"Внимание: это незашифрованная http-ссылка, содержимое могут подменить другие в этой сети"</string>
@@ -1695,7 +1695,7 @@
     <string name="i18n_1692" formatted="false">"Собрать общую диагностику и отправить автору"</string>
     <string name="i18n_1693" formatted="false">"Открыть порт диагностики для подключения AI-софта"</string>
     <string name="i18n_1694" formatted="false">"Плавающий шар на экране: иконка, размер, положение и выход за экран — всё на этой странице"</string>
-    <string name="i18n_1695" formatted="false">"Живучесть плавающего шара; иконка и размер настраиваются"</string>
+    <string name="i18n_1695" formatted="false">"Плавающий шар для поддержания работы приложения в фоне; иконка и размер настраиваются"</string>
     <string name="i18n_1696" formatted="false">"Понять, почему система замораживает Magpie в фоне"</string>
     <string name="i18n_1697" formatted="false">"Проверка живучести в фоне: по модели телефона покажет нехватку разрешений и одним касанием откроет настройки"</string>
     <string name="i18n_1698" formatted="false">"Просмотр, импорт и удаление файлов в HOME"</string>
@@ -1711,7 +1711,7 @@
     <string name="i18n_1708" formatted="false">"Последние 300 строк вывода шлюза"</string>
     <string name="i18n_1709" formatted="false">"Копировать …:3425/v1 в буфер обмена"</string>
     <string name="i18n_1710" formatted="false">"Зафиксировать текущий k, чтобы он больше не менялся"</string>
-    <string name="i18n_1711" formatted="false">"Если включено, magpie не виден в недавних приложениях — не сотрёте случайно"</string>
+    <string name="i18n_1711" formatted="false">"Если включено, magpie не виден в недавних приложениях — его не смахнёте случайно"</string>
     <string name="i18n_1712" formatted="false">"Выберите, какие капсулы показывать в верхней панели"</string>
     <string name="i18n_1713" formatted="false">"Проверка ядра, runtime bun и версии App; недостающее ставится здесь же"</string>
     <string name="i18n_1714" formatted="false">"Установить CLI для провайдера Antigravity"</string>
@@ -1845,7 +1845,7 @@
     <string name="i18n_1842" formatted="false">"Время"</string>
     <string name="i18n_1843" formatted="false">"Аккаунт"</string>
     <string name="i18n_1844" formatted="false">"Код статуса"</string>
-    <string name="i18n_1845" formatted="false">"Задержка"</string>
+    <string name="i18n_1845" formatted="false">"Длительность"</string>
     <string name="i18n_1846" formatted="false">"Первый токен"</string>
     <string name="i18n_1847" formatted="false">"Попытки"</string>
     <string name="i18n_1848" formatted="false">"Ввод"</string>
@@ -1921,7 +1921,7 @@
     <string name="i18n_1918" formatted="false">"Аккаунт: "</string>
     <string name="i18n_1919" formatted="false">"Провайдер не передал окна лимита"</string>
     <string name="i18n_1920" formatted="false">"Нет данных"</string>
-    <string name="i18n_1921" formatted="false">"Расскажите о себе примерно в 120 словах, без заголовка"</string>
+    <string name="i18n_1921" formatted="false">"Расскажите о себе примерно в 120 знаках, без заголовка"</string>
     <string name="i18n_1922" formatted="false">"Проверка связи с моделью"</string>
     <string name="i18n_1923" formatted="false">"Живая проверка"</string>
     <string name="i18n_1924" formatted="false">"Режим панели только для чтения и не поддерживает проверку связи с моделью. Вернитесь в локальный режим."</string>
@@ -1941,7 +1941,7 @@
     <string name="i18n_1938" formatted="false">"Остановить проверку"</string>
     <string name="i18n_1939" formatted="false">"Первый токен TTFT"</string>
     <string name="i18n_1940" formatted="false">"кадр/с"</string>
-    <string name="i18n_1941" formatted="false">"Общая задержка"</string>
+    <string name="i18n_1941" formatted="false">"Общее время"</string>
     <string name="i18n_1942" formatted="false">"Внешние источники · ошибка чтения"</string>
     <string name="i18n_1943" formatted="false">"Нажмите для повтора"</string>
     <string name="i18n_1944" formatted="false">"Провайдеры или модели не найдены"</string>
@@ -1986,7 +1986,7 @@
     <string name="i18n_1983" formatted="false">"Частично доступно"</string>
     <string name="i18n_1984" formatted="false">" частично доступно · "</string>
     <string name="i18n_1985" formatted="false">"Первый токен "</string>
-    <string name="i18n_1986" formatted="false">" — потоковая проверка завершена · общая задержка "</string>
+    <string name="i18n_1986" formatted="false">" — потоковая проверка завершена · общее время "</string>
     <string name="i18n_1987" formatted="false">" — связь в норме"</string>
     <string name="i18n_1988" formatted="false">" · первый токен "</string>
     <string name="i18n_1989" formatted="false">"Сбой проверки"</string>
@@ -2031,7 +2031,7 @@
     <string name="i18n_2028" formatted="false">" кадров приращения содержимого, интервал от первого до последнего "</string>
     <string name="i18n_2029" formatted="false">"SSE полный: получено "</string>
     <string name="i18n_2030" formatted="false">"SSE полный, но получено лишь "</string>
-    <string name="i18n_2031" formatted="false">" кадров содержимого; только по числу кадров нельзя понять, было ли буферизовано"</string>
+    <string name="i18n_2031" formatted="false">" кадров содержимого; только по числу кадров нельзя понять, буферизовался ли поток"</string>
     <string name="i18n_2032" formatted="false">"Не удалось подключиться (возможно, шлюз не запущен)"</string>
     <string name="i18n_2033" formatted="false">"10 тыс."</string>
     <string name="i18n_2034" formatted="false">"100 млн"</string>
@@ -2047,7 +2047,7 @@
     <string name="i18n_2044" formatted="false">" занят другой программой, magpie может не подключиться"</string>
     <string name="i18n_2045" formatted="false">"Значок Magpie"</string>
     <string name="i18n_2046" formatted="false">"Минимализм"</string>
-    <string name="i18n_2047" formatted="false">"Переключить тему"</string>
+    <string name="i18n_2047" formatted="false">"Переключить светлую/тёмную тему"</string>
     <string name="i18n_2048" formatted="false">"Дополнительное меню"</string>
     <string name="i18n_2049" formatted="false">"Значок Magpie: долгое нажатие настраивает верхнюю панель"</string>
     <string name="i18n_2050" formatted="false">"Локальная сеть"</string>
@@ -2175,13 +2175,13 @@
     <string name="i18n_2172" formatted="false">" версия bun"</string>
     <string name="i18n_2173" formatted="false">"Открытый исходный код"</string>
     <string name="i18n_2174" formatted="false">"Автор APK-порта"</string>
-    <string name="i18n_2175" formatted="false">"Coolapk @TutuMeiErduo"</string>
+    <string name="i18n_2175" formatted="false">"Coolapk @图图没耳朵"</string>
     <string name="i18n_2176" formatted="false">"QQ-группа: мобильный порт magpie (1053848850)"</string>
     <string name="i18n_2177" formatted="false">"Группа общения"</string>
     <string name="i18n_2178" formatted="false">"Ядро magpie: Copyright © 2026 yetone · MIT License"</string>
     <string name="i18n_2179" formatted="false">"Неофициальный порт, не связан с yetone.\n"</string>
     <string name="i18n_2180" formatted="false">"Четыре страницы интерфейса приложение строит напрямую по HTTP-API локального magpie; "</string>
-    <string name="i18n_2181" formatted="false">"установка плагинов, маскирование приватности, синхронизация и резервное копирование и другие глубокие функции — на веб-странице «⋮ → Открыть консоль».\n"</string>
+    <string name="i18n_2181" formatted="false">"установка плагинов, маскирование персональных данных, синхронизация и резервное копирование и другие глубокие функции — на веб-странице «⋮ → Открыть консоль».\n"</string>
     <string name="i18n_2182" formatted="false">"Все данные берутся с локального 127.0.0.1 и не покидают телефон."</string>
     <string name="i18n_2183" formatted="false">"Чтение magpie…"</string>
     <string name="i18n_2184" formatted="false">"Подключение к удалённому magpie…"</string>
@@ -2250,8 +2250,8 @@
     <string name="i18n_2247" formatted="false">"Чек-ин: "</string>
     <string name="i18n_2248" formatted="false">"Чек-ин не удался: "</string>
     <string name="i18n_2249" formatted="false">"Чек-ин завершён"</string>
-    <string name="i18n_2250" formatted="false">"Вход истёк · нажмите, чтобы войти заново"</string>
-    <string name="i18n_2251" formatted="false">"Тайм-аут сети · нажмите, чтобы повторить"</string>
+    <string name="i18n_2250" formatted="false">"Вход истёк · нажмите, чтобы раскрыть и войти заново"</string>
+    <string name="i18n_2251" formatted="false">"Тайм-аут сети · нажмите, чтобы раскрыть и повторить"</string>
     <string name="i18n_2252" formatted="false">"Не удалось прочитать лимит · нажмите «Подробнее»"</string>
     <string name="i18n_2253" formatted="false">"Кэш "</string>
     <string name="i18n_2254" formatted="false">"Вход истёк, нужно войти заново"</string>
@@ -2323,7 +2323,7 @@
     <string name="i18n_2320" formatted="false">"Маскирование полностью отключено; применится к следующему запросу"</string>
     <string name="i18n_2321" formatted="false">"Гистограмма маскирования по дням: всего "</string>
     <string name="i18n_2322" formatted="false">", максимум "</string>
-    <string name="i18n_2323" formatted="false">"Раньше"</string>
+    <string name="i18n_2323" formatted="false">"Самое раннее"</string>
     <string name="i18n_2324" formatted="false">"По запросам"</string>
     <string name="i18n_2325" formatted="false">"По значениям"</string>
     <string name="i18n_2326" formatted="false">"Секреты"</string>
@@ -2360,7 +2360,7 @@
     <string name="i18n_2357" formatted="false">"Детали маскирования"</string>
     <string name="i18n_2358" formatted="false">"Чтение оригинала…"</string>
     <string name="i18n_2359" formatted="false">"Не удалось прочитать эту запись: "</string>
-    <string name="i18n_2360" formatted="false">" значений · задержка "</string>
+    <string name="i18n_2360" formatted="false">" значений · время "</string>
     <string name="i18n_2361" formatted="false">"Найдено "</string>
     <string name="i18n_2362" formatted="false">"В этом запросе нет содержимого для маскирования."</string>
     <string name="i18n_2363" formatted="false">"Исходное значение хранится только в памяти этого телефона и исчезает после перезапуска magpie."</string>
@@ -2623,7 +2623,7 @@
     <string name="i18n_2620" formatted="false">"Найдите Magpie в списке и включите"</string>
     <string name="i18n_2621" formatted="false">"Не удалось открыть настройки системы; откройте вручную: Настройки → Спец. возможности"</string>
     <string name="i18n_2622" formatted="false">"Канал защиты через спец. возможности выключен"</string>
-    <string name="i18n_2623" formatted="false">"Нужно включить вручную в настройках системы; служба не читает экран, не перехватывает нажатия и ничего не собирает, а некоторые системы показывают постоянное уведомление."</string>
+    <string name="i18n_2623" formatted="false">"Нужно включить вручную в настройках системы; служба не читает экран, не отслеживает нажатия клавиш и ничего не собирает, а некоторые системы показывают постоянное уведомление."</string>
     <string name="i18n_2624" formatted="false">"Автовосстановление (эксперимент)"</string>
     <string name="i18n_2625" formatted="false">"Периодическая самопроверка и автоматический перезапуск"</string>
     <string name="i18n_2626" formatted="false">"Периодические задачи планирует Android, возможна задержка выполнения"</string>
@@ -2840,7 +2840,7 @@
     <string name="i18n_2837" formatted="false">"Процесс есть, но шлюз не поднялся — попробуйте «Перезапустить шлюз»"</string>
     <string name="i18n_2838" formatted="false">"Шлюз не запущен"</string>
     <string name="i18n_2839" formatted="false">"Состояние шлюза"</string>
-    <string name="i18n_2840" formatted="false">"Удержание плавающего шарика"</string>
+    <string name="i18n_2840" formatted="false">"Плавающий шар для поддержания работы в фоне"</string>
     <string name="i18n_2841" formatted="false">"Включено; может улучшить фоновую работу на части систем, но не гарантирует защиту от заморозки и выгрузки"</string>
     <string name="i18n_2842" formatted="false">"Выключено. На части устройств может помочь, но результат зависит от версии системы (меню → Удержание)"</string>
     <string name="i18n_2843" formatted="false">"Автозапуск / связанный запуск"</string>
@@ -2977,8 +2977,8 @@
     <string name="i18n_2974" formatted="false">"Авторизация Shizuku ещё не получена"</string>
     <string name="i18n_2975" formatted="false">"Все способы беззвучного воспроизведения не сработали"</string>
     <string name="i18n_2976" formatted="false">"Magpie работает в фоне"</string>
-    <string name="i18n_2977" formatted="false">"Беззвучное удержание"</string>
-    <string name="i18n_2978" formatted="false">"Беззвучное удержание включено"</string>
+    <string name="i18n_2977" formatted="false">"Беззвучное поддержание работы в фоне"</string>
+    <string name="i18n_2978" formatted="false">"Беззвучное поддержание работы в фоне включено"</string>
     <string name="i18n_2979" formatted="false">"Автоперевод"</string>
     <string name="i18n_2980" formatted="false">"Автоперевод включён · модель: "</string>
     <string name="i18n_2981" formatted="false">"Автоперевод выключен"</string>
@@ -3128,7 +3128,7 @@
     <string name="i18n_3125" formatted="false">"Количество навыков"</string>
     <string name="i18n_3126" formatted="false">" шт. (из библиотеки library/skills)"</string>
     <string name="i18n_3127" formatted="false">"Предоставляемые инструменты"</string>
-    <string name="i18n_3128" formatted="false">"Сейчас прослушивается только локальный 127.0.0.1. Чтобы использовать с других устройств в той же Wi-Fi, откройте Настройки → Шлюз и включите «Разрешить доступ из локальной сети»."</string>
+    <string name="i18n_3128" formatted="false">"Сейчас прослушивается только локальный 127.0.0.1. Чтобы использовать с других устройств в той же сети Wi-Fi, откройте Настройки → Шлюз и включите «Разрешить доступ из локальной сети»."</string>
     <string name="i18n_3129" formatted="false">"Использование: добавьте сервер HTTP / Streamable HTTP в настройках MCP вашего Agent и вставьте адрес выше.\n"</string>
     <string name="i18n_3130" formatted="false">"• Сначала Agent вызывает Magpie_skill_list, чтобы увидеть доступные навыки (можно фильтровать по ключевому слову)\n"</string>
     <string name="i18n_3131" formatted="false">"• После выбора используйте Magpie_skill_get, чтобы прочитать полный SKILL.md навыка, и действуйте по инструкции\n"</string>
@@ -3136,7 +3136,7 @@
     <string name="i18n_3133" formatted="false">"• В каждый запрос не внедряются все навыки: постоянно присутствуют только определения инструментов, содержимое навыков читается по запросу"</string>
     <string name="i18n_3134" formatted="false">"1. Спросите у Agent «Вызови Magpie_skill_list и покажи, какие навыки есть» — должен вернуться список навыков;\n"</string>
     <string name="i18n_3135" formatted="false">"2. Затем спросите «Сделай с навыком animate анимацию отскока для кнопки» — он должен сам вызвать Magpie_skill_get, прочитать SKILL.md и выполнить по нему;\n"</string>
-    <string name="i18n_3136" formatted="false">"3. Либо выполните POST на указанный выше адрес: {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{}} — должен вернуться 3 инструмента."</string>
+    <string name="i18n_3136" formatted="false">"3. Либо выполните POST на указанный выше адрес: {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{}} — должны вернуться 3 инструмента."</string>
     <string name="i18n_3137" formatted="false">"Способ проверки:\n"</string>
     <string name="i18n_3138" formatted="false">"Способ проверки (долгое нажатие — выбрать)"</string>
     <string name="i18n_3139" formatted="false">"Способ проверки Magpie MCP"</string>
@@ -3253,7 +3253,7 @@
     <string name="i18n_3250" formatted="false">"Своё…"</string>
     <string name="i18n_3251" formatted="false">"Своё: "</string>
     <string name="i18n_3252" formatted="false">"Пусто = официальный GitHub; в своём адресе нужен префикс http(s)://, завершающая косая черта добавится автоматически."</string>
-    <string name="i18n_3253" formatted="false">"Неверный источник обновлений: нужен пустой или с префиксом http(s)://"</string>
+    <string name="i18n_3253" formatted="false">"Неверный источник обновлений: поле должно быть пустым или начинаться с http(s)://"</string>
     <string name="i18n_3254" formatted="false">"Официальный источник восстановлен"</string>
     <string name="i18n_3255" formatted="false">"Установлено: "</string>
     <string name="i18n_3256" formatted="false">"Бета"</string>
@@ -3393,7 +3393,7 @@
     <string name="i18n_3390" formatted="false">"Учётные данные WorkBuddy не найдены"</string>
     <string name="i18n_3391" formatted="false">"Домен"</string>
     <string name="i18n_3392" formatted="false">"Срок действия токена"</string>
-    <string name="i18n_3393" formatted="false">"Аккаунт magpie"</string>
+    <string name="i18n_3393" formatted="false">"Аккаунт, авторизованный в Magpie"</string>
     <string name="i18n_3394" formatted="false">"Источник данных"</string>
     <string name="i18n_3395" formatted="false">"Хотите сменить аккаунт? Снова войдите в WorkBuddy на странице «Аккаунты» в magpie, "</string>
     <string name="i18n_3396" formatted="false">"и здесь всё обновится автоматически."</string>
@@ -3475,7 +3475,7 @@
     <string name="i18n_3472" formatted="false">"Уровень закрыт (серия активности "</string>
     <string name="i18n_3473" formatted="false">" дн.)"</string>
     <string name="i18n_3474" formatted="false">" дней, осталось "</string>
-    <string name="i18n_3475" formatted="false">"Сбой поддержания "</string>
+    <string name="i18n_3475" formatted="false">"Сбой поддержания работы в фоне "</string>
     <string name="i18n_3476" formatted="false">"Не удаётся прочитать plugin-auth.json"</string>
     <string name="i18n_3477" formatted="false">"Нет аккаунтов WorkBuddy"</string>
     <string name="i18n_3478" formatted="false">" шт., порог "</string>
@@ -3603,7 +3603,7 @@
     <string name="i18n_3600" formatted="false">"• Команда очистки сторожа также убивала собственный shell (pgrep совпадал с собственной командной строкой); теперь она сопоставляет по имени pid-файла и убивает только настоящий сторожевой процесс"</string>
     <string name="i18n_3601" formatted="false">"• При остановке/перезапуске сторожа команда очистки убивала и собственный shell (pgrep совпадал с самой командой); теперь используется запись со скобками, чтобы этого избежать; заодно гарантируется, что сторож останется только один и не будет размножаться при повторных нажатиях"</string>
     <string name="i18n_3602" formatted="false">"Изменения"</string>
-    <string name="i18n_3603" formatted="false">"• Убран агрессивный резервный сценарий «возрождение через прозрачную Activity после принудительной остановки»: принудительная остановка означает, что пользователь явно хочет остановить приложение, и его не следует возвращать силой. Теперь сторож делает только «перезапуск сервиса через am после убийства процесса», что по-прежнему работает при очистке системой или повторном использовании памяти"</string>
+    <string name="i18n_3603" formatted="false">"• Убран агрессивный резервный сценарий «возрождение через прозрачную Activity после принудительной остановки»: принудительная остановка означает, что пользователь явно хочет остановить приложение, и его не следует возвращать силой. Теперь сторож делает только «перезапуск сервиса через am после убийства процесса», что по-прежнему работает при очистке системой или выгрузке из памяти"</string>
     <string name="i18n_3604" formatted="false">"• После обновления старый «отдельный сторож» не переключался на новый скрипт, поэтому резервный сценарий принудительной остановки не срабатывал (в журнале был только restart, без activity-fallback) — теперь при запуске приложение определяет версию скрипта и перезапускает сторожа"</string>
     <string name="i18n_3605" formatted="false">"• «Точное пробуждение (пунктуальнее, немного больше расход батареи)» теперь тоже включено по умолчанию"</string>
     <string name="i18n_3606" formatted="false">"• «Автовосстановление (периодическая самопроверка и автоматический перезапуск)» включено по умолчанию: после установки или обновления включать вручную не нужно, самопроверка каждые 15 минут"</string>
@@ -3612,7 +3612,7 @@
     <string name="i18n_3609" formatted="false">"• Каждая попытка оживления сторожем записывается в keepalive-watcher.log, чтобы было проще понять, почему он не запустился автоматически"</string>
     <string name="i18n_3610" formatted="false">"• В меню добавлен фиксированный пункт «Центр поддержания активности» (Открыть консоль / Поддержать автора / Настройки / Центр поддержания активности — четыре пункта, которые нельзя убрать): убийство шлюза — самая частая проблема, поэтому эта страница должна быть под рукой"</string>
     <string name="i18n_3611" formatted="false">"• В Root-уровне B определение «отдельного сторожа» теперь по heartbeat: раньше он сообщал «не удалось запустить», хотя процесс работал, потому что обычное приложение не может читать /proc root-процесса; теперь сторож пишет heartbeat каждые 45 с, и приложение по нему судит, работает ли он"</string>
-    <string name="i18n_3612" formatted="false">"• В Root-уровне B «Отдельный сторож» исправлено три места: ① после ручной команды «Остановить шлюз» сторож больше не поднимает только что остановленный шлюз (сначала проверяет флаг gateway.off) ② процесс, замороженный SIGSTOP, размораживается через kill -CONT (раньше проверялось только наличие процесса, что не спасало замороженный) ③ если pidof недоступен, для поиска процесса используется /proc, интервал проверки снижен до 45 с"</string>
+    <string name="i18n_3612" formatted="false">"• В Root-уровне B «Отдельный сторож» исправлено три места: ① после ручной команды «Остановить шлюз» сторож больше не поднимает только что остановленный шлюз (сначала проверяет флаг gateway.off) ② процесс, замороженный сигналом SIGSTOP, размораживается через kill -CONT (раньше проверялось только наличие процесса, поэтому замороженный процесс не спасало) ③ если pidof недоступен, для поиска процесса используется /proc, интервал проверки снижен до 45 с"</string>
     <string name="i18n_3613" formatted="false">"• «Лаборатория политик поддержания активности» полностью объединена с «Центром поддержания активности»: текущий статус, энергосбережение при выключенном экране, защита от заморозки (тихий звук / Специальные возможности), автовосстановление, команды adb/Shizuku, установка без ограничений — всё теперь на странице центра поддержания активности, отдельный диалог больше не открывается"</string>
     <string name="i18n_3614" formatted="false">"• Настройки → Поддержание активности → Лаборатория политик поддержания активности также сразу ведёт в центр поддержания активности"</string>
     <string name="i18n_3615" formatted="false">"• Медленная загрузка страницы аккаунтов: правило 1.8.377 «не кэшировать ответы с учётными данными» ошибочно принимало 32-символьные id аккаунтов и поля key в обычных ответах вроде /api/usage/quotas за секреты, и кэш полностью пропускался → каждый вход на страницу аккаунтов ждал 30-секундного тайм-аута. Теперь проверяются только настоящие формы учётных данных (Bearer / sk- / magpie_web / поля типа пароля), и кэш лимитов снова работает"</string>
@@ -3769,7 +3769,7 @@
     <string name="i18n_3766" formatted="false">"• Диалог «Какие авточек-ины выполнять?» приведён к единому стилю шторки приложения (скруглённая карточка и квадратные флажки основного цвета)"</string>
     <string name="i18n_3767" formatted="false">"• В деталях аккаунта кнопка «Обновить лимит» после одного нажатия становилась «Обновить», и название переставало совпадать — исправлено"</string>
     <string name="i18n_3768" formatted="false">"• После переключения панели чек-инов на один аккаунт метка справа вверху всё ещё показывала «Все аккаунты N»; теперь показывается имя текущего аккаунта (слишком длинные имена обрезаются многоточием и не раздвигают строку)"</string>
-    <string name="i18n_3769" formatted="false">"• Загрузка обновлений ядра больше не срывается из-за минутного сбоя: при кратком обрыве сети она автоматически повторяется с докачкой (до 5 раз) и показывает «Повтор с докачкой»"</string>
+    <string name="i18n_3769" formatted="false">"• Загрузка обновлений ядра больше не срывается из-за кратковременного сбоя: при кратком обрыве сети она автоматически повторяется с докачкой (до 5 раз) и показывает «Повтор с докачкой»"</string>
     <string name="i18n_3770" formatted="false">"• Основная кнопка в диалогах больше не сине-голубой градиент, а светлая подложка и текст основного цвета, как во всём приложении"</string>
     <string name="i18n_3771" formatted="false">"• Диалоги на странице обновлений переведены в собственный стиль приложения: результаты «Теста источника обновлений», подтверждение отката и поле смены источника больше не используют системные белые прямоугольники"</string>
     <string name="i18n_3772" formatted="false">"• Исправлен вылет страницы обновлений: при перестроении страницы объект темы ещё не был создан, и вход в неё ронял приложение. Исправлен порядок инициализации"</string>
@@ -3861,7 +3861,7 @@
     <string name="i18n_3858" formatted="false">"• «Сообщить о проблеме» раньше вставлял в публичный Issue необработанные логи шлюза, а в них полный ключ доступа (тот фрагмент в адресе консоли) — по сути публиковал ключ от вашей консоли. Теперь перед отправкой всё маскируется: ключи, токены, cookie, ключи на sk-, 32-символьные hex-строки заменяются на ***"</string>
     <string name="i18n_3859" formatted="false">"• Экспорт диагностики и экспорт логов используют один набор правил маскирования — гораздо шире двух прежних узких правил"</string>
     <string name="i18n_3860" formatted="false">"• Спиннер в «Проверке обновлений» был слишком маленьким (его сжимало в дугу высотой 6dp, как прогресс-бар): теперь полоса занимает всю ширину, а спиннер 36dp по центру; если процент показать нельзя, пустого места больше не остаётся"</string>
-    <string name="i18n_3861" formatted="false">"• В прошлой версии «Проверка окружения выполнения» показывала только пункт «Ядро», а карточки bun и App не появлялись (карточки добавлялись в список дважды, и на второй добавление падало с ошибкой и прерывало работу). Исправлено, теперь показываются все три пункта"</string>
+    <string name="i18n_3861" formatted="false">"• В прошлой версии «Проверка окружения выполнения» показывала только пункт «Ядро», а карточки bun и App не появлялись (карточки добавлялись в список дважды, и при добавлении второй возникала ошибка, прерывавшая работу). Исправлено, теперь показываются все три пункта"</string>
     <string name="i18n_3862" formatted="false">"• В сборке со встроенным bun: кнопка для пункта bun показывает «Загрузка не поддерживается»; пункт App переименован в «Скачать вручную», по нажатию объясняется, почему его нельзя обновить здесь (это заменит встроенную среду выполнения), и даётся ссылка на страницу Release"</string>
     <string name="i18n_3863" formatted="false">"• Прежняя «Совместимость устройства» переименована в «Проверку окружения выполнения»: теперь по отдельности показываются версии и недостающие компоненты для ядра, среды bun и App — сразу видно, что именно не на месте"</string>
     <string name="i18n_3864" formatted="false">"• У каждого пункта есть кнопка загрузки, недостающее можно добрать прямо на этой странице: ядро — через обновление ядра (после установки не нужно переустанавливать App), App — через проверку обновлений (после загрузки автоматически откроется установщик)"</string>
@@ -3920,7 +3920,7 @@
     <string name="i18n_3917" formatted="false">"• Центр поддержания работы в фоне (Настройки → Шлюз): одна страница для всего keep-alive. Переключатели трёх каналов защиты от заморозки (беззвучное аудио / Специальные возможности / плавающий шар), три уровня Root (системный белый список · отдельный страж · загрузочный модуль), live-проверка системных разрешений (уведомления / белый список батареи / фоновые ограничения / фоновый трафик / точные будильники), состояние локального шлюза и статистика самопроверки"</string>
     <string name="i18n_3918" formatted="false">"• В панели быстрых настроек появилась плитка «Magpie шлюз»: запуск и остановка шлюза одним касанием"</string>
     <string name="i18n_3919" formatted="false">"• Кнопка «Проверить» в диалоге о завершении/заморозке теперь ведёт прямо в центр поддержания работы в фоне"</string>
-    <string name="i18n_3920" formatted="false">"• В пакете диагностики ошибок появился раздел «Состояние работы»: был ли нормальным прошлый выход, текущая память / память в фоне, исключение из оптимизации батареи, режим энергосбережения, системные фоновые ограничения, включены ли уведомления, а также последние 15 аномальных выходов (время · версия · память на тот момент · сколько прожил фоновый процесс). Когда пользователь снова сообщает «постоянно убивают», по пакету диагностики можно понять, это сбор памяти, заморозка или падение"</string>
+    <string name="i18n_3920" formatted="false">"• В пакете диагностики ошибок появился раздел «Состояние работы»: был ли нормальным прошлый выход, текущая память / память в фоне, исключение из оптимизации батареи, режим энергосбережения, системные фоновые ограничения, включены ли уведомления, а также последние 15 аномальных выходов (время · версия · память на тот момент · сколько прожил фоновый процесс). Когда пользователь снова сообщает «постоянно убивают», по пакету диагностики можно понять, это выгрузка из памяти, заморозка или падение"</string>
     <string name="i18n_3921" formatted="false">"• Настройки → Шлюз → Условия работы: определяется бренд телефона и по пунктам проверяется, чего не хватает для фоновой работы — исключение из оптимизации батареи, разрешение на уведомления, системные фоновые ограничения, режим энергосбережения, состояние шлюза, плавающий шар; что можно проверить, проверяется, а для недоступного (автозапуск / связанный запуск) по бренду выдаётся конкретный путь и кнопка «Перейти в настройки»"</string>
     <string name="i18n_3922" formatted="false">"• Определение завершения/заморозки: при следующем запуске, если прошлый раз завершился ненормально, показывается пояснение (не отчёт о падении) со списком того, что стоит включить на этом телефоне; при возврате на передний план, если шлюз не отвечает, а процесс жив, выводится подсказка о возможной заморозке"</string>
     <string name="i18n_3923" formatted="false">"• Одинаковые подсказки показываются не чаще раза в 6 часов, чтобы не докучать"</string>
@@ -3934,7 +3934,7 @@
     <string name="i18n_3931" formatted="false">"Спасибо за обновление! Вот что изменилось"</string>
     <string name="i18n_3932" formatted="false">"Исправления"</string>
     <string name="i18n_3933" formatted="false">"Доп. кредиты"</string>
-    <string name="i18n_3934" formatted="false">"Токены"</string>
+    <string name="i18n_3934" formatted="false">"Использование токенов"</string>
     <string name="i18n_3935" formatted="false">"Сообщений"</string>
     <string name="i18n_3936" formatted="false">"Промптов"</string>
     <string name="i18n_3937" formatted="false">"Лимит 5 ч"</string>
@@ -3986,7 +3986,7 @@
     <string name="i18n_3983" formatted="false">"Установка не удалась (неизвестно): "</string>
     <string name="i18n_3984" formatted="false">"Не удалось перезапустить App: "</string>
     <string name="i18n_3985" formatted="false">"[Автовосстановление] Идёт запуск/прогрев ядра, самопроверка по будильнику не перезапускает"</string>
-    <string name="i18n_3986" formatted="false">"[Автовосстановление] Будильник-проба не ответила, передаём самопроверке службы"</string>
+    <string name="i18n_3986" formatted="false">"[Автовосстановление] При проверке по сигналу будильника ответ не получен, передаём самопроверке службы"</string>
     <string name="i18n_3987" formatted="false">"[Автовосстановление] Веб-порт всё ещё слушает, передаём самопроверке службы (без принудительного убийства ядра)"</string>
     <string name="i18n_3988" formatted="false">"[Автовосстановление] Две HTTP-пробы подряд не прошли ("</string>
     <string name="i18n_3989" formatted="false">"[Автовосстановление] Ядро всё ещё в периоде запуска/прогрева, не перезапускаем"</string>
@@ -3995,7 +3995,7 @@
     <string name="i18n_3992" formatted="false">"[Автовосстановление] Процесс ядра жив, но порт недоступен — перезапускаем"</string>
     <string name="i18n_3993" formatted="false">"Плановая очистка: "</string>
     <string name="i18n_3994" formatted="false">" шт., освобождено "</string>
-    <string name="i18n_3995" formatted="false">"B занят обычным файлом: "</string>
+    <string name="i18n_3995" formatted="false">"B занято обычным файлом: "</string>
     <string name="i18n_3996" formatted="false">"Не удалось отложить B в "</string>
     <string name="i18n_3997" formatted="false">"; отмена миграции (данные остаются на месте)"</string>
     <string name="i18n_3998" formatted="false">"Симлинк не создан, B не восстановить; временный каталог остался: "</string>
@@ -4025,7 +4025,7 @@
     <string name="i18n_4022" formatted="false">"Отправлено уведомление-подсказка о проверке фоновых ограничений"</string>
     <string name="i18n_4023" formatted="false">"В фоне "</string>
     <string name="i18n_4024" formatted="false">" с, но недавно уже напоминали; пропуск"</string>
-    <string name="i18n_4025" formatted="false">" с спустя вернулись; отправлено уведомление о восстановлении"</string>
+    <string name="i18n_4025" formatted="false">" с прошло — вернулись, отправлено уведомление о восстановлении"</string>
     <string name="i18n_4026" formatted="false">"Не удалось отправить напоминание: "</string>
     <string name="i18n_4027" formatted="false">"Шлюз готов, синхронизация LAN now="</string>
     <string name="i18n_4028" formatted="false">"Синхронизация LAN успешна want="</string>
@@ -4033,7 +4033,7 @@
     <string name="i18n_4030" formatted="false">") want="</string>
     <string name="i18n_4031" formatted="false">"Синхронизация LAN: ошибка (попытка "</string>
     <string name="i18n_4032" formatted="false">"): "</string>
-    <string name="i18n_4033" formatted="false">"Синхронизация LAN не удалась после 3 попыток; помечено как ожидает синхронизации (повторим при готовности шлюза или входе в настройки)"</string>
+    <string name="i18n_4033" formatted="false">"Синхронизация LAN не удалась и после 3 повторных попыток; помечено как ожидает синхронизации (повторим, когда шлюз будет готов или при входе в настройки)"</string>
     <string name="i18n_4034" formatted="false">"Локальный прокси запущен: http://127.0.0.1:"</string>
     <string name="i18n_4035" formatted="false">"Ошибка accept: "</string>
     <string name="i18n_4036" formatted="false">"Локальный прокси остановлен"</string>
@@ -4103,7 +4103,7 @@
     <string name="i18n_4100" formatted="false">"• Исправлено: автовосстановление ошибочно считало запускающееся ядро «неотвечающим шлюзом» и убивало его; добавлены время ожидания запуска и пауза между перезапусками, ядро не убивается, пока порт ещё слушается"</string>
     <string name="i18n_4101" formatted="false">"• Пока консоль загружается, показывается нативный индикатор, который скрывается только после отрисовки первого экрана — белый экран при загрузке убран"</string>
     <string name="i18n_4102" formatted="false">"• Исправлены остатки китайского и неполные переводы в английском режиме: в описаниях обновлений, подписях карточек меню, строках состояния фоновой работы. Сначала переводятся целые предложения, все записи словаря участвуют в резервной склейке; из описаний обновлений больше не удаляются маркеры перед переводом, карточки меню сначала переводятся, потом сокращаются"</string>
-    <string name="i18n_4103" formatted="false">"• Неудачное английское название страницы «SKILL» заменено на Skills, исправлена парность кавычек в подсказке поиска npm; подсказка кнопки «Нативное меню», внедряемой в веб-страницу, теперь следует языку приложения"</string>
+    <string name="i18n_4103" formatted="false">"• Неудачное английское название страницы «SKILL skills» заменено на Skills, исправлена парность кавычек в подсказке поиска npm; подсказка кнопки «Нативное меню», внедряемой в веб-страницу, теперь следует языку приложения"</string>
     <string name="i18n_4104" formatted="false">"Нативное меню"</string>
     <string name="i18n_4105" formatted="false">"• Новый дизайн нижней панели: аккуратный округлый матовый белый плавающий док, сквозь который больше не видно текст; значок активной страницы поднимается в синем круге с плавной анимацией переключения, белая дымка над панелью убрана"</string>
     <string name="i18n_4106" formatted="false">"• Исправлено: слой белой карточки нижней панели перекрывал значки и подписи, из-за чего панель выглядела пустой; поднятый значок выбранного пункта снова отображается"</string>
@@ -4125,8 +4125,8 @@
     <string name="i18n_4122" formatted="false">"• Нижняя панель поддерживает смахивание: при перетаскивании синий круг выбранной страницы движется за пальцем, после отпускания переход к ближайшей вкладке"</string>
     <string name="i18n_4123" formatted="false">"• Смахивание по панели теперь: значок под пальцем приподнимается (только подсветка, без смены страницы), переход на вкладку — после отпускания"</string>
     <string name="i18n_4124" formatted="false">"• Первая партия правок по аудиту Muse: таблица Zh в английском режиме больше не переводит английский на китайский, поля zh/en в AddProvider берутся по текущему языку, терминология унифицирована (Console / Words to mask / Keep-alive Lab)"</string>
-    <string name="i18n_4125" formatted="false">"• Иммерсивный низ: installDialogInsets больше не считает inset=0 недопустимым значением ресурса (и учитывает IME), нижний лист SheetPanel теперь использует полноэкранное окно с внутренним scrim и прижат к низу"</string>
-    <string name="i18n_4126" formatted="false">"и записывается обратно в плагин вместе с UA браузера."</string>
+    <string name="i18n_4125" formatted="false">"• Иммерсивный низ: installDialogInsets больше не считает inset=0 недопустимым значением и не подменяет его значением из ресурсов (и учитывает IME), нижний лист SheetPanel теперь использует полноэкранное окно с внутренним scrim и прижат к низу"</string>
+    <string name="i18n_4126" formatted="false">"и записываются обратно в плагин вместе с UA браузера."</string>
     <string name="i18n_4127" formatted="false">"• Вторая партия по аудиту английского: промпт ИИ в режиме панели теперь на английском; запрос на странице плагина идёт с текущим языком (en/zh-CN); добавлены пропущенные слова в подсказку домена WebLogin; исправлены переводы 120 words, in person и убраны 35 символов нулевой ширины из английских строк"</string>
     <string name="i18n_4128" formatted="false">"• Исправлена ошибка «нет доступных для проверки аккаунтов» в тесте доступности моделей у провайдеров с ключом (например rely): /api/served/check поддерживает только источники с аккаунтами; если accounts пуст, автоматически выполняется реальный запрос через шлюз"</string>
     <string name="i18n_4129" formatted="false">"• Исправлены неработающие переключатели в диалоге «Автоматический чек-ин»: создаваемый в коде SwitchPill (CompoundButton) не имел clickable, добавлены setClickable(true)+setFocusable(true)"</string>
@@ -4153,18 +4153,18 @@
     <string name="i18n_4150" formatted="false">"• Все диалоги «Хранилища и кэша» теперь используют нижний лист со скруглёнными углами (без системного белого окна), флажки заменены скруглёнными квадратами, исправлены перенос легенды сверху и обрезка метки «можно безопасно освободить»"</string>
     <string name="i18n_4151" formatted="false">"• Записи использования и записи маскирования можно выбирать отдельно для очистки, а также выбрать «сначала копия, затем очистка» или «очистка без копии»; очистка без копии выполняется только после подтверждения с отсчётом 5 секунд"</string>
     <string name="i18n_4152" formatted="false">"• Устранён риск, когда при «сначала копия» исходные записи использования удалялись, даже если запись копии не удалась; если в общий Download записать нельзя, копия автоматически идёт в собственный каталог приложения без разрешений с указанием пути"</string>
-    <string name="i18n_4153" formatted="false">"Очистить всю историю (сначала отметьте категорию)"</string>
-    <string name="i18n_4154" formatted="false">"Очистить всю историю (записей нет)"</string>
+    <string name="i18n_4153" formatted="false">"Очистить всю историю без резервной копии (сначала отметьте категорию)"</string>
+    <string name="i18n_4154" formatted="false">"Очистить всю историю без резервной копии (записей нет)"</string>
     <string name="i18n_4155" formatted="false">", без учёта выбранного периода, отсчёт 5 с)"</string>
     <string name="i18n_4156" formatted="false">"Сначала отметьте категорию для очистки"</string>
     <string name="i18n_4157" formatted="false">"Нет записей для очистки"</string>
-    <string name="i18n_4158" formatted="false">"Очистить всю историю (без учёта периода)"</string>
+    <string name="i18n_4158" formatted="false">"Очистить всю историю без резервной копии (без учёта периода)"</string>
     <string name="i18n_4159" formatted="false">"Без копии · безвозвратное удаление · подтверждение через 5 с"</string>
     <string name="i18n_4160" formatted="false">"Записи использования (все даты)"</string>
     <string name="i18n_4161" formatted="false">"Записи маскирования (все даты)"</string>
     <string name="i18n_4162" formatted="false">"⚠ Резервная копия не создаётся; будут удалены все записи отмеченных категорий (не только старше выбранного срока). Восстановить их нельзя."</string>
-    <string name="i18n_4163" formatted="false">"Очистить всю историю ("</string>
-    <string name="i18n_4164" formatted="false">"• В «Истории использования и маскирования» под исходной кнопкой появилась «Очистить всю историю (без учёта периода)»: игнорирует срок хранения и удаляет всю историю отмеченных категорий, тоже только после подтверждения с отсчётом 5 секунд"</string>
+    <string name="i18n_4163" formatted="false">"Очистить всю историю без резервной копии ("</string>
+    <string name="i18n_4164" formatted="false">"• В «Истории использования и маскирования» под исходной кнопкой появилась «Очистить всю историю без резервной копии (без учёта периода)»: игнорирует срок хранения и удаляет всю историю отмеченных категорий, тоже только после подтверждения с отсчётом 5 секунд"</string>
     <string name="i18n_4165" formatted="false">"Без удаления данных"</string>
     <string name="i18n_4166" formatted="false">"Записи использования старше срока хранения переносятся в официальный каталог архива ядра usage-archive/, ничего не пишется в Download и не удаляется."</string>
     <string name="i18n_4167" formatted="false">"Хранить последние (старое — в архив)"</string>
@@ -4186,7 +4186,7 @@
     <string name="i18n_4183" formatted="false">"В отличие от «Истории» ниже: там данные удаляются по дням; здесь только перемещение в архив, данные остаются навсегда."</string>
     <string name="i18n_4184" formatted="false">"При архивации шлюз ненадолго останавливается и перезапускается (несколько секунд), запросы прерываются — лучше не запускать это во время работающих задач."</string>
     <string name="i18n_4185" formatted="false">"Вручную: нажмите кнопку выше. Автоматически: проверка при запуске приложения или возврате на передний план, не более 3 раз за любые 24 часа (минимум 30 минут между проверками); архивация (с перезапуском шлюза) только при наличии данных старше срока."</string>
-    <string name="i18n_4186" formatted="false">"Свой срок хранения в архиве"</string>
+    <string name="i18n_4186" formatted="false">"Своё число дней хранения до архивации"</string>
     <string name="i18n_4187" formatted="false">"Ожидается к переносу в архив"</string>
     <string name="i18n_4188" formatted="false">"При выполнении шлюз ненадолго останавливается и перезапускается (несколько секунд), запросы к моделям прерываются. После завершения индексы перестроятся автоматически (первое чтение будет чуть медленнее)."</string>
     <string name="i18n_4189" formatted="false">"• В «Хранилище и кэш» над «Автоочисткой» появилась карточка «Архивация журнала использования по времени»: за 3/7/14/30 дней или свой срок старые записи переносятся в официальные части usage-archive/ ядра (без удаления данных и без файлов в Download), обзор за 30 дней / всё по-прежнему их учитывает"</string>
@@ -4212,7 +4212,7 @@
     <string name="i18n_4209" formatted="false">"Следующая автоархивация"</string>
     <string name="i18n_4210" formatted="false">"Сейчас выключено"</string>
     <string name="i18n_4211" formatted="false">"Проверка при следующем возврате на главный экран"</string>
-    <string name="i18n_4212" formatted="false">" при возврате на главный экран"</string>
+    <string name="i18n_4212" formatted="false">" после этого при возврате на главный экран"</string>
     <string name="i18n_4213" formatted="false">"По умолчанию выключено; не чаще раза за «интервал автоархивации»"</string>
     <string name="i18n_4214" formatted="false">"Архивация не завершена:"</string>
     <string name="i18n_4215" formatted="false">"• В «Архивации журнала использования по времени» появился параметр «Интервал автоархивации» (должен быть больше срока хранения, максимум 730 дней): проверка идёт только по наступлении интервала, до него сканирования нет и лимита в 3 раза в день тоже"</string>
@@ -4222,9 +4222,9 @@
     <string name="i18n_4219" formatted="false">"• Исправлено: при отсутствии записей старше срока «Архивировать сейчас» всё равно ненадолго останавливал и перезапускал шлюз; теперь сначала идёт проверка только на чтение, без старых данных сразу возврат (время автоархивации всё равно записывается), шлюз не трогается"</string>
     <string name="i18n_4220" formatted="false">"• Исправлено: после смены срока хранения в «Архивации журнала использования» значение «Ожидается к архивации» не обновлялось и показывало старое; теперь после изменения дней выполняется повторное сканирование с сохранением прокрутки"</string>
     <string name="i18n_4221" formatted="false">"Функция «Центр чек-инов» временно недоступна"</string>
-    <string name="i18n_4222" formatted="false">"Функция «Центр чек-инов» временно отключена из-за мер борьбы с рисками.\n\nМожно поискать в магазине плагинов по словам «котик-путешественник» и «чек-ин» и скачать подходящий плагин."</string>
+    <string name="i18n_4222" formatted="false">"Функция «Центр чек-инов» временно отключена из-за мер борьбы с рисками.\n\nМожно поискать в магазине плагинов по словам «猫猫旅行» и «签到» и скачать подходящий плагин."</string>
     <string name="i18n_4223" formatted="false">"Магазин плагинов"</string>
-    <string name="i18n_4224" formatted="false">"• Встроенная функция «Центр чек-инов» отключена (кнопка «Центр чек-инов» осталась): при нажатии появляется сообщение о временном отключении из-за мер борьбы с рисками и совет поискать в магазине плагинов по словам «котик-путешественник» и «чек-ин»"</string>
+    <string name="i18n_4224" formatted="false">"• Встроенная функция «Центр чек-инов» отключена (кнопка «Центр чек-инов» осталась): при нажатии появляется сообщение о временном отключении из-за мер борьбы с рисками и совет поискать в магазине плагинов по словам «猫猫旅行» и «签到»"</string>
     <string name="i18n_4225" formatted="false">"• Исправлено падение при раскрытии данных аккаунта с баннером «не читается/вход недействителен/ошибка сети» на странице аккаунтов (значение цвета передавалось как индекс цветовой роли, теперь используется ui.textColor)"</string>
     <string name="i18n_4226" formatted="false">"• Новый значок на рабочем столе «Северное сияние ночи»: глубокий обсидиановый фон, бирюзово-фиолетовая дуга сияния и увеличенная белая соро́ка; поддерживаются адаптивный и старый скруглённый значки"</string>
     <string name="i18n_4227" formatted="false">"• Исправлено: на MIUI значок «Северное сияние ночи» показывал сияние тремя полосами — фон и передний план адаптивного значка и старый значок переведены на PNG высокого разрешения, чтобы ошибки растеризации vector в layer-list не влияли; теперь как в макете"</string>
@@ -4233,7 +4233,7 @@
     <string name="i18n_4230" formatted="false">"• Исправлено: страница консоли «Шлюз всё ещё запускается…» после окончания проверки продолжала показывать процесс и не проверяла заново; добавлены общий лимит времени, явное сообщение об окончании текущей попытки и ручной повтор, а повторные нажатия не ставят в очередь ещё один запуск"</string>
     <string name="i18n_4231" formatted="false">"• Исправлено: после освобождения WebView в фоне страница не пересоздавалась при возврате, а параметр «Время освобождения WebView в фоне» сохранял старое значение после выбора"</string>
     <string name="i18n_4232" formatted="false">"• Безопасность данных: созданные изображения и видео больше не показываются в списке очистки кэша; архивация и очистка использования используют восстанавливаемые транзакционные файлы после подтверждения остановки записи шлюзом; ошибка чтения копии больше не считается успехом; неудачное восстановление системной копии полностью откатывается; импорт одноимённого файла больше не очищает исходный"</string>
-    <string name="i18n_4233" formatted="false">"• Исправлено: текст меню фиксированных тёмных тем (Прибор/Тушь) не подходил к светлому фону, обрезался график тренда маскирования за 30 дней, а баланс только в валюте помечался как общие кредиты"</string>
+    <string name="i18n_4233" formatted="false">"• Исправлено: текст меню фиксированных тёмных тем (Прибор/Чернила) не подходил к светлому фону, обрезался график тренда маскирования за 30 дней, а баланс только в валюте помечался как общие кредиты"</string>
     <string name="i18n_4234" formatted="false">"• Исправлены некоторые склеенные английские фразы (хранилище и кэш, маскировка аккаунтов, подсказки архивации, число и род) и поиск на английском в настройках"</string>
     <string name="i18n_4235" formatted="false">"• Фильтры использования теперь влияют и на список «Последние запросы» — строки других провайдеров и моделей больше не показываются; главный переключатель маскирования снова доступен после ошибки сохранения"</string>
     <string name="i18n_4236" formatted="false">"• Восстановление из ZIP теперь входит в блокировку обслуживания, восстановление системной копии продолжается только после подтверждения, что порты шлюза и веб-интерфейса освобождены; незавершённая транзакция архивации восстанавливается до запуска шлюза"</string>
@@ -4241,11 +4241,11 @@
     <string name="i18n_4238" formatted="false">"• Исправлена миграция данных встроенного Bun: разные подпакеты одного scope больше не пропускаются целиком, при ошибке копирования старый каталог сохраняется и удаление прекращается"</string>
     <string name="i18n_4239" formatted="false">"• Исправлено: запоздавший запрос истории маршрутизации перезаписывал текущую страницу — после смены вкладки обратный вызов старого запроса больше не меняет экран"</string>
     <string name="i18n_4240" formatted="false">"• Исправлена гонка при смене периода и фильтров в обзоре и использовании: каждый запрос использует снимок фильтров на момент переключения, поэтому поздние ответы не пишут в чужой кэш и не перерисовывают новый экран"</string>
-    <string name="i18n_4241" formatted="false">"• При переключении режима панели планировщик автовосстановления отменяется; будильник автовосстановления после срабатывания перепроверяет переключатель и состояние панели и больше не ставит себя безусловно"</string>
-    <string name="i18n_4242" formatted="false">"Скрыть аккаунты"</string>
+    <string name="i18n_4241" formatted="false">"• При переключении режима панели отменяются запланированные задачи автовосстановления; получив широковещательное событие, будильник автовосстановления сначала перепроверяет переключатель и состояние панели и только потом решает, перепланировать ли себя"</string>
+    <string name="i18n_4242" formatted="false">"Скрыть имена аккаунтов"</string>
     <string name="i18n_4243" formatted="false">"Имена аккаунтов скрыты"</string>
     <string name="i18n_4244" formatted="false">"Имена аккаунтов снова видны"</string>
-    <string name="i18n_4245" formatted="false">"1 аккаунт · 1 не читается"</string>
+    <string name="i18n_4245" formatted="false">"1 аккаунт · у 1 лимит не читается"</string>
     <string name="i18n_4246" formatted="false">"Сброс примерно через 3 дня"</string>
     <string name="i18n_4247" formatted="false">"Лимит истекает примерно через 3 дня"</string>
     <string name="i18n_4248" formatted="false">"Уже сброшено"</string>
@@ -4277,40 +4277,40 @@
     <string name="i18n_4274" formatted="false">"30 дней назад"</string>
     <string name="i18n_4275" formatted="false">"• Устранено дублирование переключателя авто-чек-ина у одного провайдера (после слияния встроенных и плагинных псевдонимов остаётся одна строка)"</string>
     <string name="i18n_4276" formatted="false">"• Китайские подписи скорости вывода заменены на «средняя скорость вывода / типичная скорость вывода»: среднее и медиана больше не называются пиком"</string>
-    <string name="i18n_4277" formatted="false">"• Страница сбоя консоли сохраняет категорию ошибки запуска и сводку кода выхода, «Просмотр журнала» читает хвост постоянного журнала; после остановки быстрой плитки старый статус готовности на главной сбрасывается"</string>
+    <string name="i18n_4277" formatted="false">"• Страница сбоя консоли сохраняет категорию ошибки запуска и сводку кода выхода, «Просмотр журнала» читает хвост постоянного журнала; после остановки через плитку быстрых настроек старый статус готовности на главной сбрасывается"</string>
     <string name="i18n_4278" formatted="false">"• Восстановление системной резервной копии и восстановление из ZIP теперь идут через общую аренду обслуживания; оценка очистки больших журналов переведена на потоковое сканирование, медиана скорости в обзоре считается прямо по гистограмме; дополнены многие английские строки"</string>
     <string name="i18n_4279" formatted="false">"• В настройки маскирования перенесены переключатели из веб-раздела «Конфиденциальность и безопасность»: сохранение формата ключа, 11 отдельных переключателей категорий персональных данных (SSN / паспорт / IBAN / дата рождения / MAC / серийный номер / единый код социального кредита / пользователь домашнего каталога / имя пользователя и хост / публичный IP / облачные бакеты), нечувствительность слов маскирования к регистру и совпадение только по целому слову"</string>
     <string name="i18n_4280" formatted="false">"• В настройках маскирования добавлены свои правила маскирования: добавление, правка и удаление по префиксу или регулярному выражению (проверка через отдельный интерфейс ядра), при сбое сохранения состояние переключателя откатывается"</string>
     <string name="i18n_4281" formatted="false">"• Всплывающая панель настроек маскирования ограничена 88% высоты экрана и прокручивается внутри, поэтому после добавления множества переключателей нижние слова маскирования и состояние сохранения по-прежнему доступны"</string>
     <string name="i18n_4282" formatted="false">"• В настройках маскирования добавлена карточка мягкого распознавания китайского удостоверения в один клик: записывает мягкое регулярное выражение для 18-значного номера (включая номера без прохождения контрольной цифры) и сразу синхронизирует его со списком своих правил ниже"</string>
-    <string name="i18n_4283" formatted="false">"• Внизу настроек маскирования добавлена песочница маскирования приватности в реальном времени: сворачивается, вызывает локальный интерфейс предпросмотра ядра для проверки текста и показывает рядом безопасный текст, отправляемый вышестоящему сервису, и восстановленный открытый текст клиента, ничего не отправляя провайдерам"</string>
+    <string name="i18n_4283" formatted="false">"• Внизу настроек маскирования добавлена песочница маскирования персональных данных в реальном времени: сворачивается, вызывает локальный интерфейс предпросмотра ядра для проверки текста и показывает рядом безопасный текст, отправляемый вышестоящему сервису, и восстановленный открытый текст клиента, ничего не отправляя провайдерам"</string>
     <string name="i18n_4284" formatted="false">"• Поле ввода слов маскирования теперь постоянно находится внизу списка слов («имена, кодовые имена, имена хостов…» и кнопка «Добавить» рядом); после добавления фокус и клавиатура сохраняются для быстрого ввода подряд, при сбое сохранения введённый текст не теряется"</string>
-    <string name="i18n_4285" formatted="false">"• Исправлена ситуация, когда при отдельном переключении категории персональных данных, сохранении слов маскирования или смене подпереключателя небольшой патч не передавал поля ключа и персональных данных, из-за чего ядро отключало их и даже считало выключенным общий статус маскирования: теперь любое сохранение маскирования сначала читает полные актуальные настройки и отправляет их целиком после слияния"</string>
+    <string name="i18n_4285" formatted="false">"• Исправлена ситуация, когда при отдельном переключении категории персональных данных, сохранении слов маскирования или смене подпереключателя небольшой патч не передавал поля ключа и персональных данных, из-за чего ядро отключало их и даже считало выключенным общий статус маскирования в веб-интерфейсе: теперь любое сохранение маскирования сначала читает полные актуальные настройки и отправляет их целиком после слияния"</string>
     <string name="i18n_4286" formatted="false">"• Показ категорий персональных данных (11 пунктов: SSN, паспорт, IBAN и т. д.) теперь зависит от переключателя «маскировать персональные данные»: включён — показываются, выключен — скрыты, как в веб-разделе «Конфиденциальность и безопасность»"</string>
     <string name="i18n_4287" formatted="false">"• Исправлено: после удаления слова маскирования в настройках оно фактически удалялось, но список не обновлялся (показывалось, что сохранено, а старое слово оставалось на месте до повторного входа) — теперь после успешного сохранения удаления список слов сразу перерисовывается"</string>
     <string name="i18n_4288" formatted="false">"• Исправлены лишние отступы внизу панели настроек маскирования и тёмно-серый навигационный бар, проступавший снизу: теперь иммерсивный светлый фон прилегает к полоске жестов внизу экрана, учитываются только реальные нижний и клавиатурный отступы, высота навигационной панели больше не прибавляется повторно"</string>
-    <string name="i18n_4289" formatted="false">"• Исправлено: в песочнице маскирования приватности после нажатия «смоделировать поток маскирования и восстановления» не показывались две карточки результатов ниже (безопасный текст для вышестоящего сервиса и восстановленный открытый текст у клиента) — дочерние карточки не добавлялись в горизонтальный контейнер"</string>
-    <string name="i18n_4290" formatted="false">"• Новый значок рабочего стола: мультяшный дизайн «стикер с белой кромкой · контурная милая сойка» (круглая упитанная сойка с оранжевым клювиком и аккуратным длинным хвостом); заменяет фон и передний план адаптивного значка и старый скруглённый значок"</string>
+    <string name="i18n_4289" formatted="false">"• Исправлено: в песочнице маскирования персональных данных после нажатия «смоделировать поток маскирования и восстановления» не показывались две карточки результатов ниже (безопасный текст для вышестоящего сервиса и восстановленный открытый текст у клиента) — дочерние карточки не добавлялись в горизонтальный контейнер"</string>
+    <string name="i18n_4290" formatted="false">"• Новый значок рабочего стола: мультяшный дизайн «стикер с белой кромкой · контурная милая сорока» (круглая упитанная сорока с оранжевым клювиком и аккуратным длинным хвостом); заменяет фон и передний план адаптивного значка и старый скруглённый значок"</string>
     <string name="i18n_4291" formatted="false">"• В правила версий добавлен локальный -dev.N: для локальных тестов используется 1.8.542-dev.N, чтобы не занимать официальный номер; versionCode с номером dev корректно устанавливается поверх"</string>
-    <string name="i18n_4292" formatted="false">"• Новые значки строки состояния и уведомлений: добавлена отдельная монохромная векторная иконка-силуэт сойки вместо системной стрелки загрузки, которую MIUI подменяла квадратом значка приложения; уведомление о работе, напоминание о поддержке активности и тихое уведомление теперь единообразно показывают новый знак сойки"</string>
+    <string name="i18n_4292" formatted="false">"• Новые значки строки состояния и уведомлений: добавлена отдельная монохромная векторная иконка-силуэт сороки вместо системной стрелки загрузки, которую MIUI подменяла квадратом значка приложения; уведомление о работе, напоминание о поддержке активности и тихое уведомление теперь единообразно показывают новый знак сороки"</string>
     <string name="i18n_4293" formatted="false">"• Из установочного пакета удалён оставшийся от старой версии растровый значок чёрной птицы на белом фоне ic_magpie_bird.png (исторический мёртвый ресурс без единой ссылки в репозитории, больше не включается в APK)"</string>
-    <string name="i18n_4294" formatted="false">"• Свой значок плавающего шарика переведён на новый значок рабочего стола №10 «стикер с белой кромкой, милая сойка» (круглая обрезка с заполнением, старая векторная птица на белом круге больше не показывается); запасной значок при сбое загрузки картинки из галереи тоже обновлён"</string>
-    <string name="i18n_4295" formatted="false">"• Аватар бренда в левом верхнем углу заменён текущим значком рабочего стола (мультяшная сойка-стикер с белой кромкой, скруглённый значок); в обычной верхней панели и в минималистичном режиме обновлено синхронно, длинное нажатие для своей верхней панели сохранено"</string>
-    <string name="i18n_4296" formatted="false">"• В тёмной теме аватар в левом верхнем углу больше не бьёт по глазам: добавлен значок милой сойки на тёмно-угольном сине-сером фоне (#202A3B), тёмная тема переключает его сама; в светлой теме остаётся прежний молочно-белый значок, сам значок рабочего стола не меняется"</string>
-    <string name="i18n_4297" formatted="false">"Включено по умолчанию; автоархивация выполняется не чаще раза в «интервал автоархивации» дней, при сбое — не более 5 повторов в сутки"</string>
-    <string name="i18n_4298" formatted="false">"• Автоматическая архивация по времени включена по умолчанию: сохраняются последние 14 дней, интервал автоархивации — 15 дней (после обновления прежние пользователи проверяют при первом открытии главной страницы, и при наличии просроченных записей архивация идёт сама)"</string>
+    <string name="i18n_4294" formatted="false">"• Свой значок плавающего шарика переведён на новый значок рабочего стола №10 «стикер с белой кромкой, милая сорока» (круглая обрезка с заполнением, старая векторная птица на белом круге больше не показывается); запасной значок при сбое загрузки картинки из галереи тоже обновлён"</string>
+    <string name="i18n_4295" formatted="false">"• Аватар бренда в левом верхнем углу заменён текущим значком рабочего стола (мультяшная сорока-стикер с белой кромкой, скруглённый значок); в обычной верхней панели и в минималистичном режиме обновлено синхронно, длинное нажатие для своей верхней панели сохранено"</string>
+    <string name="i18n_4296" formatted="false">"• В тёмной теме аватар в левом верхнем углу больше не бьёт по глазам: добавлен значок милой сороки на тёмно-угольном сине-сером фоне (#202A3B), тёмная тема переключает его сама; в светлой теме остаётся прежний молочно-белый значок, сам значок рабочего стола не меняется"</string>
+    <string name="i18n_4297" formatted="false">"Включено по умолчанию; автоархивация выполняется не чаще одного раза за заданный интервал автоархивации (в днях), при сбое — не более 5 повторов в сутки"</string>
+    <string name="i18n_4298" formatted="false">"• Автоматическая архивация по времени включена по умолчанию: сохраняются последние 14 дней, интервал автоархивации — 15 дней (после обновления приложение само проверяет при первом возврате на главную страницу и при наличии просроченных записей архивирует их)"</string>
     <string name="i18n_4299" formatted="false">"• В автоархивацию добавлена защита совместимости форматов: перед архивацией проверяются поле времени в usage.jsonl и формат фрагментов usage-archive; до и после архивации объём сверяется через /api/usage, при расхождении выполняется откат; при сбое — не более 5 повторов в сутки вместо бесконечных повторов каждые 30 минут"</string>
-    <string name="i18n_4300" formatted="false">"• На странице загрузки консоли добавлен 30-секундный отсчёт: над тремя кнопками показываются круговой индикатор и отсчёт 30S внутри кольца; если к моменту окончания загрузки так и нет, приложение само проверяет проблемы и перечисляет их, подсказывая «можно нажать повторить или перезапустить приложение и войти снова»"</string>
+    <string name="i18n_4300" formatted="false">"• На странице загрузки консоли добавлен 30-секундный отсчёт: над тремя кнопками показываются круговой индикатор и отсчёт 30S внутри кольца; если по истечении 30 секунд страница так и не загрузилась, приложение само проверяет проблемы и перечисляет их, подсказывая «можно нажать повторить или перезапустить приложение и войти снова»"</string>
     <string name="i18n_4301" formatted="false">"• Исправлены пять замечаний по UI из проверки: нижний отступ карточки аккаунта без полосы лимита теперь совпадает с карточкой с полосой и выровнен по краю (U03); на малых экранах и при крупном шрифте у кнопки аккаунта отдельная зона 48dp с переносом строки, полоса периода уступает место значку и прокручивается по горизонтали, зона переключателя маскирования расширена до 48dp (U04); множитель шрифта приведён к одному алгоритму и отображается итоговым значением (U05); меню фильтра маскирования ограничено по высоте по числу строк и позиционируется вверх или вниз (U06); контраст мелкого светлого текста усилен выше 4.5:1, круглая кнопка нижней панели следует акцентному цвету темы (U07)"</string>
     <string name="i18n_4302" formatted="false">"• Рукоятка перетаскивания из шести точек справа на карточке провайдера аккаунта заменена более тонким, частым и светло-серым точечным узором: выглядит легче, а зона удержания для перетаскивания сохранена"</string>
     <string name="i18n_4303" formatted="false">"• Нижняя строка действий сводной карточки аккаунта теперь состоит из трёх капсул одинаковой высоты и рамки «Скрыть / Чек-ин / Настройки», равномерно делящих всю строку (больше не одинокий значок глаза слева, высота кнопок 38dp)"</string>
     <string name="i18n_4304" formatted="false">"• В настройках маскирования добраны переключатели веб-раздела «Конфиденциальность и безопасность»: сохранение формата ключа, 11 отдельных переключателей категорий персональных данных, нечувствительность слов маскирования к регистру и совпадение только по целому слову, а также свои правила маскирования (префикс / регулярное выражение)"</string>
-    <string name="i18n_4305" formatted="false">"• В настройках маскирования появилось добавление в один клик мягкого распознавания китайского удостоверения и локальная песочница маскирования приватности в реальном времени: рядом показываются замаскированный текст и восстановленный открытый текст клиента, ничего не отправляется провайдерам"</string>
+    <string name="i18n_4305" formatted="false">"• В настройках маскирования появилось добавление в один клик мягкого распознавания китайского удостоверения и локальная песочница маскирования персональных данных в реальном времени: рядом показываются замаскированный текст и восстановленный открытый текст клиента, ничего не отправляется провайдерам"</string>
     <string name="i18n_4306" formatted="false">"• Журнал использования поддерживает архивацию по времени: старые записи старше срока хранения переносятся в фрагменты usage-archive (данные не удаляются); возможна ручная архивация или автоматическая по расписанию"</string>
     <string name="i18n_4307" formatted="false">"• Анализ хранилища вырос до целой страницы «Хранилище и кэш» с прямым входом с главной страницы настроек; можно отдельно отмечать очистку записей использования и истории маскирования, очищать по сроку хранения или всё сразу, а очистка без резервной копии требует подтверждения с отсчётом 5 секунд"</string>
     <string name="i18n_4308" formatted="false">"• Нижняя навигационная панель стала плавающим капсульным доком: у выбранного значка синяя круглая кнопка приподнята; можно скользить по панели влево и вправо — значок под пальцем приподнимается для предпросмотра, а при отпускании открывается соответствующая страница"</string>
     <string name="i18n_4309" formatted="false">"• На странице аккаунтов добавлен глазок скрытия имени: нажатие маскирует имя аккаунта, в скрытом состоянии показывается перечёркнутый глаз, повторное нажатие возвращает имя"</string>
-    <string name="i18n_4310" formatted="false">"• Значок рабочего стола обновлён до «стикер с белой кромкой · контурная милая сойка», аватар в левом верхнем углу, аватар для тёмной темы и значок плавающего шарика обновлены синхронно; в строке состояния и уведомлениях теперь отдельный векторный значок-силуэт сойки"</string>
+    <string name="i18n_4310" formatted="false">"• Значок рабочего стола обновлён до «стикер с белой кромкой · контурная милая сорока», аватар в левом верхнем углу, аватар для тёмной темы и значок плавающего шарика обновлены синхронно; в строке состояния и уведомлениях теперь отдельный векторный значок-силуэт сороки"</string>
     <string name="i18n_4311" formatted="false">"• На странице загрузки консоли добавлен отсчёт 30 секунд: если по истечении времени загрузки так и нет, приложение само диагностирует и перечисляет проблемы, предлагая повторить или перезапустить приложение"</string>
     <string name="i18n_4312" formatted="false">"• Вход в переключение языка перенесён на страницу «Настройки» главного меню; английский режим продолжает дополняться: примечания к обновлению, подзаголовки меню, строки состояния, кнопки внедрения в веб-страницы и термины"</string>
     <string name="i18n_4313" formatted="false">"• Автоархивация по времени включена по умолчанию (хранятся последние 14 дней, интервал автоархивации 15 дней); перед архивацией проверяется совместимость формата журнала и фрагментов, до и после архивации объём сверяется через /api/usage, при расхождении выполняется откат, при сбое — не более 5 повторов в сутки"</string>
@@ -4318,7 +4318,7 @@
     <string name="i18n_4315" formatted="false">"• Исправлено зависание уведомления на «Запуск шлюза…»: шлюз считается готовым, как только его порт доступен или проходит проверка HTTP"</string>
     <string name="i18n_4316" formatted="false">"• Исправлено: переключение одного пункта в настройках маскирования могло заодно отключить маскирование ключей или персональных данных — теперь любое сохранение читает полные настройки и отправляет их после слияния; исправлены также отсутствие обновления списка после удаления слова маскирования, невидимые карточки результатов песочницы и лишний отступ внизу панели"</string>
     <string name="i18n_4317" formatted="false">"• Исправлены неработающий переключатель авто-чек-ина, вылет при раскрытии баннера ошибки на странице аккаунтов и отсутствие отката при сбое сохранения настроек"</string>
-    <string name="i18n_4318" formatted="false">"• Исправлен ряд проблем стабильности: тайм-аут ожидания консоли и освобождение с пересозданием фона, согласованность миграции данных и статистики использования, гонки фильтров истории маршрутизации и использования, автоматическое восстановление расписания панели"</string>
+    <string name="i18n_4318" formatted="false">"• Исправлен ряд проблем стабильности: тайм-аут ожидания консоли и освобождение WebView в фоне и его пересоздание, согласованность миграции данных и статистики использования, гонки фильтров истории маршрутизации и использования, планирование автовосстановления панели"</string>
     <string name="i18n_4319" formatted="false">"• Исправлены оставшиеся с проверки проблемы интерфейса: зоны нажатия и перенос строк на малых экранах и при крупном шрифте, единый множитель шрифта, ограничение высоты и позиционирование меню фильтра, контраст светлого текста, а также рукоятка перетаскивания и расположение строки действий сводной карточки на странице аккаунтов"</string>
     <string name="i18n_4320" formatted="false">"• Из приложения удалён центр чек-инов: кнопка «Центр чек-инов» осталась, по нажатию показывается, что функция временно отключена, и предлагается поискать в магазине плагинов плагины «Кошка-путешественница», «чек-ин» и другие"</string>
     <string name="i18n_4321" formatted="false">"• Удалена вложенная страница «Файлы и хранилище»: на главной странице настроек теперь сразу видны «Файловый менеджер» и «Хранилище и кэш»"</string>
@@ -4352,7 +4352,7 @@
     <string name="i18n_4349" formatted="false">"Основной · ответил"</string>
     <string name="i18n_4350" formatted="false">" сеансов"</string>
     <string name="i18n_4351" formatted="false">"Сеанс"</string>
-    <string name="i18n_4352" formatted="false">"• На страницу маршрутизации перенесено содержимое фоновой страницы маршрутизации: карточки окна контекста каждого сеанса (название, Agent, tokens / окно, процент, полоса прогресса, по нажатию — подробности контекста); в список запросов добавлены задержка первого токена и скорость вывода в token/с"</string>
+    <string name="i18n_4352" formatted="false">"• На страницу маршрутизации перенесено содержимое страницы маршрутизации веб-консоли: карточки окна контекста каждого сеанса (название, Agent, tokens / окно, процент, полоса прогресса, по нажатию — подробности контекста); в список запросов добавлены задержка первого токена и скорость вывода в token/с"</string>
     <string name="i18n_4353" formatted="false">"• Интерфейс страницы маршрутизации переведён на вариант C (минималистичная временная шкала + точки узлов + сетка лимитов 2×2), цветовая схема — светло-синяя тема варианта A"</string>
     <string name="i18n_4354" formatted="false">"• Цветная полоса прогресса между двумя верхними узлами страницы маршрутизации заменена тонкой светло-синей пунктирной линией с эффектом течения"</string>
     <string name="i18n_4355" formatted="false">"• Кнопка «назад» в консоли теперь передаётся встроенной в ядро обработке истории веб-страниц (webback.js) и возвращает по шагам; старая логика внедрённого закрытия панели удалена, чтобы не дублировать обработку событий возврата ядра"</string>
@@ -4360,7 +4360,7 @@
     <string name="i18n_4357" formatted="false">"Сервер перегружен"</string>
     <string name="i18n_4358" formatted="false">"Повторите позже"</string>
     <string name="i18n_4359" formatted="false">"Ограничение частоты"</string>
-    <string name="i18n_4360" formatted="false">"• Исправлено: когда в фоне маршрутизации уже была ошибка (например, 502 — сервер перегружен, ограничение частоты, исчерпан лимит с обратным отсчётом восстановления), нативный интерфейс всё ещё показывал «отвечает / ответил» — теперь синхронно показываются состояние паузы восстановления, конкретная ошибка и обратный отсчёт, карточка становится красной; после окончания повторной попытки всё восстанавливается само"</string>
+    <string name="i18n_4360" formatted="false">"• Исправлено: когда бэкенд маршрутизации уже сообщал об ошибке (например, 502 — сервер перегружен, ограничение частоты, исчерпан лимит с обратным отсчётом восстановления), нативный интерфейс всё ещё показывал «отвечает / ответил» — теперь синхронно показываются состояние паузы восстановления, конкретная ошибка и обратный отсчёт, карточка становится красной; после окончания повторной попытки всё восстанавливается само"</string>
     <string name="i18n_4361" formatted="false">"• Исправлено отображение остатка кредитов в процентах как 0% на странице маршрутизации (использовалось не то поле использования); также убрана половина пустого места справа на карточке при одном лимите — один пункт сам занимает всю строку"</string>
     <string name="i18n_4362" formatted="false">"Прокси недоступен"</string>
     <string name="i18n_4363" formatted="false">"Сбой · повтор"</string>
@@ -4381,8 +4381,8 @@
     <string name="i18n_4378" formatted="false">"Бесплатные вперёд: сначала используются бесплатные модели, не расходующие лимит подписки или кредиты, платные включаются, только если бесплатные недоступны."</string>
     <string name="i18n_4379" formatted="false">"Сначала бесплатный лимит"</string>
     <string name="i18n_4380" formatted="false">"Сначала бесплатный лимит: приоритет у бесплатного тарифа или бесплатного лимита, который скоро сгорит; платные модели подключаются, только когда бесплатный лимит исчерпан."</string>
-    <string name="i18n_4381" formatted="false">"Использовать до истечения"</string>
-    <string name="i18n_4382" formatted="false">"Использовать до истечения: сначала берётся аккаунт с наибольшим остатком лимита в час и близким сроком окончания; после исчерпания или сбоя следующий выбирается по тому же правилу."</string>
+    <string name="i18n_4381" formatted="false">"Использовать по одному до истечения лимита"</string>
+    <string name="i18n_4382" formatted="false">"Использовать по одному до истечения лимита: сначала берётся аккаунт с наибольшим остатком лимита в час и близким сроком окончания; после исчерпания или сбоя следующий выбирается по тому же правилу."</string>
     <string name="i18n_4383" formatted="false">"Ручной выбор"</string>
     <string name="i18n_4384" formatted="false">"Ручной выбор: все запросы всегда идут к модели, выбранной на карточке этой группы."</string>
     <string name="i18n_4385" formatted="false">"По весам"</string>
