@@ -359,58 +359,16 @@ final class TraceLog {
         });
     }
 
-    /** 时间列宽：第一行时间占位、第二行信息缩进都靠它，改一处两处同步。 */
-    private static final float TIME_COL_DP = 62f;
-
-    /** 一条请求：时刻 + 模型 + 耗时 / 下面一行 供应商 · Agent · token · 费用。 */
+    /** 一条请求：卡片，含 时间/AGENT/状态/请求模型/实际模型/供应商·账号/输入/输出/费用/耗时/首字/速度；放不下自动换行。 */
     private View row(JSONObject r) {
         LinearLayout box = ui.column();
-        // 同质重复项不用卡片：透明底、无阴影、无发光，靠底部发丝线分隔。
-        // 每条都加 elevation 会让一屏出现十几个视觉焦点，列表一长就糊成一片。
-        box.setBackground(null);
-        box.setElevation(0);
-        box.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), 0);
+        box.setBackground(ui.card(18f));
+        box.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        blp.bottomMargin = 0;
+        blp.bottomMargin = ui.dp(10);
         box.setLayoutParams(blp);
 
-        LinearLayout line = ui.row();
-        String time = NativeData.stamp(NativeData.str(r, "time", ""));
-        TextView t = ui.mono(time.isEmpty() ? "--:--" : time, 10, M3.ON_SURFACE_VARIANT);
-        t.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(TIME_COL_DP),
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-        line.addView(t);
-
-        String model = NativeData.str(r, "model", "?");
-        TextView m = ui.text(model, Ui.SP_CAPTION, M3.ON_SURFACE, false);
-        m.setSingleLine(true);
-        m.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
-        line.addView(m, ui.weight(1));
-
-        // 缓存命中率：取 usage(0) 的 in/out/cache_read；无数据/分母<=0 不显示
-        org.json.JSONArray usage = NativeData.arr(r, "usage");
-        org.json.JSONObject u0 = usage.length() > 0 ? usage.optJSONObject(0) : null;
-        double cacheHit = CacheHit.pct(u0);
-        if (cacheHit >= 0) {
-            TextView ch = ui.text("缓存 " + NativeData.percent(cacheHit), 10,
-                    M3.ON_SURFACE_VARIANT, false);
-            LinearLayout.LayoutParams chlp = ui.wrap();
-            chlp.leftMargin = ui.dp(8);
-            line.addView(ch, chlp);
-        }
-
-        int status = NativeData.num(r, "status");
-        long ms = (long) NativeData.dec(r, "ms");
-        if (status >= 400) {
-            line.addView(ui.pill(String.valueOf(status), M3.ERROR_CONTAINER,
-                    M3.ON_ERROR_CONTAINER));
-        } else if (ms > 0) {
-            line.addView(ui.text(NativeData.ms(ms), 10.5f, M3.ON_SURFACE_VARIANT, false));
-        }
-        box.addView(line);
-
-        // 点一行看上下文窗口（网页上也是点开的；请求条不挂内联展开器）
         box.setClickable(true);
         box.setFocusable(true);
         box.setOnClickListener(v -> {
@@ -420,97 +378,391 @@ final class TraceLog {
         });
         box.setTag(r);
 
-        // 第二行：供应商 · agent · token · 费用
-        // 四个字段如果全用同一个灰、同一个字号，用户想找「这条花了多少钱」得从头扫。
-        // 所以供应商/agent 保持弱灰，token 和费用提亮一档，一眼能定位。
-        StringBuilder sb = new StringBuilder();
-        int tokStart = -1, tokEnd = -1, costStart = -1, costEnd = -1;
+        int status = NativeData.num(r, "status");
+        boolean canceled = NativeData.flag(r, "canceled");
+        boolean done = NativeData.flag(r, "done");
+        boolean bad = status >= 400 || canceled;
+
+        // ---- 顶行：时间 · AGENT · 状态 ----
+        LinearLayout top = ui.row();
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView t = ui.mono(clockText(NativeData.str(r, "time", "")), 10.5f, M3.ON_SURFACE_VARIANT);
+        top.addView(t);
+
+        String agentId = NativeData.str(r, "agent", "");
+        String agentName = agentDisplay(agentId);
+        TextView agIcon = ui.text(ProviderIcons.initial(agentName), 9.5f, M3.ON_TERTIARY_CONTAINER, true);
+        agIcon.setGravity(Gravity.CENTER);
+        agIcon.setBackground(ui.round(ui.col(M3.TERTIARY_CONTAINER), 99f));
+        LinearLayout.LayoutParams aglp = new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20));
+        aglp.leftMargin = ui.dp(8);
+        top.addView(agIcon, aglp);
+
+        TextView agName = ui.text(agentName, Ui.SP_BODY_LG, M3.ON_SURFACE, true);
+        agName.setSingleLine(true);
+        agName.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams anlp = ui.weight(1f);
+        anlp.leftMargin = ui.dp(8);
+        top.addView(agName, anlp);
+
+        String stStr;
+        if (status > 0) {
+            stStr = String.valueOf(status);
+        } else if (canceled) {
+            stStr = I18n.t("已取消");
+        } else if (!done) {
+            stStr = I18n.t("进行中");
+        } else {
+            stStr = "";
+        }
+        if (!stStr.isEmpty()) {
+            View dot = new View(host);
+            dot.setBackground(ui.round(ui.col(bad ? M3.ERROR : M3.TERTIARY), 99f));
+            top.addView(dot, new LinearLayout.LayoutParams(ui.dp(8), ui.dp(8)));
+            TextView st = ui.textColor(stStr, Ui.SP_CAPTION,
+                    ui.col(bad ? M3.ERROR_TEXT : M3.TERTIARY_TEXT), true);
+            LinearLayout.LayoutParams stlp = ui.wrap();
+            stlp.leftMargin = ui.dp(6);
+            top.addView(st, stlp);
+        }
+        box.addView(top);
+
+        // ---- 请求模型 / 实际模型（两列并排，各自可换行） ----
+        LinearLayout modelRow = ui.row();
+        modelRow.setGravity(Gravity.TOP);
+        LinearLayout.LayoutParams mlp = ui.matchWrap(12);
+        modelRow.setLayoutParams(mlp);
+        String reqModel = NativeData.str(r, "model", "?");
+        String served = servedModel(r);
+        modelRow.addView(kvColumn("请求模型", reqModel), ui.weight(1f));
+        LinearLayout.LayoutParams second = ui.weight(1f);
+        second.leftMargin = ui.dp(12);
+        modelRow.addView(kvColumn("实际模型", served), second);
+        box.addView(modelRow);
+
+        // ---- 供应商 · 账号 ----
         String provider = NativeData.str(r, "provider", "");
-        if (!provider.isEmpty()) {
-            sb.append(I18n.t(NativeData.pretty(provider)));
+        JSONObject pick = pickedOrder(r);
+        String provName = pick == null ? NativeData.pretty(provider)
+                : NativeData.str(pick, "name", NativeData.pretty(provider));
+        if (provName == null || provName.isEmpty()) {
+            provName = NativeData.pretty(provider);
         }
-        String agent = NativeData.str(r, "agent", "");
-        if (!agent.isEmpty()) {
-            if (sb.length() > 0) {
-                sb.append(" · ");
+        String iconName = pick == null ? "" : NativeData.str(pick, "icon", "");
+        String preset = pick == null ? "" : NativeData.str(pick, "preset", "");
+        android.graphics.drawable.Drawable pIcon =
+                ProviderIcons.drawable(host, iconName, provider, preset);
+        String who = pick == null ? "" : NativeData.str(pick, "who", "");
+        if (who.isEmpty() && pick != null) {
+            who = NativeData.str(pick, "user", "");
+        }
+        String kind = pick == null ? "" : NativeData.str(pick, "kind", "");
+
+        LinearLayout.LayoutParams wlbl = ui.matchWrap(12);
+        box.addView(ui.text("供应商 · 账号", Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false), wlbl);
+
+        FlowLayout whoFlow = new FlowLayout(host, ui.dp(10), ui.dp(6));
+        LinearLayout provUnit = ui.row();
+        if (pIcon != null) {
+            android.widget.ImageView iv = new android.widget.ImageView(host);
+            iv.setImageDrawable(pIcon);
+            iv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+            provUnit.addView(iv, new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16)));
+        }
+        TextView pn = ui.text(provName, Ui.SP_BODY, M3.ON_SURFACE, true);
+        LinearLayout.LayoutParams pnlp = ui.wrap();
+        pnlp.leftMargin = ui.dp(5);
+        provUnit.addView(pn, pnlp);
+        whoFlow.addView(provUnit);
+
+        if (!who.isEmpty()) {
+            TextView wv = ui.text(who, Ui.SP_BODY, M3.ON_SURFACE_VARIANT, true);
+            whoFlow.addView(wv);
+        }
+        if (!kind.isEmpty()) {
+            String kindText = "key".equals(kind) ? I18n.t("密钥") : ("account".equals(kind) ? I18n.t("账号") : "");
+            if (!kindText.isEmpty()) {
+                whoFlow.addView(badge(kindText, false));
             }
-            sb.append(I18n.t(agent));
         }
-        // 思考强度：网页上是 `medium → high`（请求档位 → 实际用的档位）。
-        // 只有两个都有且不同才显示；相同就写一个，都没有就不写。
         String effort = NativeData.effortLabel(r);
         if (!effort.isEmpty()) {
-            if (sb.length() > 0) {
-                sb.append(" · ");
-            }
-            sb.append(I18n.t(effort));
+            whoFlow.addView(badge(effort, false));
         }
+        box.addView(whoFlow);
+
+        // ---- 数值行：输入/输出/费用/耗时/首字/速度（放不下自动换行） ----
+        FlowLayout nums = new FlowLayout(host, ui.dp(16), ui.dp(8));
+        LinearLayout.LayoutParams nlp = ui.matchWrap(12);
+        nums.setLayoutParams(nlp);
+
+        org.json.JSONArray usage = NativeData.arr(r, "usage");
+        org.json.JSONObject u0 = usage.length() > 0 ? usage.optJSONObject(0) : null;
+        long inWhole = 0;
+        long outTok = 0;
+        if (u0 != null) {
+            long in = NativeData.lng(u0, "in");
+            long cr = NativeData.lng(u0, "cache_read");
+            long cw = NativeData.lng(u0, "cache_write");
+            inWhole = in + cr + cw;
+            outTok = NativeData.lng(u0, "out");
+        }
+        if (outTok <= 0) {
+            outTok = NativeData.lng(r, "out");
+        }
+        if (inWhole <= 0) {
+            long total = NativeData.lng(r, "tokens");
+            if (total > 0) {
+                inWhole = Math.max(0, total - outTok);
+            }
+        }
+        long ms = (long) NativeData.dec(r, "ms");
         long ttft = ttftOf(r);
-        if (ttft > 0) {
-            if (sb.length() > 0) {
-                sb.append(" · ");
-            }
-            sb.append("首字 ").append(NativeData.ms(ttft));
-        }
         long speed = speedOfRow(r, ttft);
-        if (speed > 0) {
-            if (sb.length() > 0) {
-                sb.append(" · ");
-            }
-            sb.append(speed).append(" token/秒");
-        }
-        int tokens = NativeData.num(r, "tokens");
-        if (tokens > 0) {
-            if (sb.length() > 0) {
-                sb.append(" · ");
-            }
-            tokStart = sb.length();
-            sb.append(NativeData.tokens(tokens)).append(" token");
-            tokEnd = sb.length();
-        }
         double cost = NativeData.dec(r, "cost");
-        if (cost > 0) {
-            if (sb.length() > 0) {
-                sb.append(" · ");
+
+        if (bad) {
+            nums.addView(metric("输入（含缓存）", "—", M3.ON_SURFACE));
+            nums.addView(metric("输出", "—", M3.ON_SURFACE));
+            nums.addView(metric("费用", "—", M3.ON_SURFACE));
+            nums.addView(metric("耗时", "—", M3.ON_SURFACE));
+            StringBuilder note = new StringBuilder();
+            if (canceled) {
+                note.append(I18n.t("已取消"));
+                if (status > 0) {
+                    note.append(" · ").append(I18n.t("上游")).append(" ").append(status);
+                }
+            } else {
+                note.append(I18n.t("失败"));
+                if (status > 0) {
+                    note.append(" · ").append(status);
+                }
             }
-            costStart = sb.length();
-            sb.append(NativeData.cost(cost));
-            costEnd = sb.length();
+            nums.addView(metric("", note.toString(), bad ? M3.ERROR_TEXT : M3.ON_SURFACE_VARIANT));
+        } else {
+            nums.addView(metric("输入（含缓存）", inWhole > 0 ? NativeData.tokens(inWhole) : "—", M3.ON_SURFACE));
+            nums.addView(metric("输出", outTok > 0 ? NativeData.count(outTok) : "—", M3.ON_SURFACE));
+            nums.addView(metric("费用", cost > 0 ? NativeData.cost(cost) : "—", M3.TERTIARY_TEXT));
+            LinearLayout timeItem = ui.row();
+            TextView tk = ui.text("耗时", Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+            timeItem.addView(tk);
+            TextView tv = ui.textColor(ms > 0 ? NativeData.ms(ms) : "—", Ui.SP_BODY, ui.col(M3.ON_SURFACE), true);
+            LinearLayout.LayoutParams tlp = ui.wrap();
+            tlp.leftMargin = ui.dp(6);
+            timeItem.addView(tv, tlp);
+            if (ttft > 0) {
+                TextView ft = ui.text("首字 " + NativeData.ms(ttft), Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+                LinearLayout.LayoutParams flp = ui.wrap();
+                flp.leftMargin = ui.dp(8);
+                timeItem.addView(ft, flp);
+            }
+            nums.addView(timeItem);
+            nums.addView(metric("速度", speed > 0 ? speed + " token/秒" : "—", M3.PRIMARY));
         }
-        if (sb.length() > 0) {
-            android.text.SpannableStringBuilder rich =
-                    new android.text.SpannableStringBuilder(sb.toString());
-            int strong = ui.col(M3.ON_SURFACE);
-            if (tokStart >= 0) {
-                rich.setSpan(new android.text.style.ForegroundColorSpan(strong),
-                        tokStart, tokEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        box.addView(nums);
+
+        return box;
+    }
+
+    /** 小标签：K-V 列（label 上，value 下，value 可换行）。 */
+    private View kvColumn(String label, String value) {
+        LinearLayout col = ui.column();
+        col.addView(ui.text(label, Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false));
+        TextView v = ui.text(value == null || value.isEmpty() ? "—" : value, Ui.SP_BODY, M3.ON_SURFACE, true);
+        v.setSingleLine(false);
+        v.setEllipsize(null);
+        LinearLayout.LayoutParams lp = ui.matchWrap(4);
+        v.setLayoutParams(lp);
+        col.addView(v);
+        return col;
+    }
+
+    /** 数字指标小项：label + value 横排，作为 FlowLayout 子项。 */
+    private View metric(String label, String value, int valueRole) {
+        LinearLayout item = ui.row();
+        if (label != null && !label.isEmpty()) {
+            item.addView(ui.text(label, Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false));
+        }
+        TextView v = ui.textColor(value, Ui.SP_BODY, ui.col(valueRole), true);
+        v.setFontFeatureSettings("tnum");
+        LinearLayout.LayoutParams lp = ui.wrap();
+        if (label != null && !label.isEmpty()) {
+            lp.leftMargin = ui.dp(6);
+        }
+        item.addView(v, lp);
+        return item;
+    }
+
+    private TextView badge(String text, boolean accent) {
+        TextView b = ui.text(text, 9.5f,
+                accent ? M3.ON_PRIMARY_CONTAINER : M3.ON_SURFACE_VARIANT, true);
+        b.setPadding(ui.dp(8), ui.dp(2), ui.dp(8), ui.dp(2));
+        b.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGH), 8f,
+                ui.col(M3.OUTLINE_VARIANT), 1f));
+        return b;
+    }
+
+    /** 实际模型：route.served → 最后一条 try.served → route.model。 */
+    private static String servedModel(JSONObject r) {
+        String served = NativeData.str(r, "served", "");
+        if (!served.isEmpty()) {
+            return served;
+        }
+        JSONArray tries = NativeData.arr(r, "tries");
+        for (int i = tries.length() - 1; i >= 0; i--) {
+            JSONObject t = tries.optJSONObject(i);
+            if (t != null) {
+                String sv = NativeData.str(t, "served", "");
+                if (!sv.isEmpty()) {
+                    return sv;
+                }
             }
-            if (costStart >= 0) {
-                rich.setSpan(new android.text.style.ForegroundColorSpan(strong),
-                        costStart, costEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                rich.setSpan(new android.text.style.StyleSpan(
-                                android.graphics.Typeface.BOLD),
-                        costStart, costEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return NativeData.str(r, "model", "—");
+    }
+
+    /** Agent 显示名：dsh → DeepSeek Harness、workbuddy → WorkBuddy，其它按 NativeData.pretty。 */
+    private static String agentDisplay(String id) {
+        if (id == null || id.isEmpty()) {
+            return I18n.t("未知来源");
+        }
+        if ("dsh".equals(id)) {
+            return "DeepSeek Harness";
+        }
+        if ("workbuddy".equals(id)) {
+            return "WorkBuddy";
+        }
+        return NativeData.pretty(id);
+    }
+
+    /** 时刻：当天显示 HH:mm:ss，跨天显示 MM-dd HH:mm。 */
+    private static String clockText(String iso) {
+        long at = NativeData.parseTime(iso);
+        if (at <= 0) {
+            return "--:--";
+        }
+        java.util.Date d = new java.util.Date(at);
+        if (System.currentTimeMillis() - at < 24L * 3600 * 1000) {
+            return new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()).format(d);
+        }
+        return new java.text.SimpleDateFormat("MM-dd HH:mm", java.util.Locale.getDefault()).format(d);
+    }
+
+    /** 本次回答命中的 order 项（与 LivePanel 同逻辑）：按最后成功的 try id 找，找不到取第一条。 */
+    private static JSONObject pickedOrder(JSONObject route) {
+        if (route == null) {
+            return null;
+        }
+        JSONArray order = NativeData.arr(route, "order");
+        if (order.length() == 0) {
+            return null;
+        }
+        String answeredId = lastAnsweredId(NativeData.arr(route, "tries"));
+        if (answeredId != null && !answeredId.isEmpty()) {
+            for (int i = 0; i < order.length(); i++) {
+                JSONObject w = order.optJSONObject(i);
+                if (w != null && answeredId.equals(NativeData.str(w, "id", ""))) {
+                    return w;
+                }
             }
-            TextView s = ui.textColor("", Ui.SP_TINY, ui.col(M3.ON_SURFACE_VARIANT), false);
-            s.setText(rich);
-            LinearLayout.LayoutParams slp = ui.matchWrap(2);
-            // 和二行的时间列对齐：同一个常量，改一处两处同步（原来写死 50 差 12dp）
-            slp.leftMargin = ui.dp(TIME_COL_DP);
-            s.setLayoutParams(slp);
-            s.setSingleLine(true);
-            s.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            box.addView(s);
+        }
+        return order.optJSONObject(0);
+    }
+
+    private static String lastAnsweredId(JSONArray tries) {
+        if (tries == null) {
+            return null;
+        }
+        String lastAny = null;
+        for (int i = 0; i < tries.length(); i++) {
+            JSONObject t = tries.optJSONObject(i);
+            if (t != null) {
+                String id = NativeData.str(t, "id", "");
+                if (!id.isEmpty()) {
+                    lastAny = id;
+                }
+            }
+        }
+        for (int i = tries.length() - 1; i >= 0; i--) {
+            JSONObject t = tries.optJSONObject(i);
+            if (t != null && NativeData.flag(t, "done")
+                    && NativeData.num(t, "status") < 400) {
+                String id = NativeData.str(t, "id", "");
+                if (!id.isEmpty()) {
+                    return id;
+                }
+            }
+        }
+        return lastAny;
+    }
+
+    /** 自动换行的流式布局：子项放不下就折到下一行。 */
+    private static final class FlowLayout extends ViewGroup {
+        private final int hGap;
+        private final int vGap;
+
+        FlowLayout(android.content.Context c, int hGap, int vGap) {
+            super(c);
+            this.hGap = hGap;
+            this.vGap = vGap;
         }
 
-        // 底部发丝线：同质列表靠它分隔，比每条一张卡干净得多
-        View hair = new View(host);
-        hair.setBackgroundColor(ui.col(M3.OUTLINE_VARIANT));
-        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ui.dp(1)));
-        hlp.topMargin = ui.dp(12);
-        box.addView(hair, hlp);
-        return box;
+        @Override
+        protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+            int widthSize = MeasureSpec.getSize(widthMeasureSpec);
+            int maxW = Math.max(0, widthSize - getPaddingLeft() - getPaddingRight());
+            int x = 0, y = 0, rowH = 0;
+            int count = getChildCount();
+            for (int i = 0; i < count; i++) {
+                View child = getChildAt(i);
+                if (child.getVisibility() == GONE) {
+                    continue;
+                }
+                child.measure(MeasureSpec.makeMeasureSpec(maxW, MeasureSpec.AT_MOST),
+                        MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+                int cw = child.getMeasuredWidth();
+                int ch = child.getMeasuredHeight();
+                if (x > 0 && x + cw > maxW) {
+                    x = 0;
+                    y += rowH + vGap;
+                    rowH = 0;
+                }
+                x += cw + hGap;
+                if (ch > rowH) {
+                    rowH = ch;
+                }
+            }
+            int height = getPaddingTop() + getPaddingBottom() + y + rowH;
+            setMeasuredDimension(resolveSize(widthSize, widthMeasureSpec),
+                    resolveSize(height, heightMeasureSpec));
+        }
+
+        @Override
+        protected void onLayout(boolean changed, int l, int t, int r, int b) {
+            int maxW = Math.max(0, (r - l) - getPaddingLeft() - getPaddingRight());
+            int x = 0;
+            int y = getPaddingTop();
+            int rowH = 0;
+            int count = getChildCount();
+            for (int i = 0; i < count; i++) {
+                View child = getChildAt(i);
+                if (child.getVisibility() == GONE) {
+                    continue;
+                }
+                int cw = child.getMeasuredWidth();
+                int ch = child.getMeasuredHeight();
+                if (x > 0 && x + cw > maxW) {
+                    x = 0;
+                    y += rowH + vGap;
+                    rowH = 0;
+                }
+                child.layout(getPaddingLeft() + x, y, getPaddingLeft() + x + cw, y + ch);
+                x += cw + hGap;
+                if (ch > rowH) {
+                    rowH = ch;
+                }
+            }
+        }
     }
 
     /** 首字耗时（毫秒）：优先 route.ttft，缺失时退到最后一条 try 的 ttft。 */

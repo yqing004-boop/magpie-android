@@ -4548,6 +4548,12 @@ final class I18nCatalog {
         m.put("没权限写 ", R.string.i18n_4461);
         m.put("• 回退「自定义界面（HTML 主题包）」相关功能（1.8.544-dev.19～21）；界面主题弹窗全屏显示保留", R.string.i18n_4462);
         m.put("• 货币选「¥ 人民币」后，费用按内核 /api/state 的 fx 汇率换算成人民币显示（和网页版同一汇率），不再只换符号不换算；拿不到汇率时用内核默认 7.2", R.string.i18n_4463);
+        m.put("输入（含缓存）", R.string.i18n_4464);
+        m.put("• 路由页请求列表改版：每条请求显示为卡片，包含 时间 / Agent / 状态 / 请求模型 / 实际模型 / 供应商·账号（含账号或密钥标签、思考强度）/ 输入（含缓存）/ 输出 / 费用 / 耗时与首字 / 速度，一行放不下自动换行", R.string.i18n_4465);
+        m.put("上游", R.string.i18n_4466);
+        m.put("供应商 · 账号", R.string.i18n_4467);
+        m.put("请求模型", R.string.i18n_4468);
+        m.put("速度", R.string.i18n_4469);
     }
 
     static void fillPhrases(HashMap<String, String> m) {
@@ -9085,6 +9091,12 @@ final class I18nCatalog {
         m.put("没权限写 ", "No permission to write ");
         m.put("• 回退「自定义界面（HTML 主题包）」相关功能（1.8.544-dev.19～21）；界面主题弹窗全屏显示保留", "• Reverted the \"Custom interface (HTML theme package)\" feature work (1.8.544-dev.19–21); the full-screen Interface theme dialog is kept");
         m.put("• 货币选「¥ 人民币」后，费用按内核 /api/state 的 fx 汇率换算成人民币显示（和网页版同一汇率），不再只换符号不换算；拿不到汇率时用内核默认 7.2", "• With the ¥ CNY currency chosen, costs are now converted to CNY at the kernel /api/state fx rate (the same rate the web UI uses) instead of only swapping the symbol; falls back to the kernel default 7.2 when no rate is available");
+        m.put("输入（含缓存）", "In (with cache)");
+        m.put("• 路由页请求列表改版：每条请求显示为卡片，包含 时间 / Agent / 状态 / 请求模型 / 实际模型 / 供应商·账号（含账号或密钥标签、思考强度）/ 输入（含缓存）/ 输出 / 费用 / 耗时与首字 / 速度，一行放不下自动换行", "• Route page request list redesigned: each request is a card showing time / Agent / status / requested model / served model / provider · account (with account or key tag and effort) / input (with cache) / output / cost / duration with first token / speed, wrapping to the next line when it does not fit");
+        m.put("上游", "upstream");
+        m.put("供应商 · 账号", "Provider · account");
+        m.put("请求模型", "Requested model");
+        m.put("速度", "Speed");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

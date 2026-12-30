@@ -4464,4 +4464,10 @@
     <string name="i18n_4461" formatted="false">"No permission to write "</string>
     <string name="i18n_4462" formatted="false">"• Reverted the \"Custom interface (HTML theme package)\" feature work (1.8.544-dev.19–21); the full-screen Interface theme dialog is kept"</string>
     <string name="i18n_4463" formatted="false">"• With the ¥ CNY currency chosen, costs are now converted to CNY at the kernel /api/state fx rate (the same rate the web UI uses) instead of only swapping the symbol; falls back to the kernel default 7.2 when no rate is available"</string>
+    <string name="i18n_4464" formatted="false">"In (with cache)"</string>
+    <string name="i18n_4465" formatted="false">"• Route page request list redesigned: each request is a card showing time / Agent / status / requested model / served model / provider · account (with account or key tag and effort) / input (with cache) / output / cost / duration with first token / speed, wrapping to the next line when it does not fit"</string>
+    <string name="i18n_4466" formatted="false">"upstream"</string>
+    <string name="i18n_4467" formatted="false">"Provider · account"</string>
+    <string name="i18n_4468" formatted="false">"Requested model"</string>
+    <string name="i18n_4469" formatted="false">"Speed"</string>
 </resources>
