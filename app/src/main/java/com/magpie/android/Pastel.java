@@ -213,6 +213,12 @@ final class Pastel {
         row.addView(box, new LinearLayout.LayoutParams(boxDp, boxDp));
 
         android.widget.TextView t = ui.text(title, Ui.SP_TITLE, M3.ON_SURFACE, true);
+        if (I18n.isRussian()) {
+            // Заголовки русских карточек могут быть длиннее строки; разрешаем аккуратные 2 строки,
+            // не давая соседнему статусу или действию вытеснить их в узкую колонку.
+            t.setMaxLines(2);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        }
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         tlp.leftMargin = ui.dp(8);

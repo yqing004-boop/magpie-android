@@ -4580,6 +4580,7 @@ final class I18nCatalog {
         m.put("• 账号页「签到站」改为「签到日志」：点进去查看每天每个账号的签到结果和奖励（时间、供应商、脱敏账号、已签到及 +N 积分；失败标红并显示原因）", R.string.i18n_4493);
         m.put("• 俄语界面排版适配：底部导航改短标签、顶栏胶囊更紧凑、字距归零、字号略收，仅在俄语界面生效；中文 / English / 한국어 保持原样", R.string.i18n_4494);
         m.put("• 修复俄语界面布局：路由卡片标题与模式切换器分行，避免标题被挤成竖排；俄语正文收紧字距并略缩字号，不影响中文、English、한국어", R.string.i18n_4495);
+        m.put("• 继续修正俄语界面：本地模型列表名称与状态分层换行；脱敏统计改为全宽两行，流向标题也分行，避免长词互相挤压；仅俄语布局变化", R.string.i18n_4496);
     }
 
     /** Phrase fallback table for concatenated dynamic strings, per language. */
@@ -9156,6 +9157,7 @@ final class I18nCatalog {
         m.put("• 账号页「签到站」改为「签到日志」：点进去查看每天每个账号的签到结果和奖励（时间、供应商、脱敏账号、已签到及 +N 积分；失败标红并显示原因）", "• The Accounts page \"Check-in station\" button is now \"Check-in log\": tap it to see each account's daily check-in result and reward (time, provider, masked account, checked in with +N credits; failures show in red with the reason)");
         m.put("• 俄语界面排版适配：底部导航改短标签、顶栏胶囊更紧凑、字距归零、字号略收，仅在俄语界面生效；中文 / English / 한국어 保持原样", "• Russian layout adaptation: shorter bottom-tab labels, tighter top-bar pills, zero letter-spacing and slightly smaller text, applied only to Russian; Chinese / English / Korean stay unchanged");
         m.put("• 修复俄语界面布局：路由卡片标题与模式切换器分行，避免标题被挤成竖排；俄语正文收紧字距并略缩字号，不影响中文、English、한국어", "• Fixed Russian layout: the route-card title and style switch now use separate rows so the title is not squeezed vertically; Russian text uses tighter tracking and a slightly smaller size, without affecting Chinese, English or Korean");
+        m.put("• 继续修正俄语界面：本地模型列表名称与状态分层换行；脱敏统计改为全宽两行，流向标题也分行，避免长词互相挤压；仅俄语布局变化", "• Further Russian layout fixes: local-model names and status text now wrap separately; masking stats use two full-width rows and the flow heading is stacked, preventing long labels from crowding each other; only Russian layout changes");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -13763,6 +13765,7 @@ final class I18nCatalog {
         m.put("• 账号页「签到站」改为「签到日志」：点进去查看每天每个账号的签到结果和奖励（时间、供应商、脱敏账号、已签到及 +N 积分；失败标红并显示原因）", "• «Центр чек-инов» на странице аккаунтов заменён на «Журнал чек-инов»: внутри видно результаты и награды чек-ина по каждому аккаунту за каждый день (время, провайдер, замаскированный аккаунт, отметка чек-ина и +N кредитов); сбои выделены красным с указанием причины");
         m.put("• 俄语界面排版适配：底部导航改短标签、顶栏胶囊更紧凑、字距归零、字号略收，仅在俄语界面生效；中文 / English / 한국어 保持原样", "• Адаптация вёрстки для русского: короткие подписи нижних вкладок, компактные чипы верхней панели, нулевой межбуквенный интервал и чуть меньший шрифт — только для русского языка; китайский / English / 한국어 без изменений");
         m.put("• 修复俄语界面布局：路由卡片标题与模式切换器分行，避免标题被挤成竖排；俄语正文收紧字距并略缩字号，不影响中文、English、한국어", "• Исправлена вёрстка на русском: заголовок карточки маршрутизации и переключатель режима вынесены в отдельные строки, чтобы заголовок не сжимался в узкую колонку; межбуквенный интервал уменьшен, шрифт слегка уменьшен. Китайский, English и 한국어 не затронуты.");
+        m.put("• 继续修正俄语界面：本地模型列表名称与状态分层换行；脱敏统计改为全宽两行，流向标题也分行，避免长词互相挤压；仅俄语布局变化", "• Дополнительно исправлена вёрстка на русском: названия локальных моделей и статусы переносятся отдельно; статистика маскирования занимает две строки на всю ширину, заголовок схемы потока также перенесён, чтобы длинные подписи не теснили друг друга. Изменения только для русского.");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -18370,6 +18373,7 @@ final class I18nCatalog {
         m.put("• 账号页「签到站」改为「签到日志」：点进去查看每天每个账号的签到结果和奖励（时间、供应商、脱敏账号、已签到及 +N 积分；失败标红并显示原因）", "• 계정 페이지의 ‘체크인 센터’를 ‘체크인 기록’으로 바꿨습니다. 들어가면 날짜별·계정별 체크인 결과와 보상을 볼 수 있습니다(시간, 공급자, 마스킹된 계정, 체크인 여부와 +N 크레딧). 실패는 빨간색으로 표시하고 원인을 보여 줍니다.");
         m.put("• 俄语界面排版适配：底部导航改短标签、顶栏胶囊更紧凑、字距归零、字号略收，仅在俄语界面生效；中文 / English / 한국어 保持原样", "• 러시아어 화면 레이아웃 최적화: 하단 탭 짧은 라벨, 상단 바 칩 더 컴팩트, 자간 0, 글자 크기 약간 축소 — 러시아어에만 적용되며 중국어 / English / 한국어는 그대로 유지됩니다");
         m.put("• 修复俄语界面布局：路由卡片标题与模式切换器分行，避免标题被挤成竖排；俄语正文收紧字距并略缩字号，不影响中文、English、한국어", "• 러시아어 화면 레이아웃을 수정했습니다. 라우팅 카드 제목과 모드 전환을 별도 줄로 분리해 제목이 세로로 눌리지 않게 하고, 러시아어 자간과 글자 크기를 약간 줄였습니다. 중국어·English·한국어에는 영향이 없습니다.");
+        m.put("• 继续修正俄语界面：本地模型列表名称与状态分层换行；脱敏统计改为全宽两行，流向标题也分行，避免长词互相挤压；仅俄语布局变化", "• 러시아어 레이아웃을 추가로 수정했습니다. 로컬 모델 이름과 상태를 따로 줄바꿈하고, 마스킹 통계는 전체 너비의 두 줄로 배치하며, 흐름 제목도 분리해 긴 문구끼리 밀어내지 않도록 했습니다. 레이아웃 변경은 러시아어에만 적용됩니다.");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

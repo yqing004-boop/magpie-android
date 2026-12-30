@@ -120,6 +120,10 @@ final class PolishedViews {
         h.setGravity(Gravity.CENTER_VERTICAL);
         h.addView(badge(ui, iconRes, kind));
         TextView t = ui.text(title, 15.5f, M3.ON_SURFACE, true);
+        if (I18n.isRussian()) {
+            t.setMaxLines(2);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        }
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tlp.leftMargin = ui.dp(9);

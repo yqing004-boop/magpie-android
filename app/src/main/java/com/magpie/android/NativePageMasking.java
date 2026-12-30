@@ -320,6 +320,10 @@ final class NativePageMasking extends NativePage {
                 "用本地模型查找", Pastel.VIOLET, null));
         TextView sub = ui.text("规则认不出的名字、地址和密码，由跑在本机的模型找出来",
                 Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
+        if (I18n.isRussian()) {
+            sub.setMaxLines(3);
+            sub.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        }
         sub.setLayoutParams(ui.matchWrap(4));
         titles.addView(sub);
         head.addView(titles, ui.weight(1));
@@ -373,6 +377,10 @@ final class NativePageMasking extends NativePage {
         }
         TextView state = ui.text(stateLine, Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
         state.setLineSpacing(ui.dp(1), 1f);
+        if (I18n.isRussian()) {
+            state.setMaxLines(4);
+            state.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        }
         state.setLayoutParams(ui.matchWrap(6));
         body.addView(state);
 
@@ -382,6 +390,10 @@ final class NativePageMasking extends NativePage {
                             "选择器消失），在这里切换即可解开。",
                     Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
             fix.setLineSpacing(ui.dp(1), 1f);
+            if (I18n.isRussian()) {
+                fix.setMaxLines(3);
+                fix.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            }
             fix.setLayoutParams(ui.matchWrap(2));
             body.addView(fix);
         }
@@ -398,7 +410,9 @@ final class NativePageMasking extends NativePage {
         // 开关行：on/off（对当前选中模型）
         final boolean fOn = on;
         final String fCurId = curId;
-        LinearLayout toggle = ui.actionButton(0, fOn ? "关闭本地模型" : "开启本地模型",
+        String toggleText = I18n.isRussian() ? (fOn ? "Выключить" : "Включить")
+                : (fOn ? "关闭本地模型" : "开启本地模型");
+        LinearLayout toggle = ui.actionButton(0, toggleText,
                 fOn ? 1 : 0);
         toggle.setLayoutParams(ui.matchWrap(10));
         toggle.setOnClickListener(v -> actModel(fOn ? "off" : "on", fCurId));
@@ -441,30 +455,61 @@ final class NativePageMasking extends NativePage {
         row.setLayoutParams(ui.matchWrap(6));
 
         LinearLayout texts = ui.column();
-        texts.addView(ui.text(modelNameOf(id) + (selected ? "　✓ 当前" : ""),
-                13.5f, M3.ON_SURFACE, true));
+        String rowTitle = modelNameOf(id);
+        if (I18n.isRussian()) {
+            // Не помещаем объяснение модели в заголовок: имя короткое, детали — в следующей строке.
+            if ("privacy-filter".equals(id)) {
+                rowTitle = "Privacy Filter";
+            } else if ("astrlink-guard".equals(id)) {
+                rowTitle = "AstrLink Guard";
+            }
+        } else if (selected) {
+            rowTitle += "　✓ 当前";
+        }
+        TextView title = ui.text(rowTitle, 13.5f, M3.ON_SURFACE, true);
+        if (I18n.isRussian()) {
+            title.setMaxLines(2);
+            title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        }
+        texts.addView(title);
         String note;
         if (dl) {
-            note = "下载中 " + NativeData.bytes(NativeData.lng(m, "done"))
+            note = I18n.isRussian()
+                    ? "Загрузка " + NativeData.bytes(NativeData.lng(m, "done"))
+                    + " / " + NativeData.bytes(NativeData.lng(m, "size"))
+                    : "下载中 " + NativeData.bytes(NativeData.lng(m, "done"))
                     + " / " + NativeData.bytes(NativeData.lng(m, "size"));
         } else if (!supported && !installed) {
-            note = "此系统不可用（Android 无本地推理组件）";
+            note = I18n.isRussian()
+                    ? "Не поддерживается Android · " + NativeData.bytes(NativeData.lng(m, "size"))
+                    : "此系统不可用（Android 无本地推理组件）";
         } else if (installed) {
-            note = "已下载，可用";
+            note = I18n.isRussian() ? "Скачана · доступна" : "已下载，可用";
         } else {
-            note = "未下载 · " + NativeData.bytes(NativeData.lng(m, "size"))
+            note = I18n.isRussian()
+                    ? "Не скачана · " + NativeData.bytes(NativeData.lng(m, "size"))
+                    + " · загрузится при включении"
+                    : "未下载 · " + NativeData.bytes(NativeData.lng(m, "size"))
                     + " · 开启时自动下载";
         }
         TextView s = ui.text(note, Ui.SP_CAPTION, !supported && !installed
                 ? M3.ON_SURFACE_VARIANT : M3.ON_SURFACE_VARIANT, false);
         s.setLineSpacing(ui.dp(1), 1f);
+        if (I18n.isRussian()) {
+            s.setMaxLines(3);
+            s.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        }
         s.setLayoutParams(ui.matchWrap(2));
         texts.addView(s);
         row.addView(texts, ui.weight(1));
 
-        TextView pick = ui.text(selected ? "当前" : "切换",
+        String pickText = I18n.isRussian() ? (selected ? "Выбрана" : "Выбрать")
+                : (selected ? "当前" : "切换");
+        TextView pick = ui.text(pickText,
                 Ui.SP_BODY, selected ? M3.ON_SURFACE_VARIANT : M3.PRIMARY, true);
         pick.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
+        pick.setGravity(Gravity.CENTER);
+        pick.setSingleLine(true);
         pick.setOnClickListener(v -> {
             if (!selected) {
                 actModel("pick", id);

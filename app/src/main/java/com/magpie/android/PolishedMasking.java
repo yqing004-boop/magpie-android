@@ -143,10 +143,28 @@ final class PolishedMasking {
         bigRow.addView(unit, ulp);
         body.addView(bigRow, ui.matchWrap(6));
 
-        LinearLayout meta = ui.row();
-        meta.addView(ui.text(NativeData.count(distinct) + " 种不同的敏感值", 12f, M3.ON_SURFACE_VARIANT, false), PolishedViews.lpW(1f));
-        meta.addView(ui.text("覆盖 " + NativeData.count(requests) + " 次请求", 12f, M3.ON_SURFACE_VARIANT, false));
-        body.addView(meta, ui.matchWrap(4));
+        if (I18n.isRussian()) {
+            // 俄语统计说明较长：上下两行全宽显示，避免两列彼此挤压或断成碎词。
+            LinearLayout meta = ui.column();
+            TextView types = ui.text(NativeData.count(distinct) + " типов чувствительных данных",
+                    11.5f, M3.ON_SURFACE_VARIANT, false);
+            types.setMaxLines(2);
+            types.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            meta.addView(types, ui.matchWrap(0));
+            TextView covered = ui.text("Охват запросов: " + NativeData.count(requests),
+                    11.5f, M3.ON_SURFACE_VARIANT, false);
+            covered.setMaxLines(1);
+            covered.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            meta.addView(covered, ui.matchWrap(3));
+            body.addView(meta, ui.matchWrap(4));
+        } else {
+            LinearLayout meta = ui.row();
+            meta.addView(ui.text(NativeData.count(distinct) + " 种不同的敏感值", 12f,
+                    M3.ON_SURFACE_VARIANT, false), PolishedViews.lpW(1f));
+            meta.addView(ui.text("覆盖 " + NativeData.count(requests) + " 次请求", 12f,
+                    M3.ON_SURFACE_VARIANT, false));
+            body.addView(meta, ui.matchWrap(4));
+        }
 
         // ---- 按天柱状图（统一柱宽、虚线网格） ----
         JSONArray dayArr = sum == null ? null : NativeData.arr(sum, "days");
@@ -163,11 +181,23 @@ final class PolishedMasking {
         JSONArray providers = sum == null ? null : NativeData.arr(sum, "providers");
         if (agents != null && agents.length() > 0 && providers != null && providers.length() > 0) {
             body.addView(PolishedViews.divider(ui));
-            LinearLayout flHead = ui.row();
-            flHead.setLayoutParams(ui.matchWrap(4));
-            flHead.addView(ui.text("敏感数据流向", 12.5f, M3.ON_SURFACE_VARIANT, true), PolishedViews.lpW(1f));
-            flHead.addView(ui.text("来源应用 → 去向供应商", 11f, M3.ON_SURFACE_VARIANT, false));
-            body.addView(flHead);
+            if (I18n.isRussian()) {
+                LinearLayout flHead = ui.column();
+                flHead.setLayoutParams(ui.matchWrap(4));
+                flHead.addView(ui.text("Поток чувствительных данных", 12f,
+                        M3.ON_SURFACE_VARIANT, true), ui.matchWrap(0));
+                flHead.addView(ui.text("От приложения к провайдеру", 10.5f,
+                        M3.ON_SURFACE_VARIANT, false), ui.matchWrap(3));
+                body.addView(flHead);
+            } else {
+                LinearLayout flHead = ui.row();
+                flHead.setLayoutParams(ui.matchWrap(4));
+                flHead.addView(ui.text("敏感数据流向", 12.5f, M3.ON_SURFACE_VARIANT, true),
+                        PolishedViews.lpW(1f));
+                flHead.addView(ui.text("来源应用 → 去向供应商", 11f,
+                        M3.ON_SURFACE_VARIANT, false));
+                body.addView(flHead);
+            }
 
             View flow = new MaskFlow(ui, agents, providers);
             LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(

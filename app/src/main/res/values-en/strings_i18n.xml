@@ -4496,4 +4496,5 @@
     <string name="i18n_4493" formatted="false">"• The Accounts page \"Check-in station\" button is now \"Check-in log\": tap it to see each account's daily check-in result and reward (time, provider, masked account, checked in with +N credits; failures show in red with the reason)"</string>
     <string name="i18n_4494" formatted="false">"• Russian layout adaptation: shorter bottom-tab labels, tighter top-bar pills, zero letter-spacing and slightly smaller text, applied only to Russian; Chinese / English / Korean stay unchanged"</string>
     <string name="i18n_4495" formatted="false">"• Fixed Russian layout: the route-card title and style switch now use separate rows so the title is not squeezed vertically; Russian text uses tighter tracking and a slightly smaller size, without affecting Chinese, English or Korean"</string>
+    <string name="i18n_4496" formatted="false">"• Further Russian layout fixes: local-model names and status text now wrap separately; masking stats use two full-width rows and the flow heading is stacked, preventing long labels from crowding each other; only Russian layout changes"</string>
 </resources>
