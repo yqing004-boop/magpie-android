@@ -15,7 +15,8 @@ on:
         default: "auto"
 
 permissions:
-  contents: write
+  actions: read
+  contents: read
 
 concurrency:
   group: magpie-kernel-auto-build
@@ -103,19 +104,3 @@ jobs:
             kernel-info.json
           retention-days: 90
           compression-level: 0
-
-      - name: Publish kernel prebuild release
-        if: steps.target.outputs.should_build == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.target.outputs.version }}
-          TAG: kernel-prebuild-v${{ steps.target.outputs.version }}
-        run: |
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" magpie-bun.bin kernel-info.json --repo "$GITHUB_REPOSITORY" --clobber
-          else
-            gh release create "$TAG" magpie-bun.bin kernel-info.json --repo "$GITHUB_REPOSITORY" \
-              --title "Magpie kernel prebuild $VERSION" --prerelease \
-              --notes "自动云编译的 bun 版内核（self_here.patch，Android arm64）。仅作 bun 包内核预编译产物，不代表 App 发布。"
-          fi
-          echo "prebuilt release: https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"

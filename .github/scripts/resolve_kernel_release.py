@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Resolve the kernel source ref/version and whether an automatic build is needed.
 
-Scheduled runs compare the official manifest version with existing kernel-prebuild-v*
-GitHub releases.  Manual runs may pass explicit values or leave "auto".
+Scheduled runs compare the official manifest version with existing kernel Actions
+artifacts.  Manual runs may pass explicit values or leave "auto".
 Prints GitHub Actions output key=value lines to stdout.
 """
 import json
@@ -53,16 +53,20 @@ def main():
         if not re.match(r"^\d+(\.\d+)+$", version):
             raise RuntimeError("bad manifest version")
         ref = "v" + version
-        # Check whether a complete prebuild already exists.  Drafts do not count.
+        # Check whether a complete, unexpired prebuild artifact already exists
+        # instead of publishing it to Releases.
         repo = os.environ.get("GITHUB_REPOSITORY", "")
         token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
         if not repo:
             raise RuntimeError("GITHUB_REPOSITORY missing")
-        rels = fetch_json("https://api.github.com/repos/%s/releases?per_page=100" % repo, token)
-        for r in rels:
-            if r.get("draft") or r.get("tag_name") != "kernel-prebuild-v" + version:
+        artifacts = fetch_json(
+            "https://api.github.com/repos/%s/actions/artifacts?per_page=100" % repo, token
+        )
+        artifact_name = "magpie-bun-kernel-" + version
+        for artifact in artifacts.get("artifacts", []):
+            if artifact.get("expired"):
                 continue
-            if any(a.get("name") == "magpie-bun.bin" for a in r.get("assets", [])):
+            if artifact.get("name") == artifact_name:
                 print("should_build=false")
                 print("version=" + version)
                 print("reason=already-prebuild")
