@@ -4333,219 +4333,173 @@
     <string name="i18n_4330" formatted="false">"이번 다운로드:"</string>
     <string name="i18n_4331" formatted="false">"팁:"</string>
     <string name="i18n_4332" formatted="false">"중국 본토에서 다운로드가 느리면 릴리스 페이지를 열어 링크를 복사해 Doubao에 보내고, Doubao 작업 모드를 켜서 파일을 받아 보내 달라고 하세요!"</string>
-    <string name="i18n_4333" formatted="false">"• 앱 업데이트 창의 ‘이번 다운로드’ 위에 팁을 추가했습니다. 중국 본토에서 다운로드가 느리면 릴리스 페이지를 열어 링크를 복사해 Doubao에 보내고, Doubao 작업 모드로 받아 전달받으면 됩니다."</string>
-    <string name="i18n_4334" formatted="false">"릴리스 페이지 파일 이름:"</string>
-    <string name="i18n_4335" formatted="false">"• 앱 업데이트 창의 ‘이번 다운로드’ 아래에 ‘릴리스 페이지 파일 이름’을 추가했습니다(예: magpie-android-1.8.543-shell.apk). 릴리스 페이지에서 직접 내려받을 때 이 이름으로 해당 파일을 고르면 됩니다."</string>
-    <string name="i18n_4336" formatted="false">"앱 추적 수집"</string>
-    <string name="i18n_4337" formatted="false">"게이트웨이 로그 수집(영구 로그 우선)"</string>
-    <string name="i18n_4338" formatted="false">"게이트웨이 유지 보수 중: "</string>
-    <string name="i18n_4339" formatted="false">"내장 bun 버전: "</string>
-    <string name="i18n_4340" formatted="false">"커널 설치됨: "</string>
-    <string name="i18n_4341" formatted="false">"• 앱 업데이트 창의 ‘이번 다운로드’ 아래에 ‘릴리스 페이지 파일 이름’을 추가했습니다(예: magpie-android-1.8.543-shell.apk). 릴리스 페이지에서 직접 내려받을 때 이 이름으로 해당 파일을 고르면 됩니다."</string>
-    <string name="i18n_4342" formatted="false">"• 진단을 강화했습니다. 수동 진단 패키지에 앱 추적과 영구 로그를 포함하고, AI 점검 포트 /health에 확인 결과·유지 보수 잠금·패키지 종류·커널 상태를 추가했으며, /pack과 state.json에 마스킹 신규 필드와 자동 아카이브 상태를 보완했습니다. 앱 업데이트, 사용량 아카이브, 마스킹 저장, 콘솔 로딩 시간 초과의 실패는 영구 로그에 기록됩니다."</string>
-    <string name="i18n_4343" formatted="false">"• 영구 로그 단일 파일 상한을 50 MB에서 25 MB로 낮췄으며, 교체 후 최악의 경우 약 50 MB를 차지합니다."</string>
-    <string name="i18n_4344" formatted="false">"• 라우팅 페이지에 안 B 애니메이션을 적용했습니다. 세 단계 빛 흐름 파이프라인, 어두운 속도 메인 카드(실시간 출력 속도 + 이퀄라이저 애니메이션), 2×2 할당량 진행 칸, 나머지 공급자는 라이트 카드입니다."</string>
-    <string name="i18n_4345" formatted="false">"이 질문에 답변함"</string>
-    <string name="i18n_4346" formatted="false">"답변 실패 "</string>
-    <string name="i18n_4347" formatted="false">"기본 · 답변 중"</string>
-    <string name="i18n_4348" formatted="false">"기본 · 실패"</string>
-    <string name="i18n_4349" formatted="false">"기본 · 답변 완료"</string>
-    <string name="i18n_4350" formatted="false">" 세션"</string>
-    <string name="i18n_4351" formatted="false">"세션"</string>
-    <string name="i18n_4352" formatted="false">"• 라우팅 페이지에 웹 콘솔 라우팅 페이지 내용을 보완했습니다. 세션별 컨텍스트 창 카드(이름, Agent, tokens / 창, 백분율, 진행 막대, 눌러서 컨텍스트 상세 보기), 요청 목록에는 첫 토큰 지연과 출력 속도 token/초를 추가했습니다."</string>
-    <string name="i18n_4353" formatted="false">"• 라우팅 페이지 인터페이스를 안 C(미니멀 타임라인 + 노드 점 + 2×2 할당량 칸)로 바꾸고, 색상은 안 A의 연한 파란 테마로 했습니다."</string>
-    <string name="i18n_4354" formatted="false">"• 라우팅 페이지 상단 두 노드 사이의 컬러 진행 막대를 연한 파란 얇은 점선 흐름 효과로 바꿨습니다."</string>
-    <string name="i18n_4355" formatted="false">"• 콘솔의 뒤로 가기를 커널 내장 웹 기록 처리(webback.js)로 넘겨 단계별로 돌아가게 하고, 예전의 주입식 시트 닫기 로직을 제거해 커널 뒤로 가기 이벤트와 중복 처리하지 않도록 했습니다."</string>
-    <string name="i18n_4356" formatted="false">"• 라우팅 페이지 현재 공급자 카드의 할당량 영역을 개선했습니다. 할당량이 하나뿐이면 한 줄을 혼자 차지해 절반이 비지 않으며, 홀수 개일 때 마지막 칸도 한 줄을 꽉 채웁니다."</string>
-    <string name="i18n_4357" formatted="false">"서버 과부하"</string>
-    <string name="i18n_4358" formatted="false">"나중에 다시 시도"</string>
-    <string name="i18n_4359" formatted="false">"요청 빈도 제한"</string>
-    <string name="i18n_4360" formatted="false">"• 라우팅 백엔드가 이미 오류를 보고했는데(예: 502 서버 과부하, 빈도 제한, 할당량 소진 후 복구 카운트다운) 네이티브 화면은 계속 ‘답변 중/답변 완료’로 표시하던 문제를 수정했습니다. 이제 일시 중지 복구 상태, 구체적인 오류, 복구 카운트다운을 함께 보여 주고 카드가 빨간색으로 바뀌며, 복구 재시도가 끝나면 자동으로 돌아옵니다."</string>
-    <string name="i18n_4361" formatted="false">"• 라우팅 페이지에서 크레딧 잔여 백분율이 0%로 표시되던 문제(사용량 필드를 잘못 사용)를 수정하고, 할당량이 하나뿐일 때 카드 오른쪽 절반이 비던 상황도 개선해 한 항목이 한 줄을 채우도록 했습니다."</string>
-    <string name="i18n_4362" formatted="false">"프록시에 연결할 수 없음"</string>
-    <string name="i18n_4363" formatted="false">"실패 · 다시 시도 중"</string>
-    <string name="i18n_4364" formatted="false">"서버에 연결할 수 없음"</string>
-    <string name="i18n_4365" formatted="false">"복구 대기 중"</string>
-    <string name="i18n_4366" formatted="false">"네트워크 끊김"</string>
-    <string name="i18n_4367" formatted="false">"보안 정책으로 거부됨"</string>
-    <string name="i18n_4368" formatted="false">"컨텍스트 길이 초과"</string>
-    <string name="i18n_4369" formatted="false">"인증 필요"</string>
-    <string name="i18n_4370" formatted="false">"할당량 소진"</string>
-    <string name="i18n_4371" formatted="false">"• 라우팅 페이지 magpie 노드 아래에 ‘라우팅 규칙 ›’ 캡슐(예: ‘할당량 우선 ›’)을 되살렸으며, 누르면 현재 라우팅 규칙 설명을 볼 수 있습니다."</string>
-    <string name="i18n_4372" formatted="false">"• 라우팅 페이지 새 인터페이스(빛 흐름 타임라인, 세션별 컨텍스트 창, 오류와 복구 카운트다운, 할당량 진행 칸)를 ‘계기’, ‘먹’, ‘햇빛’ 세 테마로 확장했습니다(각자 테마 강조색을 따르며, ‘기본’은 클래식 레이아웃 유지)."</string>
-    <string name="i18n_4373" formatted="false">"최저 가격"</string>
-    <string name="i18n_4374" formatted="false">"최저 가격: 현재 100만 token당 가격이 가장 낮은 모델을 우선 사용합니다."</string>
-    <string name="i18n_4375" formatted="false">"잔여량 우선"</string>
-    <string name="i18n_4376" formatted="false">"잔여량 우선: 남은 사용 가능 할당량이 가장 많은 계정을 앞에 둡니다(키는 최근 전송한 token 수로 정렬)."</string>
-    <string name="i18n_4377" formatted="false">"무료 우선"</string>
-    <string name="i18n_4378" formatted="false">"무료 우선: 구독 할당량이나 크레딧을 쓰지 않는 무료 모델을 먼저 사용하고, 무료 모델을 쓸 수 없을 때만 유료 모델을 사용합니다."</string>
-    <string name="i18n_4379" formatted="false">"무료 할당량 먼저"</string>
-    <string name="i18n_4380" formatted="false">"무료 할당량 먼저: 무료 요금제나 곧 만료되는 무료 할당량을 먼저 쓰고, 무료 할당량이 다 떨어진 뒤에만 유료 모델이 이어받습니다."</string>
-    <string name="i18n_4381" formatted="false">"만료 전 순차 사용"</string>
-    <string name="i18n_4382" formatted="false">"만료 전 순차 사용: 시간당 남은 할당량이 가장 많고 만료가 가까운 계정을 먼저 쓰며, 다 쓰거나 실패하면 같은 규칙으로 다음 계정을 고릅니다."</string>
-    <string name="i18n_4383" formatted="false">"직접 지정"</string>
-    <string name="i18n_4384" formatted="false">"직접 지정: 모든 요청을 이 그룹 카드에서 선택한 모델로 고정 전송합니다."</string>
-    <string name="i18n_4385" formatted="false">"가중치 기준"</string>
-    <string name="i18n_4386" formatted="false">"가중치 기준: 계정/키에 설정한 가중치 비율대로 요청을 나눕니다. 실패해 휴식 중인 계정은 일시적으로 건너뜁니다."</string>
-    <string name="i18n_4387" formatted="false">"소진 시 전환"</string>
-    <string name="i18n_4388" formatted="false">"소진 시 전환: 한 계정이 할당량이 다할 때까지 계속 답변한 뒤 다음으로 넘어가며, 앞 계정의 할당량이 초기화되어도 되돌아가지 않습니다."</string>
-    <string name="i18n_4389" formatted="false">"라우팅 규칙:"</string>
-    <string name="i18n_4390" formatted="false">"번갈아 사용"</string>
-    <string name="i18n_4391" formatted="false">"번갈아 사용: 새 메시지를 보낼 때마다 다음 계정으로 돌아가며, 같은 라운드의 도구 호출은 원래 계정에 남습니다."</string>
-    <string name="i18n_4392" formatted="false">"순서 우선"</string>
-    <string name="i18n_4393" formatted="false">"순서 우선: 첫 계정이 사용할 수 없거나 실패할 때까지 계속 답변하고, 그다음 순서대로 다음 계정으로 넘어갑니다."</string>
-    <string name="i18n_4394" formatted="false">"현재 그룹:"</string>
-    <string name="i18n_4395" formatted="false">"• 라우팅 페이지 ‘실시간’ 카드 오른쪽 위에 표시 효과 전환(타임라인 / 아이스 블루 / 오로라)을 추가했습니다. 기존 타임라인 스타일은 유지하고, 속도 패널 효과 두 가지 B1 ‘아이스 블루 화이트’와 B2 ‘오로라 연한 컬러 유리’를 새로 넣었으며, 선택은 자동으로 기억되고 오류 복구 안내는 모든 모드에서 동작합니다."</string>
-    <string name="i18n_4396" formatted="false">"아이스 블루"</string>
-    <string name="i18n_4397" formatted="false">"오로라"</string>
-    <string name="i18n_4398" formatted="false">"타임라인"</string>
-    <string name="i18n_4399" formatted="false">"현재 커널 버전 %s에서는 사용량 보관을 지원하지 않습니다(0.1.6687 이상 필요). 건너뛰었습니다."</string>
-    <string name="i18n_4400" formatted="false">"• 사용량 아카이브에 커널 버전 검사를 추가했습니다. 0.1.6687 미만 커널은 usage-archive를 읽지 못하므로 자동 아카이브는 바로 건너뛰고 게이트웨이를 반복 재시작하지 않습니다. 수동 아카이브 시에는 ‘현재 커널 버전 x는 사용량 아카이브를 지원하지 않으며 0.1.6687 이상이 필요합니다’라고 안내하고, 모호한 형식 비호환 문구는 더 이상 표시하지 않습니다."</string>
-    <string name="i18n_4401" formatted="false">"• 파이프라인 하단 모델 뒤에 사고 강도를 표시합니다(예: deepseek-v4.1-flash • max, 요청과 실제 단계가 다르면 a → b)."</string>
-    <string name="i18n_4402" formatted="false">"• 라우팅 페이지 파이프라인 카드를 조정했습니다. 그라데이션 띠를 세 아이콘 사이로 옮겨 두 개의 빛 흐름 연결 막대로 표시하고, 가운데 아이콘은 Magpie 앱 아이콘으로, 라우팅 그룹 아이콘은 현재 공급자 아이콘으로 바꿨습니다(아이콘이 없으면 공급자 이름 첫 글자)."</string>
-    <string name="i18n_4403" formatted="false">"• 네이티브 계정 페이지의 공급자 아이콘을 기기 커널의 아이콘 인터페이스에서 동적으로 불러와 캐시합니다(내장 SVG/PNG와 사용자 업로드 아이콘 지원). 커널에 아이콘이 있는 공급자는 더 이상 첫 글자만 표시하지 않으며, 아이콘을 가져오지 못하면 첫 글자를 표시합니다."</string>
-    <string name="i18n_4404" formatted="false">"• 라우팅 페이지 파이프라인 오른쪽 노드 문구를 ‘라우팅 그룹’에서 해당 공급자 이름과 모델 이름으로 바꾸고, 아래 세션별 컨텍스트 창 카드 폭을 위쪽 카드와 정렬했습니다."</string>
-    <string name="i18n_4405" formatted="false">"• 네이티브 인터페이스와 홈 화면 위젯 글꼴 기본값을 시스템 글꼴을 따르도록 바꿨습니다(시스템 테마 스토어에서 바꾼 글꼴 포함, 숫자도 함께 따름). 더 이상 원본 Roboto를 강제하지 않으며, 숫자의 tnum 고정폭 정렬은 유지하고 로그/코드 등은 여전히 고정폭 글꼴을 씁니다."</string>
-    <string name="i18n_4406" formatted="false">"• 라우팅 페이지 아이스 블루 모드의 연결 막대를 그라데이션 띠에서 흐르는 점선 + 작은 빛 점 슬라이드로 바꿨습니다. 속도 메인 카드는 배경 그라데이션을 없애고 평평한 흰 바탕 + 연한 파란 테두리로, 내장 할당량 상자는 연한 파란 바탕으로 구분합니다(오로라 모드는 그라데이션 유지)."</string>
-    <string name="i18n_4407" formatted="false">"• 라우팅 페이지 현재 공급자 카드의 이름 아래에 ‘계정 / 키’ 라벨을 추가했습니다. 공급자에 계정이나 키가 여러 개면 이번에 실제로 쓴 것이 무엇인지 바로 보여 주며(요금제 이름이 있으면 함께 표시), 타임라인/아이스 블루/오로라 세 모드 모두에 적용됩니다."</string>
-    <string name="i18n_4408" formatted="false">"디렉터리를 만들 수 없음"</string>
-    <string name="i18n_4409" formatted="false">"메뉴, 설정 등 페이지는 네이티브로 유지되며 영향을 받지 않습니다.\n"</string>
-    <string name="i18n_4410" formatted="false">"/sdcard/Download/Magpie/사용자 지정 인터페이스"</string>
-    <string name="i18n_4411" formatted="false">"zip이 비어 있습니다"</string>
-    <string name="i18n_4412" formatted="false">"zip 경로가 범위를 벗어남"</string>
-    <string name="i18n_4413" formatted="false">"zip에 잘못된 경로가 있음:"</string>
-    <string name="i18n_4414" formatted="false">"zip에 index.html(진입점)이 없습니다"</string>
-    <string name="i18n_4415" formatted="false">"• ‘사용자 지정 인터페이스(HTML 테마)’를 추가했습니다(실험적). 테마 패널에서 zip 테마를 가져와 직접 작성한 HTML/CSS/JS로 홈의 5개 페이지(상단 바와 하단 바 포함)를 바꿀 수 있고, 메뉴와 설정 페이지는 네이티브로 유지되어 사용자 지정할 수 없습니다. 페이지는 window.magpie.request('/api/…')로 Magpie 데이터를 읽을 수 있으며(/api/로 시작하는 GET 모두 사용 가능), 3회 연속 시작에 실패하면 자동으로 네이티브 인터페이스로 돌아갑니다."</string>
-    <string name="i18n_4416" formatted="false">"⏻ 네이티브 인터페이스"</string>
-    <string name="i18n_4417" formatted="false">"테마는 .zip 하나입니다: 안에 index.html과 사용하는 css/js/이미지를 넣습니다.\n"</string>
-    <string name="i18n_4418" formatted="false">"테마는 zip 하나이며, 안에 index.html과 그것이 사용하는 파일을 넣습니다;"</string>
-    <string name="i18n_4419" formatted="false">"/sdcard/Download/Magpie/사용자 지정 인터페이스 폴더에서 불러오기"</string>
-    <string name="i18n_4420" formatted="false">"HTML/CSS를 다룰 수 있다면 홈의 5개 페이지(상단 바와 하단 바 포함)를 직접 만든 테마로 바꿀 수 있습니다(실험적)."</string>
-    <string name="i18n_4421" formatted="false">"사용자 지정 인터페이스 사용"</string>
-    <string name="i18n_4422" formatted="false">"준비되면 이 폴더의 index.html을 바로 수정하고 ‘폴더에서 불러오기’를 누르세요."</string>
-    <string name="i18n_4423" formatted="false">"/api/로 시작하는 기기 인터페이스만 허용됩니다"</string>
-    <string name="i18n_4424" formatted="false">"응답이 너무 커 잘렸습니다"</string>
-    <string name="i18n_4425" formatted="false">"너무 큽니다 (&gt;"</string>
-    <string name="i18n_4426" formatted="false">"테마 가져오기(.zip)…"</string>
-    <string name="i18n_4427" formatted="false">"예제 템플릿을 /sdcard/Download/Magpie/사용자 지정 인터페이스로 내보내기 ↗"</string>
-    <string name="i18n_4428" formatted="false">"테마를 가져왔습니다:"</string>
-    <string name="i18n_4429" formatted="false">"내보냈습니다:"</string>
-    <string name="i18n_4430" formatted="false">"불러왔습니다:"</string>
-    <string name="i18n_4431" formatted="false">"만들 수 없음 "</string>
-    <string name="i18n_4432" formatted="false">"임시 디렉터리를 만들 수 없음"</string>
-    <string name="i18n_4433" formatted="false">"홈의 5개 페이지(상단 바와 하단 바 포함)를 직접 작성한 HTML/CSS/JS 페이지로 바꿉니다(실험적)."</string>
-    <string name="i18n_4434" formatted="false">"찾을 수 없음 "</string>
-    <string name="i18n_4435" formatted="false">"계속 사용"</string>
-    <string name="i18n_4436" formatted="false">"사용자 지정 인터페이스"</string>
-    <string name="i18n_4437" formatted="false">"사용자 지정 인터페이스 오류로 네이티브로 돌아왔습니다:"</string>
-    <string name="i18n_4438" formatted="false">"사용자 지정 인터페이스는 GET만 가능합니다(읽기 전용)"</string>
-    <string name="i18n_4439" formatted="false">"사용자 지정 인터페이스가 연속으로 시작되지 않아 네이티브 인터페이스로 돌아왔습니다"</string>
-    <string name="i18n_4440" formatted="false">"사용자 지정 인터페이스(HTML 테마)…"</string>
-    <string name="i18n_4441" formatted="false">"사용자 지정 인터페이스(HTML)"</string>
-    <string name="i18n_4442" formatted="false">"사용자 지정 인터페이스(폴더)"</string>
-    <string name="i18n_4443" formatted="false">"불러오기 실패:"</string>
-    <string name="i18n_4444" formatted="false">"아직 설치된 테마가 없습니다."</string>
-    <string name="i18n_4445" formatted="false">"나가기"</string>
-    <string name="i18n_4446" formatted="false">"사용자 지정 인터페이스 나가기(네이티브로)"</string>
-    <string name="i18n_4447" formatted="false">"사용자 지정 인터페이스에서 나가 네이티브로 돌아갈까요?"</string>
-    <string name="i18n_4448" formatted="false">"페이지 다시 불러오기"</string>
-    <string name="i18n_4449" formatted="false">"페이지를 열 수 없습니다:"</string>
-    <string name="i18n_4450" formatted="false">"페이지 렌더링 프로세스가 중단되었습니다"</string>
-    <string name="i18n_4451" formatted="false">"페이지에서 window.magpie.request(path)로 Magpie의 /api/ 데이터를 가져올 수 있습니다."</string>
-    <string name="i18n_4452" formatted="false">"페이지에서 window.magpie.request('/api/…')로 Magpie 데이터를 읽습니다."</string>
-    <string name="i18n_4453" formatted="false">"• 인터페이스 테마 창을 전체 화면으로 바꿨습니다(이전에는 화면 높이의 2/3만 차지해 하단 내용을 스크롤해야 했음)."</string>
-    <string name="i18n_4454" formatted="false">"• 사용자 지정 인터페이스에서 ‘⏻ 네이티브 인터페이스’ 플로팅 버튼을 없애고, 화면 하단 하단 바 위치를 길게 눌러 네이티브 메뉴가 뜨도록 바꿨습니다(HTML 테마가 직접 구현할 필요 없음)."</string>
-    <string name="i18n_4455" formatted="false">"• 사용자 지정 인터페이스에서 나가도 테마는 저장됩니다. 테마 패널에 저장된 테마와 ‘사용자 지정 인터페이스 계속 사용’ 버튼을 표시해 다시 가져올 필요가 없습니다."</string>
-    <string name="i18n_4456" formatted="false">"저장된 테마:"</string>
-    <string name="i18n_4457" formatted="false">"사용자 지정 인터페이스 계속 사용"</string>
-    <string name="i18n_4458" formatted="false">"(다시 가져올 필요 없음)"</string>
-    <string name="i18n_4459" formatted="false">"/Magpie/사용자 지정 인터페이스"</string>
-    <string name="i18n_4460" formatted="false">"/sdcard/Download/Magpie/사용자 지정 인터페이스/index.html"</string>
-    <string name="i18n_4461" formatted="false">"쓸 권한 없음 "</string>
-    <string name="i18n_4462" formatted="false">"• ‘사용자 지정 인터페이스(HTML 테마)’ 관련 기능을 되돌렸습니다(1.8.544-dev.19~21). 인터페이스 테마 창의 전체 화면 표시는 유지합니다."</string>
-    <string name="i18n_4463" formatted="false">"• 통화를 ‘¥ 위안’으로 선택하면 비용을 커널 /api/state의 fx 환율로 위안으로 환산해 표시합니다(웹 버전과 같은 환율). 더 이상 기호만 바꾸고 환산하지 않으며, 환율을 가져오지 못하면 커널 기본값 7.2를 씁니다."</string>
-    <string name="i18n_4464" formatted="false">"입력(캐시 포함)"</string>
-    <string name="i18n_4465" formatted="false">"• 라우팅 페이지 요청 목록을 개편했습니다. 요청마다 카드로 시간 / Agent / 상태 / 요청 모델 / 실제 모델 / 공급자·계정(계정 또는 키 라벨, 사고 강도 포함) / 입력(캐시 포함) / 출력 / 비용 / 지연 시간과 첫 토큰 / 속도를 보여 주며, 한 줄에 들어가지 않으면 자동으로 줄바꿈됩니다."</string>
-    <string name="i18n_4466" formatted="false">"업스트림"</string>
-    <string name="i18n_4467" formatted="false">"공급자 · 계정"</string>
-    <string name="i18n_4468" formatted="false">"요청 모델"</string>
-    <string name="i18n_4469" formatted="false">"속도"</string>
-    <string name="i18n_4470" formatted="false">"• 라우팅 페이지 요청 카드에 ‘공급자·계정’의 연결 및 프로토콜 배지를 추가했습니다(예: 구독 계정 / API / Chat → Responses / · WS). 데이터는 커널 /api/usage/requests 장부에서 가져옵니다."</string>
-    <string name="i18n_4471" formatted="false">"구독 계정"</string>
-    <string name="i18n_4472" formatted="false">"• 대시보드 모드가 이전 연결을 보관합니다. 저장했던 원격 주소와 키가 남아 있어 한 번 누르면 채워져 전환되고, 오른쪽 ‘삭제’로 항목 하나를 지울 수 있습니다."</string>
-    <string name="i18n_4473" formatted="false">"• 라우팅 페이지 요청 카드의 수치 줄에 ‘캐시 적중’ 백분율을 추가했습니다."</string>
-    <string name="i18n_4474" formatted="false">"이전 연결(한 번 누르면 채워지고, 오른쪽에서 삭제 가능)"</string>
-    <string name="i18n_4475" formatted="false">"키가 저장되었습니다"</string>
-    <string name="i18n_4476" formatted="false">"기록에서 삭제되었습니다"</string>
-    <string name="i18n_4477" formatted="false">"이전 연결을 채웠습니다. ‘저장 후 사용’을 눌러 전환하세요"</string>
-    <string name="i18n_4478" formatted="false">"현재 연결"</string>
-    <string name="i18n_4479" formatted="false">"키가 저장되지 않았습니다"</string>
-    <string name="i18n_4480" formatted="false">"체크인 기록"</string>
-    <string name="i18n_4481" formatted="false">"베이징 시간 기준, 하루에 계정마다 한 건씩 기록합니다"</string>
-    <string name="i18n_4482" formatted="false">"체크인 기록을 읽는 중…"</string>
-    <string name="i18n_4483" formatted="false">"아직 체크인 기록이 없습니다"</string>
-    <string name="i18n_4484" formatted="false">"매일 자동 체크인이나 수동 체크인을 하면 받은 크레딧이나 할당량 기록이 여기에 표시됩니다"</string>
-    <string name="i18n_4485" formatted="false">"같은 날 같은 계정은 최신 한 건만 보관하며, 최근 1000건까지만 유지합니다"</string>
-    <string name="i18n_4486" formatted="false">"인증 코드 필요"</string>
-    <string name="i18n_4487" formatted="false">"공식 앱에서 체크인 필요"</string>
-    <string name="i18n_4488" formatted="false">"수동 처리 필요"</string>
-    <string name="i18n_4489" formatted="false">"로그인이 만료되었습니다"</string>
-    <string name="i18n_4490" formatted="false">"다시 로그인 필요"</string>
-    <string name="i18n_4491" formatted="false">"조건 미충족"</string>
-    <string name="i18n_4492" formatted="false">"미지원"</string>
-    <string name="i18n_4493" formatted="false">"• 계정 페이지의 ‘체크인 센터’를 ‘체크인 기록’으로 바꿨습니다. 들어가면 날짜별·계정별 체크인 결과와 보상을 볼 수 있습니다(시간, 공급자, 마스킹된 계정, 체크인 여부와 +N 크레딧). 실패는 빨간색으로 표시하고 원인을 보여 줍니다."</string>
-    <string name="i18n_4494" formatted="false">"• 러시아어 화면 레이아웃 최적화: 하단 탭 짧은 라벨, 상단 바 칩 더 컴팩트, 자간 0, 글자 크기 약간 축소 — 러시아어에만 적용되며 중국어 / English / 한국어는 그대로 유지됩니다"</string>
-    <string name="i18n_4495" formatted="false">"• 러시아어 화면 레이아웃을 수정했습니다. 라우팅 카드 제목과 모드 전환을 별도 줄로 분리해 제목이 세로로 눌리지 않게 하고, 러시아어 자간과 글자 크기를 약간 줄였습니다. 중국어·English·한국어에는 영향이 없습니다."</string>
-    <string name="i18n_4496" formatted="false">"• 러시아어 레이아웃을 추가로 수정했습니다. 로컬 모델 이름과 상태를 따로 줄바꿈하고, 마스킹 통계는 전체 너비의 두 줄로 배치하며, 흐름 제목도 분리해 긴 문구끼리 밀어내지 않도록 했습니다. 레이아웃 변경은 러시아어에만 적용됩니다."</string>
-    <string name="i18n_4497" formatted="false">"• 러시아어 개요 카드를 추가로 수정했습니다. 실시간 출력 제목과 상태 문구를 줄이고 동시 요청 수를 별도 줄로 옮겼으며, 출력 속도 카드의 첫 토큰 시간은 제목 아래에 표시해 아이콘을 밀어내지 않게 했습니다. 러시아어에만 적용됩니다."</string>
-    <string name="i18n_4498" formatted="false">"• 러시아어 UI 감사 수정: 천/백만 숫자 형식, 영어 폴백, 필터 라벨, 차트 축 여백, 라우팅/체크인 용어를 수정했습니다. 표시 로직 변경은 러시아어에만 적용됩니다."</string>
-    <string name="i18n_4499" formatted="false">"Import a plugin via GitHub link or a local file"</string>
-    <string name="i18n_4500" formatted="false">"Choose how to import. The connected Magpie performs the install; works in dashboard mode too."</string>
-    <string name="i18n_4501" formatted="false">"Import via GitHub link"</string>
-    <string name="i18n_4502" formatted="false">"Enter a GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
-    <string name="i18n_4503" formatted="false">"Pick a plugin folder or .zip on this phone; it is processed and handed to Magpie automatically"</string>
-    <string name="i18n_4504" formatted="false">"Enter a GitHub repository link or github:owner/repo, e.g. https://github.com/owner/repo"</string>
-    <string name="i18n_4505" formatted="false">"Enter a valid GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
-    <string name="i18n_4506" formatted="false">"Installing from GitHub…"</string>
-    <string name="i18n_4507" formatted="false">"Handing the plugin to the remote Magpie over the local network…"</string>
-    <string name="i18n_4508" formatted="false">"Could not create a temporary folder"</string>
-    <string name="i18n_4509" formatted="false">"Dashboard-mode local import needs a plugin folder or archive (.zip/.tar.gz)"</string>
-    <string name="i18n_4510" formatted="false">"magpie reported success but the plugin is not listed"</string>
-    <string name="i18n_4511" formatted="false">"Plugin installed: "</string>
-    <string name="i18n_4512" formatted="false">"• The \"Import local plugin\" entry is now an \"Import plugin\" second-level page with two options: Import via GitHub link and Import from device"</string>
-    <string name="i18n_4513" formatted="false">"• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too"</string>
-    <string name="i18n_4514" formatted="false">"• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly"</string>
-    <string name="i18n_4515" formatted="false">"• Fixed dashboard-mode plugin import returning 403 \"dashboard mode is read-only\": explicitly allow the plugin install endpoint /api/plugins/add while other write operations stay read-only"</string>
-    <string name="i18n_4516" formatted="false">"• 메뉴 레이아웃 편집, 메뉴 타일과 목록, 스킬 자동 번역, 포트/LAN 설정에서 스위치 모서리가 잘리던 문제를 수정했습니다. 그리기와 레이아웃 배율을 통일하고 전체 경계를 확보했습니다"</string>
-    <string name="i18n_4517" formatted="false">"• 오류 진단 등 기본 대화상자에서 버튼 위쪽이 잘리던 문제를 수정했습니다. 버튼 영역이 전체 높이와 여백을 확보하며, 포트 설정 버튼은 큰 글꼴에 맞춰 높이가 조정됩니다"</string>
-    <string name="i18n_4518" formatted="false">"• 메뉴, 공통 하단 패널, 마스킹 설정의 높이를 실제 창, 시스템 표시줄, 카메라 홀, 키보드에 맞게 제한하여 낮은 화면, 가로 모드, 분할 화면에서 가려질 위험을 수정했습니다"</string>
-    <string name="i18n_4519" formatted="false">"• 라우팅의 실시간 및 날짜별 목록에서 최근 요청을 10개 대신 15개까지 표시합니다. 전체 요청 수는 그대로입니다."</string>
-    <string name="i18n_4520" formatted="false">"• 대시보드에서 로컬 플러그인을 가져올 때 임시 npm 압축 파일을 로컬 네트워크로 전송합니다. 수신 기기에서 플러그인을 받을 때 Git이 필요 없으며 실패 시 원인을 표시합니다."</string>
-    <string name="i18n_4521" formatted="false">"원격 기기에서 보안 공지를 확인하지 못했습니다. npm 또는 GitHub 연결을 확인하세요."</string>
-    <string name="i18n_4522" formatted="false">"사용할 수 있는 로컬 네트워크 IPv4 주소가 없습니다."</string>
-    <string name="i18n_4523" formatted="false">"플러그인 이름이 올바른 npm 패키지 이름이 아닙니다."</string>
-    <string name="i18n_4524" formatted="false">"플러그인 목록을 다시 불러오지 못했습니다: "</string>
-    <string name="i18n_4525" formatted="false">"플러그인을 설치했지만 불러오지 못했습니다: "</string>
-    <string name="i18n_4526" formatted="false">"Magpie가 성공을 반환했지만 목록에 가져온 플러그인이 없습니다."</string>
-    <string name="i18n_4527" formatted="false">"보안 검사를 통과하지 못해 플러그인이 설치되지 않았습니다."</string>
-    <string name="i18n_4528" formatted="false">"선택하지 않은 모델은 에이전트에 제공되지 않습니다"</string>
-    <string name="i18n_4529" formatted="false">"• 이제 ‘전체 모델’ 대화상자에서 모델을 선택할 수 있습니다. 저장하면 에이전트는 선택한 모델만 사용하며 선택하지 않은 모델은 제공되지 않습니다"</string>
-    <string name="i18n_4530" formatted="false">"• ‘전체 모델’ 대화상자 오른쪽 위에 새로고침 버튼을 추가했습니다. 각 공급자의 모델 목록을 다시 불러오며 저장하지 않은 선택 상태는 유지합니다"</string>
-    <string name="i18n_4531" formatted="false">"• 체크인 로그 보상이 실제 단위로 표시됩니다. 크레딧, 할당량, 토큰, 횟수, 금액을 구분해 모든 체크인을 크레딧으로 표시하지 않습니다"</string>
-    <string name="i18n_4532" formatted="false">"• 라우팅 페이지가 전면 개편되었습니다. 실시간 요청이 카드로 표시되며 시간, 에이전트, 상태, 요청/실제 모델, 공급자·계정, 입력/출력/캐시 적중, 비용, 지연/첫 토큰/속도, 프로토콜 배지가 포함됩니다. 할당량 진행률, 대화별 컨텍스트 창, 오류 및 복구 카운트다운도 표시합니다"</string>
-    <string name="i18n_4533" formatted="false">"• 실시간 카드는 타임라인·아이스 블루·오로라 세 가지 효과를 지원하고 계기·먹·창공 테마에 맞춰집니다. 노드에는 공급자 아이콘, 모델, 추론 강도가 표시됩니다"</string>
-    <string name="i18n_4534" formatted="false">"• 계정 페이지에 체크인 로그가 추가되었습니다. 베이징 시간 기준으로 계정별 일일 체크인 결과와 보상을 확인하며 크레딧·할당량·토큰·금액을 구분하고 실패 시 원인을 표시합니다"</string>
-    <string name="i18n_4535" formatted="false">"• 전체 모델 대화상자에서 에이전트에 공개할 모델을 선택하고 저장할 수 있으며 오른쪽 위에 새로고침 버튼이 추가되었습니다"</string>
-    <string name="i18n_4536" formatted="false">"• 플러그인 가져오기가 2차 페이지로 변경되어 GitHub 링크 가져오기와 로컬 가져오기를 지원합니다. 대시보드 모드에는 연결 기록이 추가되었습니다"</string>
-    <string name="i18n_4537" formatted="false">"• 러시아어 및 한국어 인터페이스가 추가되었습니다(简体中文 / English / Русский / 한국어)"</string>
-    <string name="i18n_4538" formatted="false">"• 대시보드 로컬 플러그인 가져오기가 LAN 임시 npm 압축 파일을 사용하도록 바뀌어 수신 기기에 Git이 필요 없습니다. 실패 시 구체적인 원인을 표시합니다"</string>
-    <string name="i18n_4539" formatted="false">"• 라우팅 페이지의 실시간 및 날짜별 요청 목록이 최근 15개를 표시합니다. 비용을 위안화로 표시할 때 커널 환율로 환산하며 업데이트 대화상자에 팁과 릴리스 페이지 파일명을 추가했습니다"</string>
-    <string name="i18n_4540" formatted="false">"• 진단 기능 개선: 영구 로그 파일당 한도가 25MB로 조정되고 수동 진단 패키지에 AppTrace와 영구 로그가 포함됩니다. 사용량 아카이브는 커널 버전을 확인합니다"</string>
-    <string name="i18n_4541" formatted="false">"• 기본 UI와 홈 위젯 글꼴이 시스템 글꼴을 따르며 공급자 아이콘은 커널에서 동적으로 불러옵니다. 콘솔 뒤로 가기는 커널 웹 기록에서 처리합니다"</string>
-    <string name="i18n_4542" formatted="false">"• 클라우드 빌드 커널은 이제 Release 자산으로 게시하지 않고 Actions 아티팩트로만 보관합니다. 전체 및 내장 bun 패키지 커널이 0.1.8126(bun 1.5.0)으로 업데이트되었습니다"</string>
-    <string name="i18n_4543" formatted="false">"• 메뉴 레이아웃 편집, 메뉴 타일과 목록, 스킬 자동 번역, 포트/LAN 설정 스위치의 둥근 모서리가 잘리던 문제를 수정했습니다"</string>
-    <string name="i18n_4544" formatted="false">"• 오류 진단 등 기본 대화상자 버튼 위쪽이 잘리던 문제, 포트 설정 버튼의 큰 글꼴 대응, 메뉴·하단 패널·마스킹 설정이 시스템 표시줄·카메라 홀·키보드에 가려지던 문제를 수정했습니다"</string>
-    <string name="i18n_4545" formatted="false">"• 대시보드 모드에서 플러그인을 가져올 때 403이 발생하던 문제를 수정했으며 기타 쓰기 작업은 계속 읽기 전용입니다"</string>
-    <string name="i18n_4546" formatted="false">"• 러시아어 UI의 눌림/잘림, 계정 페이지 공급자 아이콘 누락, 라우팅 오류 상태 미동기화, 남은 할당량 0% 표시, 자동 체크인 스위치, 설정 저장 문제를 수정했습니다"</string>
-    <string name="i18n_4547" formatted="false">"• 실험적인 사용자 지정 HTML 테마 패키지 기능을 되돌렸으며 이전 라우팅 UI와 일부 이전 애니메이션 방식을 제거했습니다"</string>
+    <string name="i18n_4333" formatted="false">"릴리스 페이지 파일 이름:"</string>
+    <string name="i18n_4334" formatted="false">"앱 추적 수집"</string>
+    <string name="i18n_4335" formatted="false">"게이트웨이 로그 수집(영구 로그 우선)"</string>
+    <string name="i18n_4336" formatted="false">"게이트웨이 유지 보수 중: "</string>
+    <string name="i18n_4337" formatted="false">"내장 bun 버전: "</string>
+    <string name="i18n_4338" formatted="false">"커널 설치됨: "</string>
+    <string name="i18n_4339" formatted="false">"이 질문에 답변함"</string>
+    <string name="i18n_4340" formatted="false">"답변 실패 "</string>
+    <string name="i18n_4341" formatted="false">"기본 · 답변 중"</string>
+    <string name="i18n_4342" formatted="false">"기본 · 실패"</string>
+    <string name="i18n_4343" formatted="false">"기본 · 답변 완료"</string>
+    <string name="i18n_4344" formatted="false">" 세션"</string>
+    <string name="i18n_4345" formatted="false">"세션"</string>
+    <string name="i18n_4346" formatted="false">"서버 과부하"</string>
+    <string name="i18n_4347" formatted="false">"나중에 다시 시도"</string>
+    <string name="i18n_4348" formatted="false">"요청 빈도 제한"</string>
+    <string name="i18n_4349" formatted="false">"프록시에 연결할 수 없음"</string>
+    <string name="i18n_4350" formatted="false">"실패 · 다시 시도 중"</string>
+    <string name="i18n_4351" formatted="false">"서버에 연결할 수 없음"</string>
+    <string name="i18n_4352" formatted="false">"복구 대기 중"</string>
+    <string name="i18n_4353" formatted="false">"네트워크 끊김"</string>
+    <string name="i18n_4354" formatted="false">"보안 정책으로 거부됨"</string>
+    <string name="i18n_4355" formatted="false">"컨텍스트 길이 초과"</string>
+    <string name="i18n_4356" formatted="false">"인증 필요"</string>
+    <string name="i18n_4357" formatted="false">"할당량 소진"</string>
+    <string name="i18n_4358" formatted="false">"최저 가격"</string>
+    <string name="i18n_4359" formatted="false">"최저 가격: 현재 100만 token당 가격이 가장 낮은 모델을 우선 사용합니다."</string>
+    <string name="i18n_4360" formatted="false">"잔여량 우선"</string>
+    <string name="i18n_4361" formatted="false">"잔여량 우선: 남은 사용 가능 할당량이 가장 많은 계정을 앞에 둡니다(키는 최근 전송한 token 수로 정렬)."</string>
+    <string name="i18n_4362" formatted="false">"무료 우선"</string>
+    <string name="i18n_4363" formatted="false">"무료 우선: 구독 할당량이나 크레딧을 쓰지 않는 무료 모델을 먼저 사용하고, 무료 모델을 쓸 수 없을 때만 유료 모델을 사용합니다."</string>
+    <string name="i18n_4364" formatted="false">"무료 할당량 먼저"</string>
+    <string name="i18n_4365" formatted="false">"무료 할당량 먼저: 무료 요금제나 곧 만료되는 무료 할당량을 먼저 쓰고, 무료 할당량이 다 떨어진 뒤에만 유료 모델이 이어받습니다."</string>
+    <string name="i18n_4366" formatted="false">"만료 전 순차 사용"</string>
+    <string name="i18n_4367" formatted="false">"만료 전 순차 사용: 시간당 남은 할당량이 가장 많고 만료가 가까운 계정을 먼저 쓰며, 다 쓰거나 실패하면 같은 규칙으로 다음 계정을 고릅니다."</string>
+    <string name="i18n_4368" formatted="false">"직접 지정"</string>
+    <string name="i18n_4369" formatted="false">"직접 지정: 모든 요청을 이 그룹 카드에서 선택한 모델로 고정 전송합니다."</string>
+    <string name="i18n_4370" formatted="false">"가중치 기준"</string>
+    <string name="i18n_4371" formatted="false">"가중치 기준: 계정/키에 설정한 가중치 비율대로 요청을 나눕니다. 실패해 휴식 중인 계정은 일시적으로 건너뜁니다."</string>
+    <string name="i18n_4372" formatted="false">"소진 시 전환"</string>
+    <string name="i18n_4373" formatted="false">"소진 시 전환: 한 계정이 할당량이 다할 때까지 계속 답변한 뒤 다음으로 넘어가며, 앞 계정의 할당량이 초기화되어도 되돌아가지 않습니다."</string>
+    <string name="i18n_4374" formatted="false">"라우팅 규칙:"</string>
+    <string name="i18n_4375" formatted="false">"번갈아 사용"</string>
+    <string name="i18n_4376" formatted="false">"번갈아 사용: 새 메시지를 보낼 때마다 다음 계정으로 돌아가며, 같은 라운드의 도구 호출은 원래 계정에 남습니다."</string>
+    <string name="i18n_4377" formatted="false">"순서 우선"</string>
+    <string name="i18n_4378" formatted="false">"순서 우선: 첫 계정이 사용할 수 없거나 실패할 때까지 계속 답변하고, 그다음 순서대로 다음 계정으로 넘어갑니다."</string>
+    <string name="i18n_4379" formatted="false">"현재 그룹:"</string>
+    <string name="i18n_4380" formatted="false">"아이스 블루"</string>
+    <string name="i18n_4381" formatted="false">"오로라"</string>
+    <string name="i18n_4382" formatted="false">"타임라인"</string>
+    <string name="i18n_4383" formatted="false">"현재 커널 버전 %s에서는 사용량 보관을 지원하지 않습니다(0.1.6687 이상 필요). 건너뛰었습니다."</string>
+    <string name="i18n_4384" formatted="false">"디렉터리를 만들 수 없음"</string>
+    <string name="i18n_4385" formatted="false">"메뉴, 설정 등 페이지는 네이티브로 유지되며 영향을 받지 않습니다.\n"</string>
+    <string name="i18n_4386" formatted="false">"/sdcard/Download/Magpie/사용자 지정 인터페이스"</string>
+    <string name="i18n_4387" formatted="false">"zip이 비어 있습니다"</string>
+    <string name="i18n_4388" formatted="false">"zip 경로가 범위를 벗어남"</string>
+    <string name="i18n_4389" formatted="false">"zip에 잘못된 경로가 있음:"</string>
+    <string name="i18n_4390" formatted="false">"zip에 index.html(진입점)이 없습니다"</string>
+    <string name="i18n_4391" formatted="false">"• ‘사용자 지정 인터페이스(HTML 테마)’를 추가했습니다(실험적). 테마 패널에서 zip 테마를 가져와 직접 작성한 HTML/CSS/JS로 홈의 5개 페이지(상단 바와 하단 바 포함)를 바꿀 수 있고, 메뉴와 설정 페이지는 네이티브로 유지되어 사용자 지정할 수 없습니다. 페이지는 window.magpie.request('/api/…')로 Magpie 데이터를 읽을 수 있으며(/api/로 시작하는 GET 모두 사용 가능), 3회 연속 시작에 실패하면 자동으로 네이티브 인터페이스로 돌아갑니다."</string>
+    <string name="i18n_4392" formatted="false">"⏻ 네이티브 인터페이스"</string>
+    <string name="i18n_4393" formatted="false">"테마는 .zip 하나입니다: 안에 index.html과 사용하는 css/js/이미지를 넣습니다.\n"</string>
+    <string name="i18n_4394" formatted="false">"테마는 zip 하나이며, 안에 index.html과 그것이 사용하는 파일을 넣습니다;"</string>
+    <string name="i18n_4395" formatted="false">"/sdcard/Download/Magpie/사용자 지정 인터페이스 폴더에서 불러오기"</string>
+    <string name="i18n_4396" formatted="false">"HTML/CSS를 다룰 수 있다면 홈의 5개 페이지(상단 바와 하단 바 포함)를 직접 만든 테마로 바꿀 수 있습니다(실험적)."</string>
+    <string name="i18n_4397" formatted="false">"사용자 지정 인터페이스 사용"</string>
+    <string name="i18n_4398" formatted="false">"준비되면 이 폴더의 index.html을 바로 수정하고 ‘폴더에서 불러오기’를 누르세요."</string>
+    <string name="i18n_4399" formatted="false">"/api/로 시작하는 기기 인터페이스만 허용됩니다"</string>
+    <string name="i18n_4400" formatted="false">"응답이 너무 커 잘렸습니다"</string>
+    <string name="i18n_4401" formatted="false">"너무 큽니다 (&gt;"</string>
+    <string name="i18n_4402" formatted="false">"테마 가져오기(.zip)…"</string>
+    <string name="i18n_4403" formatted="false">"예제 템플릿을 /sdcard/Download/Magpie/사용자 지정 인터페이스로 내보내기 ↗"</string>
+    <string name="i18n_4404" formatted="false">"테마를 가져왔습니다:"</string>
+    <string name="i18n_4405" formatted="false">"내보냈습니다:"</string>
+    <string name="i18n_4406" formatted="false">"불러왔습니다:"</string>
+    <string name="i18n_4407" formatted="false">"만들 수 없음 "</string>
+    <string name="i18n_4408" formatted="false">"임시 디렉터리를 만들 수 없음"</string>
+    <string name="i18n_4409" formatted="false">"홈의 5개 페이지(상단 바와 하단 바 포함)를 직접 작성한 HTML/CSS/JS 페이지로 바꿉니다(실험적)."</string>
+    <string name="i18n_4410" formatted="false">"찾을 수 없음 "</string>
+    <string name="i18n_4411" formatted="false">"계속 사용"</string>
+    <string name="i18n_4412" formatted="false">"사용자 지정 인터페이스"</string>
+    <string name="i18n_4413" formatted="false">"사용자 지정 인터페이스 오류로 네이티브로 돌아왔습니다:"</string>
+    <string name="i18n_4414" formatted="false">"사용자 지정 인터페이스는 GET만 가능합니다(읽기 전용)"</string>
+    <string name="i18n_4415" formatted="false">"사용자 지정 인터페이스가 연속으로 시작되지 않아 네이티브 인터페이스로 돌아왔습니다"</string>
+    <string name="i18n_4416" formatted="false">"사용자 지정 인터페이스(HTML 테마)…"</string>
+    <string name="i18n_4417" formatted="false">"사용자 지정 인터페이스(HTML)"</string>
+    <string name="i18n_4418" formatted="false">"사용자 지정 인터페이스(폴더)"</string>
+    <string name="i18n_4419" formatted="false">"불러오기 실패:"</string>
+    <string name="i18n_4420" formatted="false">"아직 설치된 테마가 없습니다."</string>
+    <string name="i18n_4421" formatted="false">"나가기"</string>
+    <string name="i18n_4422" formatted="false">"사용자 지정 인터페이스 나가기(네이티브로)"</string>
+    <string name="i18n_4423" formatted="false">"사용자 지정 인터페이스에서 나가 네이티브로 돌아갈까요?"</string>
+    <string name="i18n_4424" formatted="false">"페이지 다시 불러오기"</string>
+    <string name="i18n_4425" formatted="false">"페이지를 열 수 없습니다:"</string>
+    <string name="i18n_4426" formatted="false">"페이지 렌더링 프로세스가 중단되었습니다"</string>
+    <string name="i18n_4427" formatted="false">"페이지에서 window.magpie.request(path)로 Magpie의 /api/ 데이터를 가져올 수 있습니다."</string>
+    <string name="i18n_4428" formatted="false">"페이지에서 window.magpie.request('/api/…')로 Magpie 데이터를 읽습니다."</string>
+    <string name="i18n_4429" formatted="false">"• 인터페이스 테마 창을 전체 화면으로 바꿨습니다(이전에는 화면 높이의 2/3만 차지해 하단 내용을 스크롤해야 했음)."</string>
+    <string name="i18n_4430" formatted="false">"• 사용자 지정 인터페이스에서 ‘⏻ 네이티브 인터페이스’ 플로팅 버튼을 없애고, 화면 하단 하단 바 위치를 길게 눌러 네이티브 메뉴가 뜨도록 바꿨습니다(HTML 테마가 직접 구현할 필요 없음)."</string>
+    <string name="i18n_4431" formatted="false">"• 사용자 지정 인터페이스에서 나가도 테마는 저장됩니다. 테마 패널에 저장된 테마와 ‘사용자 지정 인터페이스 계속 사용’ 버튼을 표시해 다시 가져올 필요가 없습니다."</string>
+    <string name="i18n_4432" formatted="false">"저장된 테마:"</string>
+    <string name="i18n_4433" formatted="false">"사용자 지정 인터페이스 계속 사용"</string>
+    <string name="i18n_4434" formatted="false">"(다시 가져올 필요 없음)"</string>
+    <string name="i18n_4435" formatted="false">"/Magpie/사용자 지정 인터페이스"</string>
+    <string name="i18n_4436" formatted="false">"/sdcard/Download/Magpie/사용자 지정 인터페이스/index.html"</string>
+    <string name="i18n_4437" formatted="false">"쓸 권한 없음 "</string>
+    <string name="i18n_4438" formatted="false">"입력(캐시 포함)"</string>
+    <string name="i18n_4439" formatted="false">"업스트림"</string>
+    <string name="i18n_4440" formatted="false">"공급자 · 계정"</string>
+    <string name="i18n_4441" formatted="false">"요청 모델"</string>
+    <string name="i18n_4442" formatted="false">"속도"</string>
+    <string name="i18n_4443" formatted="false">"구독 계정"</string>
+    <string name="i18n_4444" formatted="false">"이전 연결(한 번 누르면 채워지고, 오른쪽에서 삭제 가능)"</string>
+    <string name="i18n_4445" formatted="false">"키가 저장되었습니다"</string>
+    <string name="i18n_4446" formatted="false">"기록에서 삭제되었습니다"</string>
+    <string name="i18n_4447" formatted="false">"이전 연결을 채웠습니다. ‘저장 후 사용’을 눌러 전환하세요"</string>
+    <string name="i18n_4448" formatted="false">"현재 연결"</string>
+    <string name="i18n_4449" formatted="false">"키가 저장되지 않았습니다"</string>
+    <string name="i18n_4450" formatted="false">"체크인 기록"</string>
+    <string name="i18n_4451" formatted="false">"베이징 시간 기준, 하루에 계정마다 한 건씩 기록합니다"</string>
+    <string name="i18n_4452" formatted="false">"체크인 기록을 읽는 중…"</string>
+    <string name="i18n_4453" formatted="false">"아직 체크인 기록이 없습니다"</string>
+    <string name="i18n_4454" formatted="false">"매일 자동 체크인이나 수동 체크인을 하면 받은 크레딧이나 할당량 기록이 여기에 표시됩니다"</string>
+    <string name="i18n_4455" formatted="false">"같은 날 같은 계정은 최신 한 건만 보관하며, 최근 1000건까지만 유지합니다"</string>
+    <string name="i18n_4456" formatted="false">"인증 코드 필요"</string>
+    <string name="i18n_4457" formatted="false">"공식 앱에서 체크인 필요"</string>
+    <string name="i18n_4458" formatted="false">"수동 처리 필요"</string>
+    <string name="i18n_4459" formatted="false">"로그인이 만료되었습니다"</string>
+    <string name="i18n_4460" formatted="false">"다시 로그인 필요"</string>
+    <string name="i18n_4461" formatted="false">"조건 미충족"</string>
+    <string name="i18n_4462" formatted="false">"미지원"</string>
+    <string name="i18n_4463" formatted="false">"• 러시아어 개요 카드를 추가로 수정했습니다. 실시간 출력 제목과 상태 문구를 줄이고 동시 요청 수를 별도 줄로 옮겼으며, 출력 속도 카드의 첫 토큰 시간은 제목 아래에 표시해 아이콘을 밀어내지 않게 했습니다. 러시아어에만 적용됩니다."</string>
+    <string name="i18n_4464" formatted="false">"• 러시아어 UI 감사 수정: 천/백만 숫자 형식, 영어 폴백, 필터 라벨, 차트 축 여백, 라우팅/체크인 용어를 수정했습니다. 표시 로직 변경은 러시아어에만 적용됩니다."</string>
+    <string name="i18n_4465" formatted="false">"Import a plugin via GitHub link or a local file"</string>
+    <string name="i18n_4466" formatted="false">"Choose how to import. The connected Magpie performs the install; works in dashboard mode too."</string>
+    <string name="i18n_4467" formatted="false">"Import via GitHub link"</string>
+    <string name="i18n_4468" formatted="false">"Enter a GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
+    <string name="i18n_4469" formatted="false">"Pick a plugin folder or .zip on this phone; it is processed and handed to Magpie automatically"</string>
+    <string name="i18n_4470" formatted="false">"Enter a GitHub repository link or github:owner/repo, e.g. https://github.com/owner/repo"</string>
+    <string name="i18n_4471" formatted="false">"Enter a valid GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
+    <string name="i18n_4472" formatted="false">"Installing from GitHub…"</string>
+    <string name="i18n_4473" formatted="false">"Handing the plugin to the remote Magpie over the local network…"</string>
+    <string name="i18n_4474" formatted="false">"Could not create a temporary folder"</string>
+    <string name="i18n_4475" formatted="false">"Dashboard-mode local import needs a plugin folder or archive (.zip/.tar.gz)"</string>
+    <string name="i18n_4476" formatted="false">"magpie reported success but the plugin is not listed"</string>
+    <string name="i18n_4477" formatted="false">"Plugin installed: "</string>
+    <string name="i18n_4478" formatted="false">"원격 기기에서 보안 공지를 확인하지 못했습니다. npm 또는 GitHub 연결을 확인하세요."</string>
+    <string name="i18n_4479" formatted="false">"사용할 수 있는 로컬 네트워크 IPv4 주소가 없습니다."</string>
+    <string name="i18n_4480" formatted="false">"플러그인 이름이 올바른 npm 패키지 이름이 아닙니다."</string>
+    <string name="i18n_4481" formatted="false">"플러그인 목록을 다시 불러오지 못했습니다: "</string>
+    <string name="i18n_4482" formatted="false">"플러그인을 설치했지만 불러오지 못했습니다: "</string>
+    <string name="i18n_4483" formatted="false">"Magpie가 성공을 반환했지만 목록에 가져온 플러그인이 없습니다."</string>
+    <string name="i18n_4484" formatted="false">"보안 검사를 통과하지 못해 플러그인이 설치되지 않았습니다."</string>
+    <string name="i18n_4485" formatted="false">"선택하지 않은 모델은 에이전트에 제공되지 않습니다"</string>
+    <string name="i18n_4486" formatted="false">"• 라우팅 페이지가 전면 개편되었습니다. 실시간 요청이 카드로 표시되며 시간, 에이전트, 상태, 요청/실제 모델, 공급자·계정, 입력/출력/캐시 적중, 비용, 지연/첫 토큰/속도, 프로토콜 배지가 포함됩니다. 할당량 진행률, 대화별 컨텍스트 창, 오류 및 복구 카운트다운도 표시합니다"</string>
+    <string name="i18n_4487" formatted="false">"• 실시간 카드는 타임라인·아이스 블루·오로라 세 가지 효과를 지원하고 계기·먹·창공 테마에 맞춰집니다. 노드에는 공급자 아이콘, 모델, 추론 강도가 표시됩니다"</string>
+    <string name="i18n_4488" formatted="false">"• 계정 페이지에 체크인 로그가 추가되었습니다. 베이징 시간 기준으로 계정별 일일 체크인 결과와 보상을 확인하며 크레딧·할당량·토큰·금액을 구분하고 실패 시 원인을 표시합니다"</string>
+    <string name="i18n_4489" formatted="false">"• 전체 모델 대화상자에서 에이전트에 공개할 모델을 선택하고 저장할 수 있으며 오른쪽 위에 새로고침 버튼이 추가되었습니다"</string>
+    <string name="i18n_4490" formatted="false">"• 플러그인 가져오기가 2차 페이지로 변경되어 GitHub 링크 가져오기와 로컬 가져오기를 지원합니다. 대시보드 모드에는 연결 기록이 추가되었습니다"</string>
+    <string name="i18n_4491" formatted="false">"• 러시아어 및 한국어 인터페이스가 추가되었습니다(简体中文 / English / Русский / 한국어)"</string>
+    <string name="i18n_4492" formatted="false">"• 대시보드 로컬 플러그인 가져오기가 LAN 임시 npm 압축 파일을 사용하도록 바뀌어 수신 기기에 Git이 필요 없습니다. 실패 시 구체적인 원인을 표시합니다"</string>
+    <string name="i18n_4493" formatted="false">"• 라우팅 페이지의 실시간 및 날짜별 요청 목록이 최근 15개를 표시합니다. 비용을 위안화로 표시할 때 커널 환율로 환산하며 업데이트 대화상자에 팁과 릴리스 페이지 파일명을 추가했습니다"</string>
+    <string name="i18n_4494" formatted="false">"• 진단 기능 개선: 영구 로그 파일당 한도가 25MB로 조정되고 수동 진단 패키지에 AppTrace와 영구 로그가 포함됩니다. 사용량 아카이브는 커널 버전을 확인합니다"</string>
+    <string name="i18n_4495" formatted="false">"• 기본 UI와 홈 위젯 글꼴이 시스템 글꼴을 따르며 공급자 아이콘은 커널에서 동적으로 불러옵니다. 콘솔 뒤로 가기는 커널 웹 기록에서 처리합니다"</string>
+    <string name="i18n_4496" formatted="false">"• 클라우드 빌드 커널은 이제 Release 자산으로 게시하지 않고 Actions 아티팩트로만 보관합니다. 전체 및 내장 bun 패키지 커널이 0.1.8126(bun 1.5.0)으로 업데이트되었습니다"</string>
+    <string name="i18n_4497" formatted="false">"• 메뉴 레이아웃 편집, 메뉴 타일과 목록, 스킬 자동 번역, 포트/LAN 설정 스위치의 둥근 모서리가 잘리던 문제를 수정했습니다"</string>
+    <string name="i18n_4498" formatted="false">"• 오류 진단 등 기본 대화상자 버튼 위쪽이 잘리던 문제, 포트 설정 버튼의 큰 글꼴 대응, 메뉴·하단 패널·마스킹 설정이 시스템 표시줄·카메라 홀·키보드에 가려지던 문제를 수정했습니다"</string>
+    <string name="i18n_4499" formatted="false">"• 대시보드 모드에서 플러그인을 가져올 때 403이 발생하던 문제를 수정했으며 기타 쓰기 작업은 계속 읽기 전용입니다"</string>
+    <string name="i18n_4500" formatted="false">"• 러시아어 UI의 눌림/잘림, 계정 페이지 공급자 아이콘 누락, 라우팅 오류 상태 미동기화, 남은 할당량 0% 표시, 자동 체크인 스위치, 설정 저장 문제를 수정했습니다"</string>
+    <string name="i18n_4501" formatted="false">"• 실험적인 사용자 지정 HTML 테마 패키지 기능을 되돌렸으며 이전 라우팅 UI와 일부 이전 애니메이션 방식을 제거했습니다"</string>
 </resources>

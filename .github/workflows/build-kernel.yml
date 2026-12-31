@@ -30,7 +30,7 @@ jobs:
       - name: Checkout this repository
         uses: actions/checkout@v4
 
-      - name: Resolve target kernel release
+      - name: Resolve target kernel build
         id: target
         env:
           GH_TOKEN: ${{ github.token }}

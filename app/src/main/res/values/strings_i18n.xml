@@ -4333,219 +4333,173 @@
     <string name="i18n_4330" formatted="false">"本次下载："</string>
     <string name="i18n_4331" formatted="false">"小技巧："</string>
     <string name="i18n_4332" formatted="false">"大陆用户如果下载慢，打开发布页然后复制发布页链接发给豆包，打开豆包工作模式让豆包下载发给你！"</string>
-    <string name="i18n_4333" formatted="false">"• App 更新弹窗「本次下载」上方新增小技巧提示：大陆用户下载慢时，可打开发布页复制链接发给豆包，用豆包工作模式下载后发给你"</string>
-    <string name="i18n_4334" formatted="false">"发布页对应文件名："</string>
-    <string name="i18n_4335" formatted="false">"• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 上游服务-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件"</string>
-    <string name="i18n_4336" formatted="false">"收集 App 轨迹"</string>
-    <string name="i18n_4337" formatted="false">"收集网关日志（持久日志优先）"</string>
-    <string name="i18n_4338" formatted="false">"网关维护中: "</string>
-    <string name="i18n_4339" formatted="false">"内置 bun 版: "</string>
-    <string name="i18n_4340" formatted="false">"内核已安装: "</string>
-    <string name="i18n_4341" formatted="false">"• App 更新弹窗「本次下载」下方新增「发布页对应文件名」（如 magpie-android-1.8.543-shell.apk），手动到发布页下载时按这个名字选对应文件"</string>
-    <string name="i18n_4342" formatted="false">"• 诊断增强：手工诊断包加入 App 轨迹与持久日志；AI 排查端口 /health 新增探活结果、维护锁、包类型与内核状态；/pack 与 state.json 补齐脱敏新字段与自动归档状态；App 更新、用量归档、脱敏保存与控制后台加载超时的失败会写入持久日志"</string>
-    <string name="i18n_4343" formatted="false">"• 持久日志单文件上限从 50 MB 下调为 25 MB，轮转后最坏占用约 50 MB"</string>
-    <string name="i18n_4344" formatted="false">"• 路由页实装方案 B 动画：三段式流光管线、深色速度主卡（实时输出速度 + 均衡器动画）、2×2 额度进度格、其余供应商轻卡"</string>
-    <string name="i18n_4345" formatted="false">"回答了这个问题"</string>
-    <string name="i18n_4346" formatted="false">"回答失败 "</string>
-    <string name="i18n_4347" formatted="false">"首选 · 回答中"</string>
-    <string name="i18n_4348" formatted="false">"首选 · 失败"</string>
-    <string name="i18n_4349" formatted="false">"首选 · 已答"</string>
-    <string name="i18n_4350" formatted="false">" 个会话"</string>
-    <string name="i18n_4351" formatted="false">"会话"</string>
-    <string name="i18n_4352" formatted="false">"• 路由页补齐后台路由页内容：各会话上下文窗口卡片（名称、Agent、tokens / 窗口、百分比、进度条，点击查看上下文详情）；请求列表补充首字耗时与输出速度 token/秒"</string>
-    <string name="i18n_4353" formatted="false">"• 路由页界面改为方案 C（极简时间线 + 节点圆点 + 2×2 额度格），配色改为方案 A 的淡蓝主题"</string>
-    <string name="i18n_4354" formatted="false">"• 路由页顶部两个节点之间的彩色进度条改为淡蓝细虚线流动效果"</string>
-    <string name="i18n_4355" formatted="false">"• 控制后台返回键改为交给内核自带的网页历史处理（webback.js）逐级返回，移除旧的注入式关闭弹层逻辑，避免与内核返回事件重复处理"</string>
-    <string name="i18n_4356" formatted="false">"• 路由页当前供应商卡片额度区优化：只有 1 项额度时独占整行，不再留一半空白；奇数项收尾时最后一格同样撑满整行"</string>
-    <string name="i18n_4357" formatted="false">"服务器过载"</string>
-    <string name="i18n_4358" formatted="false">"稍后重试"</string>
-    <string name="i18n_4359" formatted="false">"频率限制"</string>
-    <string name="i18n_4360" formatted="false">"• 修复路由页后台已报错（如 502 服务器过载、限流、额度用完进入恢复倒计时）但原生仍显示「回答中/已答」的问题：现在同步显示暂停恢复状态、具体报错与恢复倒计时，卡片变为红色提醒；恢复重试结束后自动恢复"</string>
-    <string name="i18n_4361" formatted="false">"• 修复路由页积分剩余百分比显示为 0% 的问题（原先用错用量字段），并优化只有 1 项额度时卡片右侧留一半空白的情况，单项自动撑满整行"</string>
-    <string name="i18n_4362" formatted="false">"代理不可达"</string>
-    <string name="i18n_4363" formatted="false">"失败 · 重试中"</string>
-    <string name="i18n_4364" formatted="false">"无法连接服务器"</string>
-    <string name="i18n_4365" formatted="false">"暂停恢复中"</string>
-    <string name="i18n_4366" formatted="false">"网络断开"</string>
-    <string name="i18n_4367" formatted="false">"被安全策略拒绝"</string>
-    <string name="i18n_4368" formatted="false">"超出上下文长度"</string>
-    <string name="i18n_4369" formatted="false">"需要验证"</string>
-    <string name="i18n_4370" formatted="false">"额度已用完"</string>
-    <string name="i18n_4371" formatted="false">"• 路由页 magpie 节点下方补回「路由规则 ›」胶囊（如「额度优先 ›」），点击可查看当前路由规则说明"</string>
-    <string name="i18n_4372" formatted="false">"• 路由页新版界面（流光时间线、各会话上下文窗口、报错与恢复倒计时、额度进度格）扩展到「仪器」「墨」「天光」三种主题（各自跟随主题强调色；「原版」保持经典布局）"</string>
-    <string name="i18n_4373" formatted="false">"价格最低"</string>
-    <string name="i18n_4374" formatted="false">"价格最低：优先使用当前每百万 token 价格最低的模型。"</string>
-    <string name="i18n_4375" formatted="false">"余量多用优先"</string>
-    <string name="i18n_4376" formatted="false">"余量多用优先：剩余可用额度最多的账号排前面（密钥按近期发送 token 数排序）。"</string>
-    <string name="i18n_4377" formatted="false">"免费优先"</string>
-    <string name="i18n_4378" formatted="false">"免费优先：优先使用不消耗订阅额度或积分的免费模型，免费模型不可用才用付费模型。"</string>
-    <string name="i18n_4379" formatted="false">"免费额度先用"</string>
-    <string name="i18n_4380" formatted="false">"免费额度先用：优先使用免费套餐或快到期作废的免费额度，付费模型只在免费额度用尽后接手。"</string>
-    <string name="i18n_4381" formatted="false">"到期前逐个用"</string>
-    <string name="i18n_4382" formatted="false">"到期前逐个用：先用每小时可剩余额度最多、快过期的账号，用完或失败后按同样规则选下一个。"</string>
-    <string name="i18n_4383" formatted="false">"手动指定"</string>
-    <string name="i18n_4384" formatted="false">"手动指定：所有请求都固定发往该组卡片上选定的模型。"</string>
-    <string name="i18n_4385" formatted="false">"按权重"</string>
-    <string name="i18n_4386" formatted="false">"按权重：按各账号/密钥配置的权重比例分摊请求；失败的休息账号暂时跳过。"</string>
-    <string name="i18n_4387" formatted="false">"用尽切换"</string>
-    <string name="i18n_4388" formatted="false">"用尽切换：一个账号一直回答直到额度用尽，再切下一个；即使前一个额度重置了也不换回去。"</string>
-    <string name="i18n_4389" formatted="false">"路由规则："</string>
-    <string name="i18n_4390" formatted="false">"轮流使用"</string>
-    <string name="i18n_4391" formatted="false">"轮流使用：每发一条新消息就换下一个账号轮转，同一轮里的工具调用仍留在原账号。"</string>
-    <string name="i18n_4392" formatted="false">"顺序优先"</string>
-    <string name="i18n_4393" formatted="false">"顺序优先：第一个账号一直回答，直到它不可用或失败，再按顺序换下一个。"</string>
-    <string name="i18n_4394" formatted="false">"当前分组："</string>
-    <string name="i18n_4395" formatted="false">"• 路由页「实时」卡片右上角新增显示效果切换（时间线 / 冰蓝 / 极光）：保留现有时间线样式，新增 B1「冰蓝白」与 B2「极光浅彩玻璃」两款速度面板效果，选择自动记忆，报错恢复提示在各模式下均生效"</string>
-    <string name="i18n_4396" formatted="false">"冰蓝"</string>
-    <string name="i18n_4397" formatted="false">"极光"</string>
-    <string name="i18n_4398" formatted="false">"时间线"</string>
-    <string name="i18n_4399" formatted="false">"当前内核版本 %s 不支持用量归档（需要 0.1.6687 及以上），已跳过。"</string>
-    <string name="i18n_4400" formatted="false">"• 用量归档增加内核版本检查：内核低于 0.1.6687 不支持读取 usage-archive，自动归档直接跳过且不再反复重启网关；手动归档会提示「当前内核版本 x 不支持用量归档，需要 0.1.6687 及以上」，不再显示含糊的格式不兼容"</string>
-    <string name="i18n_4401" formatted="false">"• 管线底部模型后显示思考强度（如 deepseek-v4.1-flash • max，需求与实际档位不同时显示 a → b）"</string>
-    <string name="i18n_4402" formatted="false">"• 路由页管线卡片调整：渐变彩条移到三个图标之间显示为两段流光连接条，中间图标换成 Magpie 应用图标，路由组图标改显示当前供应商图标（没有图标时显示供应商名称首字母）"</string>
-    <string name="i18n_4403" formatted="false">"• 原生账号页供应商图标改为从本机内核图标接口动态加载并缓存（支持内置 SVG/PNG 和用户上传的图标），内核有图标的供应商不再只显示首字母；取不到图标时仍显示首字母"</string>
-    <string name="i18n_4404" formatted="false">"• 路由页管线右侧节点文字由「路由组」改为对应的供应商名称和模型名；下方各会话上下文窗口卡片宽度改为与上方卡片对齐"</string>
-    <string name="i18n_4405" formatted="false">"• 原生界面与桌面小部件字体默认改为跟随系统字体（含系统主题商店更换的字体，数字也一起跟随），不再强制使用原版 Roboto；保留数字 tnum 等宽对齐，日志/代码等仍用等宽字体"</string>
-    <string name="i18n_4406" formatted="false">"• 路由页冰蓝模式连接条由渐变彩条改为流动虚线 + 小光点滑动；速度主卡片去掉背景渐变，改为纯平白底 + 淡蓝描边，内嵌额度框用浅纯蓝底区分（极光模式渐变保留）"</string>
-    <string name="i18n_4407" formatted="false">"• 路由页当前供应商卡片在名称下方新增「账号 / 密钥」标签：一个供应商有多个账号或密钥时，直接显示本次实际使用的是哪一个（如有套餐名一并显示），时间线/冰蓝/极光三种模式均生效"</string>
-    <string name="i18n_4408" formatted="false">"建不了目录"</string>
-    <string name="i18n_4409" formatted="false">"菜单、设置等页面保持原生，不受影响。\n"</string>
-    <string name="i18n_4410" formatted="false">"/sdcard/Download/Magpie/自定义界面"</string>
-    <string name="i18n_4411" formatted="false">"zip 是空的"</string>
-    <string name="i18n_4412" formatted="false">"zip 路径越界"</string>
-    <string name="i18n_4413" formatted="false">"zip 里有非法路径："</string>
-    <string name="i18n_4414" formatted="false">"zip 里没有 index.html（入口）"</string>
-    <string name="i18n_4415" formatted="false">"• 新增「自定义界面（HTML 主题包）」（实验性）：主题面板可导入 zip 主题包，用自己写的 HTML/CSS/JS 替换主页 5 个页面（含顶栏和底栏）；菜单与设置页保持原生不可自定义；页面可用 window.magpie.request('/api/…') 读 Magpie 数据（/api/ 开头的 GET 都可用）；连续 3 次启动失败会自动切回原生界面"</string>
-    <string name="i18n_4416" formatted="false">"⏻ 原生界面"</string>
-    <string name="i18n_4417" formatted="false">"主题包 = 一个 .zip：里面放 index.html + 你用的 css/js/图片。\n"</string>
-    <string name="i18n_4418" formatted="false">"主题包 = 一个 zip，里面放 index.html 和它用到的文件；"</string>
-    <string name="i18n_4419" formatted="false">"从 /sdcard/Download/Magpie/自定义界面 文件夹载入"</string>
-    <string name="i18n_4420" formatted="false">"会写 HTML/CSS 的可以把主页 5 个页面（含顶栏和底栏）换成自己做的主题包（实验性）。"</string>
-    <string name="i18n_4421" formatted="false">"使用自定义界面"</string>
-    <string name="i18n_4422" formatted="false">"写好可以直接改这个文件夹里的 index.html，再点「从…文件夹载入」。"</string>
-    <string name="i18n_4423" formatted="false">"只允许 /api/ 开头的本机接口"</string>
-    <string name="i18n_4424" formatted="false">"响应太大，已截断"</string>
-    <string name="i18n_4425" formatted="false">"太大了（&gt;"</string>
-    <string name="i18n_4426" formatted="false">"导入主题包（.zip）…"</string>
-    <string name="i18n_4427" formatted="false">"导出示例模板到 /sdcard/Download/Magpie/自定义界面 ↗"</string>
-    <string name="i18n_4428" formatted="false">"已导入主题包："</string>
-    <string name="i18n_4429" formatted="false">"已导出："</string>
-    <string name="i18n_4430" formatted="false">"已载入："</string>
-    <string name="i18n_4431" formatted="false">"建不了 "</string>
-    <string name="i18n_4432" formatted="false">"建不了临时目录"</string>
-    <string name="i18n_4433" formatted="false">"把主页 5 个页面（含顶栏和底栏）换成你自己写的 HTML/CSS/JS 页面（实验性）。"</string>
-    <string name="i18n_4434" formatted="false">"没找到 "</string>
-    <string name="i18n_4435" formatted="false">"继续用"</string>
-    <string name="i18n_4436" formatted="false">"自定义界面"</string>
-    <string name="i18n_4437" formatted="false">"自定义界面出错，已回原生界面："</string>
-    <string name="i18n_4438" formatted="false">"自定义界面只能 GET（只读）"</string>
-    <string name="i18n_4439" formatted="false">"自定义界面连续启动失败，已切回原生界面"</string>
-    <string name="i18n_4440" formatted="false">"自定义界面（HTML 主题包）…"</string>
-    <string name="i18n_4441" formatted="false">"自定义界面（HTML）"</string>
-    <string name="i18n_4442" formatted="false">"自定义界面（文件夹）"</string>
-    <string name="i18n_4443" formatted="false">"载入失败："</string>
-    <string name="i18n_4444" formatted="false">"还没有安装主题包。"</string>
-    <string name="i18n_4445" formatted="false">"退出"</string>
-    <string name="i18n_4446" formatted="false">"退出自定义界面（回原生）"</string>
-    <string name="i18n_4447" formatted="false">"退出自定义界面，回原生界面？"</string>
-    <string name="i18n_4448" formatted="false">"重载页面"</string>
-    <string name="i18n_4449" formatted="false">"页面打不开："</string>
-    <string name="i18n_4450" formatted="false">"页面渲染进程崩了"</string>
-    <string name="i18n_4451" formatted="false">"页面里可以用 window.magpie.request(path) 取 Magpie 的 /api/ 数据。"</string>
-    <string name="i18n_4452" formatted="false">"页面里用 window.magpie.request('/api/…') 读 Magpie 的数据。"</string>
-    <string name="i18n_4453" formatted="false">"• 界面主题弹窗改为全屏显示（原来只占 2/3 屏高、底部内容要滚）"</string>
-    <string name="i18n_4454" formatted="false">"• 自定义界面去掉「⏻ 原生界面」悬浮按钮；改成在屏幕底部底栏位置长按弹出原生菜单（不依赖 HTML 主题自己实现）"</string>
-    <string name="i18n_4455" formatted="false">"• 自定义界面退出后主题包仍保存：主题面板会显示已保存的主题包和「继续使用自定义界面」按钮，不用重新导入"</string>
-    <string name="i18n_4456" formatted="false">"已保存的主题包："</string>
-    <string name="i18n_4457" formatted="false">"继续使用自定义界面"</string>
-    <string name="i18n_4458" formatted="false">"（不用重新导入）"</string>
-    <string name="i18n_4459" formatted="false">"/Magpie/自定义界面"</string>
-    <string name="i18n_4460" formatted="false">"/sdcard/Download/Magpie/自定义界面/index.html"</string>
-    <string name="i18n_4461" formatted="false">"没权限写 "</string>
-    <string name="i18n_4462" formatted="false">"• 回退「自定义界面（HTML 主题包）」相关功能（1.8.544-dev.19～21）；界面主题弹窗全屏显示保留"</string>
-    <string name="i18n_4463" formatted="false">"• 货币选「¥ 人民币」后，费用按内核 /api/state 的 fx 汇率换算成人民币显示（和网页版同一汇率），不再只换符号不换算；拿不到汇率时用内核默认 7.2"</string>
-    <string name="i18n_4464" formatted="false">"输入（含缓存）"</string>
-    <string name="i18n_4465" formatted="false">"• 路由页请求列表改版：每条请求显示为卡片，包含 时间 / Agent / 状态 / 请求模型 / 实际模型 / 供应商·账号（含账号或密钥标签、思考强度）/ 输入（含缓存）/ 输出 / 费用 / 耗时与首字 / 速度，一行放不下自动换行"</string>
-    <string name="i18n_4466" formatted="false">"上游"</string>
-    <string name="i18n_4467" formatted="false">"供应商 · 账号"</string>
-    <string name="i18n_4468" formatted="false">"请求模型"</string>
-    <string name="i18n_4469" formatted="false">"速度"</string>
-    <string name="i18n_4470" formatted="false">"• 路由页请求卡片补上「供应商·账号」的接入与协议徽标（如 订阅账号 / API / Chat → Responses / · WS），数据取自内核 /api/usage/requests 台账"</string>
-    <string name="i18n_4471" formatted="false">"订阅账号"</string>
-    <string name="i18n_4472" formatted="false">"• 看板模式保留历史连接：保存过的远端地址和密钥留档，点一下填入切换，右侧「删除」可移除单条历史"</string>
-    <string name="i18n_4473" formatted="false">"• 路由页请求卡片的数值行补上「缓存命中」百分比"</string>
-    <string name="i18n_4474" formatted="false">"历史连接（点一下填入，右侧可删除）"</string>
-    <string name="i18n_4475" formatted="false">"密钥已保存"</string>
-    <string name="i18n_4476" formatted="false">"已从历史删除"</string>
-    <string name="i18n_4477" formatted="false">"已填入历史连接，点「保存并启用」切换"</string>
-    <string name="i18n_4478" formatted="false">"当前连接"</string>
-    <string name="i18n_4479" formatted="false">"未保存密钥"</string>
-    <string name="i18n_4480" formatted="false">"签到日志"</string>
-    <string name="i18n_4481" formatted="false">"按北京时间，每天每个账号一条记录"</string>
-    <string name="i18n_4482" formatted="false">"正在读取签到记录…"</string>
-    <string name="i18n_4483" formatted="false">"还没有签到记录"</string>
-    <string name="i18n_4484" formatted="false">"每天自动签到或手动签到后，这里会显示获得积分或额度的记录"</string>
-    <string name="i18n_4485" formatted="false">"同一天同一账号只保留最新一条；最多保留最近 1000 条"</string>
-    <string name="i18n_4486" formatted="false">"需验证码"</string>
-    <string name="i18n_4487" formatted="false">"需在官方 App 签到"</string>
-    <string name="i18n_4488" formatted="false">"需手动处理"</string>
-    <string name="i18n_4489" formatted="false">"登录已过期"</string>
-    <string name="i18n_4490" formatted="false">"需重新登录"</string>
-    <string name="i18n_4491" formatted="false">"不符合条件"</string>
-    <string name="i18n_4492" formatted="false">"未开放"</string>
-    <string name="i18n_4493" formatted="false">"• 账号页「签到站」改为「签到日志」：点进去查看每天每个账号的签到结果和奖励（时间、供应商、脱敏账号、已签到及 +N 积分；失败标红并显示原因）"</string>
-    <string name="i18n_4494" formatted="false">"• 俄语界面排版适配：底部导航改短标签、顶栏胶囊更紧凑、字距归零、字号略收，仅在俄语界面生效；中文 / English / 한국어 保持原样"</string>
-    <string name="i18n_4495" formatted="false">"• 修复俄语界面布局：路由卡片标题与模式切换器分行，避免标题被挤成竖排；俄语正文收紧字距并略缩字号，不影响中文、English、한국어"</string>
-    <string name="i18n_4496" formatted="false">"• 继续修正俄语界面：本地模型列表名称与状态分层换行；脱敏统计改为全宽两行，流向标题也分行，避免长词互相挤压；仅俄语布局变化"</string>
-    <string name="i18n_4497" formatted="false">"• 继续修正俄语概览卡片：实时输出标题与状态缩短，状态/并发信息分行；输出速度卡片的首字计时放到标题下方，避免窄胶囊和图标遮挡；仅俄语布局变化"</string>
-    <string name="i18n_4498" formatted="false">"• 俄语整体审计修正：万/亿数字格式、英文回退、筛选标签、图表坐标边距及路由/签到术语；仅俄语显示逻辑调整"</string>
-    <string name="i18n_4499" formatted="false">"通过 GitHub 链接或本地文件导入插件"</string>
-    <string name="i18n_4500" formatted="false">"选择一种导入方式，安装由当前连接的 Magpie 完成；看板模式同样可用。"</string>
-    <string name="i18n_4501" formatted="false">"通过 GitHub 链接导入"</string>
-    <string name="i18n_4502" formatted="false">"输入 GitHub 仓库地址，如 https://github.com/owner/repo 或 github:owner/repo"</string>
-    <string name="i18n_4503" formatted="false">"选择手机里的插件文件夹或 .zip，自动处理并交给 Magpie 安装"</string>
-    <string name="i18n_4504" formatted="false">"输入 GitHub 仓库链接或 github:owner/repo，例如 https://github.com/owner/repo"</string>
-    <string name="i18n_4505" formatted="false">"请输入有效的 GitHub 仓库链接，如 https://github.com/owner/repo 或 github:owner/repo"</string>
-    <string name="i18n_4506" formatted="false">"正在从 GitHub 安装…"</string>
-    <string name="i18n_4507" formatted="false">"正在通过局域网把插件交给远端 Magpie…"</string>
-    <string name="i18n_4508" formatted="false">"无法创建临时目录"</string>
-    <string name="i18n_4509" formatted="false">"看板模式本地导入请选择插件文件夹或压缩包（.zip/.tar.gz）"</string>
-    <string name="i18n_4510" formatted="false">"magpie 返回成功但回读不到该插件"</string>
-    <string name="i18n_4511" formatted="false">"插件已安装："</string>
-    <string name="i18n_4512" formatted="false">"• 「导入本地插件」入口改为「导入插件」二级页面，提供「通过 GitHub 链接导入」和「本地导入」两种方式"</string>
-    <string name="i18n_4513" formatted="false">"• 新增「通过 GitHub 链接导入」：输入 GitHub 仓库链接或 github:owner/repo，由当前连接的 Magpie 直接安装，看板模式同样可用"</string>
-    <string name="i18n_4514" formatted="false">"• 看板模式下「本地导入」会自动把插件目录/压缩包生成临时只读 Git 仓库并通过局域网 HTTP 交给远端 Magpie 安装，完成后自动停止清理；本机模式仍走本地沙箱导入；选中的文件夹本身就是插件根目录（含 package.json）时直接导入"</string>
-    <string name="i18n_4515" formatted="false">"• 修复看板模式下导入插件提示 403「看板模式只读，不能修改远端数据」的问题：显式放行插件安装接口 /api/plugins/add，其它写操作保持只读"</string>
-    <string name="i18n_4516" formatted="false">"• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切，统一绘图与布局缩放并保留完整边界"</string>
-    <string name="i18n_4517" formatted="false">"• 修复错误诊断等原生弹窗按钮上沿被截的问题，按钮栏按完整高度与边距预留空间；端口设置按钮随大字体自适应高度"</string>
-    <string name="i18n_4518" formatted="false">"• 菜单、通用底部面板和脱敏设置按实际窗口、系统栏、挖孔及键盘重新限高，修复短屏、横屏和分屏下的遮挡风险"</string>
-    <string name="i18n_4519" formatted="false">"• 路由页的实时和按日期请求列表从最近 10 条增加到 15 条，统计总数不变"</string>
-    <string name="i18n_4520" formatted="false">"• 看板模式本地导入改用局域网临时 npm 压缩包，不再依赖接收端用 Git 拉取插件；导入失败时显示具体原因"</string>
-    <string name="i18n_4521" formatted="false">"远端无法查询安全公告，请检查它到 npm 或 GitHub 的网络连接"</string>
-    <string name="i18n_4522" formatted="false">"没有可用的局域网 IPv4 地址"</string>
-    <string name="i18n_4523" formatted="false">"插件的 name 不是有效的 npm 包名"</string>
-    <string name="i18n_4524" formatted="false">"插件列表回读失败："</string>
-    <string name="i18n_4525" formatted="false">"插件已安装，但加载失败："</string>
-    <string name="i18n_4526" formatted="false">"Magpie 返回成功，但列表中没有本次导入的插件"</string>
-    <string name="i18n_4527" formatted="false">"安全检查仍未通过，插件未安装"</string>
-    <string name="i18n_4528" formatted="false">"未勾选的不会提供给 Agent"</string>
-    <string name="i18n_4529" formatted="false">"• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent"</string>
-    <string name="i18n_4530" formatted="false">"• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选"</string>
-    <string name="i18n_4531" formatted="false">"• 签到日志的奖励按实际单位显示：区分积分、额度、tokens、次数和金额，不再把所有签到都写成积分"</string>
-    <string name="i18n_4532" formatted="false">"• 路由页全新改版：实时请求显示为卡片，包含时间、Agent、状态、请求/实际模型、供应商·账号、输入/输出/缓存命中、费用、耗时/首字/速度与协议徽标；同时显示额度进度、各会话上下文窗口、报错与恢复倒计时"</string>
-    <string name="i18n_4533" formatted="false">"• 实时卡片支持「时间线 / 冰蓝 / 极光」三种效果，并适配「仪器 / 墨 / 天光」主题；节点显示供应商图标与模型、思考强度"</string>
-    <string name="i18n_4534" formatted="false">"• 账号页新增「签到日志」：按北京时间查看每天各账号的签到结果与奖励，区分积分、额度、tokens 和金额，失败显示原因"</string>
-    <string name="i18n_4535" formatted="false">"• 「全部模型」弹窗支持勾选对 Agent 开放的模型并保存，右上角新增刷新按钮"</string>
-    <string name="i18n_4536" formatted="false">"• 导入插件改为二级页面：支持通过 GitHub 链接导入和本地导入；看板模式新增历史连接记录"</string>
-    <string name="i18n_4537" formatted="false">"• 新增俄语与韩语界面（简体中文 / English / Русский / 한국어）"</string>
-    <string name="i18n_4538" formatted="false">"• 看板模式本地导入改用局域网临时 npm 压缩包，不再依赖接收端 Git；导入失败时显示具体原因"</string>
-    <string name="i18n_4539" formatted="false">"• 路由页实时和按日期请求列表显示最近 15 条；费用选人民币时按内核汇率换算；更新弹窗新增小技巧与发布页对应文件名"</string>
-    <string name="i18n_4540" formatted="false">"• 诊断增强：持久日志单文件上限调整为 25MB，手工诊断包加入 App 轨迹与持久日志；用量归档增加内核版本检查"</string>
-    <string name="i18n_4541" formatted="false">"• 原生界面与桌面小部件字体默认跟随系统；供应商图标从内核动态加载；控制后台返回键交给内核网页历史处理"</string>
-    <string name="i18n_4542" formatted="false">"• 云编译内核改为仅保留 Actions artifact，不再发布 Release 资产；内置 bun 版与完整版内核更新到 0.1.8126（bun 1.5.0）"</string>
-    <string name="i18n_4543" formatted="false">"• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切"</string>
-    <string name="i18n_4544" formatted="false">"• 修复错误诊断等原生弹窗按钮上沿被截、端口设置按钮大字体适配，以及菜单、底部面板、脱敏设置被系统栏、挖孔或键盘遮挡"</string>
-    <string name="i18n_4545" formatted="false">"• 修复看板模式下导入插件提示 403，仍保持其他写操作只读"</string>
-    <string name="i18n_4546" formatted="false">"• 修复俄语界面挤压与截断、账号供应商图标缺失、路由报错状态未同步、额度剩余百分比为 0%、自动签到开关与设置保存等问题"</string>
-    <string name="i18n_4547" formatted="false">"• 回退「自定义界面（HTML 主题包）」实验功能；移除旧版路由界面与部分旧动画方案"</string>
+    <string name="i18n_4333" formatted="false">"发布页对应文件名："</string>
+    <string name="i18n_4334" formatted="false">"收集 App 轨迹"</string>
+    <string name="i18n_4335" formatted="false">"收集网关日志（持久日志优先）"</string>
+    <string name="i18n_4336" formatted="false">"网关维护中: "</string>
+    <string name="i18n_4337" formatted="false">"内置 bun 版: "</string>
+    <string name="i18n_4338" formatted="false">"内核已安装: "</string>
+    <string name="i18n_4339" formatted="false">"回答了这个问题"</string>
+    <string name="i18n_4340" formatted="false">"回答失败 "</string>
+    <string name="i18n_4341" formatted="false">"首选 · 回答中"</string>
+    <string name="i18n_4342" formatted="false">"首选 · 失败"</string>
+    <string name="i18n_4343" formatted="false">"首选 · 已答"</string>
+    <string name="i18n_4344" formatted="false">" 个会话"</string>
+    <string name="i18n_4345" formatted="false">"会话"</string>
+    <string name="i18n_4346" formatted="false">"服务器过载"</string>
+    <string name="i18n_4347" formatted="false">"稍后重试"</string>
+    <string name="i18n_4348" formatted="false">"频率限制"</string>
+    <string name="i18n_4349" formatted="false">"代理不可达"</string>
+    <string name="i18n_4350" formatted="false">"失败 · 重试中"</string>
+    <string name="i18n_4351" formatted="false">"无法连接服务器"</string>
+    <string name="i18n_4352" formatted="false">"暂停恢复中"</string>
+    <string name="i18n_4353" formatted="false">"网络断开"</string>
+    <string name="i18n_4354" formatted="false">"被安全策略拒绝"</string>
+    <string name="i18n_4355" formatted="false">"超出上下文长度"</string>
+    <string name="i18n_4356" formatted="false">"需要验证"</string>
+    <string name="i18n_4357" formatted="false">"额度已用完"</string>
+    <string name="i18n_4358" formatted="false">"价格最低"</string>
+    <string name="i18n_4359" formatted="false">"价格最低：优先使用当前每百万 token 价格最低的模型。"</string>
+    <string name="i18n_4360" formatted="false">"余量多用优先"</string>
+    <string name="i18n_4361" formatted="false">"余量多用优先：剩余可用额度最多的账号排前面（密钥按近期发送 token 数排序）。"</string>
+    <string name="i18n_4362" formatted="false">"免费优先"</string>
+    <string name="i18n_4363" formatted="false">"免费优先：优先使用不消耗订阅额度或积分的免费模型，免费模型不可用才用付费模型。"</string>
+    <string name="i18n_4364" formatted="false">"免费额度先用"</string>
+    <string name="i18n_4365" formatted="false">"免费额度先用：优先使用免费套餐或快到期作废的免费额度，付费模型只在免费额度用尽后接手。"</string>
+    <string name="i18n_4366" formatted="false">"到期前逐个用"</string>
+    <string name="i18n_4367" formatted="false">"到期前逐个用：先用每小时可剩余额度最多、快过期的账号，用完或失败后按同样规则选下一个。"</string>
+    <string name="i18n_4368" formatted="false">"手动指定"</string>
+    <string name="i18n_4369" formatted="false">"手动指定：所有请求都固定发往该组卡片上选定的模型。"</string>
+    <string name="i18n_4370" formatted="false">"按权重"</string>
+    <string name="i18n_4371" formatted="false">"按权重：按各账号/密钥配置的权重比例分摊请求；失败的休息账号暂时跳过。"</string>
+    <string name="i18n_4372" formatted="false">"用尽切换"</string>
+    <string name="i18n_4373" formatted="false">"用尽切换：一个账号一直回答直到额度用尽，再切下一个；即使前一个额度重置了也不换回去。"</string>
+    <string name="i18n_4374" formatted="false">"路由规则："</string>
+    <string name="i18n_4375" formatted="false">"轮流使用"</string>
+    <string name="i18n_4376" formatted="false">"轮流使用：每发一条新消息就换下一个账号轮转，同一轮里的工具调用仍留在原账号。"</string>
+    <string name="i18n_4377" formatted="false">"顺序优先"</string>
+    <string name="i18n_4378" formatted="false">"顺序优先：第一个账号一直回答，直到它不可用或失败，再按顺序换下一个。"</string>
+    <string name="i18n_4379" formatted="false">"当前分组："</string>
+    <string name="i18n_4380" formatted="false">"冰蓝"</string>
+    <string name="i18n_4381" formatted="false">"极光"</string>
+    <string name="i18n_4382" formatted="false">"时间线"</string>
+    <string name="i18n_4383" formatted="false">"当前内核版本 %s 不支持用量归档（需要 0.1.6687 及以上），已跳过。"</string>
+    <string name="i18n_4384" formatted="false">"建不了目录"</string>
+    <string name="i18n_4385" formatted="false">"菜单、设置等页面保持原生，不受影响。\n"</string>
+    <string name="i18n_4386" formatted="false">"/sdcard/Download/Magpie/自定义界面"</string>
+    <string name="i18n_4387" formatted="false">"zip 是空的"</string>
+    <string name="i18n_4388" formatted="false">"zip 路径越界"</string>
+    <string name="i18n_4389" formatted="false">"zip 里有非法路径："</string>
+    <string name="i18n_4390" formatted="false">"zip 里没有 index.html（入口）"</string>
+    <string name="i18n_4391" formatted="false">"• 新增「自定义界面（HTML 主题包）」（实验性）：主题面板可导入 zip 主题包，用自己写的 HTML/CSS/JS 替换主页 5 个页面（含顶栏和底栏）；菜单与设置页保持原生不可自定义；页面可用 window.magpie.request('/api/…') 读 Magpie 数据（/api/ 开头的 GET 都可用）；连续 3 次启动失败会自动切回原生界面"</string>
+    <string name="i18n_4392" formatted="false">"⏻ 原生界面"</string>
+    <string name="i18n_4393" formatted="false">"主题包 = 一个 .zip：里面放 index.html + 你用的 css/js/图片。\n"</string>
+    <string name="i18n_4394" formatted="false">"主题包 = 一个 zip，里面放 index.html 和它用到的文件；"</string>
+    <string name="i18n_4395" formatted="false">"从 /sdcard/Download/Magpie/自定义界面 文件夹载入"</string>
+    <string name="i18n_4396" formatted="false">"会写 HTML/CSS 的可以把主页 5 个页面（含顶栏和底栏）换成自己做的主题包（实验性）。"</string>
+    <string name="i18n_4397" formatted="false">"使用自定义界面"</string>
+    <string name="i18n_4398" formatted="false">"写好可以直接改这个文件夹里的 index.html，再点「从…文件夹载入」。"</string>
+    <string name="i18n_4399" formatted="false">"只允许 /api/ 开头的本机接口"</string>
+    <string name="i18n_4400" formatted="false">"响应太大，已截断"</string>
+    <string name="i18n_4401" formatted="false">"太大了（&gt;"</string>
+    <string name="i18n_4402" formatted="false">"导入主题包（.zip）…"</string>
+    <string name="i18n_4403" formatted="false">"导出示例模板到 /sdcard/Download/Magpie/自定义界面 ↗"</string>
+    <string name="i18n_4404" formatted="false">"已导入主题包："</string>
+    <string name="i18n_4405" formatted="false">"已导出："</string>
+    <string name="i18n_4406" formatted="false">"已载入："</string>
+    <string name="i18n_4407" formatted="false">"建不了 "</string>
+    <string name="i18n_4408" formatted="false">"建不了临时目录"</string>
+    <string name="i18n_4409" formatted="false">"把主页 5 个页面（含顶栏和底栏）换成你自己写的 HTML/CSS/JS 页面（实验性）。"</string>
+    <string name="i18n_4410" formatted="false">"没找到 "</string>
+    <string name="i18n_4411" formatted="false">"继续用"</string>
+    <string name="i18n_4412" formatted="false">"自定义界面"</string>
+    <string name="i18n_4413" formatted="false">"自定义界面出错，已回原生界面："</string>
+    <string name="i18n_4414" formatted="false">"自定义界面只能 GET（只读）"</string>
+    <string name="i18n_4415" formatted="false">"自定义界面连续启动失败，已切回原生界面"</string>
+    <string name="i18n_4416" formatted="false">"自定义界面（HTML 主题包）…"</string>
+    <string name="i18n_4417" formatted="false">"自定义界面（HTML）"</string>
+    <string name="i18n_4418" formatted="false">"自定义界面（文件夹）"</string>
+    <string name="i18n_4419" formatted="false">"载入失败："</string>
+    <string name="i18n_4420" formatted="false">"还没有安装主题包。"</string>
+    <string name="i18n_4421" formatted="false">"退出"</string>
+    <string name="i18n_4422" formatted="false">"退出自定义界面（回原生）"</string>
+    <string name="i18n_4423" formatted="false">"退出自定义界面，回原生界面？"</string>
+    <string name="i18n_4424" formatted="false">"重载页面"</string>
+    <string name="i18n_4425" formatted="false">"页面打不开："</string>
+    <string name="i18n_4426" formatted="false">"页面渲染进程崩了"</string>
+    <string name="i18n_4427" formatted="false">"页面里可以用 window.magpie.request(path) 取 Magpie 的 /api/ 数据。"</string>
+    <string name="i18n_4428" formatted="false">"页面里用 window.magpie.request('/api/…') 读 Magpie 的数据。"</string>
+    <string name="i18n_4429" formatted="false">"• 界面主题弹窗改为全屏显示（原来只占 2/3 屏高、底部内容要滚）"</string>
+    <string name="i18n_4430" formatted="false">"• 自定义界面去掉「⏻ 原生界面」悬浮按钮；改成在屏幕底部底栏位置长按弹出原生菜单（不依赖 HTML 主题自己实现）"</string>
+    <string name="i18n_4431" formatted="false">"• 自定义界面退出后主题包仍保存：主题面板会显示已保存的主题包和「继续使用自定义界面」按钮，不用重新导入"</string>
+    <string name="i18n_4432" formatted="false">"已保存的主题包："</string>
+    <string name="i18n_4433" formatted="false">"继续使用自定义界面"</string>
+    <string name="i18n_4434" formatted="false">"（不用重新导入）"</string>
+    <string name="i18n_4435" formatted="false">"/Magpie/自定义界面"</string>
+    <string name="i18n_4436" formatted="false">"/sdcard/Download/Magpie/自定义界面/index.html"</string>
+    <string name="i18n_4437" formatted="false">"没权限写 "</string>
+    <string name="i18n_4438" formatted="false">"输入（含缓存）"</string>
+    <string name="i18n_4439" formatted="false">"上游"</string>
+    <string name="i18n_4440" formatted="false">"供应商 · 账号"</string>
+    <string name="i18n_4441" formatted="false">"请求模型"</string>
+    <string name="i18n_4442" formatted="false">"速度"</string>
+    <string name="i18n_4443" formatted="false">"订阅账号"</string>
+    <string name="i18n_4444" formatted="false">"历史连接（点一下填入，右侧可删除）"</string>
+    <string name="i18n_4445" formatted="false">"密钥已保存"</string>
+    <string name="i18n_4446" formatted="false">"已从历史删除"</string>
+    <string name="i18n_4447" formatted="false">"已填入历史连接，点「保存并启用」切换"</string>
+    <string name="i18n_4448" formatted="false">"当前连接"</string>
+    <string name="i18n_4449" formatted="false">"未保存密钥"</string>
+    <string name="i18n_4450" formatted="false">"签到日志"</string>
+    <string name="i18n_4451" formatted="false">"按北京时间，每天每个账号一条记录"</string>
+    <string name="i18n_4452" formatted="false">"正在读取签到记录…"</string>
+    <string name="i18n_4453" formatted="false">"还没有签到记录"</string>
+    <string name="i18n_4454" formatted="false">"每天自动签到或手动签到后，这里会显示获得积分或额度的记录"</string>
+    <string name="i18n_4455" formatted="false">"同一天同一账号只保留最新一条；最多保留最近 1000 条"</string>
+    <string name="i18n_4456" formatted="false">"需验证码"</string>
+    <string name="i18n_4457" formatted="false">"需在官方 App 签到"</string>
+    <string name="i18n_4458" formatted="false">"需手动处理"</string>
+    <string name="i18n_4459" formatted="false">"登录已过期"</string>
+    <string name="i18n_4460" formatted="false">"需重新登录"</string>
+    <string name="i18n_4461" formatted="false">"不符合条件"</string>
+    <string name="i18n_4462" formatted="false">"未开放"</string>
+    <string name="i18n_4463" formatted="false">"• 继续修正俄语概览卡片：实时输出标题与状态缩短，状态/并发信息分行；输出速度卡片的首字计时放到标题下方，避免窄胶囊和图标遮挡；仅俄语布局变化"</string>
+    <string name="i18n_4464" formatted="false">"• 俄语整体审计修正：万/亿数字格式、英文回退、筛选标签、图表坐标边距及路由/签到术语；仅俄语显示逻辑调整"</string>
+    <string name="i18n_4465" formatted="false">"通过 GitHub 链接或本地文件导入插件"</string>
+    <string name="i18n_4466" formatted="false">"选择一种导入方式，安装由当前连接的 Magpie 完成；看板模式同样可用。"</string>
+    <string name="i18n_4467" formatted="false">"通过 GitHub 链接导入"</string>
+    <string name="i18n_4468" formatted="false">"输入 GitHub 仓库地址，如 https://github.com/owner/repo 或 github:owner/repo"</string>
+    <string name="i18n_4469" formatted="false">"选择手机里的插件文件夹或 .zip，自动处理并交给 Magpie 安装"</string>
+    <string name="i18n_4470" formatted="false">"输入 GitHub 仓库链接或 github:owner/repo，例如 https://github.com/owner/repo"</string>
+    <string name="i18n_4471" formatted="false">"请输入有效的 GitHub 仓库链接，如 https://github.com/owner/repo 或 github:owner/repo"</string>
+    <string name="i18n_4472" formatted="false">"正在从 GitHub 安装…"</string>
+    <string name="i18n_4473" formatted="false">"正在通过局域网把插件交给远端 Magpie…"</string>
+    <string name="i18n_4474" formatted="false">"无法创建临时目录"</string>
+    <string name="i18n_4475" formatted="false">"看板模式本地导入请选择插件文件夹或压缩包（.zip/.tar.gz）"</string>
+    <string name="i18n_4476" formatted="false">"magpie 返回成功但回读不到该插件"</string>
+    <string name="i18n_4477" formatted="false">"插件已安装："</string>
+    <string name="i18n_4478" formatted="false">"远端无法查询安全公告，请检查它到 npm 或 GitHub 的网络连接"</string>
+    <string name="i18n_4479" formatted="false">"没有可用的局域网 IPv4 地址"</string>
+    <string name="i18n_4480" formatted="false">"插件的 name 不是有效的 npm 包名"</string>
+    <string name="i18n_4481" formatted="false">"插件列表回读失败："</string>
+    <string name="i18n_4482" formatted="false">"插件已安装，但加载失败："</string>
+    <string name="i18n_4483" formatted="false">"Magpie 返回成功，但列表中没有本次导入的插件"</string>
+    <string name="i18n_4484" formatted="false">"安全检查仍未通过，插件未安装"</string>
+    <string name="i18n_4485" formatted="false">"未勾选的不会提供给 Agent"</string>
+    <string name="i18n_4486" formatted="false">"• 路由页全新改版：实时请求显示为卡片，包含时间、Agent、状态、请求/实际模型、供应商·账号、输入/输出/缓存命中、费用、耗时/首字/速度与协议徽标；同时显示额度进度、各会话上下文窗口、报错与恢复倒计时"</string>
+    <string name="i18n_4487" formatted="false">"• 实时卡片支持「时间线 / 冰蓝 / 极光」三种效果，并适配「仪器 / 墨 / 天光」主题；节点显示供应商图标与模型、思考强度"</string>
+    <string name="i18n_4488" formatted="false">"• 账号页新增「签到日志」：按北京时间查看每天各账号的签到结果与奖励，区分积分、额度、tokens 和金额，失败显示原因"</string>
+    <string name="i18n_4489" formatted="false">"• 「全部模型」弹窗支持勾选对 Agent 开放的模型并保存，右上角新增刷新按钮"</string>
+    <string name="i18n_4490" formatted="false">"• 导入插件改为二级页面：支持通过 GitHub 链接导入和本地导入；看板模式新增历史连接记录"</string>
+    <string name="i18n_4491" formatted="false">"• 新增俄语与韩语界面（简体中文 / English / Русский / 한국어）"</string>
+    <string name="i18n_4492" formatted="false">"• 看板模式本地导入改用局域网临时 npm 压缩包，不再依赖接收端 Git；导入失败时显示具体原因"</string>
+    <string name="i18n_4493" formatted="false">"• 路由页实时和按日期请求列表显示最近 15 条；费用选人民币时按内核汇率换算；更新弹窗新增小技巧与发布页对应文件名"</string>
+    <string name="i18n_4494" formatted="false">"• 诊断增强：持久日志单文件上限调整为 25MB，手工诊断包加入 App 轨迹与持久日志；用量归档增加内核版本检查"</string>
+    <string name="i18n_4495" formatted="false">"• 原生界面与桌面小部件字体默认跟随系统；供应商图标从内核动态加载；控制后台返回键交给内核网页历史处理"</string>
+    <string name="i18n_4496" formatted="false">"• 云编译内核改为仅保留 Actions artifact，不再发布 Release 资产；内置 bun 版与完整版内核更新到 0.1.8126（bun 1.5.0）"</string>
+    <string name="i18n_4497" formatted="false">"• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切"</string>
+    <string name="i18n_4498" formatted="false">"• 修复错误诊断等原生弹窗按钮上沿被截、端口设置按钮大字体适配，以及菜单、底部面板、脱敏设置被系统栏、挖孔或键盘遮挡"</string>
+    <string name="i18n_4499" formatted="false">"• 修复看板模式下导入插件提示 403，仍保持其他写操作只读"</string>
+    <string name="i18n_4500" formatted="false">"• 修复俄语界面挤压与截断、账号供应商图标缺失、路由报错状态未同步、额度剩余百分比为 0%、自动签到开关与设置保存等问题"</string>
+    <string name="i18n_4501" formatted="false">"• 回退「自定义界面（HTML 主题包）」实验功能；移除旧版路由界面与部分旧动画方案"</string>
 </resources>

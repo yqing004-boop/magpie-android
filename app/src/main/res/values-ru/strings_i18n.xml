@@ -4333,219 +4333,173 @@
     <string name="i18n_4330" formatted="false">"В этой загрузке:"</string>
     <string name="i18n_4331" formatted="false">"Совет:"</string>
     <string name="i18n_4332" formatted="false">"Если в материковом Китае загрузка идёт медленно, откройте страницу релиза, скопируйте её ссылку и отправьте Doubao, затем включите рабочий режим Doubao, чтобы Doubao скачал файл и прислал вам!"</string>
-    <string name="i18n_4333" formatted="false">"• Над «В этой загрузке» в окне обновления приложения добавлена подсказка: если в материковом Китае загрузка медленная, откройте страницу релиза, скопируйте ссылку и отправьте Doubao, а затем скачайте через рабочий режим Doubao и получите файл"</string>
-    <string name="i18n_4334" formatted="false">"Имя файла на странице релиза:"</string>
-    <string name="i18n_4335" formatted="false">"• Под «В этой загрузке» в окне обновления приложения добавлено «имя файла на странице релиза» (например, magpie-android-1.8.543-shell.apk): при ручной загрузке со страницы релиза выбирайте файл по этому имени"</string>
-    <string name="i18n_4336" formatted="false">"Собирать трассировку приложения"</string>
-    <string name="i18n_4337" formatted="false">"Собирать журнал шлюза (приоритет постоянному журналу)"</string>
-    <string name="i18n_4338" formatted="false">"Обслуживание шлюза: "</string>
-    <string name="i18n_4339" formatted="false">"Встроенная версия bun: "</string>
-    <string name="i18n_4340" formatted="false">"Ядро установлено: "</string>
-    <string name="i18n_4341" formatted="false">"• Под «В этой загрузке» в окне обновления приложения добавлено «имя файла на странице релиза» (например, magpie-android-1.8.543-shell.apk): при ручной загрузке со страницы релиза выбирайте файл по этому имени"</string>
-    <string name="i18n_4342" formatted="false">"• Улучшена диагностика: в ручной диагностический пакет добавлены трассировка приложения и постоянный журнал; в порту диагностики для ИИ /health теперь есть результат проверки доступности, блокировка обслуживания, тип пакета и состояние ядра; в /pack и state.json добавлены новые поля маскирования и состояние автоархивации; сбои обновления приложения, архивации использования, сохранения маскирования и тайм-аута загрузки консоли пишутся в постоянный журнал"</string>
-    <string name="i18n_4343" formatted="false">"• Предел одного файла постоянного журнала снижен с 50 MB до 25 MB; после ротации худший случай — около 50 MB"</string>
-    <string name="i18n_4344" formatted="false">"• На странице маршрутизации реализована анимация варианта B: трёхзвенная линия со световым потоком, тёмная основная карточка скорости (скорость вывода в реальном времени + анимация эквалайзера), сетка 2×2 прогресса лимитов, остальные провайдеры — облегчёнными карточками"</string>
-    <string name="i18n_4345" formatted="false">"Ответил на этот вопрос"</string>
-    <string name="i18n_4346" formatted="false">"Сбой ответа "</string>
-    <string name="i18n_4347" formatted="false">"Основной · отвечает"</string>
-    <string name="i18n_4348" formatted="false">"Основной · сбой"</string>
-    <string name="i18n_4349" formatted="false">"Основной · ответил"</string>
-    <string name="i18n_4350" formatted="false">" сеансов"</string>
-    <string name="i18n_4351" formatted="false">"Сеанс"</string>
-    <string name="i18n_4352" formatted="false">"• На страницу маршрутизации перенесено содержимое страницы маршрутизации веб-консоли: карточки окна контекста каждого сеанса (название, Agent, tokens / окно, процент, полоса прогресса, по нажатию — подробности контекста); в список запросов добавлены задержка первого токена и скорость вывода в token/с"</string>
-    <string name="i18n_4353" formatted="false">"• Интерфейс страницы маршрутизации переведён на вариант C (минималистичная временная шкала + точки узлов + сетка лимитов 2×2), цветовая схема — светло-синяя тема варианта A"</string>
-    <string name="i18n_4354" formatted="false">"• Цветная полоса прогресса между двумя верхними узлами страницы маршрутизации заменена тонкой светло-синей пунктирной линией с эффектом течения"</string>
-    <string name="i18n_4355" formatted="false">"• Кнопка «назад» в консоли теперь передаётся встроенной в ядро обработке истории веб-страниц (webback.js) и возвращает по шагам; старая логика внедрённого закрытия панели удалена, чтобы не дублировать обработку событий возврата ядра"</string>
-    <string name="i18n_4356" formatted="false">"• Улучшена область лимитов на карточке текущего провайдера в маршрутизации: при одном лимите он занимает всю строку без половины пустого места; при нечётном числе последняя ячейка тоже растягивается на всю строку"</string>
-    <string name="i18n_4357" formatted="false">"Сервер перегружен"</string>
-    <string name="i18n_4358" formatted="false">"Повторите позже"</string>
-    <string name="i18n_4359" formatted="false">"Ограничение частоты"</string>
-    <string name="i18n_4360" formatted="false">"• Исправлено: когда бэкенд маршрутизации уже сообщал об ошибке (например, 502 — сервер перегружен, ограничение частоты, исчерпан лимит с обратным отсчётом восстановления), нативный интерфейс всё ещё показывал «отвечает / ответил» — теперь синхронно показываются состояние паузы восстановления, конкретная ошибка и обратный отсчёт, карточка становится красной; после окончания повторной попытки всё восстанавливается само"</string>
-    <string name="i18n_4361" formatted="false">"• Исправлено отображение остатка кредитов в процентах как 0% на странице маршрутизации (использовалось не то поле использования); также убрана половина пустого места справа на карточке при одном лимите — один пункт сам занимает всю строку"</string>
-    <string name="i18n_4362" formatted="false">"Прокси недоступен"</string>
-    <string name="i18n_4363" formatted="false">"Сбой · повтор"</string>
-    <string name="i18n_4364" formatted="false">"Не удаётся подключиться к серверу"</string>
-    <string name="i18n_4365" formatted="false">"Пауза до восстановления"</string>
-    <string name="i18n_4366" formatted="false">"Сеть отключена"</string>
-    <string name="i18n_4367" formatted="false">"Отклонено политикой безопасности"</string>
-    <string name="i18n_4368" formatted="false">"Превышена длина контекста"</string>
-    <string name="i18n_4369" formatted="false">"Требуется проверка"</string>
-    <string name="i18n_4370" formatted="false">"Лимит исчерпан"</string>
-    <string name="i18n_4371" formatted="false">"• Под узлом magpie на странице маршрутизации возвращена капсула «правила маршрутизации ›» (например, «приоритет лимита ›»): по нажатию открывается описание текущего правила маршрутизации"</string>
-    <string name="i18n_4372" formatted="false">"• Новый интерфейс страницы маршрутизации (временная шкала со световым потоком, окна контекста сеансов, ошибки и обратный отсчёт восстановления, ячейки прогресса лимитов) распространён на темы «Прибор», «Чернила» и «Дневной свет» (каждая следует своему акцентному цвету; «Оригинал» сохраняет классическую раскладку)"</string>
-    <string name="i18n_4373" formatted="false">"Самая низкая цена"</string>
-    <string name="i18n_4374" formatted="false">"Самая низкая цена: в первую очередь используется модель с наименьшей текущей ценой за миллион token."</string>
-    <string name="i18n_4375" formatted="false">"Приоритет остатка"</string>
-    <string name="i18n_4376" formatted="false">"Приоритет остатка: аккаунт с наибольшим оставшимся лимитом идёт первым (ключи сортируются по числу недавно отправленных token)."</string>
-    <string name="i18n_4377" formatted="false">"Бесплатные вперёд"</string>
-    <string name="i18n_4378" formatted="false">"Бесплатные вперёд: сначала используются бесплатные модели, не расходующие лимит подписки или кредиты, платные включаются, только если бесплатные недоступны."</string>
-    <string name="i18n_4379" formatted="false">"Сначала бесплатный лимит"</string>
-    <string name="i18n_4380" formatted="false">"Сначала бесплатный лимит: приоритет у бесплатного тарифа или бесплатного лимита, который скоро сгорит; платные модели подключаются, только когда бесплатный лимит исчерпан."</string>
-    <string name="i18n_4381" formatted="false">"До сброса по очереди"</string>
-    <string name="i18n_4382" formatted="false">"До сброса по очереди: сначала используется аккаунт с наибольшим остатком лимита в час и ближайшим сбросом; после исчерпания или сбоя выбирается следующий по тому же правилу."</string>
-    <string name="i18n_4383" formatted="false">"Ручной выбор"</string>
-    <string name="i18n_4384" formatted="false">"Ручной выбор: все запросы всегда идут к модели, выбранной на карточке этой группы."</string>
-    <string name="i18n_4385" formatted="false">"По весам"</string>
-    <string name="i18n_4386" formatted="false">"По весам: запросы распределяются по долям веса, заданным для аккаунтов и ключей; отдыхающие после сбоя аккаунты временно пропускаются."</string>
-    <string name="i18n_4387" formatted="false">"Смена при исчерпании"</string>
-    <string name="i18n_4388" formatted="false">"Смена при исчерпании: один аккаунт отвечает, пока не кончится лимит, затем берётся следующий; даже если у предыдущего лимит сбросился, возврата нет."</string>
-    <string name="i18n_4389" formatted="false">"Правило маршрутизации:"</string>
-    <string name="i18n_4390" formatted="false">"По очереди"</string>
-    <string name="i18n_4391" formatted="false">"По очереди: каждое новое сообщение уходит следующему аккаунту, а вызовы инструментов в рамках одного раунда остаются на исходном аккаунте."</string>
-    <string name="i18n_4392" formatted="false">"По порядку"</string>
-    <string name="i18n_4393" formatted="false">"По порядку: первый аккаунт отвечает, пока не станет недоступен или не даст сбой, затем по порядку берётся следующий."</string>
-    <string name="i18n_4394" formatted="false">"Текущая группа:"</string>
-    <string name="i18n_4395" formatted="false">"• В правом верхнем углу карточки «В реальном времени» на странице маршрутизации добавлено переключение эффекта отображения (временная шкала / ледяная синева / сияние): существующий стиль временной шкалы сохранён, добавлены два эффекта панели скорости — B1 «ледяной синий на белом» и B2 «светлое цветное стекло сияния», выбор запоминается автоматически, подсказки восстановления после ошибок работают во всех режимах"</string>
-    <string name="i18n_4396" formatted="false">"Ледяной синий"</string>
-    <string name="i18n_4397" formatted="false">"Сияние"</string>
-    <string name="i18n_4398" formatted="false">"Временная шкала"</string>
-    <string name="i18n_4399" formatted="false">"Текущая версия ядра %s не поддерживает архивацию использования (требуется 0.1.6687 или новее), шаг пропущен."</string>
-    <string name="i18n_4400" formatted="false">"• В архивацию использования добавлена проверка версии ядра: ядро ниже 0.1.6687 не умеет читать usage-archive, поэтому автоархивация просто пропускается и шлюз больше не перезапускается снова и снова; при ручной архивации показывается «текущая версия ядра x не поддерживает архивацию использования, требуется 0.1.6687 или новее» вместо размытой несовместимости формата"</string>
-    <string name="i18n_4401" formatted="false">"• Внизу конвейера после модели показывается интенсивность размышлений (например, deepseek-v4.1-flash • max; если запрошенный и фактический уровень различаются — a → b)"</string>
-    <string name="i18n_4402" formatted="false">"• Скорректирована карточка конвейера на странице маршрутизации: градиентная полоса перенесена между тремя значками и показывается двумя соединительными линиями со световым потоком, средний значок заменён значком приложения Magpie, значок группы маршрутизации теперь показывает значок текущего провайдера (без значка — первая буква названия провайдера)"</string>
-    <string name="i18n_4403" formatted="false">"• Значки провайдеров на нативной странице аккаунтов теперь динамически загружаются из интерфейса значков локального ядра и кэшируются (поддерживаются встроенные SVG/PNG и значки пользователя); провайдеры, у которых в ядре есть значок, больше не показывают только первую букву, а если значок получить не удалось — первая буква остаётся"</string>
-    <string name="i18n_4404" formatted="false">"• Текст правого узла конвейера на странице маршрутизации заменён с «группа маршрутизации» на название провайдера и имя модели; карточки окон контекста сеансов ниже выровнены по ширине с карточками выше"</string>
-    <string name="i18n_4405" formatted="false">"• Шрифт нативного интерфейса и виджета рабочего стола по умолчанию следует системному (включая шрифт, заменённый в системном магазине тем, цифры тоже); принудительный исходный Roboto убран, выравнивание цифр по ширине tnum сохранено, журналы и код по-прежнему моноширинные"</string>
-    <string name="i18n_4406" formatted="false">"• В режиме «ледяная синева» на странице маршрутизации соединительная полоса заменена текущей пунктирной линией с бегущей маленькой световой точкой; у основной карточки скорости убран градиент фона — теперь ровный белый фон с бледно-синей обводкой, встроенная рамка лимита выделяется светло-синей заливкой (в режиме «сияние» градиент сохранён)"</string>
-    <string name="i18n_4407" formatted="false">"• На карточке текущего провайдера в маршрутизации под названием добавлен ярлык «аккаунт / ключ»: если у провайдера несколько аккаунтов или ключей, сразу видно, какой использован в этот раз (при наличии — с названием тарифа); работает во всех трёх режимах — временная шкала, ледяная синева, сияние"</string>
-    <string name="i18n_4408" formatted="false">"Не удалось создать каталог"</string>
-    <string name="i18n_4409" formatted="false">"Страницы меню, настроек и другие остаются нативными и не затрагиваются.\n"</string>
-    <string name="i18n_4410" formatted="false">"/sdcard/Download/Magpie/Пользовательский интерфейс"</string>
-    <string name="i18n_4411" formatted="false">"архив zip пуст"</string>
-    <string name="i18n_4412" formatted="false">"путь в zip выходит за допустимые границы"</string>
-    <string name="i18n_4413" formatted="false">"в zip есть недопустимый путь:"</string>
-    <string name="i18n_4414" formatted="false">"в zip нет index.html (точки входа)"</string>
-    <string name="i18n_4415" formatted="false">"• Добавлен свой интерфейс (HTML-тема), экспериментально: панель тем позволяет импортировать zip-тему и заменить 5 страниц главной (включая верхнюю и нижнюю панели) своими HTML/CSS/JS; меню и настройки остаются нативными и не настраиваются; страницы могут читать данные Magpie через window.magpie.request('/api/…') (доступны любые GET, начинающиеся с /api/); после 3 неудачных запусков подряд автоматически возвращается нативный интерфейс"</string>
-    <string name="i18n_4416" formatted="false">"⏻ Нативный интерфейс"</string>
-    <string name="i18n_4417" formatted="false">"Тема — это .zip: внутри index.html + используемые css/js/изображения.\n"</string>
-    <string name="i18n_4418" formatted="false">"Тема — это zip, внутри index.html и файлы, которые он использует;"</string>
-    <string name="i18n_4419" formatted="false">"Загрузить из папки /sdcard/Download/Magpie/Пользовательский интерфейс"</string>
-    <string name="i18n_4420" formatted="false">"Если вы умеете писать HTML/CSS, можете заменить 5 страниц главной (включая верхнюю и нижнюю панели) своей темой (экспериментально)."</string>
-    <string name="i18n_4421" formatted="false">"Использовать свой интерфейс"</string>
-    <string name="i18n_4422" formatted="false">"Готово: можно сразу править index.html в этой папке и нажимать «загрузить из папки»."</string>
-    <string name="i18n_4423" formatted="false">"Разрешены только локальные интерфейсы, начинающиеся с /api/"</string>
-    <string name="i18n_4424" formatted="false">"ответ слишком велик, обрезан"</string>
-    <string name="i18n_4425" formatted="false">"слишком велико (&gt;"</string>
-    <string name="i18n_4426" formatted="false">"Импорт темы (.zip)…"</string>
-    <string name="i18n_4427" formatted="false">"Экспортировать шаблон в /sdcard/Download/Magpie/Пользовательский интерфейс ↗"</string>
-    <string name="i18n_4428" formatted="false">"Тема импортирована:"</string>
-    <string name="i18n_4429" formatted="false">"Экспортировано:"</string>
-    <string name="i18n_4430" formatted="false">"Загружено:"</string>
-    <string name="i18n_4431" formatted="false">"Не удалось создать "</string>
-    <string name="i18n_4432" formatted="false">"Не удалось создать временный каталог"</string>
-    <string name="i18n_4433" formatted="false">"Замените 5 страниц главной (включая верхнюю и нижнюю панели) своими страницами HTML/CSS/JS (экспериментально)."</string>
-    <string name="i18n_4434" formatted="false">"Не найдено "</string>
-    <string name="i18n_4435" formatted="false">"Продолжить"</string>
-    <string name="i18n_4436" formatted="false">"Свой интерфейс"</string>
-    <string name="i18n_4437" formatted="false">"Ошибка своего интерфейса, возврат к нативному:"</string>
-    <string name="i18n_4438" formatted="false">"Свой интерфейс поддерживает только GET (только чтение)"</string>
-    <string name="i18n_4439" formatted="false">"Свой интерфейс не запустился несколько раз подряд, выполнен возврат к нативному"</string>
-    <string name="i18n_4440" formatted="false">"Свой интерфейс (HTML-тема)…"</string>
-    <string name="i18n_4441" formatted="false">"Свой интерфейс (HTML)"</string>
-    <string name="i18n_4442" formatted="false">"Свой интерфейс (папка)"</string>
-    <string name="i18n_4443" formatted="false">"Сбой загрузки:"</string>
-    <string name="i18n_4444" formatted="false">"Тема ещё не установлена."</string>
-    <string name="i18n_4445" formatted="false">"Выйти"</string>
-    <string name="i18n_4446" formatted="false">"Выйти из своего интерфейса (к нативному)"</string>
-    <string name="i18n_4447" formatted="false">"Выйти из своего интерфейса и вернуться к нативному?"</string>
-    <string name="i18n_4448" formatted="false">"Перезагрузить страницу"</string>
-    <string name="i18n_4449" formatted="false">"Страница не открывается:"</string>
-    <string name="i18n_4450" formatted="false">"Процесс отрисовки страницы упал"</string>
-    <string name="i18n_4451" formatted="false">"На странице можно получать данные /api/ Magpie через window.magpie.request(path)."</string>
-    <string name="i18n_4452" formatted="false">"На странице данные Magpie читаются через window.magpie.request('/api/…')."</string>
-    <string name="i18n_4453" formatted="false">"• Окно темы интерфейса теперь открывается на весь экран (раньше занимало 2/3 высоты экрана и нижнее содержимое приходилось прокручивать)"</string>
-    <string name="i18n_4454" formatted="false">"• Из своего интерфейса убрана плавающая кнопка «⏻ Нативный интерфейс»; вместо неё долгое нажатие в области нижней панели вызывает нативное меню (не зависит от реализации самой HTML-темы)"</string>
-    <string name="i18n_4455" formatted="false">"• После выхода из своего интерфейса тема сохраняется: в панели тем видны сохранённая тема и кнопка «продолжить использовать свой интерфейс», повторный импорт не нужен"</string>
-    <string name="i18n_4456" formatted="false">"Сохранённая тема:"</string>
-    <string name="i18n_4457" formatted="false">"Продолжить свой интерфейс"</string>
-    <string name="i18n_4458" formatted="false">"(повторный импорт не нужен)"</string>
-    <string name="i18n_4459" formatted="false">"/Magpie/Пользовательский интерфейс"</string>
-    <string name="i18n_4460" formatted="false">"/sdcard/Download/Magpie/Пользовательский интерфейс/index.html"</string>
-    <string name="i18n_4461" formatted="false">"Нет прав на запись "</string>
-    <string name="i18n_4462" formatted="false">"• Откатаны функции, связанные со своим интерфейсом (HTML-тема) (1.8.544-dev.19–21); полноэкранное окно темы интерфейса сохранено"</string>
-    <string name="i18n_4463" formatted="false">"• При выборе «¥ юань» стоимость пересчитывается в юани по курсу fx из /api/state ядра (тот же курс, что в веб-версии) и показывается в юанях: символ больше не меняется без пересчёта; если курс недоступен, используется курс ядра по умолчанию 7.2"</string>
-    <string name="i18n_4464" formatted="false">"Вход (с кэшем)"</string>
-    <string name="i18n_4465" formatted="false">"• Переработан список запросов на странице маршрутизации: каждый запрос — карточка с временем, Agent, состоянием, запрошенной моделью, фактической моделью, провайдером и аккаунтом (с ярлыком аккаунта или ключа и интенсивностью размышлений), входом (с кэшем), выходом, стоимостью, задержкой и первым токеном, скоростью; если не помещается в строку — перенос автоматически"</string>
-    <string name="i18n_4466" formatted="false">"Вышестоящий сервис"</string>
-    <string name="i18n_4467" formatted="false">"Провайдер · аккаунт"</string>
-    <string name="i18n_4468" formatted="false">"Модель запроса"</string>
-    <string name="i18n_4469" formatted="false">"Скорость"</string>
-    <string name="i18n_4470" formatted="false">"• На карточках запросов в маршрутизации добавлены ярлыки подключения и протокола для «провайдер·аккаунт» (например, аккаунт подписки / API / Chat → Responses / · WS); данные берутся из журнала /api/usage/requests ядра"</string>
-    <string name="i18n_4471" formatted="false">"Аккаунт подписки"</string>
-    <string name="i18n_4472" formatted="false">"• В режиме панели сохраняются прошлые подключения: прежние удалённые адреса и ключи остаются в архиве, нажатие подставляет их для переключения, а «Удалить» справа убирает одну запись"</string>
-    <string name="i18n_4473" formatted="false">"• В строку значений карточек запросов на странице маршрутизации добавлен процент попаданий в кэш"</string>
-    <string name="i18n_4474" formatted="false">"Прошлые подключения (нажмите, чтобы подставить; справа можно удалить)"</string>
-    <string name="i18n_4475" formatted="false">"Ключ сохранён"</string>
-    <string name="i18n_4476" formatted="false">"Удалено из истории"</string>
-    <string name="i18n_4477" formatted="false">"Подставлено прошлое подключение, нажмите «Сохранить и включить» для переключения"</string>
-    <string name="i18n_4478" formatted="false">"Текущее подключение"</string>
-    <string name="i18n_4479" formatted="false">"Ключ не сохранён"</string>
-    <string name="i18n_4480" formatted="false">"Журнал чек-инов"</string>
-    <string name="i18n_4481" formatted="false">"По пекинскому времени, одна запись в день на каждый аккаунт"</string>
-    <string name="i18n_4482" formatted="false">"Чтение записей чек-инов…"</string>
-    <string name="i18n_4483" formatted="false">"Записей чек-инов пока нет"</string>
-    <string name="i18n_4484" formatted="false">"После ежедневного авто-чек-ина или ручного чек-ина здесь появятся записи о полученных кредитах или лимитах"</string>
-    <string name="i18n_4485" formatted="false">"За один день у одного аккаунта сохраняется только самая свежая запись; всего хранится не более 1000 последних записей"</string>
-    <string name="i18n_4486" formatted="false">"Требуется капча"</string>
-    <string name="i18n_4487" formatted="false">"Чек-ин в официальном приложении"</string>
-    <string name="i18n_4488" formatted="false">"Нужна ручная обработка"</string>
-    <string name="i18n_4489" formatted="false">"Срок авторизации истёк"</string>
-    <string name="i18n_4490" formatted="false">"Нужен повторный вход"</string>
-    <string name="i18n_4491" formatted="false">"Не соответствует условиям"</string>
-    <string name="i18n_4492" formatted="false">"Недоступно"</string>
-    <string name="i18n_4493" formatted="false">"• «Центр чек-инов» на странице аккаунтов заменён на «Журнал чек-инов»: внутри видно результаты и награды чек-ина по каждому аккаунту за каждый день (время, провайдер, замаскированный аккаунт, отметка чек-ина и +N кредитов); сбои выделены красным с указанием причины"</string>
-    <string name="i18n_4494" formatted="false">"• Адаптация вёрстки для русского: короткие подписи нижних вкладок, компактные чипы верхней панели, нулевой межбуквенный интервал и чуть меньший шрифт — только для русского языка; китайский / English / 한국어 без изменений"</string>
-    <string name="i18n_4495" formatted="false">"• Исправлена вёрстка на русском: заголовок карточки маршрутизации и переключатель режима вынесены в отдельные строки, чтобы заголовок не сжимался в узкую колонку; межбуквенный интервал уменьшен, шрифт слегка уменьшен. Китайский, English и 한국어 не затронуты."</string>
-    <string name="i18n_4496" formatted="false">"• Дополнительно исправлена вёрстка на русском: названия локальных моделей и статусы переносятся отдельно; статистика маскирования занимает две строки на всю ширину, заголовок схемы потока также перенесён, чтобы длинные подписи не теснили друг друга. Изменения только для русского."</string>
-    <string name="i18n_4497" formatted="false">"• Дополнительно исправлены карточки обзора на русском: сокращены заголовок и статус живого вывода, параллельные запросы вынесены на отдельную строку; тайминг первого токена перенесён под заголовок скорости, чтобы не сжимать значок. Изменения только для русского."</string>
-    <string name="i18n_4498" formatted="false">"• Аудит русского интерфейса: исправлены форматы чисел для тысяч/миллионов, английские откаты, подписи фильтров, отступ оси графика и термины маршрутизации/чек-ина; логика отображения изменена только для русского."</string>
-    <string name="i18n_4499" formatted="false">"Import a plugin via GitHub link or a local file"</string>
-    <string name="i18n_4500" formatted="false">"Choose how to import. The connected Magpie performs the install; works in dashboard mode too."</string>
-    <string name="i18n_4501" formatted="false">"Import via GitHub link"</string>
-    <string name="i18n_4502" formatted="false">"Enter a GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
-    <string name="i18n_4503" formatted="false">"Pick a plugin folder or .zip on this phone; it is processed and handed to Magpie automatically"</string>
-    <string name="i18n_4504" formatted="false">"Enter a GitHub repository link or github:owner/repo, e.g. https://github.com/owner/repo"</string>
-    <string name="i18n_4505" formatted="false">"Enter a valid GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
-    <string name="i18n_4506" formatted="false">"Installing from GitHub…"</string>
-    <string name="i18n_4507" formatted="false">"Handing the plugin to the remote Magpie over the local network…"</string>
-    <string name="i18n_4508" formatted="false">"Could not create a temporary folder"</string>
-    <string name="i18n_4509" formatted="false">"Dashboard-mode local import needs a plugin folder or archive (.zip/.tar.gz)"</string>
-    <string name="i18n_4510" formatted="false">"magpie reported success but the plugin is not listed"</string>
-    <string name="i18n_4511" formatted="false">"Plugin installed: "</string>
-    <string name="i18n_4512" formatted="false">"• The \"Import local plugin\" entry is now an \"Import plugin\" second-level page with two options: Import via GitHub link and Import from device"</string>
-    <string name="i18n_4513" formatted="false">"• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too"</string>
-    <string name="i18n_4514" formatted="false">"• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly"</string>
-    <string name="i18n_4515" formatted="false">"• Fixed dashboard-mode plugin import returning 403 \"dashboard mode is read-only\": explicitly allow the plugin install endpoint /api/plugins/add while other write operations stay read-only"</string>
-    <string name="i18n_4516" formatted="false">"• Исправлена обрезка скруглений переключателей в настройке меню, плитках и списках меню, автопереводе навыков и настройках порта/LAN: масштаб отрисовки согласован с макетом"</string>
-    <string name="i18n_4517" formatted="false">"• Исправлена обрезка верхних краёв кнопок в диалогах, включая диагностику ошибок: панель учитывает полную высоту и отступы, а кнопки настроек порта подстраиваются под крупный шрифт"</string>
-    <string name="i18n_4518" formatted="false">"• Меню, общие нижние панели и настройки маскирования учитывают реальный размер окна, системные панели, вырезы и клавиатуру, предотвращая перекрытия в невысоких, альбомных и разделённых окнах"</string>
-    <string name="i18n_4519" formatted="false">"• На экране маршрутизации в реальном времени и за выбранную дату показываются последние 15 запросов вместо 10. Общие счётчики не изменились."</string>
-    <string name="i18n_4520" formatted="false">"• В режиме панели локальные плагины передаются по локальной сети во временном архиве npm. Для загрузки плагина на принимающем устройстве больше не нужен Git. При сбое выводится причина."</string>
-    <string name="i18n_4521" formatted="false">"Удалённое устройство не смогло проверить уведомления безопасности. Проверьте его подключение к npm или GitHub."</string>
-    <string name="i18n_4522" formatted="false">"Нет доступного адреса IPv4 в локальной сети."</string>
-    <string name="i18n_4523" formatted="false">"Имя плагина недопустимо для пакета npm."</string>
-    <string name="i18n_4524" formatted="false">"Не удалось обновить список плагинов: "</string>
-    <string name="i18n_4525" formatted="false">"Плагин установлен, но не загрузился: "</string>
-    <string name="i18n_4526" formatted="false">"Magpie сообщил об успешной установке, но плагина нет в списке."</string>
-    <string name="i18n_4527" formatted="false">"Проверка безопасности не пройдена. Плагин не установлен."</string>
-    <string name="i18n_4528" formatted="false">"Модели без флажка не предоставляются агентам"</string>
-    <string name="i18n_4529" formatted="false">"• В диалоге «Все модели» теперь можно отмечать модели: после сохранения агенты используют только выбранные модели, а снятые не предоставляются"</string>
-    <string name="i18n_4530" formatted="false">"• В правом верхнем углу диалога «Все модели» добавлена кнопка обновления: она заново загружает списки моделей всех провайдеров и сохраняет несохранённые отметки"</string>
-    <string name="i18n_4531" formatted="false">"• Награды в журнале чек-инов теперь показываются в своих единицах: кредиты, лимит, токены, количество и деньги больше не обозначаются все как кредиты"</string>
-    <string name="i18n_4532" formatted="false">"• Полностью обновлена страница маршрутизации: запросы в реальном времени показываются карточками со временем, агентом, статусом, запрошенной/фактической моделью, провайдером и аккаунтом, входом/выходом/кэшем, ценой, задержкой/временем первого токена/скоростью и значками протокола; также видны прогресс квот, окна контекста сессий, ошибки и таймер восстановления"</string>
-    <string name="i18n_4533" formatted="false">"• Карточки в реальном времени поддерживают три эффекта — «Хронология / Ледяной синий / Полярное сияние» — и темы «Прибор / Чернила / Дневной свет»; узлы показывают значки провайдеров, модели и уровень рассуждений"</string>
-    <string name="i18n_4534" formatted="false">"• На странице аккаунтов появился «Журнал чек-инов»: результаты и награды каждого аккаунта по дням (по пекинскому времени) с различением кредитов, лимита, токенов и денег; при ошибке показывается причина"</string>
-    <string name="i18n_4535" formatted="false">"• В диалоге «Все модели» теперь можно отмечать модели, доступные агентам, и сохранять выбор; справа вверху добавлена кнопка обновления"</string>
-    <string name="i18n_4536" formatted="false">"• Импорт плагинов перенесён на отдельную страницу: доступны импорт по ссылке GitHub и локальный импорт; в режиме панели появилась история подключений"</string>
-    <string name="i18n_4537" formatted="false">"• Добавлены русский и корейский интерфейсы (简体中文 / English / Русский / 한국어)"</string>
-    <string name="i18n_4538" formatted="false">"• Локальный импорт плагинов в режиме панели теперь использует временный npm-архив по локальной сети и больше не требует Git на принимающем устройстве; при ошибке показывается причина"</string>
-    <string name="i18n_4539" formatted="false">"• Списки запросов на странице маршрутизации в реальном времени и по дням показывают последние 15 записей; цены в юанях пересчитываются по курсу ядра; в окнах обновления добавлены совет и имя файла на странице релиза"</string>
-    <string name="i18n_4540" formatted="false">"• Улучшена диагностика: лимит одного файла постоянного журнала снижен до 25 МБ, ручной диагностический пакет включает трассу приложения и постоянные журналы; архивирование использования проверяет версию ядра"</string>
-    <string name="i18n_4541" formatted="false">"• Нативные интерфейсы и виджеты по умолчанию используют системный шрифт; значки провайдеров динамически загружаются из ядра; кнопка «Назад» в консоли обрабатывается веб-историей ядра"</string>
-    <string name="i18n_4542" formatted="false">"• Облачные сборки ядра теперь хранятся только как артефакты Actions и больше не публикуются в Releases; полная и встроенная bun-версии обновлены до ядра 0.1.8126 (bun 1.5.0)"</string>
-    <string name="i18n_4543" formatted="false">"• Исправлена обрезка скруглённых углов переключателей в настройке меню, плитках и списках меню, автопереводе навыков и переключателях порта/LAN"</string>
-    <string name="i18n_4544" formatted="false">"• Исправлена обрезка верхних краёв кнопок в диалогах, включая диагностику ошибок, адаптация кнопок настроек порта под крупный шрифт, а также перекрытие меню, нижних панелей и настроек маскирования системными панелями, вырезами и клавиатурой"</string>
-    <string name="i18n_4545" formatted="false">"• Исправлена ошибка 403 при импорте плагинов в режиме панели; остальные операции записи по-прежнему только для чтения"</string>
-    <string name="i18n_4546" formatted="false">"• Исправлены сжатие и обрезка русского интерфейса, отсутствующие значки провайдеров на странице аккаунтов, незасинхронизированные ошибки маршрутизации, 0% оставшейся квоты, переключатели авточекина и сохранение настроек"</string>
-    <string name="i18n_4547" formatted="false">"• Отменена экспериментальная функция пользовательских HTML-тем; удалены старая версия интерфейса маршрутизации и часть старых анимаций"</string>
+    <string name="i18n_4333" formatted="false">"Имя файла на странице релиза:"</string>
+    <string name="i18n_4334" formatted="false">"Собирать трассировку приложения"</string>
+    <string name="i18n_4335" formatted="false">"Собирать журнал шлюза (приоритет постоянному журналу)"</string>
+    <string name="i18n_4336" formatted="false">"Обслуживание шлюза: "</string>
+    <string name="i18n_4337" formatted="false">"Встроенная версия bun: "</string>
+    <string name="i18n_4338" formatted="false">"Ядро установлено: "</string>
+    <string name="i18n_4339" formatted="false">"Ответил на этот вопрос"</string>
+    <string name="i18n_4340" formatted="false">"Сбой ответа "</string>
+    <string name="i18n_4341" formatted="false">"Основной · отвечает"</string>
+    <string name="i18n_4342" formatted="false">"Основной · сбой"</string>
+    <string name="i18n_4343" formatted="false">"Основной · ответил"</string>
+    <string name="i18n_4344" formatted="false">" сеансов"</string>
+    <string name="i18n_4345" formatted="false">"Сеанс"</string>
+    <string name="i18n_4346" formatted="false">"Сервер перегружен"</string>
+    <string name="i18n_4347" formatted="false">"Повторите позже"</string>
+    <string name="i18n_4348" formatted="false">"Ограничение частоты"</string>
+    <string name="i18n_4349" formatted="false">"Прокси недоступен"</string>
+    <string name="i18n_4350" formatted="false">"Сбой · повтор"</string>
+    <string name="i18n_4351" formatted="false">"Не удаётся подключиться к серверу"</string>
+    <string name="i18n_4352" formatted="false">"Пауза до восстановления"</string>
+    <string name="i18n_4353" formatted="false">"Сеть отключена"</string>
+    <string name="i18n_4354" formatted="false">"Отклонено политикой безопасности"</string>
+    <string name="i18n_4355" formatted="false">"Превышена длина контекста"</string>
+    <string name="i18n_4356" formatted="false">"Требуется проверка"</string>
+    <string name="i18n_4357" formatted="false">"Лимит исчерпан"</string>
+    <string name="i18n_4358" formatted="false">"Самая низкая цена"</string>
+    <string name="i18n_4359" formatted="false">"Самая низкая цена: в первую очередь используется модель с наименьшей текущей ценой за миллион token."</string>
+    <string name="i18n_4360" formatted="false">"Приоритет остатка"</string>
+    <string name="i18n_4361" formatted="false">"Приоритет остатка: аккаунт с наибольшим оставшимся лимитом идёт первым (ключи сортируются по числу недавно отправленных token)."</string>
+    <string name="i18n_4362" formatted="false">"Бесплатные вперёд"</string>
+    <string name="i18n_4363" formatted="false">"Бесплатные вперёд: сначала используются бесплатные модели, не расходующие лимит подписки или кредиты, платные включаются, только если бесплатные недоступны."</string>
+    <string name="i18n_4364" formatted="false">"Сначала бесплатный лимит"</string>
+    <string name="i18n_4365" formatted="false">"Сначала бесплатный лимит: приоритет у бесплатного тарифа или бесплатного лимита, который скоро сгорит; платные модели подключаются, только когда бесплатный лимит исчерпан."</string>
+    <string name="i18n_4366" formatted="false">"До сброса по очереди"</string>
+    <string name="i18n_4367" formatted="false">"До сброса по очереди: сначала используется аккаунт с наибольшим остатком лимита в час и ближайшим сбросом; после исчерпания или сбоя выбирается следующий по тому же правилу."</string>
+    <string name="i18n_4368" formatted="false">"Ручной выбор"</string>
+    <string name="i18n_4369" formatted="false">"Ручной выбор: все запросы всегда идут к модели, выбранной на карточке этой группы."</string>
+    <string name="i18n_4370" formatted="false">"По весам"</string>
+    <string name="i18n_4371" formatted="false">"По весам: запросы распределяются по долям веса, заданным для аккаунтов и ключей; отдыхающие после сбоя аккаунты временно пропускаются."</string>
+    <string name="i18n_4372" formatted="false">"Смена при исчерпании"</string>
+    <string name="i18n_4373" formatted="false">"Смена при исчерпании: один аккаунт отвечает, пока не кончится лимит, затем берётся следующий; даже если у предыдущего лимит сбросился, возврата нет."</string>
+    <string name="i18n_4374" formatted="false">"Правило маршрутизации:"</string>
+    <string name="i18n_4375" formatted="false">"По очереди"</string>
+    <string name="i18n_4376" formatted="false">"По очереди: каждое новое сообщение уходит следующему аккаунту, а вызовы инструментов в рамках одного раунда остаются на исходном аккаунте."</string>
+    <string name="i18n_4377" formatted="false">"По порядку"</string>
+    <string name="i18n_4378" formatted="false">"По порядку: первый аккаунт отвечает, пока не станет недоступен или не даст сбой, затем по порядку берётся следующий."</string>
+    <string name="i18n_4379" formatted="false">"Текущая группа:"</string>
+    <string name="i18n_4380" formatted="false">"Ледяной синий"</string>
+    <string name="i18n_4381" formatted="false">"Сияние"</string>
+    <string name="i18n_4382" formatted="false">"Временная шкала"</string>
+    <string name="i18n_4383" formatted="false">"Текущая версия ядра %s не поддерживает архивацию использования (требуется 0.1.6687 или новее), шаг пропущен."</string>
+    <string name="i18n_4384" formatted="false">"Не удалось создать каталог"</string>
+    <string name="i18n_4385" formatted="false">"Страницы меню, настроек и другие остаются нативными и не затрагиваются.\n"</string>
+    <string name="i18n_4386" formatted="false">"/sdcard/Download/Magpie/Пользовательский интерфейс"</string>
+    <string name="i18n_4387" formatted="false">"архив zip пуст"</string>
+    <string name="i18n_4388" formatted="false">"путь в zip выходит за допустимые границы"</string>
+    <string name="i18n_4389" formatted="false">"в zip есть недопустимый путь:"</string>
+    <string name="i18n_4390" formatted="false">"в zip нет index.html (точки входа)"</string>
+    <string name="i18n_4391" formatted="false">"• Добавлен свой интерфейс (HTML-тема), экспериментально: панель тем позволяет импортировать zip-тему и заменить 5 страниц главной (включая верхнюю и нижнюю панели) своими HTML/CSS/JS; меню и настройки остаются нативными и не настраиваются; страницы могут читать данные Magpie через window.magpie.request('/api/…') (доступны любые GET, начинающиеся с /api/); после 3 неудачных запусков подряд автоматически возвращается нативный интерфейс"</string>
+    <string name="i18n_4392" formatted="false">"⏻ Нативный интерфейс"</string>
+    <string name="i18n_4393" formatted="false">"Тема — это .zip: внутри index.html + используемые css/js/изображения.\n"</string>
+    <string name="i18n_4394" formatted="false">"Тема — это zip, внутри index.html и файлы, которые он использует;"</string>
+    <string name="i18n_4395" formatted="false">"Загрузить из папки /sdcard/Download/Magpie/Пользовательский интерфейс"</string>
+    <string name="i18n_4396" formatted="false">"Если вы умеете писать HTML/CSS, можете заменить 5 страниц главной (включая верхнюю и нижнюю панели) своей темой (экспериментально)."</string>
+    <string name="i18n_4397" formatted="false">"Использовать свой интерфейс"</string>
+    <string name="i18n_4398" formatted="false">"Готово: можно сразу править index.html в этой папке и нажимать «загрузить из папки»."</string>
+    <string name="i18n_4399" formatted="false">"Разрешены только локальные интерфейсы, начинающиеся с /api/"</string>
+    <string name="i18n_4400" formatted="false">"ответ слишком велик, обрезан"</string>
+    <string name="i18n_4401" formatted="false">"слишком велико (&gt;"</string>
+    <string name="i18n_4402" formatted="false">"Импорт темы (.zip)…"</string>
+    <string name="i18n_4403" formatted="false">"Экспортировать шаблон в /sdcard/Download/Magpie/Пользовательский интерфейс ↗"</string>
+    <string name="i18n_4404" formatted="false">"Тема импортирована:"</string>
+    <string name="i18n_4405" formatted="false">"Экспортировано:"</string>
+    <string name="i18n_4406" formatted="false">"Загружено:"</string>
+    <string name="i18n_4407" formatted="false">"Не удалось создать "</string>
+    <string name="i18n_4408" formatted="false">"Не удалось создать временный каталог"</string>
+    <string name="i18n_4409" formatted="false">"Замените 5 страниц главной (включая верхнюю и нижнюю панели) своими страницами HTML/CSS/JS (экспериментально)."</string>
+    <string name="i18n_4410" formatted="false">"Не найдено "</string>
+    <string name="i18n_4411" formatted="false">"Продолжить"</string>
+    <string name="i18n_4412" formatted="false">"Свой интерфейс"</string>
+    <string name="i18n_4413" formatted="false">"Ошибка своего интерфейса, возврат к нативному:"</string>
+    <string name="i18n_4414" formatted="false">"Свой интерфейс поддерживает только GET (только чтение)"</string>
+    <string name="i18n_4415" formatted="false">"Свой интерфейс не запустился несколько раз подряд, выполнен возврат к нативному"</string>
+    <string name="i18n_4416" formatted="false">"Свой интерфейс (HTML-тема)…"</string>
+    <string name="i18n_4417" formatted="false">"Свой интерфейс (HTML)"</string>
+    <string name="i18n_4418" formatted="false">"Свой интерфейс (папка)"</string>
+    <string name="i18n_4419" formatted="false">"Сбой загрузки:"</string>
+    <string name="i18n_4420" formatted="false">"Тема ещё не установлена."</string>
+    <string name="i18n_4421" formatted="false">"Выйти"</string>
+    <string name="i18n_4422" formatted="false">"Выйти из своего интерфейса (к нативному)"</string>
+    <string name="i18n_4423" formatted="false">"Выйти из своего интерфейса и вернуться к нативному?"</string>
+    <string name="i18n_4424" formatted="false">"Перезагрузить страницу"</string>
+    <string name="i18n_4425" formatted="false">"Страница не открывается:"</string>
+    <string name="i18n_4426" formatted="false">"Процесс отрисовки страницы упал"</string>
+    <string name="i18n_4427" formatted="false">"На странице можно получать данные /api/ Magpie через window.magpie.request(path)."</string>
+    <string name="i18n_4428" formatted="false">"На странице данные Magpie читаются через window.magpie.request('/api/…')."</string>
+    <string name="i18n_4429" formatted="false">"• Окно темы интерфейса теперь открывается на весь экран (раньше занимало 2/3 высоты экрана и нижнее содержимое приходилось прокручивать)"</string>
+    <string name="i18n_4430" formatted="false">"• Из своего интерфейса убрана плавающая кнопка «⏻ Нативный интерфейс»; вместо неё долгое нажатие в области нижней панели вызывает нативное меню (не зависит от реализации самой HTML-темы)"</string>
+    <string name="i18n_4431" formatted="false">"• После выхода из своего интерфейса тема сохраняется: в панели тем видны сохранённая тема и кнопка «продолжить использовать свой интерфейс», повторный импорт не нужен"</string>
+    <string name="i18n_4432" formatted="false">"Сохранённая тема:"</string>
+    <string name="i18n_4433" formatted="false">"Продолжить свой интерфейс"</string>
+    <string name="i18n_4434" formatted="false">"(повторный импорт не нужен)"</string>
+    <string name="i18n_4435" formatted="false">"/Magpie/Пользовательский интерфейс"</string>
+    <string name="i18n_4436" formatted="false">"/sdcard/Download/Magpie/Пользовательский интерфейс/index.html"</string>
+    <string name="i18n_4437" formatted="false">"Нет прав на запись "</string>
+    <string name="i18n_4438" formatted="false">"Вход (с кэшем)"</string>
+    <string name="i18n_4439" formatted="false">"Вышестоящий сервис"</string>
+    <string name="i18n_4440" formatted="false">"Провайдер · аккаунт"</string>
+    <string name="i18n_4441" formatted="false">"Модель запроса"</string>
+    <string name="i18n_4442" formatted="false">"Скорость"</string>
+    <string name="i18n_4443" formatted="false">"Аккаунт подписки"</string>
+    <string name="i18n_4444" formatted="false">"Прошлые подключения (нажмите, чтобы подставить; справа можно удалить)"</string>
+    <string name="i18n_4445" formatted="false">"Ключ сохранён"</string>
+    <string name="i18n_4446" formatted="false">"Удалено из истории"</string>
+    <string name="i18n_4447" formatted="false">"Подставлено прошлое подключение, нажмите «Сохранить и включить» для переключения"</string>
+    <string name="i18n_4448" formatted="false">"Текущее подключение"</string>
+    <string name="i18n_4449" formatted="false">"Ключ не сохранён"</string>
+    <string name="i18n_4450" formatted="false">"Журнал чек-инов"</string>
+    <string name="i18n_4451" formatted="false">"По пекинскому времени, одна запись в день на каждый аккаунт"</string>
+    <string name="i18n_4452" formatted="false">"Чтение записей чек-инов…"</string>
+    <string name="i18n_4453" formatted="false">"Записей чек-инов пока нет"</string>
+    <string name="i18n_4454" formatted="false">"После ежедневного авто-чек-ина или ручного чек-ина здесь появятся записи о полученных кредитах или лимитах"</string>
+    <string name="i18n_4455" formatted="false">"За один день у одного аккаунта сохраняется только самая свежая запись; всего хранится не более 1000 последних записей"</string>
+    <string name="i18n_4456" formatted="false">"Требуется капча"</string>
+    <string name="i18n_4457" formatted="false">"Чек-ин в официальном приложении"</string>
+    <string name="i18n_4458" formatted="false">"Нужна ручная обработка"</string>
+    <string name="i18n_4459" formatted="false">"Срок авторизации истёк"</string>
+    <string name="i18n_4460" formatted="false">"Нужен повторный вход"</string>
+    <string name="i18n_4461" formatted="false">"Не соответствует условиям"</string>
+    <string name="i18n_4462" formatted="false">"Недоступно"</string>
+    <string name="i18n_4463" formatted="false">"• Дополнительно исправлены карточки обзора на русском: сокращены заголовок и статус живого вывода, параллельные запросы вынесены на отдельную строку; тайминг первого токена перенесён под заголовок скорости, чтобы не сжимать значок. Изменения только для русского."</string>
+    <string name="i18n_4464" formatted="false">"• Аудит русского интерфейса: исправлены форматы чисел для тысяч/миллионов, английские откаты, подписи фильтров, отступ оси графика и термины маршрутизации/чек-ина; логика отображения изменена только для русского."</string>
+    <string name="i18n_4465" formatted="false">"Import a plugin via GitHub link or a local file"</string>
+    <string name="i18n_4466" formatted="false">"Choose how to import. The connected Magpie performs the install; works in dashboard mode too."</string>
+    <string name="i18n_4467" formatted="false">"Import via GitHub link"</string>
+    <string name="i18n_4468" formatted="false">"Enter a GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
+    <string name="i18n_4469" formatted="false">"Pick a plugin folder or .zip on this phone; it is processed and handed to Magpie automatically"</string>
+    <string name="i18n_4470" formatted="false">"Enter a GitHub repository link or github:owner/repo, e.g. https://github.com/owner/repo"</string>
+    <string name="i18n_4471" formatted="false">"Enter a valid GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
+    <string name="i18n_4472" formatted="false">"Installing from GitHub…"</string>
+    <string name="i18n_4473" formatted="false">"Handing the plugin to the remote Magpie over the local network…"</string>
+    <string name="i18n_4474" formatted="false">"Could not create a temporary folder"</string>
+    <string name="i18n_4475" formatted="false">"Dashboard-mode local import needs a plugin folder or archive (.zip/.tar.gz)"</string>
+    <string name="i18n_4476" formatted="false">"magpie reported success but the plugin is not listed"</string>
+    <string name="i18n_4477" formatted="false">"Plugin installed: "</string>
+    <string name="i18n_4478" formatted="false">"Удалённое устройство не смогло проверить уведомления безопасности. Проверьте его подключение к npm или GitHub."</string>
+    <string name="i18n_4479" formatted="false">"Нет доступного адреса IPv4 в локальной сети."</string>
+    <string name="i18n_4480" formatted="false">"Имя плагина недопустимо для пакета npm."</string>
+    <string name="i18n_4481" formatted="false">"Не удалось обновить список плагинов: "</string>
+    <string name="i18n_4482" formatted="false">"Плагин установлен, но не загрузился: "</string>
+    <string name="i18n_4483" formatted="false">"Magpie сообщил об успешной установке, но плагина нет в списке."</string>
+    <string name="i18n_4484" formatted="false">"Проверка безопасности не пройдена. Плагин не установлен."</string>
+    <string name="i18n_4485" formatted="false">"Модели без флажка не предоставляются агентам"</string>
+    <string name="i18n_4486" formatted="false">"• Полностью обновлена страница маршрутизации: запросы в реальном времени показываются карточками со временем, агентом, статусом, запрошенной/фактической моделью, провайдером и аккаунтом, входом/выходом/кэшем, ценой, задержкой/временем первого токена/скоростью и значками протокола; также видны прогресс квот, окна контекста сессий, ошибки и таймер восстановления"</string>
+    <string name="i18n_4487" formatted="false">"• Карточки в реальном времени поддерживают три эффекта — «Хронология / Ледяной синий / Полярное сияние» — и темы «Прибор / Чернила / Дневной свет»; узлы показывают значки провайдеров, модели и уровень рассуждений"</string>
+    <string name="i18n_4488" formatted="false">"• На странице аккаунтов появился «Журнал чек-инов»: результаты и награды каждого аккаунта по дням (по пекинскому времени) с различением кредитов, лимита, токенов и денег; при ошибке показывается причина"</string>
+    <string name="i18n_4489" formatted="false">"• В диалоге «Все модели» теперь можно отмечать модели, доступные агентам, и сохранять выбор; справа вверху добавлена кнопка обновления"</string>
+    <string name="i18n_4490" formatted="false">"• Импорт плагинов перенесён на отдельную страницу: доступны импорт по ссылке GitHub и локальный импорт; в режиме панели появилась история подключений"</string>
+    <string name="i18n_4491" formatted="false">"• Добавлены русский и корейский интерфейсы (简体中文 / English / Русский / 한국어)"</string>
+    <string name="i18n_4492" formatted="false">"• Локальный импорт плагинов в режиме панели теперь использует временный npm-архив по локальной сети и больше не требует Git на принимающем устройстве; при ошибке показывается причина"</string>
+    <string name="i18n_4493" formatted="false">"• Списки запросов на странице маршрутизации в реальном времени и по дням показывают последние 15 записей; цены в юанях пересчитываются по курсу ядра; в окнах обновления добавлены совет и имя файла на странице релиза"</string>
+    <string name="i18n_4494" formatted="false">"• Улучшена диагностика: лимит одного файла постоянного журнала снижен до 25 МБ, ручной диагностический пакет включает трассу приложения и постоянные журналы; архивирование использования проверяет версию ядра"</string>
+    <string name="i18n_4495" formatted="false">"• Нативные интерфейсы и виджеты по умолчанию используют системный шрифт; значки провайдеров динамически загружаются из ядра; кнопка «Назад» в консоли обрабатывается веб-историей ядра"</string>
+    <string name="i18n_4496" formatted="false">"• Облачные сборки ядра теперь хранятся только как артефакты Actions и больше не публикуются в Releases; полная и встроенная bun-версии обновлены до ядра 0.1.8126 (bun 1.5.0)"</string>
+    <string name="i18n_4497" formatted="false">"• Исправлена обрезка скруглённых углов переключателей в настройке меню, плитках и списках меню, автопереводе навыков и переключателях порта/LAN"</string>
+    <string name="i18n_4498" formatted="false">"• Исправлена обрезка верхних краёв кнопок в диалогах, включая диагностику ошибок, адаптация кнопок настроек порта под крупный шрифт, а также перекрытие меню, нижних панелей и настроек маскирования системными панелями, вырезами и клавиатурой"</string>
+    <string name="i18n_4499" formatted="false">"• Исправлена ошибка 403 при импорте плагинов в режиме панели; остальные операции записи по-прежнему только для чтения"</string>
+    <string name="i18n_4500" formatted="false">"• Исправлены сжатие и обрезка русского интерфейса, отсутствующие значки провайдеров на странице аккаунтов, незасинхронизированные ошибки маршрутизации, 0% оставшейся квоты, переключатели авточекина и сохранение настроек"</string>
+    <string name="i18n_4501" formatted="false">"• Отменена экспериментальная функция пользовательских HTML-тем; удалены старая версия интерфейса маршрутизации и часть старых анимаций"</string>
 </resources>

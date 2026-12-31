@@ -214,7 +214,7 @@ else
         fi
     else
         if [ ! -f app/src/main/assets/bin/magpie.bin ]; then
-            echo "assets 里没有二进制，先跑 scripts/build-magpie.sh + scripts/sync-binary.sh" >&2
+            echo "assets 里没有内核：请放入 app/src/main/assets/bin/magpie.bin（官方 Android 内核）" >&2
             echo "（或 SKIP_KERNEL=1 打轻量包）" >&2
             die "缺 app/src/main/assets/bin/magpie.bin"
         fi

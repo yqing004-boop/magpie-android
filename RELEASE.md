@@ -1,57 +1,93 @@
 # 发布说明
 
-本文件曾经是一份累积的更新日志（最后一版停在 1.8.36）。**现在不再维护** ——
-从 1.8.180 起，每次发版的完整说明都写在 GitHub Release 页面上，那里有
-分版本的时间线、附件和校验值，比在这里累积更清楚。
+发版说明的正式位置是 GitHub Release；App 内「本版更新」与公开 Release 页保持一致。
 
-## 去哪看
-
-- **最新版说明**：https://github.com/yqing004-boop/magpie-android/releases/latest
-- **所有历史版本**：https://github.com/yqing004-boop/magpie-android/releases
-- **App 内看本版改了什么**：升级后会自动弹一次「本版更新」，随时可以在
-  ⋮ → 设置 → 关于 → 本版更新 里重看。
+- 最新版：https://github.com/yqing004-boop/magpie-android/releases/latest
+- 全部版本：https://github.com/yqing004-boop/magpie-android/releases
+- App 内查看：⋮ → 设置 → 关于 → 本版更新
 
 ## 发布流程（维护者）
 
+### 1. 更新内核并核对固定哈希
+
+- 完整版内核 `app/src/main/assets/bin/magpie.bin`：从上游最新版
+  `https://usemagpie.ai/api/latest` 的 `magpie-cli-android-arm64` 下载并核对 `sha256`。
+- 内置 bun 版内核 `app/src/main/assets/bin/magpie-bun.bin`：运行
+  `sh scripts/fetch-latest-bun-kernel.sh` 获取最新 GitHub Actions artifact
+  （`magpie-bun-kernel-<version>`；脚本会校验 sha256 与 kind）。没有新 artifact 时，
+  先在 Actions 手动触发 `Build Android kernel`（只上传 artifact，不发布 Release 资产）。
+- 把两个内核的 sha256 写入 `scripts/pinned-hashes.txt`；构建脚本会校验不一致并退出。
+- bun 运行时固定使用 `/tmp/bun-1.5.0`（`BUN_BIN`）。
+
+### 2. 更新版本号与文案
+
+- 本地开发用 `VERSION_NAME=<当前已装版本>-dev.N`；正式发布时去掉 `-dev` 并升正常版本号。
+- `WhatsNew.java`：把本版 dev 条目合并成一个正式版 versionCode 条目（如 `1.8.544` 对应
+  `18544000`），删掉旧 dev 条目；新文案补齐英/俄/韩翻译并重新生成：
+  `python3 /root/workspace/i18n-work/gen_i18n.py`。
+- `version.json` 由构建脚本按 `VERSION_NAME` 自动更新。
+
+### 3. 构建三个包（不用 Gradle）
+
 ```sh
-# 1. 改版本号并构建三包
+cd /root/workspace/magpie-android
 ANDROID_SDK=/root/android-sdk VERSION_NAME=X.Y.Z sh scripts/build-apk-local.sh
-ANDROID_SDK=/root/android-sdk VERSION_NAME=X.Y.Z BUNDLE_BUN=1 sh scripts/build-apk-local.sh
 ANDROID_SDK=/root/android-sdk VERSION_NAME=X.Y.Z SKIP_KERNEL=1 sh scripts/build-apk-local.sh
-
-# 2. 核对三个包的变体自检（脚本会断言内核位置，错了直接退出码 1）
-#    ✓ 完整版：assets=True  lib=False bun=False
-#    ✓ 内置 bun 版：assets=False lib=True  bun=True
-#    ✓ 轻量包：assets=False lib=False bun=False
-
-# 3. 提交并推送（每版出包前 commit，正式发版才 push 到公开仓库）
-git add -A && git commit
-git tag -a vX.Y.Z -m "X.Y.Z"
-git push origin HEAD:main --tags
-
-# 4. 建 Release，三个资产名必须是 magpie-android-X.Y.Z[-bun|-shell].apk
-gh release create vX.Y.Z --title "Magpie for Android X.Y.Z（一句话摘要）" \
-  --notes-file notes.md \
-  magpie-android-X.Y.Z.apk magpie-android-X.Y.Z-bun.apk magpie-android-X.Y.Z-shell.apk
+ANDROID_SDK=/root/android-sdk VERSION_NAME=X.Y.Z BUNDLE_BUN=1 BUN_BIN=/tmp/bun-1.5.0 sh scripts/build-apk-local.sh
 ```
 
-**Release 正文不要写 `# 标题`**：网页端会把 Release 标题和正文的 H1 一起显示，
-看起来就是两个标题。正文第一行直接写正文。
+构建脚本会做变体自检（完整版 assets=True；bun 版 lib=True、bun=True；轻量包全 False）。
+脚本输出 `dist/magpie-android-X.Y.Z[-bun|-shell].apk`。
 
-## 注意：不要把未发布版本推到公开仓库 main
+### 4. 校验与交付
 
-App 更新检查只认 GitHub Release，但旧版 App（≤1.8.423）仍会读 main 上的
-`version.json`。如果先推 main（version.json 变成新版本号）再建 Release，
-旧版用户会收到一个还没发布、也没有安装包的更新提示（2026-12 的 1.8.418
-就出现了这种情况）。所以：**main 和 tag 必须和 Release 一起发**，不要提前推。
+- 三个包 versionCode / versionName 一致；签名指纹与发布钥
+  `b7662bc979aa4efe3618b6ade5537134e7af2480475619f0e844db9e8ad1c40a` 一致。
+- `classes.dex` 三包一致；完整版含 `assets/bin/magpie.bin`；bun 版含
+  `lib/arm64-v8a/libmagpie.so` + `libmagpiebun.so`；轻量包不含内核。
+- 复制三包到 `/sdcard/Download/DSH-Go/Magpie-agent-X.Y.Z*.apk` 并核对字节/md5。
+
+### 5. 正式发布
+
+```sh
+git add -A && git commit
+git tag vX.Y.Z
+git push origin HEAD:main
+git push origin refs/tags/vX.Y.Z
+gh release create vX.Y.Z --repo yqing004-boop/magpie-android \
+  --title "X.Y.Z：一句话摘要" --notes-file RELEASE-X.Y.Z.md \
+  dist/magpie-android-X.Y.Z.apk \
+  dist/magpie-android-X.Y.Z-bun.apk \
+  dist/magpie-android-X.Y.Z-shell.apk
+```
+
+- Release 正文只用本次更新，不列往期、不写测试细节、不写「AI 辅助完成」；中英双语，
+  英文段注明 AI 翻译可能有误。
+- 不要在正式发布前把新的 `version.json` 单独推到 main：旧版 App（≤1.8.423）会读 main
+  上的 `version.json`，提前推送会提示未发布的版本。main、tag、Release 一起发。
+
+### 6. 同步私有仓库
+
+```sh
+cd /tmp/bake-wt13
+sh scripts/sync-src.sh
+cp /root/workspace/magpie-android/RELEASE-X.Y.Z.md docs/releases/
+# 更新 dist-sha256/APK-SHA256.md（三包大小/md5/sha256）与 memory/magpie-android.md
+git add -A && git commit -m "发布记录：X.Y.Z" && git push origin main
+```
+
+### 7. 清理
+
+发布确认成功后，删除 `dist` 里的旧 dev/历史包、`build-local/`、旧 `RELEASE-*.md`；
+完整版/bun 版可由发布记录复现，保留轻量包和下载目录三包即可。不要清理 `/tmp/bake-wt13`。
 
 ## 发版检查清单
 
+- [ ] 完整版与 bun 版内核已更新到同一版本并写入 `pinned-hashes.txt`
 - [ ] 三个包都出了，变体自检全绿
-- [ ] 发布成功后删掉本地完整版 / bun 版（只留轻量包）
-- [ ] versionCode = major*10000 + minor*1000 + patch
-- [ ] 只有内置 bun 版是 targetSdk 34，另外两个是 28
-- [ ] 三个包签名一致（发布钥 b7662bc9…c40a），可互相覆盖安装
-- [ ] `WhatsNew` 里加了本版的条目
-- [ ] Release 正文含：改动说明、三个包怎么选、md5、保活模块链接
-- [ ] 文案里不出现「壳」字（用「轻量包」或「App」）
+- [ ] 三包 versionName / versionCode 一致、签名一致、classes.dex 一致
+- [ ] 只有内置 bun 版 targetSdk 34，另外两个 targetSdk 28
+- [ ] `WhatsNew` 已合并为正式版条目，四语言 i18n 已重新生成
+- [ ] 三包已复制到 `/sdcard/Download/DSH-Go/` 并核对 md5
+- [ ] GitHub Release 三资产齐全，私有仓库记录与项目记忆已推送
+- [ ] 工作区旧构建与旧发布说明已清理

@@ -195,7 +195,7 @@ NativeHome（Activity）
 AGP 会从 Google Maven 拉一份 linux-**x86_64** 的 aapt2，arm64 机器上跑不了；
 本项目零第三方依赖，手工五步更快。
 
-### 路 A：没有 Gradle 也能出包（arm64 Linux / 本容器）
+### 出包（arm64 Linux / 本容器）
 
 ```sh
 ANDROID_JAR=/path/to/android-30/android.jar ./scripts/build-apk-local.sh
@@ -204,14 +204,13 @@ ANDROID_JAR=/path/to/android-30/android.jar ./scripts/build-apk-local.sh
 
 手工五步：`aapt2 compile` → `aapt2 link` → `javac` → `d8` → `zipalign` → `apksigner`。
 
-### 本地测试版版本号（2026-12-28 定）
+### 本地测试版版本号（2026-12-31 更新）
 
-- 从手机当前已装 `1.8.542` 起算（2026-12-28 用户定）：没说「发布」的本地修改用
-  `VERSION_NAME=<手机当前号>-dev.N`：`1.8.542-dev.1` → 后续 `1.8.542-dev.2` …（N 从 1 递增，≤999）。
-  正式发布时才去掉 `-dev`、按正常版本号升（1.8.543）。
+- 从手机当前已装 `1.8.544` 起算：没说「发布」的本地修改用
+  `VERSION_NAME=1.8.544-dev.N`（N 从 1 递增，≤999）。正式发布时才去掉 `-dev`、按正常版本号升（1.8.545）。
 - `build-apk-local.sh` 的 versionCode：`(major*10000 + minor*1000 + patch) * 1000 + dev序号`
-  （`1.8.542-dev.1` → 18542001，正式 `1.8.543` → 18543000）。新值都高于旧 `18xxx` 公式的
-  已发布历史（≤1.8.491）和本地旧号（1.8.542→18542），可直接覆盖安装。
+  （`1.8.544-dev.1` → 18544001，正式 `1.8.545` → 18545000）。新值都高于旧 `18xxx` 公式的
+  已发布历史（≤1.8.491）和本地旧号，可直接覆盖安装。
 - 旧规则 `major*10000 + minor*1000 + patch` 只属于已发布历史 tag，不要改。
 
 - `scripts/tools/aarch64/` 里带了 aarch64 的 `aapt2`、`zipalign`（Google 只发 x86_64 的，
@@ -221,14 +220,6 @@ ANDROID_JAR=/path/to/android-30/android.jar ./scripts/build-apk-local.sh
   API 30 那份可以，API 35 那份 arsc 版本太新，`aapt2 link` 会报
   `failed to load include path`；
 - 签名默认用 `scripts/debug.keystore`（没有就自动生成，口令都是 `android`）。
-
-### 路 B：有 x86_64 机器和 Android Studio 的 SDK
-
-```sh
-LANG=en_US.UTF-8 ./gradlew :app:assembleDebug    # 需要 JDK 17 + SDK 34 + gradle-wrapper.jar
-```
-
-> 仓库里没放 `gradle-wrapper.jar`（二进制），第一次跑要 `gradle wrapper` 生成，或直接用路 A。
 
 ---
 
@@ -599,3 +590,7 @@ Android arm64 内核，只上传 Actions artifact：`magpie-bun.bin`、`kernel-i
 `magpie-bun-kernel-<version>` Actions artifact 的 `magpie-bun.bin`，校验 sha256 后放到
 `app/src/main/assets/bin/magpie-bun.bin`。需要指定某次构建时设 `MAGPIE_PREBUILD_ARTIFACT_ID`。
 需要改用本地已有内核时设 `MAGPIE_USE_LOCAL_BUN=1`。
+
+完整版内核 `app/src/main/assets/bin/magpie.bin` 取官方 `usemagpie.ai/api/latest` 的
+`magpie-cli-android-arm64`；更新内核后需同步更新 `scripts/pinned-hashes.txt` 中对应
+`magpie.bin` / `magpie-bun.bin` 的 sha256（构建脚本会强校验）。完整发版流程见 `RELEASE.md`。

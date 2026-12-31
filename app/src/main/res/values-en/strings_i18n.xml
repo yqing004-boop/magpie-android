@@ -4333,219 +4333,173 @@
     <string name="i18n_4330" formatted="false">"Downloading this time: "</string>
     <string name="i18n_4331" formatted="false">"Tip: "</string>
     <string name="i18n_4332" formatted="false">"If you're in mainland China and downloads are slow, open the release page, copy the release page link and send it to Doubao; switch Doubao to Work mode and ask Doubao to download it and send it to you!"</string>
-    <string name="i18n_4333" formatted="false">"• Added a tip above \"Downloading this time\" in the App update dialog: if downloads are slow in mainland China, open the release page, copy its link to Doubao, and let Doubao download the file in Work mode and send it to you"</string>
-    <string name="i18n_4334" formatted="false">"Release page filename: "</string>
-    <string name="i18n_4335" formatted="false">"• Added a \"Release page filename\" line below \"Downloading this time\" in the App update dialog (e.g. 上游服务-android-1.8.543-shell.apk), so you can pick the right file when downloading manually from the release page"</string>
-    <string name="i18n_4336" formatted="false">"Collecting App trace"</string>
-    <string name="i18n_4337" formatted="false">"Collecting gateway log (persistent log first)"</string>
-    <string name="i18n_4338" formatted="false">"Gateway maintenance: "</string>
-    <string name="i18n_4339" formatted="false">"Bundled Bun build: "</string>
-    <string name="i18n_4340" formatted="false">"Kernel installed: "</string>
-    <string name="i18n_4341" formatted="false">"• Added a \"Release page filename\" line below \"Downloading this time\" in the App update dialog (e.g. magpie-android-1.8.543-shell.apk), so you can pick the right file when downloading manually from the release page"</string>
-    <string name="i18n_4342" formatted="false">"• Diagnostics improvements: the manual diagnostics zip now includes the App trace and persistent log; the AI troubleshooting port /health now reports probe results, maintenance lock, package variant and kernel state; /pack and state.json include the new masking fields and auto-archive state; failures in App updates, usage archiving, masking saves and console load timeouts are now written to the persistent log"</string>
-    <string name="i18n_4343" formatted="false">"• Persistent log single-file limit reduced from 50 MB to 25 MB; worst-case usage after rotation is about 50 MB"</string>
-    <string name="i18n_4344" formatted="false">"• Route page now uses animation option B: a three-node glow pipeline, a dark speed hero card (live output speed + equalizer animation), a 2x2 quota grid, and compact cards for other providers"</string>
-    <string name="i18n_4345" formatted="false">"Answered this question"</string>
-    <string name="i18n_4346" formatted="false">"Failed "</string>
-    <string name="i18n_4347" formatted="false">"Primary · Answering"</string>
-    <string name="i18n_4348" formatted="false">"Primary · Failed"</string>
-    <string name="i18n_4349" formatted="false">"Primary · Answered"</string>
-    <string name="i18n_4350" formatted="false">" sessions"</string>
-    <string name="i18n_4351" formatted="false">"Session"</string>
-    <string name="i18n_4352" formatted="false">"• Route page now includes the console's session context-window cards (name, agent, tokens / window, percentage, progress bar; tap for context details) and request rows now show first-token latency and output speed in token/s"</string>
-    <string name="i18n_4353" formatted="false">"• Route page switched to option C (minimal timeline, node dots, 2x2 quota grid) with option A's light-blue theme"</string>
-    <string name="i18n_4354" formatted="false">"• Replaced the colored bar between the two route-page top nodes with a thin flowing light-blue dashed line"</string>
-    <string name="i18n_4355" formatted="false">"• The console back key now relies on the kernel's built-in web history handling (webback.js) to step back; removed the old injected overlay-closing logic to avoid double-handling back events"</string>
-    <string name="i18n_4356" formatted="false">"• Optimized the route-page provider card quota area: a single quota now spans the full width instead of leaving half the card blank, and an odd last item also fills the row"</string>
-    <string name="i18n_4357" formatted="false">"Servers overloaded"</string>
-    <string name="i18n_4358" formatted="false">"Retrying soon"</string>
-    <string name="i18n_4359" formatted="false">"Rate limited"</string>
-    <string name="i18n_4360" formatted="false">"• Fixed the route page not showing backend errors (e.g. 502 server overload, rate limits, quota exhaustion recovery countdown) and still saying \"Answering/Answered\": it now shows the paused/recovering state, the exact error and the recovery countdown on a red card, and returns to normal once recovery/retry finishes"</string>
-    <string name="i18n_4361" formatted="false">"• Fixed the route-page credit remaining percentage showing 0% (wrong usage field), and fixed a single quota leaving half of the provider card blank: a single quota now fills the full row"</string>
-    <string name="i18n_4362" formatted="false">"Proxy unreachable"</string>
-    <string name="i18n_4363" formatted="false">"Failed · Retrying"</string>
-    <string name="i18n_4364" formatted="false">"Server unreachable"</string>
-    <string name="i18n_4365" formatted="false">"Recovering"</string>
-    <string name="i18n_4366" formatted="false">"Network down"</string>
-    <string name="i18n_4367" formatted="false">"Refused (safety filter)"</string>
-    <string name="i18n_4368" formatted="false">"Too long for model"</string>
-    <string name="i18n_4369" formatted="false">"Verification needed"</string>
-    <string name="i18n_4370" formatted="false">"Quota used up"</string>
-    <string name="i18n_4371" formatted="false">"• Added back the routing-rule pill (e.g. \"Quota first ›\") under the magpie node on the route page; tap to view the current routing rule description"</string>
-    <string name="i18n_4372" formatted="false">"• The new route-page layout (flowing timeline, per-session context windows, error &amp; recovery countdown, quota grid) now also applies to the Instrument, Ink and Daylight themes (following each theme accent; Original keeps the classic layout)"</string>
-    <string name="i18n_4373" formatted="false">"Cheapest first"</string>
-    <string name="i18n_4374" formatted="false">"Cheapest first: prefers the model with the lowest price per million tokens right now."</string>
-    <string name="i18n_4375" formatted="false">"Least used first"</string>
-    <string name="i18n_4376" formatted="false">"Least used first: accounts with the most remaining allowance go first (keys sorted by recently sent tokens)."</string>
-    <string name="i18n_4377" formatted="false">"Free first"</string>
-    <string name="i18n_4378" formatted="false">"Free first: prefers free models that spend no subscription quota or credits, using paid models only when free ones cannot answer."</string>
-    <string name="i18n_4379" formatted="false">"Free quota by expiry"</string>
-    <string name="i18n_4380" formatted="false">"Free quota by expiry: prefers free-plan accounts or free quota about to expire; paid ones take over only after free quota is exhausted."</string>
-    <string name="i18n_4381" formatted="false">"Before expiry, one by one"</string>
-    <string name="i18n_4382" formatted="false">"Before expiry, one by one: picks the account with the most remaining per hour before expiry; when used up or failed, picks the next the same way."</string>
-    <string name="i18n_4383" formatted="false">"Manual"</string>
-    <string name="i18n_4384" formatted="false">"Manual: every request goes to the model selected on the group card."</string>
-    <string name="i18n_4385" formatted="false">"By weight"</string>
-    <string name="i18n_4386" formatted="false">"By weight: spreads requests across accounts/keys by their configured weights; resting accounts are skipped for now."</string>
-    <string name="i18n_4387" formatted="false">"Until used up"</string>
-    <string name="i18n_4388" formatted="false">"Until used up: one account answers until its quota is used up, then switches to the next; it does not switch back even if the previous one renews."</string>
-    <string name="i18n_4389" formatted="false">"Routing rule: "</string>
-    <string name="i18n_4390" formatted="false">"In turn"</string>
-    <string name="i18n_4391" formatted="false">"In turn: each new message rotates to the next account; tool calls in the same turn stay on the same account."</string>
-    <string name="i18n_4392" formatted="false">"In order"</string>
-    <string name="i18n_4393" formatted="false">"In order: the first account answers everything until it cannot answer or fails, then moves to the next."</string>
-    <string name="i18n_4394" formatted="false">"Current group: "</string>
-    <string name="i18n_4395" formatted="false">"• Added a style switcher at the top-right of the route-page Live card (Timeline / Ice blue / Aurora): keeps the current timeline style and adds the B1 ice-blue and B2 aurora glass speed-panel styles; your choice is remembered, and error/recovery messages work in every style"</string>
-    <string name="i18n_4396" formatted="false">"Ice blue"</string>
-    <string name="i18n_4397" formatted="false">"Aurora"</string>
-    <string name="i18n_4398" formatted="false">"Timeline"</string>
-    <string name="i18n_4399" formatted="false">"Kernel %s does not support usage archiving (0.1.6687+ required); skipped."</string>
-    <string name="i18n_4400" formatted="false">"• Usage archiving now checks the kernel version: kernels older than 0.1.6687 cannot read usage-archive, so auto-archiving is skipped without repeatedly restarting the gateway; manual archiving shows \"Kernel x does not support usage archiving (0.1.6687+ required)\" instead of a vague incompatibility message"</string>
-    <string name="i18n_4401" formatted="false">"• The pipe-bottom model label now shows reasoning effort (e.g. deepseek-v4.1-flash • max; shows a → b when the requested and actual levels differ)"</string>
-    <string name="i18n_4402" formatted="false">"• Route page pipeline card updated: the gradient bar moved between the three icons as two flowing connector bars, the middle icon is now the Magpie app icon, and the route-group icon shows the current provider's icon (or the provider name's first letter if it has none)"</string>
-    <string name="i18n_4403" formatted="false">"• Provider icons on the native Accounts page are now loaded dynamically from the local kernel icon endpoints and cached (supporting built-in SVG/PNG and user-uploaded icons); providers whose icons exist in the kernel no longer fall back to a single letter, and a letter is still shown when no icon can be fetched"</string>
-    <string name="i18n_4404" formatted="false">"• The right node label in the route page pipeline now shows the provider name and model instead of \"Routing group\"; the session context-window cards below now align in width with the cards above"</string>
-    <string name="i18n_4405" formatted="false">"• Native UI and home-screen widget fonts now follow the system font by default (including fonts set by system themes; numbers follow too) instead of forcing stock Roboto. Tabular numbers (tnum) are kept for alignment; logs and code still use monospace fonts"</string>
-    <string name="i18n_4406" formatted="false">"• In route page Ice blue mode, connector bars are now flowing dashed lines with small gliding sparks; the speed hero card's background gradient is removed in favor of a clean flat white background with a light blue border, and the inner quota box uses a flat pale blue tint (Aurora gradient kept)"</string>
-    <string name="i18n_4407" formatted="false">"• Added an Account/Key badge below the provider name on the route page's active provider card: when a provider has multiple accounts or keys, it shows which one is actually being used (along with the plan name if present), in Timeline, Ice blue and Aurora modes"</string>
-    <string name="i18n_4408" formatted="false">"Could not create directory"</string>
-    <string name="i18n_4409" formatted="false">"Menus, Settings and other pages stay native and are not customizable.\n"</string>
-    <string name="i18n_4410" formatted="false">"/sdcard/Download/Magpie/自定义界面"</string>
-    <string name="i18n_4411" formatted="false">"the zip is empty"</string>
-    <string name="i18n_4412" formatted="false">"zip path escapes the folder"</string>
-    <string name="i18n_4413" formatted="false">"zip contains an illegal path: "</string>
-    <string name="i18n_4414" formatted="false">"the zip has no index.html entry"</string>
-    <string name="i18n_4415" formatted="false">"• New \"Custom interface (HTML theme package)\" (experimental): import a zip theme package from the theme panel and replace the 5 home pages (including top and bottom bars) with your own HTML/CSS/JS. Menus and Settings stay native and aren't customizable. Pages can read Magpie data with window.magpie.request('/api/…') (any /api/ GET works). 3 consecutive failed launches automatically switch back to the native interface"</string>
-    <string name="i18n_4416" formatted="false">"⏻ Native UI"</string>
-    <string name="i18n_4417" formatted="false">"A theme package is a .zip: put index.html + your css/js/images inside.\n"</string>
-    <string name="i18n_4418" formatted="false">"A theme package is a zip: index.html and the files it uses;"</string>
-    <string name="i18n_4419" formatted="false">"Load from /sdcard/Download/Magpie/自定义界面 folder"</string>
-    <string name="i18n_4420" formatted="false">"If you write HTML/CSS, you can replace the 5 home pages (top and bottom bars included) with your own theme package (experimental)."</string>
-    <string name="i18n_4421" formatted="false">"Use custom interface"</string>
-    <string name="i18n_4422" formatted="false">"Edit index.html in this folder, then tap \"Load from … folder\"."</string>
-    <string name="i18n_4423" formatted="false">"Only local /api/ endpoints are allowed"</string>
-    <string name="i18n_4424" formatted="false">"Response too large, truncated"</string>
-    <string name="i18n_4425" formatted="false">"Too large (&gt;"</string>
-    <string name="i18n_4426" formatted="false">"Import theme package (.zip)…"</string>
-    <string name="i18n_4427" formatted="false">"Export sample template to /sdcard/Download/Magpie/自定义界面 ↗"</string>
-    <string name="i18n_4428" formatted="false">"Theme package imported: "</string>
-    <string name="i18n_4429" formatted="false">"Exported: "</string>
-    <string name="i18n_4430" formatted="false">"Loaded: "</string>
-    <string name="i18n_4431" formatted="false">"Could not create "</string>
-    <string name="i18n_4432" formatted="false">"Could not create temp directory"</string>
-    <string name="i18n_4433" formatted="false">"Replace the 5 home pages (top and bottom bars included) with your own HTML/CSS/JS page (experimental)."</string>
-    <string name="i18n_4434" formatted="false">"Not found: "</string>
-    <string name="i18n_4435" formatted="false">"Keep using"</string>
-    <string name="i18n_4436" formatted="false">"Custom interface"</string>
-    <string name="i18n_4437" formatted="false">"Custom interface failed, returned to the native UI: "</string>
-    <string name="i18n_4438" formatted="false">"Custom interface is GET only (read-only)"</string>
-    <string name="i18n_4439" formatted="false">"Custom interface failed to launch repeatedly; switched back to the native interface"</string>
-    <string name="i18n_4440" formatted="false">"Custom interface (HTML theme package)…"</string>
-    <string name="i18n_4441" formatted="false">"Custom interface (HTML)"</string>
-    <string name="i18n_4442" formatted="false">"Custom interface (folder)"</string>
-    <string name="i18n_4443" formatted="false">"Load failed: "</string>
-    <string name="i18n_4444" formatted="false">"No theme package installed yet."</string>
-    <string name="i18n_4445" formatted="false">"Exit"</string>
-    <string name="i18n_4446" formatted="false">"Exit custom interface (back to native)"</string>
-    <string name="i18n_4447" formatted="false">"Exit the custom interface and return to the native interface?"</string>
-    <string name="i18n_4448" formatted="false">"Reload page"</string>
-    <string name="i18n_4449" formatted="false">"Page failed to open: "</string>
-    <string name="i18n_4450" formatted="false">"Page renderer crashed"</string>
-    <string name="i18n_4451" formatted="false">"In a page, use window.magpie.request(path) to read Magpie /api/ data."</string>
-    <string name="i18n_4452" formatted="false">"Use window.magpie.request('/api/…') in the page to read Magpie data."</string>
-    <string name="i18n_4453" formatted="false">"• The Interface theme dialog is now full screen (it used to take only 2/3 of the screen height with bottom content requiring scrolling)"</string>
-    <string name="i18n_4454" formatted="false">"• Custom interface: removed the floating \"⏻ Native UI\" button; long-press the bottom bar area now opens the native menu (the HTML theme does not need to implement it)"</string>
-    <string name="i18n_4455" formatted="false">"• A custom interface theme package stays saved after leaving: the theme panel shows the saved package with a \"Continue using custom interface\" button, no re-import needed"</string>
-    <string name="i18n_4456" formatted="false">"Saved theme package: "</string>
-    <string name="i18n_4457" formatted="false">"Continue using custom interface"</string>
-    <string name="i18n_4458" formatted="false">" (no re-import needed)"</string>
-    <string name="i18n_4459" formatted="false">"/Magpie/自定义界面"</string>
-    <string name="i18n_4460" formatted="false">"/sdcard/Download/Magpie/自定义界面/index.html"</string>
-    <string name="i18n_4461" formatted="false">"No permission to write "</string>
-    <string name="i18n_4462" formatted="false">"• Reverted the \"Custom interface (HTML theme package)\" feature work (1.8.544-dev.19–21); the full-screen Interface theme dialog is kept"</string>
-    <string name="i18n_4463" formatted="false">"• With the ¥ CNY currency chosen, costs are now converted to CNY at the kernel /api/state fx rate (the same rate the web UI uses) instead of only swapping the symbol; falls back to the kernel default 7.2 when no rate is available"</string>
-    <string name="i18n_4464" formatted="false">"In (with cache)"</string>
-    <string name="i18n_4465" formatted="false">"• Route page request list redesigned: each request is a card showing time / Agent / status / requested model / served model / provider · account (with account or key tag and effort) / input (with cache) / output / cost / duration with first token / speed, wrapping to the next line when it does not fit"</string>
-    <string name="i18n_4466" formatted="false">"upstream"</string>
-    <string name="i18n_4467" formatted="false">"Provider · account"</string>
-    <string name="i18n_4468" formatted="false">"Requested model"</string>
-    <string name="i18n_4469" formatted="false">"Speed"</string>
-    <string name="i18n_4470" formatted="false">"• Added access and protocol badges to the provider · account line of route page request cards (e.g. Subscription / API / Chat → Responses / · WS), using data from the kernel /api/usage/requests ledger"</string>
-    <string name="i18n_4471" formatted="false">"Subscription"</string>
-    <string name="i18n_4472" formatted="false">"• Dashboard mode now keeps a history of connections: saved remote URLs and keys are remembered; tap one to fill it in and switch, tap \"Delete\" on the right to remove one entry"</string>
-    <string name="i18n_4473" formatted="false">"• Added the \"Cache hit\" percentage to the metrics row of route page request cards"</string>
-    <string name="i18n_4474" formatted="false">"History connections (tap to fill in; Delete on the right)"</string>
-    <string name="i18n_4475" formatted="false">"Key saved"</string>
-    <string name="i18n_4476" formatted="false">"Removed from history"</string>
-    <string name="i18n_4477" formatted="false">"History connection filled in; tap \"Save and enable\" to switch"</string>
-    <string name="i18n_4478" formatted="false">"Current connection"</string>
-    <string name="i18n_4479" formatted="false">"No saved key"</string>
-    <string name="i18n_4480" formatted="false">"Check-in log"</string>
-    <string name="i18n_4481" formatted="false">"One entry per account per day (Beijing time)"</string>
-    <string name="i18n_4482" formatted="false">"Reading check-in records…"</string>
-    <string name="i18n_4483" formatted="false">"No check-in records yet"</string>
-    <string name="i18n_4484" formatted="false">"After a daily automatic or manual check-in, rewards in credits or quota will appear here"</string>
-    <string name="i18n_4485" formatted="false">"One latest entry per account per day; up to 1,000 recent entries are kept"</string>
-    <string name="i18n_4486" formatted="false">"Captcha required"</string>
-    <string name="i18n_4487" formatted="false">"Check in from the official app"</string>
-    <string name="i18n_4488" formatted="false">"Manual action required"</string>
-    <string name="i18n_4489" formatted="false">"Sign-in expired"</string>
-    <string name="i18n_4490" formatted="false">"Sign in again"</string>
-    <string name="i18n_4491" formatted="false">"Not eligible"</string>
-    <string name="i18n_4492" formatted="false">"Not available"</string>
-    <string name="i18n_4493" formatted="false">"• The Accounts page \"Check-in station\" button is now \"Check-in log\": tap it to see each account's daily check-in result and reward (time, provider, masked account, checked in with +N credits; failures show in red with the reason)"</string>
-    <string name="i18n_4494" formatted="false">"• Russian layout adaptation: shorter bottom-tab labels, tighter top-bar pills, zero letter-spacing and slightly smaller text, applied only to Russian; Chinese / English / Korean stay unchanged"</string>
-    <string name="i18n_4495" formatted="false">"• Fixed Russian layout: the route-card title and style switch now use separate rows so the title is not squeezed vertically; Russian text uses tighter tracking and a slightly smaller size, without affecting Chinese, English or Korean"</string>
-    <string name="i18n_4496" formatted="false">"• Further Russian layout fixes: local-model names and status text now wrap separately; masking stats use two full-width rows and the flow heading is stacked, preventing long labels from crowding each other; only Russian layout changes"</string>
-    <string name="i18n_4497" formatted="false">"• Further fixed Russian Overview cards: shorter live-output title and status, concurrency on its own row, and first-token timing moved below the output-speed title so it cannot squeeze the icon; Russian layout only"</string>
-    <string name="i18n_4498" formatted="false">"• Russian UI audit fixes: 10-thousand/million number formatting, English fallbacks, filter labels, chart axis padding, and routing/check-in terms; display logic changes only for Russian"</string>
-    <string name="i18n_4499" formatted="false">"Import a plugin via GitHub link or a local file"</string>
-    <string name="i18n_4500" formatted="false">"Choose how to import. The connected Magpie performs the install; works in dashboard mode too."</string>
-    <string name="i18n_4501" formatted="false">"Import via GitHub link"</string>
-    <string name="i18n_4502" formatted="false">"Enter a GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
-    <string name="i18n_4503" formatted="false">"Pick a plugin folder or .zip on this phone; it is processed and handed to Magpie automatically"</string>
-    <string name="i18n_4504" formatted="false">"Enter a GitHub repository link or github:owner/repo, e.g. https://github.com/owner/repo"</string>
-    <string name="i18n_4505" formatted="false">"Enter a valid GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
-    <string name="i18n_4506" formatted="false">"Installing from GitHub…"</string>
-    <string name="i18n_4507" formatted="false">"Handing the plugin to the remote Magpie over the local network…"</string>
-    <string name="i18n_4508" formatted="false">"Could not create a temporary folder"</string>
-    <string name="i18n_4509" formatted="false">"Dashboard-mode local import needs a plugin folder or archive (.zip/.tar.gz)"</string>
-    <string name="i18n_4510" formatted="false">"magpie reported success but the plugin is not listed"</string>
-    <string name="i18n_4511" formatted="false">"Plugin installed: "</string>
-    <string name="i18n_4512" formatted="false">"• The \"Import local plugin\" entry is now an \"Import plugin\" second-level page with two options: Import via GitHub link and Import from device"</string>
-    <string name="i18n_4513" formatted="false">"• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too"</string>
-    <string name="i18n_4514" formatted="false">"• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly"</string>
-    <string name="i18n_4515" formatted="false">"• Fixed dashboard-mode plugin import returning 403 \"dashboard mode is read-only\": explicitly allow the plugin install endpoint /api/plugins/add while other write operations stay read-only"</string>
-    <string name="i18n_4516" formatted="false">"• Fixed clipped switch corners in Customize layout, menu tiles and lists, skill auto-translation, and port/LAN settings by matching drawing to layout scale and preserving the full bounds"</string>
-    <string name="i18n_4517" formatted="false">"• Fixed clipped top edges of buttons in native dialogs such as Error diagnostics; the action bar now reserves the full height and margins, and port-setting buttons adapt to larger text"</string>
-    <string name="i18n_4518" formatted="false">"• Menu, shared bottom sheets, and masking settings now size themselves to the actual window, system bars, cutouts, and keyboard to avoid overlap in short, landscape, and split-screen windows"</string>
-    <string name="i18n_4519" formatted="false">"• Routes now shows the latest 15 requests instead of 10 in the live and daily lists. Totals are unchanged."</string>
-    <string name="i18n_4520" formatted="false">"• Dashboard imports from this device now use a temporary npm archive over the LAN. The receiving device no longer needs Git to fetch the plugin. Import errors now show the reason."</string>
-    <string name="i18n_4521" formatted="false">"The remote device could not check security advisories. Check its connection to npm or GitHub."</string>
-    <string name="i18n_4522" formatted="false">"No local network IPv4 address is available."</string>
-    <string name="i18n_4523" formatted="false">"The plugin name is not a valid npm package name."</string>
-    <string name="i18n_4524" formatted="false">"Could not reload the plugin list: "</string>
-    <string name="i18n_4525" formatted="false">"Plugin installed but failed to load: "</string>
-    <string name="i18n_4526" formatted="false">"Magpie reported success, but the imported plugin is missing from the list."</string>
-    <string name="i18n_4527" formatted="false">"The security check is still pending. The plugin was not installed."</string>
-    <string name="i18n_4528" formatted="false">"Unchecked models are not exposed to agents"</string>
-    <string name="i18n_4529" formatted="false">"• The All models dialog now lets you check models; after saving, agents use only the selected models, and unchecked models are not exposed to agents"</string>
-    <string name="i18n_4530" formatted="false">"• The All models dialog now has a refresh button in the top right to reload every provider's model list while keeping unsaved checks"</string>
-    <string name="i18n_4531" formatted="false">"• Check-in log rewards now show their actual units: credits, quota, tokens, counts, and money are distinguished instead of labeling every check-in as credits"</string>
-    <string name="i18n_4532" formatted="false">"• Revamped Routes page: live requests appear as cards with time, agent, status, requested/actual model, provider/account, input/output/cache hit, cost, latency/time-to-first-token/speed and protocol badges; also shows quota progress, per-conversation context windows, errors and recovery countdown"</string>
-    <string name="i18n_4533" formatted="false">"• Live cards support Timeline / Ice Blue / Aurora effects and adapt to Instrument / Ink / Daylight themes; nodes show provider icons, models and reasoning effort"</string>
-    <string name="i18n_4534" formatted="false">"• Accounts page gains a Check-in Log: view each account's daily check-in results and rewards in Beijing time, distinguishing credits, quota, tokens and money, with reasons on failure"</string>
-    <string name="i18n_4535" formatted="false">"• The All models dialog now lets you check models exposed to agents and save; adds a refresh button at the top right"</string>
-    <string name="i18n_4536" formatted="false">"• Plugin import is now a sub-page with Import via GitHub link and Import from device; dashboard mode gains connection history"</string>
-    <string name="i18n_4537" formatted="false">"• Adds Russian and Korean interfaces (Simplified Chinese / English / Русский / 한국어)"</string>
-    <string name="i18n_4538" formatted="false">"• Dashboard local plugin import now uses a temporary npm archive over LAN and no longer requires Git on the receiving device; failures show the specific reason"</string>
-    <string name="i18n_4539" formatted="false">"• Live and daily Routes request lists show the latest 15 entries; CNY cost display converts using the kernel FX rate; update dialogs add a tip and the release-page filename"</string>
-    <string name="i18n_4540" formatted="false">"• Diagnostics improved: persistent log per-file limit is now 25 MB and manual diagnostic packages include AppTrace and persistent logs; usage archiving checks kernel version"</string>
-    <string name="i18n_4541" formatted="false">"• Native UI and home widgets follow the system font by default; provider icons load dynamically from the kernel; console Back is handled by the kernel's web history"</string>
-    <string name="i18n_4542" formatted="false">"• Cloud-built kernels are now kept only as Actions artifacts instead of being published as Releases; full and bundled-bun packages update to kernel 0.1.8126 (bun 1.5.0)"</string>
-    <string name="i18n_4543" formatted="false">"• Fixed clipped rounded corners on Customize layout switches, menu tiles and lists, skill auto-translation, and port/LAN switches"</string>
-    <string name="i18n_4544" formatted="false">"• Fixed clipped top edges of buttons in native dialogs such as Error diagnostics, large-text sizing of port-setting buttons, and menus/sheets/masking settings being covered by system bars, cutouts or the keyboard"</string>
-    <string name="i18n_4545" formatted="false">"• Fixed the 403 error when importing plugins in dashboard mode while keeping other write operations read-only"</string>
-    <string name="i18n_4546" formatted="false">"• Fixed Russian UI crowding and truncation, missing provider icons on Accounts, stale Routes error states, 0% remaining quota, auto check-in switches, and settings save issues"</string>
-    <string name="i18n_4547" formatted="false">"• Reverted the experimental custom HTML theme package feature; removed the legacy Routes UI and some old animation approaches"</string>
+    <string name="i18n_4333" formatted="false">"Release page filename: "</string>
+    <string name="i18n_4334" formatted="false">"Collecting App trace"</string>
+    <string name="i18n_4335" formatted="false">"Collecting gateway log (persistent log first)"</string>
+    <string name="i18n_4336" formatted="false">"Gateway maintenance: "</string>
+    <string name="i18n_4337" formatted="false">"Bundled Bun build: "</string>
+    <string name="i18n_4338" formatted="false">"Kernel installed: "</string>
+    <string name="i18n_4339" formatted="false">"Answered this question"</string>
+    <string name="i18n_4340" formatted="false">"Failed "</string>
+    <string name="i18n_4341" formatted="false">"Primary · Answering"</string>
+    <string name="i18n_4342" formatted="false">"Primary · Failed"</string>
+    <string name="i18n_4343" formatted="false">"Primary · Answered"</string>
+    <string name="i18n_4344" formatted="false">" sessions"</string>
+    <string name="i18n_4345" formatted="false">"Session"</string>
+    <string name="i18n_4346" formatted="false">"Servers overloaded"</string>
+    <string name="i18n_4347" formatted="false">"Retrying soon"</string>
+    <string name="i18n_4348" formatted="false">"Rate limited"</string>
+    <string name="i18n_4349" formatted="false">"Proxy unreachable"</string>
+    <string name="i18n_4350" formatted="false">"Failed · Retrying"</string>
+    <string name="i18n_4351" formatted="false">"Server unreachable"</string>
+    <string name="i18n_4352" formatted="false">"Recovering"</string>
+    <string name="i18n_4353" formatted="false">"Network down"</string>
+    <string name="i18n_4354" formatted="false">"Refused (safety filter)"</string>
+    <string name="i18n_4355" formatted="false">"Too long for model"</string>
+    <string name="i18n_4356" formatted="false">"Verification needed"</string>
+    <string name="i18n_4357" formatted="false">"Quota used up"</string>
+    <string name="i18n_4358" formatted="false">"Cheapest first"</string>
+    <string name="i18n_4359" formatted="false">"Cheapest first: prefers the model with the lowest price per million tokens right now."</string>
+    <string name="i18n_4360" formatted="false">"Least used first"</string>
+    <string name="i18n_4361" formatted="false">"Least used first: accounts with the most remaining allowance go first (keys sorted by recently sent tokens)."</string>
+    <string name="i18n_4362" formatted="false">"Free first"</string>
+    <string name="i18n_4363" formatted="false">"Free first: prefers free models that spend no subscription quota or credits, using paid models only when free ones cannot answer."</string>
+    <string name="i18n_4364" formatted="false">"Free quota by expiry"</string>
+    <string name="i18n_4365" formatted="false">"Free quota by expiry: prefers free-plan accounts or free quota about to expire; paid ones take over only after free quota is exhausted."</string>
+    <string name="i18n_4366" formatted="false">"Before expiry, one by one"</string>
+    <string name="i18n_4367" formatted="false">"Before expiry, one by one: picks the account with the most remaining per hour before expiry; when used up or failed, picks the next the same way."</string>
+    <string name="i18n_4368" formatted="false">"Manual"</string>
+    <string name="i18n_4369" formatted="false">"Manual: every request goes to the model selected on the group card."</string>
+    <string name="i18n_4370" formatted="false">"By weight"</string>
+    <string name="i18n_4371" formatted="false">"By weight: spreads requests across accounts/keys by their configured weights; resting accounts are skipped for now."</string>
+    <string name="i18n_4372" formatted="false">"Until used up"</string>
+    <string name="i18n_4373" formatted="false">"Until used up: one account answers until its quota is used up, then switches to the next; it does not switch back even if the previous one renews."</string>
+    <string name="i18n_4374" formatted="false">"Routing rule: "</string>
+    <string name="i18n_4375" formatted="false">"In turn"</string>
+    <string name="i18n_4376" formatted="false">"In turn: each new message rotates to the next account; tool calls in the same turn stay on the same account."</string>
+    <string name="i18n_4377" formatted="false">"In order"</string>
+    <string name="i18n_4378" formatted="false">"In order: the first account answers everything until it cannot answer or fails, then moves to the next."</string>
+    <string name="i18n_4379" formatted="false">"Current group: "</string>
+    <string name="i18n_4380" formatted="false">"Ice blue"</string>
+    <string name="i18n_4381" formatted="false">"Aurora"</string>
+    <string name="i18n_4382" formatted="false">"Timeline"</string>
+    <string name="i18n_4383" formatted="false">"Kernel %s does not support usage archiving (0.1.6687+ required); skipped."</string>
+    <string name="i18n_4384" formatted="false">"Could not create directory"</string>
+    <string name="i18n_4385" formatted="false">"Menus, Settings and other pages stay native and are not customizable.\n"</string>
+    <string name="i18n_4386" formatted="false">"/sdcard/Download/Magpie/自定义界面"</string>
+    <string name="i18n_4387" formatted="false">"the zip is empty"</string>
+    <string name="i18n_4388" formatted="false">"zip path escapes the folder"</string>
+    <string name="i18n_4389" formatted="false">"zip contains an illegal path: "</string>
+    <string name="i18n_4390" formatted="false">"the zip has no index.html entry"</string>
+    <string name="i18n_4391" formatted="false">"• New \"Custom interface (HTML theme package)\" (experimental): import a zip theme package from the theme panel and replace the 5 home pages (including top and bottom bars) with your own HTML/CSS/JS. Menus and Settings stay native and aren't customizable. Pages can read Magpie data with window.magpie.request('/api/…') (any /api/ GET works). 3 consecutive failed launches automatically switch back to the native interface"</string>
+    <string name="i18n_4392" formatted="false">"⏻ Native UI"</string>
+    <string name="i18n_4393" formatted="false">"A theme package is a .zip: put index.html + your css/js/images inside.\n"</string>
+    <string name="i18n_4394" formatted="false">"A theme package is a zip: index.html and the files it uses;"</string>
+    <string name="i18n_4395" formatted="false">"Load from /sdcard/Download/Magpie/自定义界面 folder"</string>
+    <string name="i18n_4396" formatted="false">"If you write HTML/CSS, you can replace the 5 home pages (top and bottom bars included) with your own theme package (experimental)."</string>
+    <string name="i18n_4397" formatted="false">"Use custom interface"</string>
+    <string name="i18n_4398" formatted="false">"Edit index.html in this folder, then tap \"Load from … folder\"."</string>
+    <string name="i18n_4399" formatted="false">"Only local /api/ endpoints are allowed"</string>
+    <string name="i18n_4400" formatted="false">"Response too large, truncated"</string>
+    <string name="i18n_4401" formatted="false">"Too large (&gt;"</string>
+    <string name="i18n_4402" formatted="false">"Import theme package (.zip)…"</string>
+    <string name="i18n_4403" formatted="false">"Export sample template to /sdcard/Download/Magpie/自定义界面 ↗"</string>
+    <string name="i18n_4404" formatted="false">"Theme package imported: "</string>
+    <string name="i18n_4405" formatted="false">"Exported: "</string>
+    <string name="i18n_4406" formatted="false">"Loaded: "</string>
+    <string name="i18n_4407" formatted="false">"Could not create "</string>
+    <string name="i18n_4408" formatted="false">"Could not create temp directory"</string>
+    <string name="i18n_4409" formatted="false">"Replace the 5 home pages (top and bottom bars included) with your own HTML/CSS/JS page (experimental)."</string>
+    <string name="i18n_4410" formatted="false">"Not found: "</string>
+    <string name="i18n_4411" formatted="false">"Keep using"</string>
+    <string name="i18n_4412" formatted="false">"Custom interface"</string>
+    <string name="i18n_4413" formatted="false">"Custom interface failed, returned to the native UI: "</string>
+    <string name="i18n_4414" formatted="false">"Custom interface is GET only (read-only)"</string>
+    <string name="i18n_4415" formatted="false">"Custom interface failed to launch repeatedly; switched back to the native interface"</string>
+    <string name="i18n_4416" formatted="false">"Custom interface (HTML theme package)…"</string>
+    <string name="i18n_4417" formatted="false">"Custom interface (HTML)"</string>
+    <string name="i18n_4418" formatted="false">"Custom interface (folder)"</string>
+    <string name="i18n_4419" formatted="false">"Load failed: "</string>
+    <string name="i18n_4420" formatted="false">"No theme package installed yet."</string>
+    <string name="i18n_4421" formatted="false">"Exit"</string>
+    <string name="i18n_4422" formatted="false">"Exit custom interface (back to native)"</string>
+    <string name="i18n_4423" formatted="false">"Exit the custom interface and return to the native interface?"</string>
+    <string name="i18n_4424" formatted="false">"Reload page"</string>
+    <string name="i18n_4425" formatted="false">"Page failed to open: "</string>
+    <string name="i18n_4426" formatted="false">"Page renderer crashed"</string>
+    <string name="i18n_4427" formatted="false">"In a page, use window.magpie.request(path) to read Magpie /api/ data."</string>
+    <string name="i18n_4428" formatted="false">"Use window.magpie.request('/api/…') in the page to read Magpie data."</string>
+    <string name="i18n_4429" formatted="false">"• The Interface theme dialog is now full screen (it used to take only 2/3 of the screen height with bottom content requiring scrolling)"</string>
+    <string name="i18n_4430" formatted="false">"• Custom interface: removed the floating \"⏻ Native UI\" button; long-press the bottom bar area now opens the native menu (the HTML theme does not need to implement it)"</string>
+    <string name="i18n_4431" formatted="false">"• A custom interface theme package stays saved after leaving: the theme panel shows the saved package with a \"Continue using custom interface\" button, no re-import needed"</string>
+    <string name="i18n_4432" formatted="false">"Saved theme package: "</string>
+    <string name="i18n_4433" formatted="false">"Continue using custom interface"</string>
+    <string name="i18n_4434" formatted="false">" (no re-import needed)"</string>
+    <string name="i18n_4435" formatted="false">"/Magpie/自定义界面"</string>
+    <string name="i18n_4436" formatted="false">"/sdcard/Download/Magpie/自定义界面/index.html"</string>
+    <string name="i18n_4437" formatted="false">"No permission to write "</string>
+    <string name="i18n_4438" formatted="false">"In (with cache)"</string>
+    <string name="i18n_4439" formatted="false">"upstream"</string>
+    <string name="i18n_4440" formatted="false">"Provider · account"</string>
+    <string name="i18n_4441" formatted="false">"Requested model"</string>
+    <string name="i18n_4442" formatted="false">"Speed"</string>
+    <string name="i18n_4443" formatted="false">"Subscription"</string>
+    <string name="i18n_4444" formatted="false">"History connections (tap to fill in; Delete on the right)"</string>
+    <string name="i18n_4445" formatted="false">"Key saved"</string>
+    <string name="i18n_4446" formatted="false">"Removed from history"</string>
+    <string name="i18n_4447" formatted="false">"History connection filled in; tap \"Save and enable\" to switch"</string>
+    <string name="i18n_4448" formatted="false">"Current connection"</string>
+    <string name="i18n_4449" formatted="false">"No saved key"</string>
+    <string name="i18n_4450" formatted="false">"Check-in log"</string>
+    <string name="i18n_4451" formatted="false">"One entry per account per day (Beijing time)"</string>
+    <string name="i18n_4452" formatted="false">"Reading check-in records…"</string>
+    <string name="i18n_4453" formatted="false">"No check-in records yet"</string>
+    <string name="i18n_4454" formatted="false">"After a daily automatic or manual check-in, rewards in credits or quota will appear here"</string>
+    <string name="i18n_4455" formatted="false">"One latest entry per account per day; up to 1,000 recent entries are kept"</string>
+    <string name="i18n_4456" formatted="false">"Captcha required"</string>
+    <string name="i18n_4457" formatted="false">"Check in from the official app"</string>
+    <string name="i18n_4458" formatted="false">"Manual action required"</string>
+    <string name="i18n_4459" formatted="false">"Sign-in expired"</string>
+    <string name="i18n_4460" formatted="false">"Sign in again"</string>
+    <string name="i18n_4461" formatted="false">"Not eligible"</string>
+    <string name="i18n_4462" formatted="false">"Not available"</string>
+    <string name="i18n_4463" formatted="false">"• Further fixed Russian Overview cards: shorter live-output title and status, concurrency on its own row, and first-token timing moved below the output-speed title so it cannot squeeze the icon; Russian layout only"</string>
+    <string name="i18n_4464" formatted="false">"• Russian UI audit fixes: 10-thousand/million number formatting, English fallbacks, filter labels, chart axis padding, and routing/check-in terms; display logic changes only for Russian"</string>
+    <string name="i18n_4465" formatted="false">"Import a plugin via GitHub link or a local file"</string>
+    <string name="i18n_4466" formatted="false">"Choose how to import. The connected Magpie performs the install; works in dashboard mode too."</string>
+    <string name="i18n_4467" formatted="false">"Import via GitHub link"</string>
+    <string name="i18n_4468" formatted="false">"Enter a GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
+    <string name="i18n_4469" formatted="false">"Pick a plugin folder or .zip on this phone; it is processed and handed to Magpie automatically"</string>
+    <string name="i18n_4470" formatted="false">"Enter a GitHub repository link or github:owner/repo, e.g. https://github.com/owner/repo"</string>
+    <string name="i18n_4471" formatted="false">"Enter a valid GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
+    <string name="i18n_4472" formatted="false">"Installing from GitHub…"</string>
+    <string name="i18n_4473" formatted="false">"Handing the plugin to the remote Magpie over the local network…"</string>
+    <string name="i18n_4474" formatted="false">"Could not create a temporary folder"</string>
+    <string name="i18n_4475" formatted="false">"Dashboard-mode local import needs a plugin folder or archive (.zip/.tar.gz)"</string>
+    <string name="i18n_4476" formatted="false">"magpie reported success but the plugin is not listed"</string>
+    <string name="i18n_4477" formatted="false">"Plugin installed: "</string>
+    <string name="i18n_4478" formatted="false">"The remote device could not check security advisories. Check its connection to npm or GitHub."</string>
+    <string name="i18n_4479" formatted="false">"No local network IPv4 address is available."</string>
+    <string name="i18n_4480" formatted="false">"The plugin name is not a valid npm package name."</string>
+    <string name="i18n_4481" formatted="false">"Could not reload the plugin list: "</string>
+    <string name="i18n_4482" formatted="false">"Plugin installed but failed to load: "</string>
+    <string name="i18n_4483" formatted="false">"Magpie reported success, but the imported plugin is missing from the list."</string>
+    <string name="i18n_4484" formatted="false">"The security check is still pending. The plugin was not installed."</string>
+    <string name="i18n_4485" formatted="false">"Unchecked models are not exposed to agents"</string>
+    <string name="i18n_4486" formatted="false">"• Revamped Routes page: live requests appear as cards with time, agent, status, requested/actual model, provider/account, input/output/cache hit, cost, latency/time-to-first-token/speed and protocol badges; also shows quota progress, per-conversation context windows, errors and recovery countdown"</string>
+    <string name="i18n_4487" formatted="false">"• Live cards support Timeline / Ice Blue / Aurora effects and adapt to Instrument / Ink / Daylight themes; nodes show provider icons, models and reasoning effort"</string>
+    <string name="i18n_4488" formatted="false">"• Accounts page gains a Check-in Log: view each account's daily check-in results and rewards in Beijing time, distinguishing credits, quota, tokens and money, with reasons on failure"</string>
+    <string name="i18n_4489" formatted="false">"• The All models dialog now lets you check models exposed to agents and save; adds a refresh button at the top right"</string>
+    <string name="i18n_4490" formatted="false">"• Plugin import is now a sub-page with Import via GitHub link and Import from device; dashboard mode gains connection history"</string>
+    <string name="i18n_4491" formatted="false">"• Adds Russian and Korean interfaces (Simplified Chinese / English / Русский / 한국어)"</string>
+    <string name="i18n_4492" formatted="false">"• Dashboard local plugin import now uses a temporary npm archive over LAN and no longer requires Git on the receiving device; failures show the specific reason"</string>
+    <string name="i18n_4493" formatted="false">"• Live and daily Routes request lists show the latest 15 entries; CNY cost display converts using the kernel FX rate; update dialogs add a tip and the release-page filename"</string>
+    <string name="i18n_4494" formatted="false">"• Diagnostics improved: persistent log per-file limit is now 25 MB and manual diagnostic packages include AppTrace and persistent logs; usage archiving checks kernel version"</string>
+    <string name="i18n_4495" formatted="false">"• Native UI and home widgets follow the system font by default; provider icons load dynamically from the kernel; console Back is handled by the kernel's web history"</string>
+    <string name="i18n_4496" formatted="false">"• Cloud-built kernels are now kept only as Actions artifacts instead of being published as Releases; full and bundled-bun packages update to kernel 0.1.8126 (bun 1.5.0)"</string>
+    <string name="i18n_4497" formatted="false">"• Fixed clipped rounded corners on Customize layout switches, menu tiles and lists, skill auto-translation, and port/LAN switches"</string>
+    <string name="i18n_4498" formatted="false">"• Fixed clipped top edges of buttons in native dialogs such as Error diagnostics, large-text sizing of port-setting buttons, and menus/sheets/masking settings being covered by system bars, cutouts or the keyboard"</string>
+    <string name="i18n_4499" formatted="false">"• Fixed the 403 error when importing plugins in dashboard mode while keeping other write operations read-only"</string>
+    <string name="i18n_4500" formatted="false">"• Fixed Russian UI crowding and truncation, missing provider icons on Accounts, stale Routes error states, 0% remaining quota, auto check-in switches, and settings save issues"</string>
+    <string name="i18n_4501" formatted="false">"• Reverted the experimental custom HTML theme package feature; removed the legacy Routes UI and some old animation approaches"</string>
 </resources>
