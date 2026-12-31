@@ -4516,4 +4516,7 @@
     <string name="i18n_4513" formatted="false">"• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too"</string>
     <string name="i18n_4514" formatted="false">"• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly"</string>
     <string name="i18n_4515" formatted="false">"• Fixed dashboard-mode plugin import returning 403 \"dashboard mode is read-only\": explicitly allow the plugin install endpoint /api/plugins/add while other write operations stay read-only"</string>
+    <string name="i18n_4516" formatted="false">"• 메뉴 레이아웃 편집, 메뉴 타일과 목록, 스킬 자동 번역, 포트/LAN 설정에서 스위치 모서리가 잘리던 문제를 수정했습니다. 그리기와 레이아웃 배율을 통일하고 전체 경계를 확보했습니다"</string>
+    <string name="i18n_4517" formatted="false">"• 오류 진단 등 기본 대화상자에서 버튼 위쪽이 잘리던 문제를 수정했습니다. 버튼 영역이 전체 높이와 여백을 확보하며, 포트 설정 버튼은 큰 글꼴에 맞춰 높이가 조정됩니다"</string>
+    <string name="i18n_4518" formatted="false">"• 메뉴, 공통 하단 패널, 마스킹 설정의 높이를 실제 창, 시스템 표시줄, 카메라 홀, 키보드에 맞게 제한하여 낮은 화면, 가로 모드, 분할 화면에서 가려질 위험을 수정했습니다"</string>
 </resources>

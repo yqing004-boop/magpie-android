@@ -2680,18 +2680,6 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                 }
             } catch (Throwable ignored) {
             }
-            // 给按钮条留足上下和底部留白（修掉按钮底边被弹窗圆角裁切的问题）
-            try {
-                int bpId = dlg.getContext().getResources().getIdentifier(
-                        "buttonPanel", "id", "android");
-                android.view.ViewGroup bp = bpId > 0 ? dlg.findViewById(bpId) : null;
-                if (bp != null) {
-                    bp.setClipToPadding(false);
-                    bp.setPadding(Math.max(bp.getPaddingLeft(), ui.dp(12)), ui.dp(6),
-                            Math.max(bp.getPaddingRight(), ui.dp(12)), ui.dp(16));
-                }
-            } catch (Throwable ignored) {
-            }
             // 主按钮实心主色；次按钮带圆角边框盒（不裸写文字）
             for (int id : new int[]{AlertDialog.BUTTON_POSITIVE,
                     AlertDialog.BUTTON_NEUTRAL, AlertDialog.BUTTON_NEGATIVE}) {
@@ -2705,7 +2693,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                                     ui.col(M3.OUTLINE_VARIANT), 1f));
                     b.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT,
                             primary ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
-                    b.setTextSize(14f);
+                    b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(14f));
                     b.setMinHeight(ui.dp(42));
                     b.setMinimumHeight(ui.dp(42));
                     b.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
@@ -2721,6 +2709,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                     }
                 }
             }
+            ui.fitDialogButtonPanel(dlg);
         });
     }
 

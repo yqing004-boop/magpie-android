@@ -32,7 +32,13 @@ final class PortLanDialog {
         final Dialog[] holder = new Dialog[1];
 
         Dialog dlg = PopDialogs.centerCard(act, ui, "端口与局域网", null,
-                null, null, into -> {
+                null, null, body -> {
+            // 短窗口优先保留操作行，表单在剩余区域内滚动。
+            android.widget.ScrollView scroll = new android.widget.ScrollView(act);
+            LinearLayout into = ui.column();
+            scroll.addView(into);
+            body.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    0, 1f));
             TextView portLabel = ui.text("网关端口", 13f, M3.ON_SURFACE, true);
             into.addView(portLabel);
 
@@ -66,7 +72,7 @@ final class PortLanDialog {
             lanRow.addView(lt, new LinearLayout.LayoutParams(0,
                     ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             Toggle lanSw = ui.toggle(lanNow[0]);
-            lanRow.addView(lanSw, new LinearLayout.LayoutParams(ui.dp(46), ui.dp(27)));
+            lanRow.addView(lanSw, ui.wrap());
             lanRef[0] = lanSw;
             LinearLayout.LayoutParams llp = ui.matchWrap(12);
             into.addView(lanRow, llp);
@@ -89,6 +95,8 @@ final class PortLanDialog {
 
             TextView cancel = ui.text("取消", 14f, M3.ON_SURFACE, false);
             cancel.setGravity(Gravity.CENTER);
+            cancel.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
+            cancel.setMinHeight(ui.dp(40));
             cancel.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGH), 12f,
                     ui.col(M3.OUTLINE_VARIANT), 1f));
             cancel.setClickable(true);
@@ -97,14 +105,14 @@ final class PortLanDialog {
                     holder[0].dismiss();
                 }
             });
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+            LinearLayout.LayoutParams clp = ui.weight(1);
             clp.rightMargin = ui.dp(10);
             btns.addView(cancel, clp);
 
             TextView ok = ui.text("保存", 14f, M3.ON_PRIMARY, true);
             ok.setGravity(Gravity.CENTER);
-            ok.setPadding(ui.dp(24), ui.dp(10), ui.dp(24), ui.dp(10));
+            ok.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
+            ok.setMinHeight(ui.dp(40));
             ok.setBackground(ui.round(ui.col(M3.PRIMARY), 12f));
             ok.setClickable(true);
             ok.setOnClickListener(v -> {
@@ -145,9 +153,8 @@ final class PortLanDialog {
                     toast(act, "没有改动");
                 }
             });
-            btns.addView(ok, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
-            into.addView(btns, ui.matchWrap(16));
+            btns.addView(ok, ui.weight(1));
+            body.addView(btns, ui.matchWrap(16));
         }, null, null, null);
         holder[0] = dlg;
     }

@@ -1770,7 +1770,6 @@ final class NativePageMasking extends NativePage {
                 ui.dp(28), ui.dp(28), ui.dp(28), ui.dp(28), 0, 0, 0, 0});
         root.setBackground(bg);
         root.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(12));
-        final int sheetMaxH = (int) (Ui.windowHeightPx(host) * 0.88f);
 
         root.addView(ui.text("脱敏设置", Ui.SP_SUBTITLE, M3.ON_SURFACE, true));
         TextView sub = ui.text("改完立刻保存到 magpie，下一个请求就生效", Ui.SP_BODY,
@@ -1805,24 +1804,7 @@ final class NativePageMasking extends NativePage {
         TextView loading = ui.text("正在读取设置…", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
         rows.addView(loading);
 
-        dlg.setContentView(root);
-        Ui.setupImmersiveDialog(dlg, ui);
-        Ui.installDialogBottomInset(root, ui, 16, 14, 12);
-        android.view.Window w = dlg.getWindow();
-        if (w != null) {
-            w.setBackgroundDrawableResource(android.R.color.transparent);
-            w.setGravity(Gravity.BOTTOM);
-            w.setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, sheetMaxH);
-        }
-        dlg.show();
-        android.view.Window sw = dlg.getWindow();
-        if (sw != null) {
-            Ui.setupImmersiveDialog(dlg, ui);
-            Ui.installDialogBottomInset(root, ui, 16, 14, 12);
-            sw.setBackgroundDrawableResource(android.R.color.transparent);
-            sw.setGravity(Gravity.BOTTOM);
-            sw.setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, sheetMaxH);
-        }
+        ui.showBottomSheet(dlg, root, true);
 
         host.bg(() -> {
             MagpieApi.Result st = MagpieApi.stateLast(host);

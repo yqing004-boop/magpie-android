@@ -693,18 +693,27 @@ final class Ui {
         }
     }
 
-    /** 从 WindowInsets 取系统栏真实占位：{top, left, right, bottom}（不含输入法）。 */
+    /** 系统栏与挖孔安全区：{top, left, right, bottom}（不含输入法）。 */
     static int[] systemBarInsets(android.view.WindowInsets ins) {
         if (ins == null) {
             return new int[]{0, 0, 0, 0};
         }
         if (Build.VERSION.SDK_INT >= 30) {
             android.graphics.Insets i = ins.getInsets(
-                    android.view.WindowInsets.Type.systemBars());
+                    android.view.WindowInsets.Type.systemBars()
+                            | android.view.WindowInsets.Type.displayCutout());
             return new int[]{i.top, i.left, i.right, i.bottom};
         }
-        return new int[]{ins.getSystemWindowInsetTop(), ins.getSystemWindowInsetLeft(),
+        int[] b = new int[]{ins.getSystemWindowInsetTop(), ins.getSystemWindowInsetLeft(),
                 ins.getSystemWindowInsetRight(), ins.getSystemWindowInsetBottom()};
+        if (Build.VERSION.SDK_INT >= 28 && ins.getDisplayCutout() != null) {
+            android.view.DisplayCutout cutout = ins.getDisplayCutout();
+            b[0] = Math.max(b[0], cutout.getSafeInsetTop());
+            b[1] = Math.max(b[1], cutout.getSafeInsetLeft());
+            b[2] = Math.max(b[2], cutout.getSafeInsetRight());
+            b[3] = Math.max(b[3], cutout.getSafeInsetBottom());
+        }
+        return b;
     }
 
     /**
@@ -725,43 +734,64 @@ final class Ui {
                 ime = ins.getInsets(android.view.WindowInsets.Type.ime()).bottom;
             }
             int bottom = Math.max(b[3], ime);
-            root.setPadding(ui.dp(sideDp), top + ui.dp(topPadDp), ui.dp(sideDp),
+            root.setPadding(b[1] + ui.dp(sideDp), top + ui.dp(topPadDp),
+                    b[2] + ui.dp(sideDp),
                     bottom + ui.dp(bottomPadDp));
             return ins;
         });
         root.requestApplyInsets();
     }
 
-    /** 菜单页：顶部固定 topDp，底部 = 导航条 + bottomPadDp。 */
-    static void installDialogBottomInset(final View root, final Ui ui,
-                                         final int sideDp, final int topDp,
-                                         final int bottomPadDp) {
-        if (root == null || ui == null) {
-            return;
-        }
-        root.setOnApplyWindowInsetsListener((v, ins) -> {
-            int[] b = systemBarInsets(ins);
-            int ime = 0;
-            if (Build.VERSION.SDK_INT >= 30) {
-                ime = ins.getInsets(android.view.WindowInsets.Type.ime()).bottom;
-            }
-            int bottom = Math.max(b[3], ime);   // 0 是合法值，不再回退资源值
-            root.setPadding(ui.dp(sideDp), ui.dp(topDp), ui.dp(sideDp),
-                    bottom + ui.dp(bottomPadDp));
-            return ins;
-        });
-        root.requestApplyInsets();
-    }
+    /**
+     * 底部面板在全屏遮罩内贴底。测量前按本次窗口约束限高，短内容仍可自适应；
+     * 不在首帧后修改窗口尺寸，也不把导航栏再加到面板高度上。
+     */
+    void showBottomSheet(android.app.Dialog dlg, View sheet, boolean fillHeight) {
+        int bottomPad = sheet.getPaddingBottom();
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                fillHeight ? ViewGroup.LayoutParams.MATCH_PARENT : ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM);
+        android.widget.FrameLayout container = new android.widget.FrameLayout(sheet.getContext()) {
+            private int safeTop;
 
-    /** 当前窗口真实高度（px）：API30+ 用 WindowMetrics，旧版退回 display metrics。 */
-    static int windowHeightPx(Activity act) {
-        try {
-            if (Build.VERSION.SDK_INT >= 30) {
-                return act.getWindowManager().getCurrentWindowMetrics().getBounds().height();
+            @Override public android.view.WindowInsets onApplyWindowInsets(android.view.WindowInsets ins) {
+                int[] b = systemBarInsets(ins);
+                int ime = Build.VERSION.SDK_INT >= 30
+                        ? ins.getInsets(android.view.WindowInsets.Type.ime()).bottom : 0;
+                if (safeTop != b[0] || lp.bottomMargin != ime || lp.leftMargin != b[1]
+                        || lp.rightMargin != b[2]) requestLayout();
+                safeTop = b[0];
+                lp.bottomMargin = ime;
+                lp.leftMargin = b[1];
+                lp.rightMargin = b[2];
+                sheet.setPadding(sheet.getPaddingLeft(), sheet.getPaddingTop(), sheet.getPaddingRight(),
+                        bottomPad + Math.max(0, b[3] - ime));
+                return ins;
             }
-        } catch (Throwable ignored) {
+
+            @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                int h = MeasureSpec.getSize(heightSpec);
+                int cap = UiBounds.sheetHeight(h, safeTop, lp.bottomMargin, dp(8));
+                lp.topMargin = Math.max(0, h - lp.bottomMargin - cap);
+                super.onMeasure(widthSpec, heightSpec);
+            }
+        };
+        container.setBackgroundColor(0x66000000);
+        container.setOnClickListener(v -> dlg.dismiss());
+        sheet.setClickable(true);
+        container.addView(sheet, lp);
+        dlg.setContentView(container);
+        setupImmersiveDialog(dlg, this);
+        Window w = dlg.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawableResource(android.R.color.transparent);
+            w.setGravity(Gravity.BOTTOM);
+            w.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         }
-        return act.getResources().getDisplayMetrics().heightPixels;
+        dlg.show();
+        container.requestApplyInsets();
     }
 
     /**
@@ -986,6 +1016,62 @@ final class Ui {
         int hair = M3.dark(ctx) ? c[M3.OUTLINE_VARIANT]
                 : ((c[M3.ON_SURFACE] & 0x00FFFFFF) | 0x26000000);
         return roundStroke(fill, style.cardRadius, hair, 1f);
+    }
+
+    /**
+     * Reserve the complete custom button bar, including margins and padding.
+     * AOSP's buttonPanel can be a ScrollView around ButtonBarLayout: padding the
+     * outer viewport alone makes AlertDialogLayout reserve too little height.
+     */
+    void fitDialogButtonPanel(android.app.AlertDialog dlg) {
+        android.widget.Button first = dlg.getButton(android.app.AlertDialog.BUTTON_POSITIVE);
+        if (first == null || first.getVisibility() == View.GONE) {
+            first = dlg.getButton(android.app.AlertDialog.BUTTON_NEGATIVE);
+        }
+        if (first == null || first.getVisibility() == View.GONE) {
+            first = dlg.getButton(android.app.AlertDialog.BUTTON_NEUTRAL);
+        }
+        if (first == null || first.getVisibility() == View.GONE
+                || !(first.getParent() instanceof ViewGroup)) return;
+        ViewGroup bar = (ViewGroup) first.getParent();
+        int panelId = dlg.getContext().getResources().getIdentifier("buttonPanel", "id", "android");
+        View panel = panelId != 0 ? dlg.findViewById(panelId) : null;
+        if (panel == null && !(bar instanceof LinearLayout)) return;
+        final View viewport = panel != null ? panel : bar;
+        final int originalMinimum = viewport.getMinimumHeight();
+        // Padding belongs inside the measured button bar, never outside its viewport.
+        bar.setPadding(Math.max(bar.getPaddingLeft(), dp(12)), dp(6),
+                Math.max(bar.getPaddingRight(), dp(12)), dp(16));
+        if (bar instanceof LinearLayout) ((LinearLayout) bar).setBaselineAligned(false);
+        ViewGroup.LayoutParams panelLp = viewport.getLayoutParams();
+        if (panelLp != null && panelLp.height != ViewGroup.LayoutParams.WRAP_CONTENT) {
+            panelLp.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+            viewport.setLayoutParams(panelLp);
+        }
+        Runnable reserveHeight = () -> {
+            boolean stacked = bar instanceof LinearLayout
+                    && ((LinearLayout) bar).getOrientation() == LinearLayout.VERTICAL;
+            int childrenHeight = 0;
+            for (int i = 0; i < bar.getChildCount(); i++) {
+                View child = bar.getChildAt(i);
+                if (child.getVisibility() == View.GONE) continue;
+                int h = Math.max(child.getMeasuredHeight(), child.getMinimumHeight());
+                ViewGroup.LayoutParams childLp = child.getLayoutParams();
+                if (childLp instanceof ViewGroup.MarginLayoutParams) {
+                    ViewGroup.MarginLayoutParams m = (ViewGroup.MarginLayoutParams) childLp;
+                    h += m.topMargin + m.bottomMargin;
+                }
+                childrenHeight = UiBounds.includeButton(childrenHeight, h, stacked);
+            }
+            int required = childrenHeight + bar.getPaddingTop() + bar.getPaddingBottom();
+            if (bar != viewport) required += viewport.getPaddingTop() + viewport.getPaddingBottom();
+            required = Math.max(originalMinimum, required);
+            if (childrenHeight > 0 && viewport.getMinimumHeight() != required) {
+                viewport.setMinimumHeight(required);
+            }
+        };
+        bar.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> reserveHeight.run());
+        bar.post(reserveHeight);
     }
 
     /** 弹窗文字按钮统一底：透明底 + 主色细描边胶囊（点起来像一颗卡）。 */

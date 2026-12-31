@@ -14,8 +14,6 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -97,13 +95,13 @@ public final class MenuSheet {
         final Dialog dialog = new Dialog(act, R.style.Theme_Magpie_Sheet);
         final boolean dark = M3.dark(act);
 
-        LinearLayout root = new LinearLayout(act);
-        root.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout root = ui.column();
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(paperBg(act, ui, dark));
         float r = ui.dp(28);
         bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         root.setBackground(bg);
+        root.setPadding(0, 0, 0, ui.dp(16));
 
         // 顶部拖拽条：点一下或下滑关闭（只挂在这个横条上，不影响列表拖拽）
         FrameLayout handleWrap = new FrameLayout(act);
@@ -121,6 +119,7 @@ public final class MenuSheet {
         // pageBox 随「浏览态 / 编辑态」切换整体重绘
         final LinearLayout pageBox = new LinearLayout(act);
         pageBox.setOrientation(LinearLayout.VERTICAL);
+        pageBox.setPadding(ui.dp(16), 0, ui.dp(16), 0);
         root.addView(pageBox, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
@@ -132,8 +131,6 @@ public final class MenuSheet {
         final Runnable[] render = new Runnable[1];
         render[0] = () -> {
             pageBox.removeAllViews();
-            pageBox.setPadding(ui.dp(16), 0, ui.dp(16),
-                    ui.dp(12) + MainActivity.barHeightOf(act, "navigation_bar_height"));
 
             LinearLayout headerArea = ui.column();
             pageBox.addView(headerArea, new LinearLayout.LayoutParams(
@@ -238,7 +235,6 @@ public final class MenuSheet {
 
         render[0].run();
 
-        dialog.setContentView(root);
         dialog.setOnKeyListener((d, keyCode, event) -> {
             if (keyCode == KeyEvent.KEYCODE_BACK
                     && event.getAction() == KeyEvent.ACTION_UP && editMode[0]) {
@@ -249,39 +245,7 @@ public final class MenuSheet {
             return false;
         });
 
-        Window w = dialog.getWindow();
-        if (w != null) {
-            w.setBackgroundDrawableResource(android.R.color.transparent);
-            w.setGravity(Gravity.BOTTOM);
-            w.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
-                    | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-                w.setStatusBarContrastEnforced(false);
-                w.setNavigationBarContrastEnforced(false);
-            }
-            int screenH = Ui.windowHeightPx(act);
-            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, (int) (screenH * 0.88f));
-        }
-        Ui.setupImmersiveDialog(dialog, ui);
-        dialog.show();
-
-        final int baseH = (int) (Ui.windowHeightPx(act) * 0.88f);
-        root.post(() -> {
-            try {
-                android.view.WindowInsets ins = root.getRootWindowInsets();
-                int b = ins == null ? 0 : Ui.systemBarInsets(ins)[3];
-                Window ww = dialog.getWindow();
-                if (ww != null) {
-                    int padB = Math.max(Ui.systemBarInsets(ins)[3], ui.dp(16));
-                    root.setPadding(ui.dp(0), 0, ui.dp(0), 0);
-                    pageBox.setPadding(ui.dp(16), 0, ui.dp(16), padB);
-                    if (b > 0) {
-                        ww.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, baseH + b);
-                    }
-                }
-            } catch (Throwable ignored) {
-            }
-        });
+        ui.showBottomSheet(dialog, root, true);
     }
 
     /** Host 多数是 NativeHome / MainActivity / 匿名实现，Toast 安全弹一下即可。 */
@@ -475,7 +439,7 @@ public final class MenuSheet {
             top.addView(new View(act), sp);
             Toggle sw = ui.toggle(switchState(act, e.key));
             sw.setOnClickListener(v -> handleSwitch(act, ui, host, dialog, e.item, sw));
-            top.addView(sw, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(24)));
+            top.addView(sw, ui.wrap());
             tileSw = sw;
         } else {
             LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
@@ -532,7 +496,7 @@ public final class MenuSheet {
         if (e.item != null && e.item.hasSwitch) {
             Toggle sw = ui.toggle(switchState(act, e.key));
             sw.setOnClickListener(v -> handleSwitch(act, ui, host, dialog, e.item, sw));
-            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ui.dp(46), ui.dp(27));
+            LinearLayout.LayoutParams slp = ui.wrap();
             slp.leftMargin = ui.dp(8);
             row.addView(sw, slp);
             row.setOnClickListener(v -> sw.performClick());
@@ -709,7 +673,7 @@ public final class MenuSheet {
                     onDropCommit.run();
                 }
             });
-            LinearLayout.LayoutParams swlp = new LinearLayout.LayoutParams(ui.dp(44), ui.dp(26));
+            LinearLayout.LayoutParams swlp = ui.wrap();
             swlp.leftMargin = ui.dp(6);
             row.addView(visSw, swlp);
 

@@ -157,7 +157,7 @@ public class SkillHubActivity extends I18nActivity {
                 toast("自动翻译已关闭");
             }
         });
-        LinearLayout.LayoutParams swLp = new LinearLayout.LayoutParams(ui.dp(46), ui.dp(27));
+        LinearLayout.LayoutParams swLp = ui.wrap();
         swLp.leftMargin = ui.dp(4);
         swLp.rightMargin = ui.dp(6);
         topBar.addView(transSw, swLp);

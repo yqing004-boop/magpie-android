@@ -6,8 +6,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -38,15 +36,7 @@ final class SheetPanel {
     static Dialog show(Activity act, Ui ui, String title, String subtitle, Body body) {
         Dialog dlg = new Dialog(act, R.style.Theme_Magpie_Sheet);
 
-        // 全屏窗口 + 内层 scrim：弹层在布局里贴底，不再靠浮动窗口的底边锚点（手势导航底边
-        // 锚不到物理屏幕底 → 露灰条）。Muse 底部沉浸文档。
-        android.widget.FrameLayout scrim = new android.widget.FrameLayout(act);
-        scrim.setBackgroundColor(0x66000000);
-        scrim.setOnClickListener(v -> dlg.dismiss());
-
-        LinearLayout root = new LinearLayout(act);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setClickable(true);
+        LinearLayout root = ui.column();
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(ui.pageBg());
         float r = ui.dp(28);
@@ -104,36 +94,7 @@ final class SheetPanel {
         ui.autoPressScale(root);
         Ui.enableSwipeToDismiss(dlg, root, handleWrap);
 
-        android.widget.FrameLayout.LayoutParams rlp = new android.widget.FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rlp.gravity = Gravity.BOTTOM;
-        scrim.addView(root, rlp);
-        dlg.setContentView(scrim);
-        Ui.setupImmersiveDialog(dlg, ui);
-        Ui.installDialogBottomInset(root, ui, 16, 12, 16);
-
-        Window w = dlg.getWindow();
-        if (w != null) {
-            w.setBackgroundDrawableResource(android.R.color.transparent);
-            w.setGravity(Gravity.BOTTOM);
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-                w.setStatusBarContrastEnforced(false);
-                w.setNavigationBarContrastEnforced(false);
-            }
-            w.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-            w.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
-                    | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
-            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-        }
-        dlg.show();
-        final int maxH = (int) (Ui.windowHeightPx(act) * 0.88f);
-        root.post(() -> {
-            if (dlg.isShowing() && root.getHeight() > maxH) {
-                ViewGroup.LayoutParams lp = root.getLayoutParams();
-                lp.height = maxH;
-                root.setLayoutParams(lp);
-            }
-        });
+        ui.showBottomSheet(dlg, root, false);
         return dlg;
     }
 }

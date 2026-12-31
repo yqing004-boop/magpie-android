@@ -75,10 +75,13 @@ public final class Toggle extends CompoundButton {
 
     public Toggle(Context ctx) {
         super(ctx);
-        density = ctx.getResources().getDisplayMetrics().density;
+        // Use the same layout scale as the parent; physical dp alone cropped the
+        // track whenever the App's small layout mode gave this view less space.
+        density = ctx.getResources().getDisplayMetrics().density * Ui.uiScaleOf(ctx);
         // 去掉系统自带的按钮图形与背景：全部由 onDraw 自绘。
         setButtonDrawable(null);
         setBackground(null);
+        setPadding(0, 0, 0, 0);
         setClickable(true);
         setFocusable(true);
         // 不设 OnClickListener：CompoundButton 自带 performClick() → toggle()，
@@ -178,11 +181,16 @@ public final class Toggle extends CompoundButton {
             alpha *= 0.92f;
         }
 
-        int trackW = dp(TRACK_W_DP);
-        int trackH = dp(TRACK_H_DP);
-        int margin = dp(1);
-        int trackLeft = w - getPaddingRight() - margin - trackW;
-        int trackTop = getPaddingTop() + (h - getPaddingTop() - getPaddingBottom() - trackH) / 2;
+        float margin = dp(1);
+        float contentW = Math.max(0, w - getPaddingLeft() - getPaddingRight());
+        float contentH = Math.max(0, h - getPaddingTop() - getPaddingBottom());
+        float scale = UiBounds.trackScale(contentW - 2 * margin, contentH - 2 * margin,
+                dp(TRACK_W_DP), dp(TRACK_H_DP));
+        if (scale <= 0f) return;
+        float trackW = dp(TRACK_W_DP) * scale;
+        float trackH = dp(TRACK_H_DP) * scale;
+        float trackLeft = w - getPaddingRight() - margin - trackW;
+        float trackTop = getPaddingTop() + (contentH - trackH) / 2f;
         trackRect.set(trackLeft, trackTop, trackLeft + trackW, trackTop + trackH);
         float radius = trackH / 2f;
 
@@ -200,8 +208,8 @@ public final class Toggle extends CompoundButton {
         }
 
         // 白色圆钮
-        float thumbR = dp(THUMB_D_DP) / 2f;
-        float inset = dp(INSET_DP);
+        float thumbR = dp(THUMB_D_DP) * scale / 2f;
+        float inset = dp(INSET_DP) * scale;
         float offCx = trackLeft + inset + thumbR;
         float onCx = trackLeft + trackW - inset - thumbR;
         float cx = offCx + (onCx - offCx) * progress;

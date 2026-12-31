@@ -4600,6 +4600,9 @@ final class I18nCatalog {
         m.put("• 新增「通过 GitHub 链接导入」：输入 GitHub 仓库链接或 github:owner/repo，由当前连接的 Magpie 直接安装，看板模式同样可用", R.string.i18n_4513);
         m.put("• 看板模式下「本地导入」会自动把插件目录/压缩包生成临时只读 Git 仓库并通过局域网 HTTP 交给远端 Magpie 安装，完成后自动停止清理；本机模式仍走本地沙箱导入；选中的文件夹本身就是插件根目录（含 package.json）时直接导入", R.string.i18n_4514);
         m.put("• 修复看板模式下导入插件提示 403「看板模式只读，不能修改远端数据」的问题：显式放行插件安装接口 /api/plugins/add，其它写操作保持只读", R.string.i18n_4515);
+        m.put("• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切，统一绘图与布局缩放并保留完整边界", R.string.i18n_4516);
+        m.put("• 修复错误诊断等原生弹窗按钮上沿被截的问题，按钮栏按完整高度与边距预留空间；端口设置按钮随大字体自适应高度", R.string.i18n_4517);
+        m.put("• 菜单、通用底部面板和脱敏设置按实际窗口、系统栏、挖孔及键盘重新限高，修复短屏、横屏和分屏下的遮挡风险", R.string.i18n_4518);
     }
 
     /** Phrase fallback table for concatenated dynamic strings, per language. */
@@ -9196,6 +9199,9 @@ final class I18nCatalog {
         m.put("• 新增「通过 GitHub 链接导入」：输入 GitHub 仓库链接或 github:owner/repo，由当前连接的 Magpie 直接安装，看板模式同样可用", "• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too");
         m.put("• 看板模式下「本地导入」会自动把插件目录/压缩包生成临时只读 Git 仓库并通过局域网 HTTP 交给远端 Magpie 安装，完成后自动停止清理；本机模式仍走本地沙箱导入；选中的文件夹本身就是插件根目录（含 package.json）时直接导入", "• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly");
         m.put("• 修复看板模式下导入插件提示 403「看板模式只读，不能修改远端数据」的问题：显式放行插件安装接口 /api/plugins/add，其它写操作保持只读", "• Fixed dashboard-mode plugin import returning 403 \"dashboard mode is read-only\": explicitly allow the plugin install endpoint /api/plugins/add while other write operations stay read-only");
+        m.put("• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切，统一绘图与布局缩放并保留完整边界", "• Fixed clipped switch corners in Customize layout, menu tiles and lists, skill auto-translation, and port/LAN settings by matching drawing to layout scale and preserving the full bounds");
+        m.put("• 修复错误诊断等原生弹窗按钮上沿被截的问题，按钮栏按完整高度与边距预留空间；端口设置按钮随大字体自适应高度", "• Fixed clipped top edges of buttons in native dialogs such as Error diagnostics; the action bar now reserves the full height and margins, and port-setting buttons adapt to larger text");
+        m.put("• 菜单、通用底部面板和脱敏设置按实际窗口、系统栏、挖孔及键盘重新限高，修复短屏、横屏和分屏下的遮挡风险", "• Menu, shared bottom sheets, and masking settings now size themselves to the actual window, system bars, cutouts, and keyboard to avoid overlap in short, landscape, and split-screen windows");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -13823,6 +13829,9 @@ final class I18nCatalog {
         m.put("• 新增「通过 GitHub 链接导入」：输入 GitHub 仓库链接或 github:owner/repo，由当前连接的 Magpie 直接安装，看板模式同样可用", "• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too");
         m.put("• 看板模式下「本地导入」会自动把插件目录/压缩包生成临时只读 Git 仓库并通过局域网 HTTP 交给远端 Magpie 安装，完成后自动停止清理；本机模式仍走本地沙箱导入；选中的文件夹本身就是插件根目录（含 package.json）时直接导入", "• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly");
         m.put("• 修复看板模式下导入插件提示 403「看板模式只读，不能修改远端数据」的问题：显式放行插件安装接口 /api/plugins/add，其它写操作保持只读", "• Fixed dashboard-mode plugin import returning 403 \"dashboard mode is read-only\": explicitly allow the plugin install endpoint /api/plugins/add while other write operations stay read-only");
+        m.put("• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切，统一绘图与布局缩放并保留完整边界", "• Исправлена обрезка скруглений переключателей в настройке меню, плитках и списках меню, автопереводе навыков и настройках порта/LAN: масштаб отрисовки согласован с макетом");
+        m.put("• 修复错误诊断等原生弹窗按钮上沿被截的问题，按钮栏按完整高度与边距预留空间；端口设置按钮随大字体自适应高度", "• Исправлена обрезка верхних краёв кнопок в диалогах, включая диагностику ошибок: панель учитывает полную высоту и отступы, а кнопки настроек порта подстраиваются под крупный шрифт");
+        m.put("• 菜单、通用底部面板和脱敏设置按实际窗口、系统栏、挖孔及键盘重新限高，修复短屏、横屏和分屏下的遮挡风险", "• Меню, общие нижние панели и настройки маскирования учитывают реальный размер окна, системные панели, вырезы и клавиатуру, предотвращая перекрытия в невысоких, альбомных и разделённых окнах");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -18450,6 +18459,9 @@ final class I18nCatalog {
         m.put("• 新增「通过 GitHub 链接导入」：输入 GitHub 仓库链接或 github:owner/repo，由当前连接的 Magpie 直接安装，看板模式同样可用", "• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too");
         m.put("• 看板模式下「本地导入」会自动把插件目录/压缩包生成临时只读 Git 仓库并通过局域网 HTTP 交给远端 Magpie 安装，完成后自动停止清理；本机模式仍走本地沙箱导入；选中的文件夹本身就是插件根目录（含 package.json）时直接导入", "• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly");
         m.put("• 修复看板模式下导入插件提示 403「看板模式只读，不能修改远端数据」的问题：显式放行插件安装接口 /api/plugins/add，其它写操作保持只读", "• Fixed dashboard-mode plugin import returning 403 \"dashboard mode is read-only\": explicitly allow the plugin install endpoint /api/plugins/add while other write operations stay read-only");
+        m.put("• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切，统一绘图与布局缩放并保留完整边界", "• 메뉴 레이아웃 편집, 메뉴 타일과 목록, 스킬 자동 번역, 포트/LAN 설정에서 스위치 모서리가 잘리던 문제를 수정했습니다. 그리기와 레이아웃 배율을 통일하고 전체 경계를 확보했습니다");
+        m.put("• 修复错误诊断等原生弹窗按钮上沿被截的问题，按钮栏按完整高度与边距预留空间；端口设置按钮随大字体自适应高度", "• 오류 진단 등 기본 대화상자에서 버튼 위쪽이 잘리던 문제를 수정했습니다. 버튼 영역이 전체 높이와 여백을 확보하며, 포트 설정 버튼은 큰 글꼴에 맞춰 높이가 조정됩니다");
+        m.put("• 菜单、通用底部面板和脱敏设置按实际窗口、系统栏、挖孔及键盘重新限高，修复短屏、横屏和分屏下的遮挡风险", "• 메뉴, 공통 하단 패널, 마스킹 설정의 높이를 실제 창, 시스템 표시줄, 카메라 홀, 키보드에 맞게 제한하여 낮은 화면, 가로 모드, 분할 화면에서 가려질 위험을 수정했습니다");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
