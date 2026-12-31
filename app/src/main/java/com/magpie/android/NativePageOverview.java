@@ -89,6 +89,9 @@ final class NativePageOverview extends NativePage {
 
     NativePageOverview(NativeHome host) {
         super(host);
+        if (Prefs.dashboardActive(host)) {
+            period = Prefs.dashboardPeriod(host);
+        }
     }
 
     @Override

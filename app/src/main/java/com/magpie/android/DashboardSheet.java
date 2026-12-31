@@ -145,6 +145,36 @@ final class DashboardSheet {
         body.addView(paste);
         body.addView(status);
 
+        // ===== 看板省流选项（穿透/反代慢时用，立即生效）=====
+        body.addView(sectionLabel(ui, "看板省流（可选）"));
+        body.addView(ui.text("下载限速", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false), ui.matchWrap(6));
+        int kb = Prefs.dashboardRateLimitKb(act);
+        int rateSel = kb == 300 ? 1 : (kb == 1024 ? 2 : 0);
+        body.addView(ui.segmented(new String[]{"不限", "300 KB/s", "1 MB/s"}, rateSel, idx ->
+                Prefs.setDashboardRateLimitKb(act, idx == 1 ? 300 : (idx == 2 ? 1024 : 0))),
+                ui.matchWrap(8));
+
+        final TextView lowBtn = footButton(ui, lowFreqLabel(Prefs.dashboardLowFreq(act)), false);
+        lowBtn.setOnClickListener(v -> {
+            boolean on = !Prefs.dashboardLowFreq(act);
+            Prefs.setDashboardLowFreq(act, on);
+            lowBtn.setText(I18n.t(lowFreqLabel(on)));
+        });
+        body.addView(lowBtn, ui.matchWrap(8));
+        TextView lowHint = ui.text(
+                "低频刷新：自动刷新 40 秒 → 120 秒，实时路由改为每 10 秒拉一次；"
+                        + "限速和默认周期会在下次保存并启用后生效。",
+                Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+        lowHint.setLayoutParams(ui.matchWrap(6));
+        body.addView(lowHint);
+
+        body.addView(ui.text("概览默认周期", Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false), ui.matchWrap(10));
+        String per = Prefs.dashboardPeriod(act);
+        int perSel = "last:24h0m0s".equals(per) ? 1 : ("7d".equals(per) ? 2 : 0);
+        body.addView(ui.segmented(new String[]{"今天", "24 小时", "7 天"}, perSel, idx ->
+                Prefs.setDashboardPeriod(act, idx == 1 ? "last:24h0m0s"
+                        : (idx == 2 ? "7d" : "today"))), ui.matchWrap(6));
+
         // 操作按钮
         LinearLayout btns = ui.row();
         btns.setGravity(Gravity.CENTER_VERTICAL);
@@ -202,6 +232,7 @@ final class DashboardSheet {
             }
             Prefs.setDashboardUrl(act, url);
             Prefs.setDashboardKey(act, key);
+            MagpieApi.clearDashboardAuth();
             Prefs.setDashboardMode(act, true);
             Prefs.rememberDashboardConnection(act, url, key);
             try { AutoRevive.apply(act); } catch (Throwable ignored) {}
@@ -396,6 +427,11 @@ final class DashboardSheet {
             + "3. 用这个固定密钥重启 magpie，并确认它允许局域网访问（监听 0.0.0.0，网页端口 3430）。\n"
             + "4. 确认启动日志里打印的 magpie web 链接中的 k= 和固定值一致。\n"
             + "5. 最后告诉我：网页地址（例如 http://192.168.1.5:3430）和 k 值。";
+
+    private static String lowFreqLabel(boolean on) {
+        return on ? I18n.alt("低频刷新：开", "Low-frequency refresh: On")
+                : I18n.alt("低频刷新：关", "Low-frequency refresh: Off");
+    }
 
     private static View divider(Activity act, Ui ui) {
         View v = new View(act);

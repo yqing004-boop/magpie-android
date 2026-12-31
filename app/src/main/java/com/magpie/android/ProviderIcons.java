@@ -375,14 +375,14 @@ final class ProviderIcons {
     private static void downloadIcon(Context ctx, String name, File dir) {
         java.net.HttpURLConnection c = null;
         try {
-            java.net.URL url = new java.net.URL("http://"
-                    + Prefs.browserHost(ctx) + ":" + GatewayService.webPort(ctx)
+            // 走统一的 base/cookie：看板模式下要连远端（可能是 https 域名），
+            // 不能写死本机 http://127.0.0.1:3430 + 本地端口 cookie。
+            java.net.URL url = new java.net.URL(MagpieApi.base(ctx)
                     + "/api/icons/" + java.net.URLEncoder.encode(name, "UTF-8"));
-            c = (java.net.HttpURLConnection) url.openConnection();
+            c = (java.net.HttpURLConnection) MagpieApi.openMaybeLocal(url);
             c.setConnectTimeout(3000);
             c.setReadTimeout(6000);
-            c.setRequestProperty("Cookie",
-                    "magpie_web_" + GatewayService.webPort(ctx) + "=" + Prefs.webKey(ctx));
+            c.setRequestProperty("Cookie", MagpieApi.cookie(ctx));
             if (c.getResponseCode() != 200) {
                 return;
             }

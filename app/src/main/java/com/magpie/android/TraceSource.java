@@ -83,8 +83,12 @@ final class TraceSource {
     private void loop(NativeHome host, Sink sink, int myGen) {
         while (running && gen == myGen) {
             long startedAt = System.currentTimeMillis();
-            String path = "/api/gateway/trace?after=" + seq.get() + "&wait=1";
-            MagpieApi.Result r = MagpieApi.get(host, path, MagpieApi.CONNECT_MS, MagpieApi.READ_POLL_MS);
+            // 看板省流：长轮询在穿透上很容易被掐断重连，改成每 10 秒短拉一次。
+            boolean lowFreq = Prefs.dashboardActive(host) && Prefs.dashboardLowFreq(host);
+            String path = "/api/gateway/trace?after=" + seq.get()
+                    + (lowFreq ? "&wait=0" : "&wait=1");
+            MagpieApi.Result r = MagpieApi.get(host, path, MagpieApi.CONNECT_MS,
+                    lowFreq ? 10000 : MagpieApi.READ_POLL_MS);
             if (!running || gen != myGen) {
                 return;
             }
@@ -119,7 +123,9 @@ final class TraceSource {
             }
             // 兜底刹车：正常该挂 25 秒，1.5 秒内就回来说明哪里不对（seq 超前 /
             // 服务端异常），歇一秒再看，绝不让它变成紧密轮询。
-            if (noNews && elapsed < FAST_RETURN_MS) {
+            if (lowFreq) {
+                sleep(10000);
+            } else if (noNews && elapsed < FAST_RETURN_MS) {
                 sleep(1000);
             }
         }

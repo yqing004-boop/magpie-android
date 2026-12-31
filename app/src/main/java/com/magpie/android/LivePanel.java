@@ -341,6 +341,17 @@ final class LivePanel {
         }, 200);
     }
 
+    /** 当前并发：还在跑（done=false）的请求数，跨 agent / 会话统计。 */
+    private int liveConcurrency() {
+        int n = 0;
+        for (Entry e : entries.values()) {
+            if (!e.done) {
+                n++;
+            }
+        }
+        return n;
+    }
+
     /**
      * 照 magpie 手机网页版：一条 featured route 渲染成一棵「分层决策树」——
      * 组头 + 策略说明 + Agent→magpie + 按 provider 分组的候选账号（可展开）+ 底部解释。
@@ -632,6 +643,7 @@ final class LivePanel {
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         RouteAnim.DashLineView link = new RouteAnim.DashLineView(host);
         link.setColor(ui.col(M3.PRIMARY));
+        link.setRunning(r0 != null && !NativeData.flag(r0, "done"));
         LinearLayout.LayoutParams linkLp = new LinearLayout.LayoutParams(ui.dp(46), ui.dp(10));
         linkLp.leftMargin = ui.dp(6);
         linkLp.rightMargin = ui.dp(6);
@@ -706,6 +718,8 @@ final class LivePanel {
         JSONObject r0 = routes.isEmpty() ? null : routes.get(0);
         String agent = r0 == null ? "" : NativeData.str(r0, "agent", "");
         String who = agent == null || agent.isEmpty() ? "等待请求" : NativeData.pretty(agent);
+        // 只有请求还在进行时，管线才流动；完成后停成静态虚线，避免像还在跑
+        boolean livePipe = r0 != null && !NativeData.flag(r0, "done");
         String model = r0 == null ? "" : NativeData.str(r0, "model", "");
         String routing = effectiveRouting(r0, group);
         int enabled = r0 == null ? 1 : Math.max(1, enabledCount(group, r0));
@@ -726,6 +740,7 @@ final class LivePanel {
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         RouteAnim.ConnectorBarView c1 = new RouteAnim.ConnectorBarView(host);
         c1.setColors(ui.col(M3.PRIMARY), ui.col(M3.OUTLINE_VARIANT));
+        c1.setRunning(livePipe);
         LinearLayout.LayoutParams c1lp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(14));
         c1lp.topMargin = ui.dp(13);
         c1lp.leftMargin = ui.dp(2);
@@ -735,6 +750,7 @@ final class LivePanel {
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         RouteAnim.ConnectorBarView c2 = new RouteAnim.ConnectorBarView(host);
         c2.setColors(ui.col(M3.PRIMARY), ui.col(M3.OUTLINE_VARIANT));
+        c2.setRunning(livePipe);
         LinearLayout.LayoutParams c2lp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(14));
         c2lp.topMargin = ui.dp(13);
         c2lp.leftMargin = ui.dp(2);
@@ -1325,6 +1341,8 @@ final class LivePanel {
             } else {
                 eq.setColors(M3.dark(host) ? ui.col(M3.PRIMARY) : 0xFF5EC2FF, ui.col(M3.PRIMARY));
             }
+            // 只有还在生成时才跳；请求结束后柱子静止（速度数字仍保留）
+            eq.setRunning(!done);
             LinearLayout.LayoutParams eqLp = new LinearLayout.LayoutParams(ui.dp(58), ui.dp(34));
             eqLp.leftMargin = ui.dp(10);
             eqLp.bottomMargin = ui.dp(2);
@@ -1395,7 +1413,7 @@ final class LivePanel {
         } else if (status >= 400) {
             ansText = "回答失败 " + status;
         } else {
-            ansText = "回答了这个问题";
+            ansText = "回答完成";
             tail = speed > 0 ? speed + " token/秒" : "";
         }
         boolean redState = failedNow || (done && status >= 400);
@@ -1409,11 +1427,17 @@ final class LivePanel {
             TextView rt = ui.text(tail, 9.5f, M3.ON_SURFACE_VARIANT, false);
             rt.setSingleLine(true);
             rt.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            LinearLayout.LayoutParams rlp = ui.wrap();
             rlp.leftMargin = ui.dp(8);
             ans.addView(rt, rlp);
         }
+        // 同一行右侧：当前并发（灰细体，不抢回答状态的注意力）
+        ans.addView(new View(host), ui.weight(1));
+        TextView conc = ui.text(I18n.t("当前并发：") + liveConcurrency(),
+                9.5f, M3.ON_SURFACE_VARIANT, false);
+        conc.setSingleLine(true);
+        conc.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        ans.addView(conc, ui.wrap());
         card.addView(ans, alp);
         ui.clickable(card, heroDrawable(failedNow, mode));
         final JSONObject mine = route;

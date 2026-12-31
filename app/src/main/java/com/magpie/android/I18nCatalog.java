@@ -9004,6 +9004,8 @@ final class I18nCatalog {
         m.put("内置 bun 版: ", "Bundled Bun build: ");
         m.put("内核已安装: ", "Kernel installed: ");
         m.put("回答了这个问题", "Answered this question");
+        m.put("回答完成", "Answer complete");
+        m.put("当前并发：", "Concurrency: ");
         m.put("回答失败 ", "Failed ");
         m.put("首选 · 回答中", "Primary · Answering");
         m.put("首选 · 失败", "Primary · Failed");
@@ -13617,6 +13619,8 @@ final class I18nCatalog {
         m.put("内置 bun 版: ", "Встроенная версия bun: ");
         m.put("内核已安装: ", "Ядро установлено: ");
         m.put("回答了这个问题", "Ответил на этот вопрос");
+        m.put("回答完成", "Ответ завершён");
+        m.put("当前并发：", "Параллельно: ");
         m.put("回答失败 ", "Сбой ответа ");
         m.put("首选 · 回答中", "Основной · отвечает");
         m.put("首选 · 失败", "Основной · сбой");
@@ -18230,6 +18234,8 @@ final class I18nCatalog {
         m.put("内置 bun 版: ", "내장 bun 버전: ");
         m.put("内核已安装: ", "커널 설치됨: ");
         m.put("回答了这个问题", "이 질문에 답변함");
+        m.put("回答完成", "답변 완료");
+        m.put("当前并发：", "동시 실행: ");
         m.put("回答失败 ", "답변 실패 ");
         m.put("首选 · 回答中", "기본 · 답변 중");
         m.put("首选 · 失败", "기본 · 실패");

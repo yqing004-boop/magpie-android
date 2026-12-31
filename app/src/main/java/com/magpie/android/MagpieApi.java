@@ -7,11 +7,16 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.PushbackInputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import java.util.zip.GZIPInputStream;
 
 /**
  * 直接跟本机 magpie 的 HTTP 接口说话，绕开 WebView。
@@ -38,6 +43,10 @@ final class MagpieApi {
             new java.util.concurrent.atomic.AtomicInteger(0);
     /** 自愈成功的时间戳；MainActivity 看到它变化就重新加载 WebView（让 ?k= 用上新 key）。 */
     public static volatile long webHealAt;
+
+    /** 看板登录握手得到的 Cookie：base|key -> Cookie 头（服务端命名，端口/反代无关）。 */
+    private static final java.util.Map<String, String> DASH_COOKIE =
+            new java.util.concurrent.ConcurrentHashMap<>();
 
     /**
      * 单次响应读多大就停。
@@ -189,9 +198,127 @@ final class MagpieApi {
 
     static String cookie(Context ctx) {
         if (Prefs.dashboardActive(ctx)) {
-            return "magpie_web_" + dashboardPort(ctx) + "=" + Prefs.dashboardKey(ctx);
+            return dashboardCookie(ctx);
         }
         return "magpie_web_" + GatewayService.webPort(ctx) + "=" + Prefs.webKey(ctx);
+    }
+
+    /**
+     * 看板 Cookie：优先用服务端握手下发的 cookie。
+     *
+     * <p>本地直连时 cookie 名是 {@code magpie_web_<端口>}，和网关自己的端口一致。
+     * 走 Cloudflare 隧道 / 反向代理后，URL 端口变成 443，而网关仍按自己的本地端口
+     * 认 cookie，名字对不上就会 401（浏览器能用、App 不能用）。所以先访问
+     * {@code /?k=} 让服务端下发它自己命名的 cookie，再复用。
+     */
+    private static String dashboardCookie(Context ctx) {
+        String base = base(ctx);
+        String key = Prefs.dashboardKey(ctx);
+        String cacheKey = base + "|" + key;
+        String hit = DASH_COOKIE.get(cacheKey);
+        if (hit != null) {
+            return hit;
+        }
+        String login = loginCookies(base, key);
+        String out = login != null ? login : fallbackDashboardCookie(dashboardPort(ctx), key);
+        // 握手失败也缓存回退值：避免每个请求都先多打一次登录页；401 时清掉重试。
+        DASH_COOKIE.put(cacheKey, out);
+        return out;
+    }
+
+    /** 远端地址/密钥变了，重新握手。 */
+    static void clearDashboardAuth() {
+        DASH_COOKIE.clear();
+    }
+
+    /**
+     * 访问 {@code /?k=<key>}，收集 Set-Cookie 里 {@code magpie_web_*} 的条目。
+     * 最多跟 3 次重定向；拿不到返回 null。
+     */
+    static String loginCookies(String base, String key) {
+        String k = key == null ? "" : key.trim();
+        if (base == null || base.isEmpty() || k.isEmpty()) {
+            return null;
+        }
+        HttpURLConnection c = null;
+        try {
+            URL u = new URL(base + "/?k=" + URLEncoder.encode(k, "UTF-8"));
+            for (int hop = 0; hop < 4; hop++) {
+                c = openMaybeLocal(u);
+                c.setInstanceFollowRedirects(false);
+                c.setConnectTimeout(CONNECT_MS);
+                c.setReadTimeout(8000);
+                c.setRequestProperty("Accept", "text/html,application/xhtml+xml");
+                int code = c.getResponseCode();
+                String cookies = cookiesFrom(c);
+                if (cookies != null) {
+                    return cookies;
+                }
+                if (code < 300 || code >= 400) {
+                    return null;
+                }
+                String loc = c.getHeaderField("Location");
+                if (loc == null || loc.isEmpty()) {
+                    return null;
+                }
+                u = new URL(u, loc);
+                c.disconnect();
+                c = null;
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "dashboard login failed: " + t);
+        } finally {
+            if (c != null) {
+                c.disconnect();
+            }
+        }
+        return null;
+    }
+
+    /** 从响应头里拼出所有 {@code magpie_web_*=...}（Android 会把多值放进列表）。 */
+    private static String cookiesFrom(HttpURLConnection c) {
+        StringBuilder sb = new StringBuilder();
+        for (java.util.Map.Entry<String, java.util.List<String>> e : c.getHeaderFields().entrySet()) {
+            String name = e.getKey();
+            if (name == null || !"Set-Cookie".equalsIgnoreCase(name)) {
+                continue;
+            }
+            for (String raw : e.getValue()) {
+                if (raw == null) {
+                    continue;
+                }
+                int semi = raw.indexOf(';');
+                String pair = (semi >= 0 ? raw.substring(0, semi) : raw).trim();
+                if (pair.startsWith("magpie_web_") && pair.indexOf('=') > 0) {
+                    if (sb.length() > 0) {
+                        sb.append("; ");
+                    }
+                    sb.append(pair);
+                }
+            }
+        }
+        return sb.length() == 0 ? null : sb.toString();
+    }
+
+    /** 服务端没下发 cookie 时，按常见端口各带一份（网关默认 3430；反代可能是 80/443）。 */
+    private static String fallbackDashboardCookie(int urlPort, String key) {
+        String k = key == null ? "" : key.trim();
+        StringBuilder sb = new StringBuilder();
+        int[] ports = {urlPort, 3430, 80, 443};
+        for (int p : ports) {
+            if (p <= 0) {
+                continue;
+            }
+            String pair = "magpie_web_" + p + "=" + k;
+            if (sb.indexOf(pair) >= 0) {
+                continue;
+            }
+            if (sb.length() > 0) {
+                sb.append("; ");
+            }
+            sb.append(pair);
+        }
+        return sb.toString();
     }
 
     /** 页面缓存键：看板模式下带上远端地址，避免和本机缓存混用。 */
@@ -208,16 +335,38 @@ final class MagpieApi {
         if (b.isEmpty()) {
             return "请填写地址";
         }
+        String k = key == null ? "" : key.trim();
+        int port = 443;
+        try {
+            java.net.URI uri = java.net.URI.create(b);
+            port = uri.getPort() > 0 ? uri.getPort()
+                    : ("https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80);
+        } catch (Throwable ignored) {
+        }
+        // 先用常见端口拼 cookie（本地直连时端口本来就对）；被拒再走登录页握手，
+        // 这样 Cloudflare 隧道/反向代理（URL 是 443、网关实际在 3430）也能连上。
+        String why = probeDashboard(b, fallbackDashboardCookie(port, k));
+        if (why != null && why.contains("HTTP 401")) {
+            String login = loginCookies(b, k);
+            if (login != null) {
+                String again = probeDashboard(b, login);
+                if (again == null) {
+                    return null;
+                }
+                why = again;
+            }
+        }
+        return why;
+    }
+
+    /** 用指定 Cookie 探测一次；成功返回 null。 */
+    private static String probeDashboard(String b, String cookie) {
         HttpURLConnection c = null;
         try {
-            String withScheme = b;
-            java.net.URI uri = java.net.URI.create(withScheme);
-            int port = uri.getPort() > 0 ? uri.getPort()
-                    : ("https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80);
-            URL u = new URL(withScheme + "/api/state?last=1");
-            c = (HttpURLConnection) u.openConnection();
+            URL u = new URL(b + "/api/state?last=1");
+            c = openMaybeLocal(u);
             c.setRequestMethod("GET");
-            c.setRequestProperty("Cookie", "magpie_web_" + port + "=" + (key == null ? "" : key.trim()));
+            c.setRequestProperty("Cookie", cookie);
             c.setRequestProperty("Accept", "application/json");
             c.setConnectTimeout(6000);
             c.setReadTimeout(10000);
@@ -573,6 +722,21 @@ final class MagpieApi {
 
     private static Result req(Context ctx, String method, String path, String body,
                               int connectMs, int readMs) {
+        Result r = reqOnce(ctx, method, path, body, connectMs, readMs);
+        // 看板模式 401：可能是 Cookie 名不符（穿透/反代）或远端换了 k，
+        // 重新握手后只重试一次；本地 401 仍走网关自愈，不在这里重试。
+        if (r != null && (r.code == 401 || r.code == 403) && Prefs.dashboardActive(ctx)) {
+            clearDashboardAuth();
+            Result again = reqOnce(ctx, method, path, body, connectMs, readMs);
+            if (again != null) {
+                return again;
+            }
+        }
+        return r;
+    }
+
+    private static Result reqOnce(Context ctx, String method, String path, String body,
+                                  int connectMs, int readMs) {
         Result r = new Result();
         long t0 = System.nanoTime();
         HttpURLConnection c = null;
@@ -582,6 +746,9 @@ final class MagpieApi {
             c.setRequestMethod(method);
             c.setRequestProperty("Cookie", cookie(ctx));
             c.setRequestProperty("Accept", "application/json");
+            // 让隧道/反代用 gzip 传 JSON：受限带宽下体积能小好几倍；
+            // 服务端不支持时不会带 Content-Encoding，读取逻辑不受影响。
+            c.setRequestProperty("Accept-Encoding", "gzip");
             c.setConnectTimeout(connectMs);
             c.setReadTimeout(readMs);
             if (body != null) {
@@ -595,8 +762,9 @@ final class MagpieApi {
             r.reading = "1".equals(c.getHeaderField("X-Magpie-Reading"));
             InputStream in = r.code >= 400 ? c.getErrorStream() : c.getInputStream();
             if (in != null) {
+                in = maybeGzip(c, in);
                 ByteArrayOutputStream buf = new ByteArrayOutputStream(1 << 16);
-                r.truncated = readInto(in, buf);
+                r.truncated = readInto(in, buf, ctx);
                 // 直接从缓冲解出字符串，省掉 toByteArray() 的那份整块拷贝（峰值内存减半）。
                 r.body = buf.toString(StandardCharsets.UTF_8.name());
             } else {
@@ -621,21 +789,63 @@ final class MagpieApi {
         return r;
     }
 
-    /** 把 in 读完塞进 buf；超过上限就停并返回 true。 */
-    private static boolean readInto(InputStream in, ByteArrayOutputStream buf) throws Exception {
+    /**
+     * 把 in 读完塞进 buf；超过上限就停并返回 true。
+     *
+     * <p>看板模式可选限速（KB/s）：按已读字节数把速度压在设定值附近，
+     * 避免一次大响应把内网穿透的带宽吃满。
+     */
+    private static boolean readInto(InputStream in, ByteArrayOutputStream buf, Context ctx)
+            throws Exception {
+        int limitKb = ctx != null && Prefs.dashboardActive(ctx)
+                ? Prefs.dashboardRateLimitKb(ctx) : 0;
+        long bytesPerSec = limitKb * 1024L;
+        long started = System.currentTimeMillis();
+        long total = 0;
         byte[] b = new byte[1 << 15];
         int n;
         try {
             while ((n = in.read(b)) != -1) {
                 buf.write(b, 0, n);
+                total += n;
                 if (buf.size() > MAX_BODY) {
                     return true;
+                }
+                if (bytesPerSec > 0) {
+                    long shouldTake = total * 1000L / bytesPerSec;
+                    long spent = System.currentTimeMillis() - started;
+                    if (shouldTake > spent) {
+                        Thread.sleep(Math.min(200L, shouldTake - spent));
+                    }
                 }
             }
             return false;
         } finally {
             in.close();
         }
+    }
+
+    /**
+     * 按需解 gzip。
+     *
+     * <p>只有响应头声明 gzip 且开头真的是 gzip 魔数才解压；代理谎报编码时
+     * 原样返回，不会因为“解不开”把正常数据丢掉。
+     */
+    private static InputStream maybeGzip(HttpURLConnection c, InputStream in) throws IOException {
+        String enc = c.getContentEncoding();
+        if (enc == null || !enc.toLowerCase(Locale.US).contains("gzip")) {
+            return in;
+        }
+        PushbackInputStream pin = new PushbackInputStream(in, 2);
+        byte[] magic = new byte[2];
+        int n = pin.read(magic);
+        if (n > 0) {
+            pin.unread(magic, 0, n);
+        }
+        if (n == 2 && (magic[0] & 0xff) == 0x1f && (magic[1] & 0xff) == 0x8b) {
+            return new GZIPInputStream(pin);
+        }
+        return pin;
     }
 
     private static String message(Throwable e) {

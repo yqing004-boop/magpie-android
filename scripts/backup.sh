@@ -10,7 +10,7 @@
 # 快照存到 ../backups/magpie-android/，包含：
 #   app/src/          全部源码与资源
 #   scripts/          构建脚本
-#   app/build.gradle  版本号
+#   version.json      版本号
 #   *.md              发布说明
 #   release.keystore  签名（不含则无法出可覆盖安装的包）
 #   dist/ 里最新的 APK（只留 1 个，省空间）
@@ -30,7 +30,7 @@ stamp() { date '+%Y%m%d-%H%M%S'; }
 do_save() {
   NOTE="${1:-}"
   TS="$(stamp)"
-  VER="$(grep -m1 'versionName' "$WORK/app/build.gradle" 2>/dev/null | sed -E 's/.*"([^"]*)".*/\1/')"
+  VER="$(grep -m1 '"version"' "$WORK/version.json" 2>/dev/null | sed -E 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]*)".*/\1/')"
   NAME="snap-$TS-v${VER:-0}${NOTE:+-$NOTE}.tar.gz"
   OUT="$DEST/$NAME"
 
@@ -44,12 +44,12 @@ do_save() {
     echo "files:"
     echo "  app/src"
     echo "  scripts"
-    echo "  app/build.gradle"
+    echo "  version.json"
     echo "  release.keystore"
   } > "$MAN" 2>/dev/null || true
 
   cd "$WORK" || exit 1
-  LIST=".backup-manifest.txt app/src scripts app/build.gradle"
+  LIST=".backup-manifest.txt app/src scripts version.json"
   [ -f release.keystore ] && LIST="$LIST release.keystore"
   [ -f scripts/debug.keystore ] && LIST="$LIST scripts/debug.keystore"
   for f in RELEASE-*.md; do [ -f "$f" ] && LIST="$LIST $f"; done
@@ -106,7 +106,10 @@ do_restore() {
     return 1
   fi
   echo "→ 先备份当前状态（回滚也能反悔）"
-  do_save "before-restore" >/dev/null
+  if ! do_save "before-restore" >/dev/null; then
+    echo "✗ 当前状态备份失败，已停止恢复；原文件未覆盖。" >&2
+    return 1
+  fi
   echo "→ 回滚到 $(basename "$TARGET")"
   cd "$WORK" || exit 1
   tar -xzf "$TARGET" -C "$WORK" 2>/dev/null

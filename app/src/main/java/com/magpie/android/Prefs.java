@@ -284,6 +284,39 @@ public final class Prefs {
         return dashboardMode(ctx) && !dashboardUrl(ctx).isEmpty();
     }
 
+    /** 看板省流：单次下载限速（KB/s），0 = 不限。 */
+    public static int dashboardRateLimitKb(Context ctx) {
+        int v = sp(ctx).getInt("dashboard_rate_kb", 0);
+        return v >= 0 && v <= 10240 ? v : 0;
+    }
+
+    public static void setDashboardRateLimitKb(Context ctx, int kb) {
+        sp(ctx).edit().putInt("dashboard_rate_kb", Math.max(0, Math.min(10240, kb))).apply();
+    }
+
+    /** 看板省流：低频刷新（自动刷新放慢，实时路由改短轮询）。 */
+    public static boolean dashboardLowFreq(Context ctx) {
+        return sp(ctx).getBoolean("dashboard_low_freq", false);
+    }
+
+    public static void setDashboardLowFreq(Context ctx, boolean on) {
+        sp(ctx).edit().putBoolean("dashboard_low_freq", on).apply();
+    }
+
+    /** 看板默认周期：today / last:24h0m0s / 7d（其它值回退今天）。 */
+    public static String dashboardPeriod(Context ctx) {
+        String p = sp(ctx).getString("dashboard_period", "today");
+        return ("last:24h0m0s".equals(p) || "7d".equals(p)) ? p : "today";
+    }
+
+    public static void setDashboardPeriod(Context ctx, String period) {
+        String p = period == null ? "" : period.trim();
+        if (!"last:24h0m0s".equals(p) && !"7d".equals(p)) {
+            p = "today";
+        }
+        sp(ctx).edit().putString("dashboard_period", p).apply();
+    }
+
     /** 看板模式历史连接（JSON 数组 [{url,key,at}]，最近使用在前，最多 20 条）。 */
     public static java.util.List<org.json.JSONObject> dashboardHistory(Context ctx) {
         java.util.List<org.json.JSONObject> out = new java.util.ArrayList<>();

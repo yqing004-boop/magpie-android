@@ -246,9 +246,14 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
             if (resumed && gatewayReady) {
                 currentPage().refresh(false);
             }
-            uiHandler.postDelayed(this, AUTO_REFRESH);
+            uiHandler.postDelayed(this, refreshInterval());
         }
     };
+
+    /** 看板省流开启时放慢自动刷新（40s → 120s），减少隧道上的请求压力。 */
+    private long refreshInterval() {
+        return (dashboard && Prefs.dashboardLowFreq(this)) ? 120_000L : AUTO_REFRESH;
+    }
 
     /** 登录请求轮询是否正在后台跑（避免叠线程）。 */
     private boolean loginPollBusy;
@@ -813,7 +818,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         uiHandler.removeCallbacks(ticker);
         uiHandler.removeCallbacks(autoRefresh);
         uiHandler.postDelayed(ticker, 400);
-        uiHandler.postDelayed(autoRefresh, AUTO_REFRESH);
+        uiHandler.postDelayed(autoRefresh, refreshInterval());
         uiHandler.removeCallbacks(loginRequestPoll);
         if (!dashboard) {
             uiHandler.postDelayed(loginRequestPoll, 500);

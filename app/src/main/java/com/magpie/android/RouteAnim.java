@@ -109,6 +109,9 @@ final class RouteAnim {
         private final Paint bar = new Paint(Paint.ANTI_ALIAS_FLAG);
         private ValueAnimator anim;
         private float phase;
+        /** 只在请求进行中跳动；请求结束后停在最后一帧的高度上。 */
+        private boolean running;
+        private boolean attached;
         private int colorA = 0xFF38D9A9;
         private int colorB = 0xFF2E7CF6;
 
@@ -122,14 +125,32 @@ final class RouteAnim {
             invalidate();
         }
 
+        /** 请求结束（done）/失败/空闲时调用：停掉循环动画，柱状保持静止。 */
+        void setRunning(boolean on) {
+            if (running == on) {
+                return;
+            }
+            running = on;
+            if (!on) {
+                stop();
+                invalidate();
+            } else if (attached) {
+                start();
+            }
+        }
+
         @Override
         protected void onAttachedToWindow() {
             super.onAttachedToWindow();
-            start();
+            attached = true;
+            if (running) {
+                start();
+            }
         }
 
         @Override
         protected void onDetachedFromWindow() {
+            attached = false;
             stop();
             super.onDetachedFromWindow();
         }
@@ -259,6 +280,8 @@ final class RouteAnim {
         private final Paint dash = new Paint(Paint.ANTI_ALIAS_FLAG);
         private ValueAnimator anim;
         private float phase;
+        private boolean running;
+        private boolean attached;
         private int color = 0xFF7FB0FF;
 
         DashLineView(Context ctx) {
@@ -275,9 +298,37 @@ final class RouteAnim {
             invalidate();
         }
 
+        /** 请求结束后停下：虚线留在原地，不再滚动。 */
+        void setRunning(boolean on) {
+            if (running == on) {
+                return;
+            }
+            running = on;
+            if (!on) {
+                stop();
+                invalidate();
+            } else if (attached) {
+                start();
+            }
+        }
+
         @Override
         protected void onAttachedToWindow() {
             super.onAttachedToWindow();
+            attached = true;
+            if (running) {
+                start();
+            }
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            attached = false;
+            stop();
+            super.onDetachedFromWindow();
+        }
+
+        private void start() {
             if (anim != null) {
                 return;
             }
@@ -292,13 +343,11 @@ final class RouteAnim {
             anim.start();
         }
 
-        @Override
-        protected void onDetachedFromWindow() {
+        private void stop() {
             if (anim != null) {
                 anim.cancel();
                 anim = null;
             }
-            super.onDetachedFromWindow();
         }
 
         @Override
@@ -333,6 +382,9 @@ final class RouteAnim {
         private final Paint spark = new Paint(Paint.ANTI_ALIAS_FLAG);
         private ValueAnimator anim;
         private float phase;
+        /** 只在请求进行中流动；请求结束后停成静态虚线，不再有小光点。 */
+        private boolean running;
+        private boolean attached;
         private int dashColor = 0xFF2E7CF6;
         private int baseColor = 0xFFDCE8F8;
 
@@ -346,9 +398,37 @@ final class RouteAnim {
             invalidate();
         }
 
+        /** 请求结束（done）/失败/空闲时调用：停掉流动与光点。 */
+        void setRunning(boolean on) {
+            if (running == on) {
+                return;
+            }
+            running = on;
+            if (!on) {
+                stop();
+                invalidate();
+            } else if (attached) {
+                start();
+            }
+        }
+
         @Override
         protected void onAttachedToWindow() {
             super.onAttachedToWindow();
+            attached = true;
+            if (running) {
+                start();
+            }
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            attached = false;
+            stop();
+            super.onDetachedFromWindow();
+        }
+
+        private void start() {
             if (anim != null) {
                 return;
             }
@@ -363,13 +443,11 @@ final class RouteAnim {
             anim.start();
         }
 
-        @Override
-        protected void onDetachedFromWindow() {
+        private void stop() {
             if (anim != null) {
                 anim.cancel();
                 anim = null;
             }
-            super.onDetachedFromWindow();
         }
 
         @Override
@@ -404,14 +482,17 @@ final class RouteAnim {
                 }
             }
 
-            // 两颗错位 0.5 周期的小光点沿方向移动，首尾淡入淡出
-            for (int i = 0; i < 2; i++) {
-                float t = (phase + i * 0.5f) % 1f;
-                float px = dp(1f) + t * Math.max(0f, w - dp(2f));
-                int alpha = (int) (255 * Math.min(1f, Math.min(t, 1f - t) / 0.15f));
-                spark.setColor(i == 0 ? dashColor : 0xFF38BDF8);
-                spark.setAlpha(Math.max(0, Math.min(255, alpha)));
-                canvas.drawCircle(px, cy, dp(i == 0 ? 2.1f : 1.8f), spark);
+            // 两颗错位 0.5 周期的小光点沿方向移动，首尾淡入淡出。
+            // 请求结束后不画：静态虚线表示「这条路由已经走完」，还在跑才需要流动感。
+            if (running) {
+                for (int i = 0; i < 2; i++) {
+                    float t = (phase + i * 0.5f) % 1f;
+                    float px = dp(1f) + t * Math.max(0f, w - dp(2f));
+                    int alpha = (int) (255 * Math.min(1f, Math.min(t, 1f - t) / 0.15f));
+                    spark.setColor(i == 0 ? dashColor : 0xFF38BDF8);
+                    spark.setAlpha(Math.max(0, Math.min(255, alpha)));
+                    canvas.drawCircle(px, cy, dp(i == 0 ? 2.1f : 1.8f), spark);
+                }
             }
         }
 
