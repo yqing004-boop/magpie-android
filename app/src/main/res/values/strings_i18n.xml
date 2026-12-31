@@ -4519,4 +4519,13 @@
     <string name="i18n_4516" formatted="false">"• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切，统一绘图与布局缩放并保留完整边界"</string>
     <string name="i18n_4517" formatted="false">"• 修复错误诊断等原生弹窗按钮上沿被截的问题，按钮栏按完整高度与边距预留空间；端口设置按钮随大字体自适应高度"</string>
     <string name="i18n_4518" formatted="false">"• 菜单、通用底部面板和脱敏设置按实际窗口、系统栏、挖孔及键盘重新限高，修复短屏、横屏和分屏下的遮挡风险"</string>
+    <string name="i18n_4519" formatted="false">"• 路由页的实时和按日期请求列表从最近 10 条增加到 15 条，统计总数不变"</string>
+    <string name="i18n_4520" formatted="false">"• 看板模式本地导入改用局域网临时 npm 压缩包，不再依赖接收端用 Git 拉取插件；导入失败时显示具体原因"</string>
+    <string name="i18n_4521" formatted="false">"远端无法查询安全公告，请检查它到 npm 或 GitHub 的网络连接"</string>
+    <string name="i18n_4522" formatted="false">"没有可用的局域网 IPv4 地址"</string>
+    <string name="i18n_4523" formatted="false">"插件的 name 不是有效的 npm 包名"</string>
+    <string name="i18n_4524" formatted="false">"插件列表回读失败："</string>
+    <string name="i18n_4525" formatted="false">"插件已安装，但加载失败："</string>
+    <string name="i18n_4526" formatted="false">"Magpie 返回成功，但列表中没有本次导入的插件"</string>
+    <string name="i18n_4527" formatted="false">"安全检查仍未通过，插件未安装"</string>
 </resources>

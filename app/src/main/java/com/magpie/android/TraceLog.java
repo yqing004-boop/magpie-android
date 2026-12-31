@@ -35,6 +35,9 @@ import java.util.List;
  */
 final class TraceLog {
 
+    /** 每个标签最多展示的请求卡片数，不影响网关统计和日期标签的总数。 */
+    private static final int REQUEST_LIMIT = 15;
+
     private final NativeHome host;
     private final Ui ui;
 
@@ -56,8 +59,7 @@ final class TraceLog {
      * 已合并过的实时条目，按 route id 去重。
      *
      * <p>{@link LivePanel} 的长轮询每 26 秒最多回一次，每次只带「变化的」
-     * 路由；只靠最新一批的话，前一条会从列表里消失。这里按 id 攒着，
-     * 最多留 10 条。
+     * 路由；只靠最新一批的话，前一条会从列表里消失。这里按 id 保留最近的请求。
      */
     private final java.util.LinkedHashMap<Long, JSONObject> liveBuffer =
             new java.util.LinkedHashMap<>();
@@ -236,8 +238,7 @@ final class TraceLog {
             }
             liveBuffer.put(r.optLong("id", 0), r);
         }
-        // 只留最近 10 条
-        while (liveBuffer.size() > 10) {
+        while (liveBuffer.size() > REQUEST_LIMIT) {
             java.util.Iterator<Long> it = liveBuffer.keySet().iterator();
             if (it.hasNext()) {
                 it.next();
@@ -333,9 +334,8 @@ final class TraceLog {
             showEmpty();
             return;
         }
-        // 最新的在上
-        int n = Math.min(liveRoutes.length(), 10);
-        for (int i = liveRoutes.length() - 1; i >= liveRoutes.length() - n; i--) {
+        // setLive 已限制条数，倒序展示即可。
+        for (int i = liveRoutes.length() - 1; i >= 0; i--) {
             JSONObject r = liveRoutes.optJSONObject(i);
             if (r != null) {
                 list.addView(row(r));
@@ -385,15 +385,15 @@ final class TraceLog {
                 return;
             }
             // 关键：17MB 的 history JSON 绝不能在主线程 new JSONObject ——
-            // 会把 256MB 堆打满直接 OOM。在后台线程解析，只把最后 10 条
+            // 会把 256MB 堆打满直接 OOM。在后台线程解析，只把最近展示的几条
             // 小对象带回去，主线程只负责画 View。
             final JSONArray last;
             try {
                 JSONObject o = new JSONObject(r.body);
                 JSONArray routes = NativeData.arr(o, "routes");
-                int n = Math.min(routes.length(), 10);
+                int n = Math.min(routes.length(), REQUEST_LIMIT);
                 last = new JSONArray();
-                // History 返回 oldest first；从末尾取，最新 10 条置顶。
+                // History 返回 oldest first；从末尾取，最新的在上。
                 for (int i = routes.length() - 1; i >= routes.length() - n; i--) {
                     JSONObject x = routes.optJSONObject(i);
                     if (x != null) {

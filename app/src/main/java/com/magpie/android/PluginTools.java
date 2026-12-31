@@ -206,8 +206,7 @@ final class PluginTools {
             I18n.toast(act, "正在导入，请稍候", Toast.LENGTH_SHORT).show();
             return;
         }
-        // 看板模式：本机没有/不用本地网关，改成临时 Git 仓库 + 局域网 HTTP，
-        // 再直接调用远端 Magpie 的安装接口（不打开网页兜底）。
+        // 看板模式：把插件打成临时 npm 包，交给远端 Magpie 安装。
         if (Prefs.dashboardActive(act)) {
             importSelectedRemote(act, tree, ids, names, dirs);
             return;
@@ -288,7 +287,7 @@ final class PluginTools {
         }, "magpie-plugin-import").start();
     }
 
-    /** 看板模式一次导入多个勾选项：每个都先生成临时 Git 仓库，再让远端 Magpie 自己拉取安装。 */
+    /** 一次只共享一个插件，保留到远端完成预取、检查和正式安装为止。 */
     private static void importSelectedRemote(final Activity act, final Uri tree,
                                              final List<String> ids, final List<String> names,
                                              final List<Boolean> dirs) {
@@ -307,24 +306,21 @@ final class PluginTools {
                 }
                 for (int i = 0; i < ids.size(); i++) {
                     File staged = null;
-                    PluginShare.Session session = null;
                     try {
                         staged = stageOneForShare(act, tree, ids.get(i), names.get(i),
                                 dirs.get(i), stageRoot, i);
-                        session = PluginShare.start(act.getCacheDir(), staged, hostHint);
-                        String err = addPluginWithConfirm(act, session.spec);
-                        if (err == null && !pluginSpecListed(act, session.spec)) {
-                            err = "magpie 返回成功但回读不到该插件";
+                        String packageName = validatePackageJson(staged);
+                        try (PluginShare.Session session = PluginShare.start(stageRoot, staged,
+                                packageName, hostHint)) {
+                            String err = addPluginWithConfirm(act, session.spec);
+                            if (err != null) throw new IOException(err);
+                            verifyRemotePlugin(act, session);
                         }
-                        if (err != null) throw new IOException(err);
                         ok++;
                     } catch (Throwable e) {
                         String m = e.getMessage() == null ? e.toString() : e.getMessage();
-                        errs.append(names.get(i)).append(": ").append(m).append('\n');
+                        errs.append(names.get(i)).append(": ").append(PluginShare.safeDetail(m)).append('\n');
                     } finally {
-                        if (session != null) {
-                            try { session.close(); } catch (Throwable ignored) { }
-                        }
                         if (staged != null) deleteRecursive(staged);
                     }
                 }
@@ -343,15 +339,37 @@ final class PluginTools {
                     I18n.toast(act, act.getString(R.string.plugin_import_ok_count, fok),
                             Toast.LENGTH_LONG).show();
                 } else {
-                    I18n.toast(act, act.getString(R.string.plugin_import_partial, fok, ferrs),
-                            Toast.LENGTH_LONG).show();
+                    // 系统 Toast 在部分机型上只有两行，会截去实际失败原因。
+                    AlertDialog result = new AlertDialog.Builder(act)
+                            .setTitle(I18n.t("导入插件"))
+                            .setMessage(I18n.t(act.getString(R.string.plugin_import_partial, fok, ferrs)))
+                            .setPositiveButton(android.R.string.ok, null).create();
+                    Ui.style(act, result);
+                    result.show();
                 }
                 if (fok > 0) notifyImportDone(act, true);
             });
         }, "magpie-plugin-share").start();
     }
 
-    /** 把一个选中项解到缓存临时目录并校验 package.json，供看板模式生成 Git 仓库。 */
+    /** 只认这次分享的完整安装地址，旧版本同名插件或缺失的列表不能当作成功。 */
+    private static void verifyRemotePlugin(Context ctx, PluginShare.Session session) throws IOException {
+        MagpieApi.Result r = MagpieApi.get(ctx, "/api/plugins", MagpieApi.CONNECT_MS, MagpieApi.READ_MS);
+        if (!r.ok()) throw new IOException("插件列表回读失败：" + r.why());
+        JSONObject obj = r.json();
+        JSONArray rows = obj == null ? null : obj.optJSONArray("plugins");
+        for (int i = 0; rows != null && i < rows.length(); i++) {
+            JSONObject row = rows.optJSONObject(i);
+            if (row == null || !session.matches(row.optString("spec", ""))) continue;
+            if (!row.isNull("error") && !row.optString("error", "").trim().isEmpty()) {
+                throw new IOException("插件已安装，但加载失败：" + row.optString("error"));
+            }
+            return;
+        }
+        throw new IOException("Magpie 返回成功，但列表中没有本次导入的插件");
+    }
+
+    /** 把一个选中项解到独立的暂存目录，不用文件名推断 npm 包名。 */
     private static File stageOneForShare(Activity act, Uri tree, String childId, String rawName,
                                          boolean dir, File workRoot, int index) throws IOException {
         String name = sanitize(rawName);
@@ -378,7 +396,6 @@ final class PluginTools {
                 deleteRecursive(arch);
             }
             unwrapSingleDir(tmp);
-            validatePackageJson(tmp);
             return tmp;
         } catch (IOException e) {
             deleteRecursive(tmp);
@@ -389,7 +406,7 @@ final class PluginTools {
 
     private static String dashboardHost(Activity act) {
         try {
-            Uri u = Uri.parse(Prefs.dashboardUrl(act));
+            Uri u = Uri.parse(MagpieApi.base(act));
             return u == null ? null : u.getHost();
         } catch (Throwable t) {
             return null;
@@ -773,7 +790,7 @@ final class PluginTools {
     }
 
     /** 校验目录里 package.json 存在、能解析、有 name。不合格抛 IOException。 */
-    private static void validatePackageJson(File dir) throws IOException {
+    private static String validatePackageJson(File dir) throws IOException {
         File pj = new File(dir, "package.json");
         if (!pj.isFile()) {
             // 报出实际看到的内容，比只说「缺 package.json」有用得多：
@@ -803,6 +820,7 @@ final class PluginTools {
         if (o.optString("name", "").trim().isEmpty()) {
             throw new IOException("package.json 缺少 name 字段");
         }
+        return o.optString("name", "");
     }
 
     /** 回读 /api/plugins，确认 spec 里确实出现了这个路径（导入成功校验）。 */
@@ -878,11 +896,18 @@ final class PluginTools {
         } catch (Exception ignored) { }
         MagpieApi.Result r = MagpieApi.post(ctx, "/api/plugins/add",
                 body.toString(), MagpieApi.WRITE_MS);
+        JSONObject response = r.json();
         if (!r.ok()) {
-            out.err = "magpie 返回 " + (r.code != 0 ? r.code : r.why());
+            String detail = response == null ? "" : response.optString("error", "");
+            if (response != null && "advisory_unknown".equals(response.optString("code"))) {
+                detail = "远端无法查询安全公告，请检查它到 npm 或 GitHub 的网络连接";
+            }
+            out.err = PluginShare.safeDetail(detail.isEmpty() ? r.why()
+                    : "Magpie 返回 " + r.code + "：" + detail);
             return out;
         }
-        out.held = PluginHeld.reportOf(r.json());
+        if (response == null) out.err = "返回内容读不出来";
+        else out.held = PluginHeld.reportOf(response);
         return out;
     }
 
@@ -902,6 +927,7 @@ final class PluginTools {
                 return "已取消：插件有 " + warns + " 条安全警告未确认";
             }
             a = postPluginAddOnce(act, spec, seen);
+            if (a.held != null) return "安全检查仍未通过，插件未安装";
         }
         return a.err;
     }

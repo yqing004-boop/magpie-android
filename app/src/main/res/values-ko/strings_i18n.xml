@@ -4519,4 +4519,13 @@
     <string name="i18n_4516" formatted="false">"• 메뉴 레이아웃 편집, 메뉴 타일과 목록, 스킬 자동 번역, 포트/LAN 설정에서 스위치 모서리가 잘리던 문제를 수정했습니다. 그리기와 레이아웃 배율을 통일하고 전체 경계를 확보했습니다"</string>
     <string name="i18n_4517" formatted="false">"• 오류 진단 등 기본 대화상자에서 버튼 위쪽이 잘리던 문제를 수정했습니다. 버튼 영역이 전체 높이와 여백을 확보하며, 포트 설정 버튼은 큰 글꼴에 맞춰 높이가 조정됩니다"</string>
     <string name="i18n_4518" formatted="false">"• 메뉴, 공통 하단 패널, 마스킹 설정의 높이를 실제 창, 시스템 표시줄, 카메라 홀, 키보드에 맞게 제한하여 낮은 화면, 가로 모드, 분할 화면에서 가려질 위험을 수정했습니다"</string>
+    <string name="i18n_4519" formatted="false">"• 라우팅의 실시간 및 날짜별 목록에서 최근 요청을 10개 대신 15개까지 표시합니다. 전체 요청 수는 그대로입니다."</string>
+    <string name="i18n_4520" formatted="false">"• 대시보드에서 로컬 플러그인을 가져올 때 임시 npm 압축 파일을 로컬 네트워크로 전송합니다. 수신 기기에서 플러그인을 받을 때 Git이 필요 없으며 실패 시 원인을 표시합니다."</string>
+    <string name="i18n_4521" formatted="false">"원격 기기에서 보안 공지를 확인하지 못했습니다. npm 또는 GitHub 연결을 확인하세요."</string>
+    <string name="i18n_4522" formatted="false">"사용할 수 있는 로컬 네트워크 IPv4 주소가 없습니다."</string>
+    <string name="i18n_4523" formatted="false">"플러그인 이름이 올바른 npm 패키지 이름이 아닙니다."</string>
+    <string name="i18n_4524" formatted="false">"플러그인 목록을 다시 불러오지 못했습니다: "</string>
+    <string name="i18n_4525" formatted="false">"플러그인을 설치했지만 불러오지 못했습니다: "</string>
+    <string name="i18n_4526" formatted="false">"Magpie가 성공을 반환했지만 목록에 가져온 플러그인이 없습니다."</string>
+    <string name="i18n_4527" formatted="false">"보안 검사를 통과하지 못해 플러그인이 설치되지 않았습니다."</string>
 </resources>

@@ -4603,6 +4603,15 @@ final class I18nCatalog {
         m.put("• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切，统一绘图与布局缩放并保留完整边界", R.string.i18n_4516);
         m.put("• 修复错误诊断等原生弹窗按钮上沿被截的问题，按钮栏按完整高度与边距预留空间；端口设置按钮随大字体自适应高度", R.string.i18n_4517);
         m.put("• 菜单、通用底部面板和脱敏设置按实际窗口、系统栏、挖孔及键盘重新限高，修复短屏、横屏和分屏下的遮挡风险", R.string.i18n_4518);
+        m.put("• 路由页的实时和按日期请求列表从最近 10 条增加到 15 条，统计总数不变", R.string.i18n_4519);
+        m.put("• 看板模式本地导入改用局域网临时 npm 压缩包，不再依赖接收端用 Git 拉取插件；导入失败时显示具体原因", R.string.i18n_4520);
+        m.put("远端无法查询安全公告，请检查它到 npm 或 GitHub 的网络连接", R.string.i18n_4521);
+        m.put("没有可用的局域网 IPv4 地址", R.string.i18n_4522);
+        m.put("插件的 name 不是有效的 npm 包名", R.string.i18n_4523);
+        m.put("插件列表回读失败：", R.string.i18n_4524);
+        m.put("插件已安装，但加载失败：", R.string.i18n_4525);
+        m.put("Magpie 返回成功，但列表中没有本次导入的插件", R.string.i18n_4526);
+        m.put("安全检查仍未通过，插件未安装", R.string.i18n_4527);
     }
 
     /** Phrase fallback table for concatenated dynamic strings, per language. */
@@ -9202,6 +9211,15 @@ final class I18nCatalog {
         m.put("• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切，统一绘图与布局缩放并保留完整边界", "• Fixed clipped switch corners in Customize layout, menu tiles and lists, skill auto-translation, and port/LAN settings by matching drawing to layout scale and preserving the full bounds");
         m.put("• 修复错误诊断等原生弹窗按钮上沿被截的问题，按钮栏按完整高度与边距预留空间；端口设置按钮随大字体自适应高度", "• Fixed clipped top edges of buttons in native dialogs such as Error diagnostics; the action bar now reserves the full height and margins, and port-setting buttons adapt to larger text");
         m.put("• 菜单、通用底部面板和脱敏设置按实际窗口、系统栏、挖孔及键盘重新限高，修复短屏、横屏和分屏下的遮挡风险", "• Menu, shared bottom sheets, and masking settings now size themselves to the actual window, system bars, cutouts, and keyboard to avoid overlap in short, landscape, and split-screen windows");
+        m.put("• 路由页的实时和按日期请求列表从最近 10 条增加到 15 条，统计总数不变", "• Routes now shows the latest 15 requests instead of 10 in the live and daily lists. Totals are unchanged.");
+        m.put("• 看板模式本地导入改用局域网临时 npm 压缩包，不再依赖接收端用 Git 拉取插件；导入失败时显示具体原因", "• Dashboard imports from this device now use a temporary npm archive over the LAN. The receiving device no longer needs Git to fetch the plugin. Import errors now show the reason.");
+        m.put("远端无法查询安全公告，请检查它到 npm 或 GitHub 的网络连接", "The remote device could not check security advisories. Check its connection to npm or GitHub.");
+        m.put("没有可用的局域网 IPv4 地址", "No local network IPv4 address is available.");
+        m.put("插件的 name 不是有效的 npm 包名", "The plugin name is not a valid npm package name.");
+        m.put("插件列表回读失败：", "Could not reload the plugin list: ");
+        m.put("插件已安装，但加载失败：", "Plugin installed but failed to load: ");
+        m.put("Magpie 返回成功，但列表中没有本次导入的插件", "Magpie reported success, but the imported plugin is missing from the list.");
+        m.put("安全检查仍未通过，插件未安装", "The security check is still pending. The plugin was not installed.");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -13832,6 +13850,15 @@ final class I18nCatalog {
         m.put("• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切，统一绘图与布局缩放并保留完整边界", "• Исправлена обрезка скруглений переключателей в настройке меню, плитках и списках меню, автопереводе навыков и настройках порта/LAN: масштаб отрисовки согласован с макетом");
         m.put("• 修复错误诊断等原生弹窗按钮上沿被截的问题，按钮栏按完整高度与边距预留空间；端口设置按钮随大字体自适应高度", "• Исправлена обрезка верхних краёв кнопок в диалогах, включая диагностику ошибок: панель учитывает полную высоту и отступы, а кнопки настроек порта подстраиваются под крупный шрифт");
         m.put("• 菜单、通用底部面板和脱敏设置按实际窗口、系统栏、挖孔及键盘重新限高，修复短屏、横屏和分屏下的遮挡风险", "• Меню, общие нижние панели и настройки маскирования учитывают реальный размер окна, системные панели, вырезы и клавиатуру, предотвращая перекрытия в невысоких, альбомных и разделённых окнах");
+        m.put("• 路由页的实时和按日期请求列表从最近 10 条增加到 15 条，统计总数不变", "• На экране маршрутизации в реальном времени и за выбранную дату показываются последние 15 запросов вместо 10. Общие счётчики не изменились.");
+        m.put("• 看板模式本地导入改用局域网临时 npm 压缩包，不再依赖接收端用 Git 拉取插件；导入失败时显示具体原因", "• В режиме панели локальные плагины передаются по локальной сети во временном архиве npm. Для загрузки плагина на принимающем устройстве больше не нужен Git. При сбое выводится причина.");
+        m.put("远端无法查询安全公告，请检查它到 npm 或 GitHub 的网络连接", "Удалённое устройство не смогло проверить уведомления безопасности. Проверьте его подключение к npm или GitHub.");
+        m.put("没有可用的局域网 IPv4 地址", "Нет доступного адреса IPv4 в локальной сети.");
+        m.put("插件的 name 不是有效的 npm 包名", "Имя плагина недопустимо для пакета npm.");
+        m.put("插件列表回读失败：", "Не удалось обновить список плагинов: ");
+        m.put("插件已安装，但加载失败：", "Плагин установлен, но не загрузился: ");
+        m.put("Magpie 返回成功，但列表中没有本次导入的插件", "Magpie сообщил об успешной установке, но плагина нет в списке.");
+        m.put("安全检查仍未通过，插件未安装", "Проверка безопасности не пройдена. Плагин не установлен.");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -18462,6 +18489,15 @@ final class I18nCatalog {
         m.put("• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切，统一绘图与布局缩放并保留完整边界", "• 메뉴 레이아웃 편집, 메뉴 타일과 목록, 스킬 자동 번역, 포트/LAN 설정에서 스위치 모서리가 잘리던 문제를 수정했습니다. 그리기와 레이아웃 배율을 통일하고 전체 경계를 확보했습니다");
         m.put("• 修复错误诊断等原生弹窗按钮上沿被截的问题，按钮栏按完整高度与边距预留空间；端口设置按钮随大字体自适应高度", "• 오류 진단 등 기본 대화상자에서 버튼 위쪽이 잘리던 문제를 수정했습니다. 버튼 영역이 전체 높이와 여백을 확보하며, 포트 설정 버튼은 큰 글꼴에 맞춰 높이가 조정됩니다");
         m.put("• 菜单、通用底部面板和脱敏设置按实际窗口、系统栏、挖孔及键盘重新限高，修复短屏、横屏和分屏下的遮挡风险", "• 메뉴, 공통 하단 패널, 마스킹 설정의 높이를 실제 창, 시스템 표시줄, 카메라 홀, 키보드에 맞게 제한하여 낮은 화면, 가로 모드, 분할 화면에서 가려질 위험을 수정했습니다");
+        m.put("• 路由页的实时和按日期请求列表从最近 10 条增加到 15 条，统计总数不变", "• 라우팅의 실시간 및 날짜별 목록에서 최근 요청을 10개 대신 15개까지 표시합니다. 전체 요청 수는 그대로입니다.");
+        m.put("• 看板模式本地导入改用局域网临时 npm 压缩包，不再依赖接收端用 Git 拉取插件；导入失败时显示具体原因", "• 대시보드에서 로컬 플러그인을 가져올 때 임시 npm 압축 파일을 로컬 네트워크로 전송합니다. 수신 기기에서 플러그인을 받을 때 Git이 필요 없으며 실패 시 원인을 표시합니다.");
+        m.put("远端无法查询安全公告，请检查它到 npm 或 GitHub 的网络连接", "원격 기기에서 보안 공지를 확인하지 못했습니다. npm 또는 GitHub 연결을 확인하세요.");
+        m.put("没有可用的局域网 IPv4 地址", "사용할 수 있는 로컬 네트워크 IPv4 주소가 없습니다.");
+        m.put("插件的 name 不是有效的 npm 包名", "플러그인 이름이 올바른 npm 패키지 이름이 아닙니다.");
+        m.put("插件列表回读失败：", "플러그인 목록을 다시 불러오지 못했습니다: ");
+        m.put("插件已安装，但加载失败：", "플러그인을 설치했지만 불러오지 못했습니다: ");
+        m.put("Magpie 返回成功，但列表中没有本次导入的插件", "Magpie가 성공을 반환했지만 목록에 가져온 플러그인이 없습니다.");
+        m.put("安全检查仍未通过，插件未安装", "보안 검사를 통과하지 못해 플러그인이 설치되지 않았습니다.");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
