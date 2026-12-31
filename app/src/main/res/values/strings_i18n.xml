@@ -4528,4 +4528,7 @@
     <string name="i18n_4525" formatted="false">"插件已安装，但加载失败："</string>
     <string name="i18n_4526" formatted="false">"Magpie 返回成功，但列表中没有本次导入的插件"</string>
     <string name="i18n_4527" formatted="false">"安全检查仍未通过，插件未安装"</string>
+    <string name="i18n_4528" formatted="false">"未勾选的不会提供给 Agent"</string>
+    <string name="i18n_4529" formatted="false">"• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent"</string>
+    <string name="i18n_4530" formatted="false">"• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选"</string>
 </resources>

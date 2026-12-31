@@ -4528,4 +4528,7 @@
     <string name="i18n_4525" formatted="false">"Plugin installed but failed to load: "</string>
     <string name="i18n_4526" formatted="false">"Magpie reported success, but the imported plugin is missing from the list."</string>
     <string name="i18n_4527" formatted="false">"The security check is still pending. The plugin was not installed."</string>
+    <string name="i18n_4528" formatted="false">"Unchecked models are not exposed to agents"</string>
+    <string name="i18n_4529" formatted="false">"• The All models dialog now lets you check models; after saving, agents use only the selected models, and unchecked models are not exposed to agents"</string>
+    <string name="i18n_4530" formatted="false">"• The All models dialog now has a refresh button in the top right to reload every provider's model list while keeping unsaved checks"</string>
 </resources>

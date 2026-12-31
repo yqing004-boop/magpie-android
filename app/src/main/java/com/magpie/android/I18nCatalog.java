@@ -4612,6 +4612,9 @@ final class I18nCatalog {
         m.put("插件已安装，但加载失败：", R.string.i18n_4525);
         m.put("Magpie 返回成功，但列表中没有本次导入的插件", R.string.i18n_4526);
         m.put("安全检查仍未通过，插件未安装", R.string.i18n_4527);
+        m.put("未勾选的不会提供给 Agent", R.string.i18n_4528);
+        m.put("• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent", R.string.i18n_4529);
+        m.put("• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选", R.string.i18n_4530);
     }
 
     /** Phrase fallback table for concatenated dynamic strings, per language. */
@@ -9220,6 +9223,9 @@ final class I18nCatalog {
         m.put("插件已安装，但加载失败：", "Plugin installed but failed to load: ");
         m.put("Magpie 返回成功，但列表中没有本次导入的插件", "Magpie reported success, but the imported plugin is missing from the list.");
         m.put("安全检查仍未通过，插件未安装", "The security check is still pending. The plugin was not installed.");
+        m.put("未勾选的不会提供给 Agent", "Unchecked models are not exposed to agents");
+        m.put("• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent", "• The All models dialog now lets you check models; after saving, agents use only the selected models, and unchecked models are not exposed to agents");
+        m.put("• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选", "• The All models dialog now has a refresh button in the top right to reload every provider's model list while keeping unsaved checks");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -13859,6 +13865,9 @@ final class I18nCatalog {
         m.put("插件已安装，但加载失败：", "Плагин установлен, но не загрузился: ");
         m.put("Magpie 返回成功，但列表中没有本次导入的插件", "Magpie сообщил об успешной установке, но плагина нет в списке.");
         m.put("安全检查仍未通过，插件未安装", "Проверка безопасности не пройдена. Плагин не установлен.");
+        m.put("未勾选的不会提供给 Agent", "Модели без флажка не предоставляются агентам");
+        m.put("• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent", "• В диалоге «Все модели» теперь можно отмечать модели: после сохранения агенты используют только выбранные модели, а снятые не предоставляются");
+        m.put("• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选", "• В правом верхнем углу диалога «Все модели» добавлена кнопка обновления: она заново загружает списки моделей всех провайдеров и сохраняет несохранённые отметки");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -18498,6 +18507,9 @@ final class I18nCatalog {
         m.put("插件已安装，但加载失败：", "플러그인을 설치했지만 불러오지 못했습니다: ");
         m.put("Magpie 返回成功，但列表中没有本次导入的插件", "Magpie가 성공을 반환했지만 목록에 가져온 플러그인이 없습니다.");
         m.put("安全检查仍未通过，插件未安装", "보안 검사를 통과하지 못해 플러그인이 설치되지 않았습니다.");
+        m.put("未勾选的不会提供给 Agent", "선택하지 않은 모델은 에이전트에 제공되지 않습니다");
+        m.put("• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent", "• 이제 ‘전체 모델’ 대화상자에서 모델을 선택할 수 있습니다. 저장하면 에이전트는 선택한 모델만 사용하며 선택하지 않은 모델은 제공되지 않습니다");
+        m.put("• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选", "• ‘전체 모델’ 대화상자 오른쪽 위에 새로고침 버튼을 추가했습니다. 각 공급자의 모델 목록을 다시 불러오며 저장하지 않은 선택 상태는 유지합니다");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

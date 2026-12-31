@@ -4528,4 +4528,7 @@
     <string name="i18n_4525" formatted="false">"플러그인을 설치했지만 불러오지 못했습니다: "</string>
     <string name="i18n_4526" formatted="false">"Magpie가 성공을 반환했지만 목록에 가져온 플러그인이 없습니다."</string>
     <string name="i18n_4527" formatted="false">"보안 검사를 통과하지 못해 플러그인이 설치되지 않았습니다."</string>
+    <string name="i18n_4528" formatted="false">"선택하지 않은 모델은 에이전트에 제공되지 않습니다"</string>
+    <string name="i18n_4529" formatted="false">"• 이제 ‘전체 모델’ 대화상자에서 모델을 선택할 수 있습니다. 저장하면 에이전트는 선택한 모델만 사용하며 선택하지 않은 모델은 제공되지 않습니다"</string>
+    <string name="i18n_4530" formatted="false">"• ‘전체 모델’ 대화상자 오른쪽 위에 새로고침 버튼을 추가했습니다. 각 공급자의 모델 목록을 다시 불러오며 저장하지 않은 선택 상태는 유지합니다"</string>
 </resources>
