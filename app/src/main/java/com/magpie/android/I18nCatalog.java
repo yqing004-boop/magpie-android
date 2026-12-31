@@ -4599,6 +4599,7 @@ final class I18nCatalog {
         m.put("• 「导入本地插件」入口改为「导入插件」二级页面，提供「通过 GitHub 链接导入」和「本地导入」两种方式", R.string.i18n_4512);
         m.put("• 新增「通过 GitHub 链接导入」：输入 GitHub 仓库链接或 github:owner/repo，由当前连接的 Magpie 直接安装，看板模式同样可用", R.string.i18n_4513);
         m.put("• 看板模式下「本地导入」会自动把插件目录/压缩包生成临时只读 Git 仓库并通过局域网 HTTP 交给远端 Magpie 安装，完成后自动停止清理；本机模式仍走本地沙箱导入；选中的文件夹本身就是插件根目录（含 package.json）时直接导入", R.string.i18n_4514);
+        m.put("• 修复看板模式下导入插件提示 403「看板模式只读，不能修改远端数据」的问题：显式放行插件安装接口 /api/plugins/add，其它写操作保持只读", R.string.i18n_4515);
     }
 
     /** Phrase fallback table for concatenated dynamic strings, per language. */
@@ -9194,6 +9195,7 @@ final class I18nCatalog {
         m.put("• 「导入本地插件」入口改为「导入插件」二级页面，提供「通过 GitHub 链接导入」和「本地导入」两种方式", "• The \"Import local plugin\" entry is now an \"Import plugin\" second-level page with two options: Import via GitHub link and Import from device");
         m.put("• 新增「通过 GitHub 链接导入」：输入 GitHub 仓库链接或 github:owner/repo，由当前连接的 Magpie 直接安装，看板模式同样可用", "• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too");
         m.put("• 看板模式下「本地导入」会自动把插件目录/压缩包生成临时只读 Git 仓库并通过局域网 HTTP 交给远端 Magpie 安装，完成后自动停止清理；本机模式仍走本地沙箱导入；选中的文件夹本身就是插件根目录（含 package.json）时直接导入", "• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly");
+        m.put("• 修复看板模式下导入插件提示 403「看板模式只读，不能修改远端数据」的问题：显式放行插件安装接口 /api/plugins/add，其它写操作保持只读", "• Fixed dashboard-mode plugin import returning 403 \"dashboard mode is read-only\": explicitly allow the plugin install endpoint /api/plugins/add while other write operations stay read-only");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -13820,6 +13822,7 @@ final class I18nCatalog {
         m.put("• 「导入本地插件」入口改为「导入插件」二级页面，提供「通过 GitHub 链接导入」和「本地导入」两种方式", "• The \"Import local plugin\" entry is now an \"Import plugin\" second-level page with two options: Import via GitHub link and Import from device");
         m.put("• 新增「通过 GitHub 链接导入」：输入 GitHub 仓库链接或 github:owner/repo，由当前连接的 Magpie 直接安装，看板模式同样可用", "• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too");
         m.put("• 看板模式下「本地导入」会自动把插件目录/压缩包生成临时只读 Git 仓库并通过局域网 HTTP 交给远端 Magpie 安装，完成后自动停止清理；本机模式仍走本地沙箱导入；选中的文件夹本身就是插件根目录（含 package.json）时直接导入", "• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly");
+        m.put("• 修复看板模式下导入插件提示 403「看板模式只读，不能修改远端数据」的问题：显式放行插件安装接口 /api/plugins/add，其它写操作保持只读", "• Fixed dashboard-mode plugin import returning 403 \"dashboard mode is read-only\": explicitly allow the plugin install endpoint /api/plugins/add while other write operations stay read-only");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -18446,6 +18449,7 @@ final class I18nCatalog {
         m.put("• 「导入本地插件」入口改为「导入插件」二级页面，提供「通过 GitHub 链接导入」和「本地导入」两种方式", "• The \"Import local plugin\" entry is now an \"Import plugin\" second-level page with two options: Import via GitHub link and Import from device");
         m.put("• 新增「通过 GitHub 链接导入」：输入 GitHub 仓库链接或 github:owner/repo，由当前连接的 Magpie 直接安装，看板模式同样可用", "• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too");
         m.put("• 看板模式下「本地导入」会自动把插件目录/压缩包生成临时只读 Git 仓库并通过局域网 HTTP 交给远端 Magpie 安装，完成后自动停止清理；本机模式仍走本地沙箱导入；选中的文件夹本身就是插件根目录（含 package.json）时直接导入", "• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly");
+        m.put("• 修复看板模式下导入插件提示 403「看板模式只读，不能修改远端数据」的问题：显式放行插件安装接口 /api/plugins/add，其它写操作保持只读", "• Fixed dashboard-mode plugin import returning 403 \"dashboard mode is read-only\": explicitly allow the plugin install endpoint /api/plugins/add while other write operations stay read-only");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

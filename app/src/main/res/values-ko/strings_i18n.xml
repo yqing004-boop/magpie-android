@@ -4515,4 +4515,5 @@
     <string name="i18n_4512" formatted="false">"• The \"Import local plugin\" entry is now an \"Import plugin\" second-level page with two options: Import via GitHub link and Import from device"</string>
     <string name="i18n_4513" formatted="false">"• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too"</string>
     <string name="i18n_4514" formatted="false">"• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly"</string>
+    <string name="i18n_4515" formatted="false">"• Fixed dashboard-mode plugin import returning 403 \"dashboard mode is read-only\": explicitly allow the plugin install endpoint /api/plugins/add while other write operations stay read-only"</string>
 </resources>

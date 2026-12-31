@@ -4515,4 +4515,5 @@
     <string name="i18n_4512" formatted="false">"• 「导入本地插件」入口改为「导入插件」二级页面，提供「通过 GitHub 链接导入」和「本地导入」两种方式"</string>
     <string name="i18n_4513" formatted="false">"• 新增「通过 GitHub 链接导入」：输入 GitHub 仓库链接或 github:owner/repo，由当前连接的 Magpie 直接安装，看板模式同样可用"</string>
     <string name="i18n_4514" formatted="false">"• 看板模式下「本地导入」会自动把插件目录/压缩包生成临时只读 Git 仓库并通过局域网 HTTP 交给远端 Magpie 安装，完成后自动停止清理；本机模式仍走本地沙箱导入；选中的文件夹本身就是插件根目录（含 package.json）时直接导入"</string>
+    <string name="i18n_4515" formatted="false">"• 修复看板模式下导入插件提示 403「看板模式只读，不能修改远端数据」的问题：显式放行插件安装接口 /api/plugins/add，其它写操作保持只读"</string>
 </resources>
