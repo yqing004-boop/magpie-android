@@ -816,7 +816,7 @@ final class NativePageMasking extends NativePage {
         String day = NativeData.str(d, "day", NativeData.str(d, "t", ""));
         if (day.length() >= 10) {
             String[] p = day.substring(5, 10).split("-");
-            return I18n.isEnglish() ? p[0] + "-" + p[1] : p[0] + "月" + p[1] + "日";
+            return "zh".equals(I18n.langCode()) ? p[0] + "月" + p[1] + "日" : p[0] + "-" + p[1];
         }
         return I18n.t("最早");
     }
@@ -2784,7 +2784,7 @@ final class NativePageMasking extends NativePage {
     }
 
     private static String L(String zh, String en) {
-        return I18n.isEnglish() ? en : zh;
+        return I18n.alt(zh, en);
     }
 
     /** 一个开关行：标题 + 说明 + 右侧开关胶囊。 */

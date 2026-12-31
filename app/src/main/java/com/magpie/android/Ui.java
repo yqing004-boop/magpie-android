@@ -2394,7 +2394,7 @@ final class Ui {
             if (n <= 0) {
                 return -1;
             }
-            float padL = 26 * density, padR = 8 * density;
+            float padL = axisPadLeft(), padR = 8 * density;
             float cw = getWidth() - padL - padR;
             if (cw <= 0) {
                 return -1;
@@ -2442,6 +2442,22 @@ final class Ui {
             invalidate();
         }
 
+        /** Dynamic y-axis gutter: Russian/large values must not be clipped at the left edge. */
+        private float axisPadLeft() {
+            float max = 0f;
+            for (float v : values) {
+                max = Math.max(max, v);
+            }
+            if (max <= 0f) {
+                max = 1f;
+            }
+            float widest = 0f;
+            for (int i = 0; i <= 4; i++) {
+                widest = Math.max(widest, textPaint.measureText(I18n.t(shortNum(max * (4 - i) / 4f))));
+            }
+            return Math.max(26 * density, widest + 8 * density);
+        }
+
         @Override
         protected void onMeasure(int widthSpec, int heightSpec) {
             setMeasuredDimension(MeasureSpec.getSize(widthSpec),
@@ -2466,6 +2482,10 @@ final class Ui {
             if (max <= 0) {
                 max = 1;
             }
+            // The fixed 26dp gutter clipped long Russian y-axis labels (e.g. millions).
+            // Reserve the actual measured label width, while keeping the old minimum.
+            padL = Math.max(26 * density,
+                    textPaint.measureText(I18n.t(shortNum(max))) + 8 * density);
             for (int i = 0; i <= 4; i++) {
                 float y = padT + ch * i / 4f;
                 canvas.drawLine(padL, y, w - padR, y, gridPaint);

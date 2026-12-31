@@ -44,7 +44,7 @@ final class UsageArchive {
     }
 
     private static String L(String zh, String en, Object... args) {
-        return String.format(Locale.US, I18n.isEnglish() ? en : zh, args);
+        return String.format(Locale.US, I18n.alt(zh, en), args);
     }
 
     private static boolean kernelTooOldForArchive(String version) {

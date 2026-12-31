@@ -4498,4 +4498,5 @@
     <string name="i18n_4495" formatted="false">"• Fixed Russian layout: the route-card title and style switch now use separate rows so the title is not squeezed vertically; Russian text uses tighter tracking and a slightly smaller size, without affecting Chinese, English or Korean"</string>
     <string name="i18n_4496" formatted="false">"• Further Russian layout fixes: local-model names and status text now wrap separately; masking stats use two full-width rows and the flow heading is stacked, preventing long labels from crowding each other; only Russian layout changes"</string>
     <string name="i18n_4497" formatted="false">"• Further fixed Russian Overview cards: shorter live-output title and status, concurrency on its own row, and first-token timing moved below the output-speed title so it cannot squeeze the icon; Russian layout only"</string>
+    <string name="i18n_4498" formatted="false">"• Russian UI audit fixes: 10-thousand/million number formatting, English fallbacks, filter labels, chart axis padding, and routing/check-in terms; display logic changes only for Russian"</string>
 </resources>

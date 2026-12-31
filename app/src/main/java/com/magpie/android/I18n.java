@@ -115,6 +115,18 @@ final class I18n {
         return "ru".equals(lang);
     }
 
+    /** Resolve a legacy Chinese/English literal without falling back to Chinese in ru/ko. */
+    static String alt(String zh, String en) {
+        if ("zh".equals(lang)) {
+            return zh == null ? "" : zh;
+        }
+        if ("en".equals(lang)) {
+            return en == null ? "" : en;
+        }
+        String translated = t(zh == null ? "" : zh);
+        return translated == null || translated.equals(zh) ? (en == null ? "" : en) : translated;
+    }
+
     static String langCode() {
         return lang;
     }

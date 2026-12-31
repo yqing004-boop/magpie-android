@@ -1552,13 +1552,13 @@
     <string name="i18n_1549" formatted="false">" · включено "</string>
     <string name="i18n_1550" formatted="false">"Развернуть"</string>
     <string name="i18n_1551" formatted="false">"Группа маршрутов"</string>
-    <string name="i18n_1552" formatted="false">"Лимит в приоритете: аккаунты с ближайшим сбросом баланса идут первыми, чтобы лимит не сгорел при сбросе;"</string>
+    <string name="i18n_1552" formatted="false">"Приоритет лимита: первыми идут аккаунты с ближайшим сбросом баланса, чтобы лимит не сгорел при сбросе;"</string>
     <string name="i18n_1553" formatted="false">"аккаунты с расходом 90% и более используются, только когда другие не отвечают; аккаунты на паузе после ошибки идут последними."</string>
     <string name="i18n_1554" formatted="false">"Умная: сортировка по доступному лимиту, соответствию модели и прошлому проценту успеха, приоритет у аккаунтов, которые могут ответить сразу."</string>
     <string name="i18n_1555" formatted="false">"Сортировка по доступному лимиту и соответствию: аккаунты, которые могут ответить сразу, идут первыми, сбойные и приостановленные — последними."</string>
     <string name="i18n_1556" formatted="false">"Стратегия маршрутизации: "</string>
     <string name="i18n_1557" formatted="false">"(сортировка по доступному лимиту и соответствию, сбойные и приостановленные — последними)."</string>
-    <string name="i18n_1558" formatted="false">"Лимит в приоритете"</string>
+    <string name="i18n_1558" formatted="false">"Приоритет лимита"</string>
     <string name="i18n_1559" formatted="false">"Умная"</string>
     <string name="i18n_1560" formatted="false">"Маршрутизация"</string>
     <string name="i18n_1561" formatted="false">"Ожидание запроса"</string>
@@ -1603,7 +1603,7 @@
     <string name="i18n_1600" formatted="false">"Не в кандидатах"</string>
     <string name="i18n_1601" formatted="false">"Нет свободного порта для локального прокси"</string>
     <string name="i18n_1602" formatted="false">"Ошибка разрешения "</string>
-    <string name="i18n_1603" formatted="false">"Сбой подключения к upstream "</string>
+    <string name="i18n_1603" formatted="false">"Сбой подключения к вышестоящему сервису "</string>
     <string name="i18n_1604" formatted="false">" (последняя попытка "</string>
     <string name="i18n_1605" formatted="false">"нет доступных адресов"</string>
     <string name="i18n_1606" formatted="false">"Слишком длинные заголовки запроса"</string>
@@ -4027,17 +4027,17 @@
     <string name="i18n_4024" formatted="false">" с, но недавно уже напоминали; пропуск"</string>
     <string name="i18n_4025" formatted="false">" с прошло — вернулись, отправлено уведомление о восстановлении"</string>
     <string name="i18n_4026" formatted="false">"Не удалось отправить напоминание: "</string>
-    <string name="i18n_4027" formatted="false">"Шлюз готов, синхронизация LAN now="</string>
-    <string name="i18n_4028" formatted="false">"Синхронизация LAN успешна want="</string>
+    <string name="i18n_4027" formatted="false">"Шлюз готов, синхронизация LAN текущее="</string>
+    <string name="i18n_4028" formatted="false">"Синхронизация LAN успешна нужно="</string>
     <string name="i18n_4029" formatted="false">"Синхронизация LAN не удалась (попытка "</string>
-    <string name="i18n_4030" formatted="false">") want="</string>
+    <string name="i18n_4030" formatted="false">") нужно="</string>
     <string name="i18n_4031" formatted="false">"Синхронизация LAN: ошибка (попытка "</string>
     <string name="i18n_4032" formatted="false">"): "</string>
     <string name="i18n_4033" formatted="false">"Синхронизация LAN не удалась и после 3 повторных попыток; помечено как ожидает синхронизации (повторим, когда шлюз будет готов или при входе в настройки)"</string>
     <string name="i18n_4034" formatted="false">"Локальный прокси запущен: http://127.0.0.1:"</string>
     <string name="i18n_4035" formatted="false">"Ошибка accept: "</string>
     <string name="i18n_4036" formatted="false">"Локальный прокси остановлен"</string>
-    <string name="i18n_4037" formatted="false">"Upstream "</string>
+    <string name="i18n_4037" formatted="false">"Вышестоящий "</string>
     <string name="i18n_4038" formatted="false">" через "</string>
     <string name="i18n_4039" formatted="false">"Соединение закрыто: "</string>
     <string name="i18n_4040" formatted="false">"Пересылка прервана (без полузакрытия): "</string>
@@ -4381,8 +4381,8 @@
     <string name="i18n_4378" formatted="false">"Бесплатные вперёд: сначала используются бесплатные модели, не расходующие лимит подписки или кредиты, платные включаются, только если бесплатные недоступны."</string>
     <string name="i18n_4379" formatted="false">"Сначала бесплатный лимит"</string>
     <string name="i18n_4380" formatted="false">"Сначала бесплатный лимит: приоритет у бесплатного тарифа или бесплатного лимита, который скоро сгорит; платные модели подключаются, только когда бесплатный лимит исчерпан."</string>
-    <string name="i18n_4381" formatted="false">"Использовать по одному до истечения лимита"</string>
-    <string name="i18n_4382" formatted="false">"Использовать по одному до истечения лимита: сначала берётся аккаунт с наибольшим остатком лимита в час и близким сроком окончания; после исчерпания или сбоя следующий выбирается по тому же правилу."</string>
+    <string name="i18n_4381" formatted="false">"До сброса по очереди"</string>
+    <string name="i18n_4382" formatted="false">"До сброса по очереди: сначала используется аккаунт с наибольшим остатком лимита в час и ближайшим сбросом; после исчерпания или сбоя выбирается следующий по тому же правилу."</string>
     <string name="i18n_4383" formatted="false">"Ручной выбор"</string>
     <string name="i18n_4384" formatted="false">"Ручной выбор: все запросы всегда идут к модели, выбранной на карточке этой группы."</string>
     <string name="i18n_4385" formatted="false">"По весам"</string>
@@ -4466,7 +4466,7 @@
     <string name="i18n_4463" formatted="false">"• При выборе «¥ юань» стоимость пересчитывается в юани по курсу fx из /api/state ядра (тот же курс, что в веб-версии) и показывается в юанях: символ больше не меняется без пересчёта; если курс недоступен, используется курс ядра по умолчанию 7.2"</string>
     <string name="i18n_4464" formatted="false">"Вход (с кэшем)"</string>
     <string name="i18n_4465" formatted="false">"• Переработан список запросов на странице маршрутизации: каждый запрос — карточка с временем, Agent, состоянием, запрошенной моделью, фактической моделью, провайдером и аккаунтом (с ярлыком аккаунта или ключа и интенсивностью размышлений), входом (с кэшем), выходом, стоимостью, задержкой и первым токеном, скоростью; если не помещается в строку — перенос автоматически"</string>
-    <string name="i18n_4466" formatted="false">"Вышестоящий"</string>
+    <string name="i18n_4466" formatted="false">"Вышестоящий сервис"</string>
     <string name="i18n_4467" formatted="false">"Провайдер · аккаунт"</string>
     <string name="i18n_4468" formatted="false">"Модель запроса"</string>
     <string name="i18n_4469" formatted="false">"Скорость"</string>
@@ -4486,10 +4486,10 @@
     <string name="i18n_4483" formatted="false">"Записей чек-инов пока нет"</string>
     <string name="i18n_4484" formatted="false">"После ежедневного авто-чек-ина или ручного чек-ина здесь появятся записи о полученных кредитах или лимитах"</string>
     <string name="i18n_4485" formatted="false">"За один день у одного аккаунта сохраняется только самая свежая запись; всего хранится не более 1000 последних записей"</string>
-    <string name="i18n_4486" formatted="false">"Требуется код"</string>
+    <string name="i18n_4486" formatted="false">"Требуется капча"</string>
     <string name="i18n_4487" formatted="false">"Чек-ин в официальном приложении"</string>
     <string name="i18n_4488" formatted="false">"Нужна ручная обработка"</string>
-    <string name="i18n_4489" formatted="false">"Вход устарел"</string>
+    <string name="i18n_4489" formatted="false">"Срок авторизации истёк"</string>
     <string name="i18n_4490" formatted="false">"Нужен повторный вход"</string>
     <string name="i18n_4491" formatted="false">"Не соответствует условиям"</string>
     <string name="i18n_4492" formatted="false">"Недоступно"</string>
@@ -4498,4 +4498,5 @@
     <string name="i18n_4495" formatted="false">"• Исправлена вёрстка на русском: заголовок карточки маршрутизации и переключатель режима вынесены в отдельные строки, чтобы заголовок не сжимался в узкую колонку; межбуквенный интервал уменьшен, шрифт слегка уменьшен. Китайский, English и 한국어 не затронуты."</string>
     <string name="i18n_4496" formatted="false">"• Дополнительно исправлена вёрстка на русском: названия локальных моделей и статусы переносятся отдельно; статистика маскирования занимает две строки на всю ширину, заголовок схемы потока также перенесён, чтобы длинные подписи не теснили друг друга. Изменения только для русского."</string>
     <string name="i18n_4497" formatted="false">"• Дополнительно исправлены карточки обзора на русском: сокращены заголовок и статус живого вывода, параллельные запросы вынесены на отдельную строку; тайминг первого токена перенесён под заголовок скорости, чтобы не сжимать значок. Изменения только для русского."</string>
+    <string name="i18n_4498" formatted="false">"• Аудит русского интерфейса: исправлены форматы чисел для тысяч/миллионов, английские откаты, подписи фильтров, отступ оси графика и термины маршрутизации/чек-ина; логика отображения изменена только для русского."</string>
 </resources>

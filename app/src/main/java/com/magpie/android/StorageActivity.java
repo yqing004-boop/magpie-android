@@ -103,7 +103,7 @@ public class StorageActivity extends I18nActivity {
     }
 
     private static String L(String zh, String en) {
-        return I18n.isEnglish() ? en : zh;
+        return I18n.alt(zh, en);
     }
 
     private SharedPreferences sp() {

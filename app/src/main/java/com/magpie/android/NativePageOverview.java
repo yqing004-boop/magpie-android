@@ -954,8 +954,13 @@ final class NativePageOverview extends NativePage {
 
         // 标题行：只有标签（流量角标已去掉，不再占用标题行 / 数字行的宽度）
         TextView t = ui.text(title.toString(), 13, M3.ON_SURFACE_VARIANT, false);
-        t.setSingleLine(true);
-        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        if (I18n.isRussian()) {
+            t.setMaxLines(2);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        } else {
+            t.setSingleLine(true);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        }
         box.addView(t);
 
         // 数字行：整行只放大数字。autoSize 由 Ui.bigNum 统一设置（PX 单位、下限 14sp），

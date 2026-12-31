@@ -118,6 +118,14 @@ final class NativeData {
             if (n < 10_000) {
                 return String.valueOf(n);   // 不到一万就写原数
             }
+            // 俄语不能把已经除过万/亿的数字再接上「10 тыс. / 100 млн」后缀，
+            // 否则 10000 会变成错误的「1 10 тыс.」。直接按俄语单位格式化。
+            if (I18n.isRussian()) {
+                if (n < 100_000_000L) {
+                    return trim(n / 1000.0) + " тыс.";
+                }
+                return trim(n / 1_000_000.0) + " млн";
+            }
             if (n < 100_000_000L) {
                 return trim(n / 10_000.0) + "万";
             }

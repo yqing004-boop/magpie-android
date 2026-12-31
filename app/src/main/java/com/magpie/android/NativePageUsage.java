@@ -104,12 +104,12 @@ final class NativePageUsage extends NativePage {
             requestReload();
         }));
         wrap.addView(UsageFilterView.dropdownRow(host, ui,
-                "全部供应商", providerFilter, providerOptions,
+                I18n.isRussian() ? "Все" : "全部供应商", providerFilter, providerOptions,
                 v -> {
                     providerFilter = v;
                     requestReload();
                 },
-                "全部模型", modelFilter, modelOptions,
+                I18n.isRussian() ? "Все" : "全部模型", modelFilter, modelOptions,
                 v -> {
                     modelFilter = v;
                     requestReload();
