@@ -4499,4 +4499,20 @@
     <string name="i18n_4496" formatted="false">"• 继续修正俄语界面：本地模型列表名称与状态分层换行；脱敏统计改为全宽两行，流向标题也分行，避免长词互相挤压；仅俄语布局变化"</string>
     <string name="i18n_4497" formatted="false">"• 继续修正俄语概览卡片：实时输出标题与状态缩短，状态/并发信息分行；输出速度卡片的首字计时放到标题下方，避免窄胶囊和图标遮挡；仅俄语布局变化"</string>
     <string name="i18n_4498" formatted="false">"• 俄语整体审计修正：万/亿数字格式、英文回退、筛选标签、图表坐标边距及路由/签到术语；仅俄语显示逻辑调整"</string>
+    <string name="i18n_4499" formatted="false">"通过 GitHub 链接或本地文件导入插件"</string>
+    <string name="i18n_4500" formatted="false">"选择一种导入方式，安装由当前连接的 Magpie 完成；看板模式同样可用。"</string>
+    <string name="i18n_4501" formatted="false">"通过 GitHub 链接导入"</string>
+    <string name="i18n_4502" formatted="false">"输入 GitHub 仓库地址，如 https://github.com/owner/repo 或 github:owner/repo"</string>
+    <string name="i18n_4503" formatted="false">"选择手机里的插件文件夹或 .zip，自动处理并交给 Magpie 安装"</string>
+    <string name="i18n_4504" formatted="false">"输入 GitHub 仓库链接或 github:owner/repo，例如 https://github.com/owner/repo"</string>
+    <string name="i18n_4505" formatted="false">"请输入有效的 GitHub 仓库链接，如 https://github.com/owner/repo 或 github:owner/repo"</string>
+    <string name="i18n_4506" formatted="false">"正在从 GitHub 安装…"</string>
+    <string name="i18n_4507" formatted="false">"正在通过局域网把插件交给远端 Magpie…"</string>
+    <string name="i18n_4508" formatted="false">"无法创建临时目录"</string>
+    <string name="i18n_4509" formatted="false">"看板模式本地导入请选择插件文件夹或压缩包（.zip/.tar.gz）"</string>
+    <string name="i18n_4510" formatted="false">"magpie 返回成功但回读不到该插件"</string>
+    <string name="i18n_4511" formatted="false">"插件已安装："</string>
+    <string name="i18n_4512" formatted="false">"• 「导入本地插件」入口改为「导入插件」二级页面，提供「通过 GitHub 链接导入」和「本地导入」两种方式"</string>
+    <string name="i18n_4513" formatted="false">"• 新增「通过 GitHub 链接导入」：输入 GitHub 仓库链接或 github:owner/repo，由当前连接的 Magpie 直接安装，看板模式同样可用"</string>
+    <string name="i18n_4514" formatted="false">"• 看板模式下「本地导入」会自动把插件目录/压缩包生成临时只读 Git 仓库并通过局域网 HTTP 交给远端 Magpie 安装，完成后自动停止清理；本机模式仍走本地沙箱导入；选中的文件夹本身就是插件根目录（含 package.json）时直接导入"</string>
 </resources>

@@ -1462,8 +1462,8 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 }
             case 2: // 插件
                 switch (index) {
-                    case 0:   // 导入本地插件（走系统文件夹选择器，回来由 onActivityResult 接）
-                        PluginTools.pickFolder(this);
+                    case 0:   // 导入插件（GitHub 链接 / 本地导入二级页）
+                        PluginImportSheet.show(this, u);
                         return true;
                     case 1:   // 插件 Chrome 登录
                         ChromeLoginSheet.show(this, u);

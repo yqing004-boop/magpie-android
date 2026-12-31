@@ -116,6 +116,25 @@ final class PluginTools {
             I18n.toast(act, "这个文件夹里没有可导入的插件", Toast.LENGTH_SHORT).show();
             return;
         }
+        // 用户选中的就是一个插件根目录（直接含 package.json）时，直接导入它本身，
+        // 不再把它的子文件列成待勾选项。选中普通父目录仍走下面的多选列表。
+        boolean directRoot = false;
+        for (int i = 0; i < names.size(); i++) {
+            if ("package.json".equals(names.get(i)) && !dirs.get(i)) {
+                directRoot = true;
+                break;
+            }
+        }
+        if (directRoot) {
+            List<String> rid = new ArrayList<>();
+            List<String> rn = new ArrayList<>();
+            List<Boolean> rd = new ArrayList<>();
+            rid.add(rootId);
+            rn.add(folderNameOf(act, tree, rootId));
+            rd.add(true);
+            importSelected(act, tree, rid, rn, rd);
+            return;
+        }
         final String[] items = names.toArray(new String[0]);
         final boolean[] checked = new boolean[items.length];
         AlertDialog dlg = new AlertDialog.Builder(act)
@@ -185,6 +204,12 @@ final class PluginTools {
         // 并发保护：连点只跑一个
         if (!importing.compareAndSet(false, true)) {
             I18n.toast(act, "正在导入，请稍候", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        // 看板模式：本机没有/不用本地网关，改成临时 Git 仓库 + 局域网 HTTP，
+        // 再直接调用远端 Magpie 的安装接口（不打开网页兜底）。
+        if (Prefs.dashboardActive(act)) {
+            importSelectedRemote(act, tree, ids, names, dirs);
             return;
         }
         // 改成和 App 一致的自绘弹窗，并且显示进度（按已处理个数算）
@@ -261,6 +286,296 @@ final class PluginTools {
                 }
             }
         }, "magpie-plugin-import").start();
+    }
+
+    /** 看板模式一次导入多个勾选项：每个都先生成临时 Git 仓库，再让远端 Magpie 自己拉取安装。 */
+    private static void importSelectedRemote(final Activity act, final Uri tree,
+                                             final List<String> ids, final List<String> names,
+                                             final List<Boolean> dirs) {
+        final BusyDialog pd = BusyDialog.show(act, null, "导入插件",
+                "正在通过局域网把插件交给远端 Magpie…", false);
+        final String hostHint = dashboardHost(act);
+        new Thread(() -> {
+            int ok = 0;
+            final StringBuilder errs = new StringBuilder();
+            File stageRoot = null;
+            try {
+                stageRoot = new File(act.getCacheDir(),
+                        "plugin-share-stage/" + System.currentTimeMillis());
+                if (!stageRoot.mkdirs()) {
+                    throw new IOException("无法创建临时目录");
+                }
+                for (int i = 0; i < ids.size(); i++) {
+                    File staged = null;
+                    PluginShare.Session session = null;
+                    try {
+                        staged = stageOneForShare(act, tree, ids.get(i), names.get(i),
+                                dirs.get(i), stageRoot, i);
+                        session = PluginShare.start(act.getCacheDir(), staged, hostHint);
+                        String err = addPluginWithConfirm(act, session.spec);
+                        if (err == null && !pluginSpecListed(act, session.spec)) {
+                            err = "magpie 返回成功但回读不到该插件";
+                        }
+                        if (err != null) throw new IOException(err);
+                        ok++;
+                    } catch (Throwable e) {
+                        String m = e.getMessage() == null ? e.toString() : e.getMessage();
+                        errs.append(names.get(i)).append(": ").append(m).append('\n');
+                    } finally {
+                        if (session != null) {
+                            try { session.close(); } catch (Throwable ignored) { }
+                        }
+                        if (staged != null) deleteRecursive(staged);
+                    }
+                }
+            } catch (Throwable e) {
+                String m = e.getMessage() == null ? e.toString() : e.getMessage();
+                errs.append(m).append('\n');
+            } finally {
+                if (stageRoot != null) deleteRecursive(stageRoot);
+                importing.set(false);
+            }
+            final int fok = ok;
+            final String ferrs = errs.toString().trim();
+            runOnUi(act, () -> {
+                pd.dismiss();
+                if (ferrs.isEmpty()) {
+                    I18n.toast(act, act.getString(R.string.plugin_import_ok_count, fok),
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    I18n.toast(act, act.getString(R.string.plugin_import_partial, fok, ferrs),
+                            Toast.LENGTH_LONG).show();
+                }
+                if (fok > 0) notifyImportDone(act, true);
+            });
+        }, "magpie-plugin-share").start();
+    }
+
+    /** 把一个选中项解到缓存临时目录并校验 package.json，供看板模式生成 Git 仓库。 */
+    private static File stageOneForShare(Activity act, Uri tree, String childId, String rawName,
+                                         boolean dir, File workRoot, int index) throws IOException {
+        String name = sanitize(rawName);
+        String lower = name.toLowerCase(java.util.Locale.ROOT);
+        boolean archive = !dir && (lower.endsWith(".tar.gz") || lower.endsWith(".tgz")
+                || lower.endsWith(".zip"));
+        if (!dir && !archive) {
+            throw new IOException("看板模式本地导入请选择插件文件夹或压缩包（.zip/.tar.gz）");
+        }
+        String baseName = archive ? name.replaceFirst("(?i)\\.(tar\\.gz|tgz|zip)$", "") : name;
+        if (baseName.isEmpty()) baseName = "plugin";
+        File tmp = new File(workRoot, index + "-" + baseName + ".tmp");
+        File arch = new File(workRoot, index + "-" + baseName + ".arch");
+        deleteRecursive(tmp);
+        deleteRecursive(arch);
+        if (!tmp.mkdirs()) throw new IOException("无法创建临时目录");
+        try {
+            if (dir) {
+                copyTree(act, tree, childId, tmp);
+            } else {
+                copyFile(act, DocumentsContract.buildDocumentUriUsingTree(tree, childId), arch);
+                if (lower.endsWith(".zip")) unzip(arch, tmp);
+                else untar(arch, tmp);
+                deleteRecursive(arch);
+            }
+            unwrapSingleDir(tmp);
+            validatePackageJson(tmp);
+            return tmp;
+        } catch (IOException e) {
+            deleteRecursive(tmp);
+            deleteRecursive(arch);
+            throw e;
+        }
+    }
+
+    private static String dashboardHost(Activity act) {
+        try {
+            Uri u = Uri.parse(Prefs.dashboardUrl(act));
+            return u == null ? null : u.getHost();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static void runOnUi(Activity act, Runnable r) {
+        try {
+            act.runOnUiThread(() -> {
+                try { r.run(); } catch (Throwable ignored) { }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void notifyImportDone(Activity act, boolean ok) {
+        final OnImportDone cb = importDone;
+        if (cb == null) return;
+        runOnUi(act, () -> {
+            try { cb.onDone(ok); } catch (Throwable ignored) { }
+        });
+    }
+
+    // ==================================================================
+    // 通过 GitHub 链接导入
+    // ==================================================================
+
+    /** 弹窗输入 GitHub 仓库链接 / github:owner/repo，交给当前连接的 Magpie 安装。 */
+    static void promptGithubImport(final Activity act, final Ui ui,
+                                   final ShellUpdateFlow.Style style) {
+        LinearLayout box = ui.column();
+        box.setPadding(ui.dp(20), ui.dp(4), ui.dp(20), 0);
+
+        TextView hint = ui.text(I18n.t("输入 GitHub 仓库链接或 github:owner/repo，例如 https://github.com/owner/repo"),
+                12.5f, M3.ON_SURFACE_VARIANT, false);
+        hint.setLineSpacing(ui.dp(2), 1f);
+        box.addView(hint, ui.matchWrap(0));
+
+        final EditText input = new EditText(act);
+        input.setSingleLine(true);
+        input.setHint("https://github.com/owner/repo");
+        input.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ui.spPx(13.5f));
+        input.setTextColor(ui.col(M3.ON_SURFACE));
+        input.setHintTextColor(ui.col(M3.ON_SURFACE_VARIANT));
+        input.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_HIGHEST), 12f,
+                ui.col(M3.OUTLINE_VARIANT), 1f));
+        input.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
+        box.addView(input, ui.matchWrap(12));
+
+        final AlertDialog dlg = new AlertDialog.Builder(act)
+                .setTitle(I18n.t("通过 GitHub 链接导入"))
+                .setView(box)
+                .setPositiveButton(I18n.t("导入"), null)
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        if (style != null) style.apply(dlg);
+        Ui.style(act, dlg);
+        dlg.show();
+        android.widget.Button ok = dlg.getButton(AlertDialog.BUTTON_POSITIVE);
+        if (ok != null) {
+            ok.setOnClickListener(v -> {
+                String spec = normalizeGithubSpec(input.getText().toString());
+                if (spec == null) {
+                    I18n.toast(act, "请输入有效的 GitHub 仓库链接，如 https://github.com/owner/repo 或 github:owner/repo",
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+                dlg.dismiss();
+                installFromSpec(act, ui, spec);
+            });
+        }
+    }
+
+    /** 把用户输入的 GitHub 链接规范成 Magpie 接受的 github:owner/repo[#ref]；无效返回 null。 */
+    static String normalizeGithubSpec(String raw) {
+        if (raw == null) return null;
+        String s = raw.trim();
+        if (s.isEmpty()) return null;
+        if (s.regionMatches(true, 0, "github:", 0, 7)) {
+            String rest = s.substring(7).trim().replaceFirst("^/+", "");
+            return githubRestValid(rest) ? "github:" + rest : null;
+        }
+        String lower = s.toLowerCase(java.util.Locale.ROOT);
+        if (lower.startsWith("github.com/") || lower.startsWith("www.github.com/")) {
+            s = "https://" + s;
+            lower = s.toLowerCase(java.util.Locale.ROOT);
+        }
+        if (lower.startsWith("http://github.com/") || lower.startsWith("https://github.com/")
+                || lower.startsWith("http://www.github.com/") || lower.startsWith("https://www.github.com/")) {
+            try {
+                java.net.URI u = java.net.URI.create(s);
+                String host = u.getHost() == null ? "" : u.getHost().toLowerCase(java.util.Locale.ROOT);
+                if (!host.equals("github.com") && !host.equals("www.github.com")) return null;
+                String path = u.getPath();
+                if (path == null) return null;
+                String[] seg = path.split("/");
+                java.util.List<String> parts = new java.util.ArrayList<>();
+                for (String x : seg) {
+                    if (!x.isEmpty()) parts.add(x);
+                }
+                if (parts.size() < 2) return null;
+                String owner = parts.get(0);
+                String repo = parts.get(1);
+                if (repo.toLowerCase(java.util.Locale.ROOT).endsWith(".git")) {
+                    repo = repo.substring(0, repo.length() - 4);
+                }
+                String ref = null;
+                if (parts.size() >= 4 && ("tree".equals(parts.get(2)) || "commit".equals(parts.get(2)))) {
+                    ref = parts.get(3);
+                } else if (u.getFragment() != null && !u.getFragment().isEmpty()) {
+                    ref = u.getFragment();
+                }
+                String rest = owner + "/" + repo + (ref == null ? "" : "#" + ref);
+                return githubRestValid(rest) ? "github:" + rest : null;
+            } catch (Throwable t) {
+                return null;
+            }
+        }
+        if (s.matches("[A-Za-z0-9][A-Za-z0-9_.-]{0,38}/[A-Za-z0-9_.-]{1,100}(?:#[A-Za-z0-9._/-]{1,120})?")) {
+            return "github:" + s;
+        }
+        return null;
+    }
+
+    private static boolean githubRestValid(String rest) {
+        if (rest == null) return false;
+        int hash = rest.indexOf('#');
+        String repo = hash >= 0 ? rest.substring(0, hash) : rest;
+        String ref = hash >= 0 ? rest.substring(hash + 1) : null;
+        if (!repo.matches("[A-Za-z0-9][A-Za-z0-9_.-]{0,38}/[A-Za-z0-9_.-]{1,100}")) return false;
+        return ref == null || ref.matches("[A-Za-z0-9._/-]{1,120}");
+    }
+
+    /** 按 spec 安装（POST /api/plugins/add，含安全警告确认）。 */
+    static void installFromSpec(final Activity act, final Ui ui, final String spec) {
+        if (!importing.compareAndSet(false, true)) {
+            I18n.toast(act, "正在导入，请稍候", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        final BusyDialog pd = BusyDialog.show(act, null, "导入插件", "正在从 GitHub 安装…", false);
+        new Thread(() -> {
+            String err = null;
+            try {
+                err = addPluginWithConfirm(act, spec);
+                if (err == null && !pluginSpecListed(act, spec)) {
+                    err = "magpie 返回成功但回读不到该插件";
+                }
+            } catch (Throwable t) {
+                err = t.getMessage() == null ? t.toString() : t.getMessage();
+            }
+            final String ferr = err;
+            importing.set(false);
+            runOnUi(act, () -> {
+                pd.dismiss();
+                if (ferr == null) {
+                    I18n.toast(act, "插件已安装：" + spec, Toast.LENGTH_LONG).show();
+                    notifyImportDone(act, true);
+                } else {
+                    I18n.toast(act, act.getString(R.string.plugin_import_failed, ferr),
+                            Toast.LENGTH_LONG).show();
+                }
+            });
+        }, "magpie-plugin-github").start();
+    }
+
+    /** 回读 /api/plugins，确认插件按 spec 出现在列表里。 */
+    private static boolean pluginSpecListed(Context ctx, String spec) {
+        try {
+            MagpieApi.Result r = MagpieApi.get(ctx, "/api/plugins",
+                    MagpieApi.CONNECT_MS, MagpieApi.READ_MS);
+            if (!r.ok() || r.body == null) return false;
+            JSONObject o = new JSONObject(r.body);
+            JSONArray arr = o.optJSONArray("plugins");
+            if (arr == null) return true; // 列表结构不含 plugins 时，以 add 成功为准
+            String want = stripSlash(spec).toLowerCase(java.util.Locale.ROOT);
+            String wantBase = want.contains("#") ? want.substring(0, want.indexOf('#')) : want;
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject p = arr.optJSONObject(i);
+                if (p == null) continue;
+                String s = stripSlash(p.optString("spec", "")).toLowerCase(java.util.Locale.ROOT);
+                if (s.equals(want) || s.equals(wantBase)
+                        || s.startsWith(wantBase + "#")) return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
     }
 
     /**

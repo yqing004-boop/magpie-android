@@ -2396,7 +2396,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
             case 2: // 插件：导入 / Chrome 登录子面板 / 文件管理器 / 存储分析
                 switch (index) {
                     case 0:
-                        PluginTools.pickFolder(this);
+                        PluginImportSheet.show(this, ui);
                         break;
                     case 1:
                         ChromeLoginSheet.show(this, ui);

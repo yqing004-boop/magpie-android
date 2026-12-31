@@ -201,7 +201,7 @@ final class MenuAllSheet {
             case "agy":
                 return "给 Antigravity 供应商装 CLI";
             case "importplugin":
-                return "从手机存储选文件夹或压缩包，拷进沙箱并交给 magpie";
+                return "通过 GitHub 链接或本地文件导入插件";
             case "chromelogin":
                 return "粘贴 Marvis 回调 / E2Sci / ChatExcel 网页登录";
             case "files":
@@ -295,7 +295,8 @@ final class MenuAllSheet {
 
                 new Section("插件",
                         Item.act("toolbox", R.drawable.ic_package, 2, 4, "工具箱"),
-                        Item.act("importplugin", R.drawable.ic_folder, 2, 0, "导入本地插件"),
+                        Item.sub("importplugin", R.drawable.ic_download, "导入插件",
+                                new Item[0]).withSub("通过 GitHub 链接或本地文件导入插件"),
                         Item.act("chromelogin", R.drawable.ic_external_link, 2, 1, "插件 Chrome 登录"),
                         Item.act("files.manager", R.drawable.ic_folder, 2, 2, "文件管理器"),
                         storageItem(act)),
@@ -587,6 +588,13 @@ final class MenuAllSheet {
                 parent.dismiss();
             }
             ToolboxSheet.show(act, ui);
+            return;
+        }
+        if ("importplugin".equals(it.key)) {
+            if (parent != null) {
+                parent.dismiss();
+            }
+            PluginImportSheet.show(act, ui);
             return;
         }
         if (it.children != null) {

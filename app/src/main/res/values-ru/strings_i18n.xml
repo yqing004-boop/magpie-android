@@ -4499,4 +4499,20 @@
     <string name="i18n_4496" formatted="false">"• Дополнительно исправлена вёрстка на русском: названия локальных моделей и статусы переносятся отдельно; статистика маскирования занимает две строки на всю ширину, заголовок схемы потока также перенесён, чтобы длинные подписи не теснили друг друга. Изменения только для русского."</string>
     <string name="i18n_4497" formatted="false">"• Дополнительно исправлены карточки обзора на русском: сокращены заголовок и статус живого вывода, параллельные запросы вынесены на отдельную строку; тайминг первого токена перенесён под заголовок скорости, чтобы не сжимать значок. Изменения только для русского."</string>
     <string name="i18n_4498" formatted="false">"• Аудит русского интерфейса: исправлены форматы чисел для тысяч/миллионов, английские откаты, подписи фильтров, отступ оси графика и термины маршрутизации/чек-ина; логика отображения изменена только для русского."</string>
+    <string name="i18n_4499" formatted="false">"Import a plugin via GitHub link or a local file"</string>
+    <string name="i18n_4500" formatted="false">"Choose how to import. The connected Magpie performs the install; works in dashboard mode too."</string>
+    <string name="i18n_4501" formatted="false">"Import via GitHub link"</string>
+    <string name="i18n_4502" formatted="false">"Enter a GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
+    <string name="i18n_4503" formatted="false">"Pick a plugin folder or .zip on this phone; it is processed and handed to Magpie automatically"</string>
+    <string name="i18n_4504" formatted="false">"Enter a GitHub repository link or github:owner/repo, e.g. https://github.com/owner/repo"</string>
+    <string name="i18n_4505" formatted="false">"Enter a valid GitHub repository link, e.g. https://github.com/owner/repo or github:owner/repo"</string>
+    <string name="i18n_4506" formatted="false">"Installing from GitHub…"</string>
+    <string name="i18n_4507" formatted="false">"Handing the plugin to the remote Magpie over the local network…"</string>
+    <string name="i18n_4508" formatted="false">"Could not create a temporary folder"</string>
+    <string name="i18n_4509" formatted="false">"Dashboard-mode local import needs a plugin folder or archive (.zip/.tar.gz)"</string>
+    <string name="i18n_4510" formatted="false">"magpie reported success but the plugin is not listed"</string>
+    <string name="i18n_4511" formatted="false">"Plugin installed: "</string>
+    <string name="i18n_4512" formatted="false">"• The \"Import local plugin\" entry is now an \"Import plugin\" second-level page with two options: Import via GitHub link and Import from device"</string>
+    <string name="i18n_4513" formatted="false">"• New Import via GitHub link: enter a GitHub repository link or github:owner/repo and the connected Magpie installs it directly; works in dashboard mode too"</string>
+    <string name="i18n_4514" formatted="false">"• In dashboard mode, Import from device now builds a temporary read-only Git repository from the plugin folder/archive and serves it over LAN HTTP for the remote Magpie to install, then stops and cleans up; local mode still uses the sandbox import; choosing a folder that is itself the plugin root (contains package.json) imports it directly"</string>
 </resources>
