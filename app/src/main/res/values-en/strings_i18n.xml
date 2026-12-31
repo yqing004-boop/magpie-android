@@ -4531,4 +4531,5 @@
     <string name="i18n_4528" formatted="false">"Unchecked models are not exposed to agents"</string>
     <string name="i18n_4529" formatted="false">"• The All models dialog now lets you check models; after saving, agents use only the selected models, and unchecked models are not exposed to agents"</string>
     <string name="i18n_4530" formatted="false">"• The All models dialog now has a refresh button in the top right to reload every provider's model list while keeping unsaved checks"</string>
+    <string name="i18n_4531" formatted="false">"• Check-in log rewards now show their actual units: credits, quota, tokens, counts, and money are distinguished instead of labeling every check-in as credits"</string>
 </resources>

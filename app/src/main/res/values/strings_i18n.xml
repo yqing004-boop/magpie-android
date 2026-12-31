@@ -4531,4 +4531,5 @@
     <string name="i18n_4528" formatted="false">"未勾选的不会提供给 Agent"</string>
     <string name="i18n_4529" formatted="false">"• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent"</string>
     <string name="i18n_4530" formatted="false">"• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选"</string>
+    <string name="i18n_4531" formatted="false">"• 签到日志的奖励按实际单位显示：区分积分、额度、tokens、次数和金额，不再把所有签到都写成积分"</string>
 </resources>

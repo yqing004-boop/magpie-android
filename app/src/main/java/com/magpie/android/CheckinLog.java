@@ -623,16 +623,20 @@ final class CheckinLog {
         }
     }
 
-    /** 奖励文案：普通签到是「+N 积分」，中转站的 credit 是美元额度。 */
-    static String rewardText(String vendorId, double credit) {
+    /** 奖励文案：按签到来源/文案显示积分、额度、token、次数或金额。 */
+    static String rewardText(String vendorId, String vendorName, double credit, String msg) {
         if (credit <= 0.000001) {
             return "";
         }
         String n = trimNumber(credit);
-        if (vendorId != null && vendorId.startsWith("relay:")) {
+        String unit = CheckinReward.unit(vendorId, vendorName, msg, credit);
+        if ("$".equals(unit)) {
             return "+$" + n;
         }
-        return "+" + n + " " + I18n.t("积分");
+        if ("¥".equals(unit)) {
+            return "+¥" + n;
+        }
+        return "+" + n + " " + I18n.t(unit);
     }
 
     static String trimNumber(double v) {

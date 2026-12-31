@@ -4615,6 +4615,7 @@ final class I18nCatalog {
         m.put("未勾选的不会提供给 Agent", R.string.i18n_4528);
         m.put("• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent", R.string.i18n_4529);
         m.put("• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选", R.string.i18n_4530);
+        m.put("• 签到日志的奖励按实际单位显示：区分积分、额度、tokens、次数和金额，不再把所有签到都写成积分", R.string.i18n_4531);
     }
 
     /** Phrase fallback table for concatenated dynamic strings, per language. */
@@ -9226,6 +9227,7 @@ final class I18nCatalog {
         m.put("未勾选的不会提供给 Agent", "Unchecked models are not exposed to agents");
         m.put("• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent", "• The All models dialog now lets you check models; after saving, agents use only the selected models, and unchecked models are not exposed to agents");
         m.put("• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选", "• The All models dialog now has a refresh button in the top right to reload every provider's model list while keeping unsaved checks");
+        m.put("• 签到日志的奖励按实际单位显示：区分积分、额度、tokens、次数和金额，不再把所有签到都写成积分", "• Check-in log rewards now show their actual units: credits, quota, tokens, counts, and money are distinguished instead of labeling every check-in as credits");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -13868,6 +13870,7 @@ final class I18nCatalog {
         m.put("未勾选的不会提供给 Agent", "Модели без флажка не предоставляются агентам");
         m.put("• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent", "• В диалоге «Все модели» теперь можно отмечать модели: после сохранения агенты используют только выбранные модели, а снятые не предоставляются");
         m.put("• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选", "• В правом верхнем углу диалога «Все модели» добавлена кнопка обновления: она заново загружает списки моделей всех провайдеров и сохраняет несохранённые отметки");
+        m.put("• 签到日志的奖励按实际单位显示：区分积分、额度、tokens、次数和金额，不再把所有签到都写成积分", "• Награды в журнале чек-инов теперь показываются в своих единицах: кредиты, лимит, токены, количество и деньги больше не обозначаются все как кредиты");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -18510,6 +18513,7 @@ final class I18nCatalog {
         m.put("未勾选的不会提供给 Agent", "선택하지 않은 모델은 에이전트에 제공되지 않습니다");
         m.put("• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent", "• 이제 ‘전체 모델’ 대화상자에서 모델을 선택할 수 있습니다. 저장하면 에이전트는 선택한 모델만 사용하며 선택하지 않은 모델은 제공되지 않습니다");
         m.put("• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选", "• ‘전체 모델’ 대화상자 오른쪽 위에 새로고침 버튼을 추가했습니다. 각 공급자의 모델 목록을 다시 불러오며 저장하지 않은 선택 상태는 유지합니다");
+        m.put("• 签到日志的奖励按实际单位显示：区分积分、额度、tokens、次数和金额，不再把所有签到都写成积分", "• 체크인 로그 보상이 실제 단위로 표시됩니다. 크레딧, 할당량, 토큰, 횟수, 금액을 구분해 모든 체크인을 크레딧으로 표시하지 않습니다");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");

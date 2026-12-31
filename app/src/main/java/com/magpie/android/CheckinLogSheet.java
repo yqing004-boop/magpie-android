@@ -19,7 +19,7 @@ import java.util.List;
 
 /**
  * 签到日志：整页列表，样式参考签到日志截图 —— 每行左边是时间，右边是
- * 「供应商 · 账号 · 状态」；拿到积分的那行整段显示为绿色并带「+N 积分」。
+ * 「供应商 · 账号 · 状态」；拿到奖励的那行整段显示为绿色并带对应单位。
  *
  * <p>数据由 {@link CheckinLog#sync} 合并内核签到文件、/api/state 与本地累积日志。
  */
@@ -227,7 +227,7 @@ final class CheckinLogSheet {
         String acct = CheckinLog.maskAccount(e.account);
         String label = CheckinLog.outcomeLabel(e.outcome);
         boolean ok = CheckinLog.isSuccess(e.outcome);
-        String reward = ok ? CheckinLog.rewardText(e.vendor, e.credit) : "";
+        String reward = ok ? CheckinLog.rewardText(e.vendor, e.vendorName, e.credit, e.msg) : "";
         String body = vendor + " · " + acct + " · " + label;
         int role;
         if (ok && !reward.isEmpty()) {
