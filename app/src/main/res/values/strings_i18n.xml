@@ -4532,4 +4532,20 @@
     <string name="i18n_4529" formatted="false">"• 「全部模型」弹窗支持勾选模型，保存后 Agent 只使用选中的模型；未勾选的不会提供给 Agent"</string>
     <string name="i18n_4530" formatted="false">"• 「全部模型」弹窗右上角新增刷新按钮，可重新拉取各供应商模型列表，刷新时保留未保存的勾选"</string>
     <string name="i18n_4531" formatted="false">"• 签到日志的奖励按实际单位显示：区分积分、额度、tokens、次数和金额，不再把所有签到都写成积分"</string>
+    <string name="i18n_4532" formatted="false">"• 路由页全新改版：实时请求显示为卡片，包含时间、Agent、状态、请求/实际模型、供应商·账号、输入/输出/缓存命中、费用、耗时/首字/速度与协议徽标；同时显示额度进度、各会话上下文窗口、报错与恢复倒计时"</string>
+    <string name="i18n_4533" formatted="false">"• 实时卡片支持「时间线 / 冰蓝 / 极光」三种效果，并适配「仪器 / 墨 / 天光」主题；节点显示供应商图标与模型、思考强度"</string>
+    <string name="i18n_4534" formatted="false">"• 账号页新增「签到日志」：按北京时间查看每天各账号的签到结果与奖励，区分积分、额度、tokens 和金额，失败显示原因"</string>
+    <string name="i18n_4535" formatted="false">"• 「全部模型」弹窗支持勾选对 Agent 开放的模型并保存，右上角新增刷新按钮"</string>
+    <string name="i18n_4536" formatted="false">"• 导入插件改为二级页面：支持通过 GitHub 链接导入和本地导入；看板模式新增历史连接记录"</string>
+    <string name="i18n_4537" formatted="false">"• 新增俄语与韩语界面（简体中文 / English / Русский / 한국어）"</string>
+    <string name="i18n_4538" formatted="false">"• 看板模式本地导入改用局域网临时 npm 压缩包，不再依赖接收端 Git；导入失败时显示具体原因"</string>
+    <string name="i18n_4539" formatted="false">"• 路由页实时和按日期请求列表显示最近 15 条；费用选人民币时按内核汇率换算；更新弹窗新增小技巧与发布页对应文件名"</string>
+    <string name="i18n_4540" formatted="false">"• 诊断增强：持久日志单文件上限调整为 25MB，手工诊断包加入 App 轨迹与持久日志；用量归档增加内核版本检查"</string>
+    <string name="i18n_4541" formatted="false">"• 原生界面与桌面小部件字体默认跟随系统；供应商图标从内核动态加载；控制后台返回键交给内核网页历史处理"</string>
+    <string name="i18n_4542" formatted="false">"• 云编译内核改为仅保留 Actions artifact，不再发布 Release 资产；内置 bun 版与完整版内核更新到 0.1.8126（bun 1.5.0）"</string>
+    <string name="i18n_4543" formatted="false">"• 修复自定义布局、菜单宫格与列表、技能页自动翻译、端口与局域网开关的圆角裁切"</string>
+    <string name="i18n_4544" formatted="false">"• 修复错误诊断等原生弹窗按钮上沿被截、端口设置按钮大字体适配，以及菜单、底部面板、脱敏设置被系统栏、挖孔或键盘遮挡"</string>
+    <string name="i18n_4545" formatted="false">"• 修复看板模式下导入插件提示 403，仍保持其他写操作只读"</string>
+    <string name="i18n_4546" formatted="false">"• 修复俄语界面挤压与截断、账号供应商图标缺失、路由报错状态未同步、额度剩余百分比为 0%、自动签到开关与设置保存等问题"</string>
+    <string name="i18n_4547" formatted="false">"• 回退「自定义界面（HTML 主题包）」实验功能；移除旧版路由界面与部分旧动画方案"</string>
 </resources>

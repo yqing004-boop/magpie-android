@@ -4532,4 +4532,20 @@
     <string name="i18n_4529" formatted="false">"• The All models dialog now lets you check models; after saving, agents use only the selected models, and unchecked models are not exposed to agents"</string>
     <string name="i18n_4530" formatted="false">"• The All models dialog now has a refresh button in the top right to reload every provider's model list while keeping unsaved checks"</string>
     <string name="i18n_4531" formatted="false">"• Check-in log rewards now show their actual units: credits, quota, tokens, counts, and money are distinguished instead of labeling every check-in as credits"</string>
+    <string name="i18n_4532" formatted="false">"• Revamped Routes page: live requests appear as cards with time, agent, status, requested/actual model, provider/account, input/output/cache hit, cost, latency/time-to-first-token/speed and protocol badges; also shows quota progress, per-conversation context windows, errors and recovery countdown"</string>
+    <string name="i18n_4533" formatted="false">"• Live cards support Timeline / Ice Blue / Aurora effects and adapt to Instrument / Ink / Daylight themes; nodes show provider icons, models and reasoning effort"</string>
+    <string name="i18n_4534" formatted="false">"• Accounts page gains a Check-in Log: view each account's daily check-in results and rewards in Beijing time, distinguishing credits, quota, tokens and money, with reasons on failure"</string>
+    <string name="i18n_4535" formatted="false">"• The All models dialog now lets you check models exposed to agents and save; adds a refresh button at the top right"</string>
+    <string name="i18n_4536" formatted="false">"• Plugin import is now a sub-page with Import via GitHub link and Import from device; dashboard mode gains connection history"</string>
+    <string name="i18n_4537" formatted="false">"• Adds Russian and Korean interfaces (Simplified Chinese / English / Русский / 한국어)"</string>
+    <string name="i18n_4538" formatted="false">"• Dashboard local plugin import now uses a temporary npm archive over LAN and no longer requires Git on the receiving device; failures show the specific reason"</string>
+    <string name="i18n_4539" formatted="false">"• Live and daily Routes request lists show the latest 15 entries; CNY cost display converts using the kernel FX rate; update dialogs add a tip and the release-page filename"</string>
+    <string name="i18n_4540" formatted="false">"• Diagnostics improved: persistent log per-file limit is now 25 MB and manual diagnostic packages include AppTrace and persistent logs; usage archiving checks kernel version"</string>
+    <string name="i18n_4541" formatted="false">"• Native UI and home widgets follow the system font by default; provider icons load dynamically from the kernel; console Back is handled by the kernel's web history"</string>
+    <string name="i18n_4542" formatted="false">"• Cloud-built kernels are now kept only as Actions artifacts instead of being published as Releases; full and bundled-bun packages update to kernel 0.1.8126 (bun 1.5.0)"</string>
+    <string name="i18n_4543" formatted="false">"• Fixed clipped rounded corners on Customize layout switches, menu tiles and lists, skill auto-translation, and port/LAN switches"</string>
+    <string name="i18n_4544" formatted="false">"• Fixed clipped top edges of buttons in native dialogs such as Error diagnostics, large-text sizing of port-setting buttons, and menus/sheets/masking settings being covered by system bars, cutouts or the keyboard"</string>
+    <string name="i18n_4545" formatted="false">"• Fixed the 403 error when importing plugins in dashboard mode while keeping other write operations read-only"</string>
+    <string name="i18n_4546" formatted="false">"• Fixed Russian UI crowding and truncation, missing provider icons on Accounts, stale Routes error states, 0% remaining quota, auto check-in switches, and settings save issues"</string>
+    <string name="i18n_4547" formatted="false">"• Reverted the experimental custom HTML theme package feature; removed the legacy Routes UI and some old animation approaches"</string>
 </resources>
