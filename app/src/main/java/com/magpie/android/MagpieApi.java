@@ -515,6 +515,26 @@ final class MagpieApi {
         return get(ctx, "/api/state?last=1", CONNECT_MS, readMs);
     }
 
+    /**
+     * 从 /api/caller-keys 的响应里取密钥数组。
+     *
+     * <p>内核返回的是 JSON 对象 {@code {"keys":[...],...}}，不是顶层数组；
+     * 旧代码用 {@code Result.array()} 永远解析成 null。这里兼容两种格式。
+     */
+    static JSONArray callerKeys(Result r) {
+        if (r == null || !r.ok()) {
+            return null;
+        }
+        JSONObject o = r.json();
+        if (o != null) {
+            JSONArray keys = o.optJSONArray("keys");
+            if (keys != null) {
+                return keys;
+            }
+        }
+        return r.array();
+    }
+
     // ------------------------------------------------------------------
     // 传输层
     // ------------------------------------------------------------------

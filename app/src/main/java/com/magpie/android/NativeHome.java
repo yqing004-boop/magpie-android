@@ -2914,6 +2914,10 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                     MagpieApi.Result st = MagpieApi.stateLast(this, 5000);
                     JSONObject s = st != null && st.ok() ? st.json() : null;
                     if (s == null) {
+                        MagpieApi.Result full = MagpieApi.get(this, "/api/state", 6000, 10000);
+                        s = full != null && full.ok() ? full.json() : null;
+                    }
+                    if (s == null) {
                         err = st != null && st.error != null && !st.error.isEmpty()
                                 ? st.error : "读取远端网关信息失败";
                     } else {
@@ -2934,7 +2938,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                         }
                         if (lanOn) {
                             MagpieApi.Result ck = MagpieApi.get(this, "/api/caller-keys", 3000, 6000);
-                            JSONArray arr = ck != null && ck.ok() ? ck.array() : null;
+                            JSONArray arr = MagpieApi.callerKeys(ck);
                             if (arr != null) {
                                 String keyId = "";
                                 String masked = "";

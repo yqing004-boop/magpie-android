@@ -1348,6 +1348,11 @@ final class NativePageOverview extends NativePage {
             }
             MagpieApi.Result st = MagpieApi.stateLast(host, 5000);
             JSONObject s = st != null && st.ok() ? st.json() : null;
+            if (s == null) {
+                // 内核刚起时 ?last=1 可能还没快照，退回完整 /api/state
+                MagpieApi.Result full = MagpieApi.get(host, "/api/state", 6000, 10000);
+                s = full != null && full.ok() ? full.json() : null;
+            }
             JSONObject settings = s == null ? null : s.optJSONObject("settings");
             dashLanOn = settings != null && settings.optBoolean("lan", false);
             String lanKeyId = settings == null ? "" : settings.optString("lanKeyId", "");
@@ -1364,7 +1369,7 @@ final class NativePageOverview extends NativePage {
             dashLanSecret = "";
             if (dashLanOn) {
                 MagpieApi.Result ck = MagpieApi.get(host, "/api/caller-keys", 3000, 6000);
-                JSONArray arr = ck != null && ck.ok() ? ck.array() : null;
+                JSONArray arr = MagpieApi.callerKeys(ck);
                 if (arr != null) {
                     String lanKeyIdFound = "";
                     String masked = "";
