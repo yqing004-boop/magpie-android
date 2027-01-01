@@ -539,9 +539,11 @@ public final class ModeSelectActivity extends I18nActivity {
     }
 
     private TextView stepBullet(String head, String rest) {
-        String all = "•  " + head + rest;
+        String trHead = I18n.t(head);
+        String trRest = I18n.t(rest);
+        String all = "•  " + trHead + trRest;
         SpannableString ss = new SpannableString(all);
-        ss.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), 3, 3 + head.length(),
+        ss.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), 3, 3 + trHead.length(),
                 SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE);
         TextView t = ui.text("", Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
         t.setText(ss);

@@ -814,9 +814,12 @@ final class DashboardSheet {
     }
 
     private static TextView helpBullet(Ui ui, String boldHead, String rest) {
-        String all = "•  " + boldHead + rest;
+        // 标题与正文分开翻译：SpannableString 直接 setText，不会走 ui.text 的 I18n.t
+        String head = I18n.t(boldHead);
+        String body = I18n.t(rest);
+        String all = "•  " + head + body;
         SpannableString ss = new SpannableString(all);
-        ss.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), 3, 3 + boldHead.length(),
+        ss.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), 3, 3 + head.length(),
                 SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE);
         TextView t = ui.text("", Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
         t.setText(ss);

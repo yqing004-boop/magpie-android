@@ -4502,4 +4502,132 @@
     <string name="i18n_4499" formatted="false">"• Fixed the 403 error when importing plugins in dashboard mode while keeping other write operations read-only"</string>
     <string name="i18n_4500" formatted="false">"• Fixed Russian UI crowding and truncation, missing provider icons on Accounts, stale Routes error states, 0% remaining quota, auto check-in switches, and settings save issues"</string>
     <string name="i18n_4501" formatted="false">"• Reverted the experimental custom HTML theme package feature; removed the legacy Routes UI and some old animation approaches"</string>
+    <string name="i18n_4502" formatted="false">"Disabled"</string>
+    <string name="i18n_4503" formatted="false">"Connect to remote Magpie"</string>
+    <string name="i18n_4504" formatted="false">"View and manage Magpie on a computer, NAS, or server"</string>
+    <string name="i18n_4505" formatted="false">"When enabled, the phone does not start a local gateway or kernel; reads and writes go through the remote web API: "</string>
+    <string name="i18n_4506" formatted="false">"Provider, routing, masking, plugin, and other settings can be changed directly; only local-only features—restarting the local gateway, logs, backup, speed test, and local archiving—are unavailable."</string>
+    <string name="i18n_4507" formatted="false">"Remote connection"</string>
+    <string name="i18n_4508" formatted="false">"Magpie web address"</string>
+    <string name="i18n_4509" formatted="false">"http://192.168.1.5:3430 or https://domain"</string>
+    <string name="i18n_4510" formatted="false">"Paste a link with ?k= (fills address and key automatically)"</string>
+    <string name="i18n_4511" formatted="false">"Access key (k)"</string>
+    <string name="i18n_4512" formatted="false">"Save changes"</string>
+    <string name="i18n_4513" formatted="false">"Dashboard mode is on: saving reconnects to the new address and refreshes immediately without restarting the app."</string>
+    <string name="i18n_4514" formatted="false">"Saving stops the local gateway and switches smoothly to Dashboard mode without killing the app process."</string>
+    <string name="i18n_4515" formatted="false">"Enter the remote magpie address first"</string>
+    <string name="i18n_4516" formatted="false">"Connection succeeded; you can save"</string>
+    <string name="i18n_4517" formatted="false">" (key is wrong or changed; expand \"Connection help\" below)"</string>
+    <string name="i18n_4518" formatted="false">"Saved, connecting to the new address…"</string>
+    <string name="i18n_4519" formatted="false">"Switched to Dashboard mode"</string>
+    <string name="i18n_4520" formatted="false">"Data saving &amp; refresh"</string>
+    <string name="i18n_4521" formatted="false">"Use when NAT traversal or a Cloudflare tunnel is slow or saturates bandwidth; all changes here take effect immediately, with no save or restart."</string>
+    <string name="i18n_4522" formatted="false">"Download speed limit"</string>
+    <string name="i18n_4523" formatted="false">"Immediate"</string>
+    <string name="i18n_4524" formatted="false">"Caps the speed of each download so a few MB of usage data does not instantly saturate the tunnel."</string>
+    <string name="i18n_4525" formatted="false">"Unlimited"</string>
+    <string name="i18n_4526" formatted="false">"With a limit, large pages load slower but leave bandwidth for other connections through the tunnel."</string>
+    <string name="i18n_4527" formatted="false">"Low-frequency refresh"</string>
+    <string name="i18n_4528" formatted="false">"Auto-refresh goes from 40 s to 120 s; live routing switches from a 25 s long poll to a fetch every 10 s, reducing reconnect loops when the tunnel drops long connections."</string>
+    <string name="i18n_4529" formatted="false">"Overview default period"</string>
+    <string name="i18n_4530" formatted="false">"Default stats range for Overview. Shorter periods return less data and load faster; a period selected manually on Overview takes precedence."</string>
+    <string name="i18n_4531" formatted="false">"Connection history"</string>
+    <string name="i18n_4532" formatted="false">"Tap to switch connections; tap \"Edit\" to rename or delete"</string>
+    <string name="i18n_4533" formatted="false">"Edit"</string>
+    <string name="i18n_4534" formatted="false">"Connection details filled in; check them and tap \"Save\" to apply"</string>
+    <string name="i18n_4535" formatted="false">"Tapping a saved connection only fills the fields above; it does not switch or restart. Check them and tap \"Save changes\" to apply."</string>
+    <string name="i18n_4536" formatted="false">"Connection help: finding / pinning k"</string>
+    <string name="i18n_4537" formatted="false">"Tap to view detailed steps; collapsed by default to save space"</string>
+    <string name="i18n_4538" formatted="false">"Find k: "</string>
+    <string name="i18n_4539" formatted="false">"On the device running Magpie, check the startup log for a link like http://...:3430/?k=xxxx, "</string>
+    <string name="i18n_4540" formatted="false">"copy and paste the whole link; with Docker, check docker logs."</string>
+    <string name="i18n_4541" formatted="false">"Pin k: "</string>
+    <string name="i18n_4542" formatted="false">"k may change when Magpie restarts. Set the MAGPIE_WEB_KEY environment variable (at least 16 characters, "</string>
+    <string name="i18n_4543" formatted="false">"letters, digits, or - . _ ~) and restart to pin it."</string>
+    <string name="i18n_4544" formatted="false">"Cloudflare Tunnel / reverse proxy: "</string>
+    <string name="i18n_4545" formatted="false">"Enter https://your-domain (include https://). The app authenticates with the "</string>
+    <string name="i18n_4546" formatted="false">"Cookie issued by the server, so a port mismatch between 443 and 3430 no longer causes 401."</string>
+    <string name="i18n_4547" formatted="false">"401 tips: "</string>
+    <string name="i18n_4548" formatted="false">"Usually the key is wrong or the remote restarted with a new k; if the tunnel was just created, the first handshake may time out—tap \"Test connection\" to retry."</string>
+    <string name="i18n_4549" formatted="false">"Copy instructions for letting AI pin k"</string>
+    <string name="i18n_4550" formatted="false">"Expanded; tap to collapse"</string>
+    <string name="i18n_4551" formatted="false">"Turn off Dashboard mode (back to local gateway)"</string>
+    <string name="i18n_4552" formatted="false">"Switching back to the local gateway…"</string>
+    <string name="i18n_4553" formatted="false">"Edit connection"</string>
+    <string name="i18n_4554" formatted="false">"Connection name"</string>
+    <string name="i18n_4555" formatted="false">"Name this connection (optional)"</string>
+    <string name="i18n_4556" formatted="false">"The custom name is stored only on this phone to tell connections apart; it is not synced to the remote."</string>
+    <string name="i18n_4557" formatted="false">"Save name"</string>
+    <string name="i18n_4558" formatted="false">"Custom name cleared"</string>
+    <string name="i18n_4559" formatted="false">"Connection name saved"</string>
+    <string name="i18n_4560" formatted="false">"Delete this connection"</string>
+    <string name="i18n_4561" formatted="false">"Connection deleted"</string>
+    <string name="i18n_4562" formatted="false">"Welcome to Magpie"</string>
+    <string name="i18n_4563" formatted="false">"First time here? Choose how to run it"</string>
+    <string name="i18n_4564" formatted="false">"Local mode"</string>
+    <string name="i18n_4565" formatted="false">"Full features · gateway runs on this phone"</string>
+    <string name="i18n_4566" formatted="false">"Starts the Magpie gateway and kernel on this phone to provide an API for AI tools on the phone"</string>
+    <string name="i18n_4567" formatted="false">"All features: add/manage providers, routing, plugins, check-in, speed test, and usage archiving"</string>
+    <string name="i18n_4568" formatted="false">"Requires background keep-alive (notification, battery optimization exemption); uses more battery than Dashboard mode"</string>
+    <string name="i18n_4569" formatted="false">"Remote connection · read and manage remote Magpie"</string>
+    <string name="i18n_4570" formatted="false">"Does not run the gateway or kernel on this phone; saves battery and avoids heat"</string>
+    <string name="i18n_4571" formatted="false">"View and manage the remote side: usage, quotas, routing, context, and settings such as providers, masking, and plugins; works over LAN and tunnels (Cloudflare Tunnel, etc.)"</string>
+    <string name="i18n_4572" formatted="false">"These local-only features are unavailable in Dashboard mode: restart local gateway, logs, backup, speed test, local archiving"</string>
+    <string name="i18n_4573" formatted="false">"Next, enter the remote web address and key k"</string>
+    <string name="i18n_4574" formatted="false">"You can switch later anytime in Menu → Dashboard mode"</string>
+    <string name="i18n_4575" formatted="false">"Use Local mode, continue"</string>
+    <string name="i18n_4576" formatted="false">"Use Dashboard mode, continue"</string>
+    <string name="i18n_4577" formatted="false">"Recommended"</string>
+    <string name="i18n_4578" formatted="false">"Dashboard mode · go back to change mode"</string>
+    <string name="i18n_4579" formatted="false">"Enter the remote address and key"</string>
+    <string name="i18n_4580" formatted="false">"On success you go straight to the Dashboard home; the gateway is not started on this phone."</string>
+    <string name="i18n_4581" formatted="false">"Pasting a link with ?k= fills it automatically"</string>
+    <string name="i18n_4582" formatted="false">"Test first to confirm the address and k are correct"</string>
+    <string name="i18n_4583" formatted="false">"Where do I find these two values?"</string>
+    <string name="i18n_4584" formatted="false">"LAN computer/NAS: "</string>
+    <string name="i18n_4585" formatted="false">"Turn on \"LAN access\" in Magpie on that device; the startup log prints http://...:3430/?k=xxxx."</string>
+    <string name="i18n_4586" formatted="false">"NAT traversal (Cloudflare Tunnel, etc.): "</string>
+    <string name="i18n_4587" formatted="false">"Enter the tunnel domain, e.g. https://xxx.example.com, and the pinned remote k."</string>
+    <string name="i18n_4588" formatted="false">"How to pin k: "</string>
+    <string name="i18n_4589" formatted="false">"Set the MAGPIE_WEB_KEY environment variable on the host and restart; k will stay the same."</string>
+    <string name="i18n_4590" formatted="false">"Unstable tunnel? After entering Dashboard mode, open Menu → Dashboard mode to enable low-frequency refresh, download speed limit, and a lighter default period."</string>
+    <string name="i18n_4591" formatted="false">"Save and open Dashboard"</string>
+    <string name="i18n_4592" formatted="false">"Enter the remote Magpie address first"</string>
+    <string name="i18n_4593" formatted="false">"Connection succeeded; you can open Dashboard"</string>
+    <string name="i18n_4594" formatted="false">" (check the key or expand to retry)"</string>
+    <string name="i18n_4595" formatted="false">"Remote"</string>
+    <string name="i18n_4596" formatted="false">"This feature only works locally; unavailable in Dashboard mode"</string>
+    <string name="i18n_4597" formatted="false">"Remote gateway address not loaded yet; try again later"</string>
+    <string name="i18n_4598" formatted="false">"Failed to read remote gateway info"</string>
+    <string name="i18n_4599" formatted="false">"Remote gateway address and caller key"</string>
+    <string name="i18n_4600" formatted="false">"This is the remote Magpie gateway for this dashboard connection; the LAN key is for other devices connecting to the remote."</string>
+    <string name="i18n_4601" formatted="false">"Still not connected after automatic retries"</string>
+    <string name="i18n_4602" formatted="false">"Dashboard mode · Remote connection"</string>
+    <string name="i18n_4603" formatted="false">"Cannot reach remote Magpie right now"</string>
+    <string name="i18n_4604" formatted="false">"Connecting to remote Magpie…"</string>
+    <string name="i18n_4605" formatted="false">"The local gateway stays off; retry once the network is back"</string>
+    <string name="i18n_4606" formatted="false">"Local gateway not started; reading remote data"</string>
+    <string name="i18n_4607" formatted="false">"Current address"</string>
+    <string name="i18n_4608" formatted="false">"Reason: "</string>
+    <string name="i18n_4609" formatted="false">"Connection timed out or unreachable"</string>
+    <string name="i18n_4610" formatted="false">"Reconnect"</string>
+    <string name="i18n_4611" formatted="false">"Retry now"</string>
+    <string name="i18n_4612" formatted="false">"Edit address / key"</string>
+    <string name="i18n_4613" formatted="false">"Open this address in a browser"</string>
+    <string name="i18n_4614" formatted="false">"Quick checks"</string>
+    <string name="i18n_4615" formatted="false">"Check these if it won't connect"</string>
+    <string name="i18n_4616" formatted="false">"Use the right address format"</string>
+    <string name="i18n_4617" formatted="false">"On LAN use http://computer-IP:3430; for Cloudflare Tunnel domains use an address starting with https://."</string>
+    <string name="i18n_4618" formatted="false">"Networks must reach each other"</string>
+    <string name="i18n_4619" formatted="false">"LAN needs the same Wi-Fi and \"LAN access\" enabled on the remote; across the internet use Tailscale or a tunnel domain."</string>
+    <string name="i18n_4620" formatted="false">"Key k may have changed"</string>
+    <string name="i18n_4621" formatted="false">"k is regenerated after remote Magpie restarts; paste the new link in Dashboard settings and test the connection."</string>
+    <string name="i18n_4622" formatted="false">"The remote only returns a masked key; view the full key in remote Magpie"</string>
+    <string name="i18n_4623" formatted="false">"Dashboard (remote)"</string>
+    <string name="i18n_4624" formatted="false">"Dashboard mode does not start the gateway on this phone; it views and manages Magpie on a computer or elsewhere: edits apply directly to the remote, while restarting the local gateway, logs, backup, speed test, and local archiving are unavailable."</string>
+    <string name="i18n_4625" formatted="false">"This switch only affects the local gateway; unavailable in Dashboard mode"</string>
+    <string name="i18n_4626" formatted="false">"Connect to Magpie deployed on a computer or elsewhere: view data and edit remote settings; does not start the local gateway"</string>
+    <string name="i18n_4627" formatted="false">"Speed tests use the local gateway path and are not available in Dashboard mode. Turn off Dashboard mode and try again."</string>
+    <string name="i18n_4628" formatted="false">"Answer complete"</string>
+    <string name="i18n_4629" formatted="false">"Concurrency: "</string>
 </resources>
