@@ -716,16 +716,22 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
              */
             @android.webkit.JavascriptInterface
             public void openView(final String view) {
-                if (!bridgeAllowed()) {
-                    return;
-                }
                 final String v = sanitizeView(view);
                 if (v == null || v.isEmpty()) {
                     return;
                 }
+                // JavaScriptInterface runs on WebView's private bridge thread.
+                // bridgeAllowed() calls WebView.getUrl(), which is UI-thread-only;
+                // doing it here throws and the helper's catch makes every request
+                // silently look unauthorized. Validate only after posting to UI.
+                Log.i(TAG, "收到网页切视图桥请求: " + v);
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
+                        if (!bridgeAllowed()) {
+                            Log.w(TAG, "忽略非内部页的网页切视图请求: " + v);
+                            return;
+                        }
                         Log.i(TAG, "网页请求切视图: " + v);
                         openViewFromWeb(v);
                     }
@@ -734,15 +740,13 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
 
             @android.webkit.JavascriptInterface
             public void openE2SciLogin() {
-                // 桥方法必须自己校验来源：只看顶层 URL 不够，而且这个
-                // 方法原来一个校验都没有 —— 任何被当内部页加载的页面
-                // 都能借此拉起登录窗（S19）。
-                if (!bridgeAllowed()) {
-                    return;
-                }
+                // 与 openView 一样：先切到 UI 线程，再读取 WebView.getUrl() 做来源校验。
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
+                        if (!bridgeAllowed()) {
+                            return;
+                        }
                         openE2SciLoginFromWeb();
                     }
                 });
