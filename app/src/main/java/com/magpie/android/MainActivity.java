@@ -738,6 +738,21 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 });
             }
 
+            /** 悬浮球「退出后台」：回到 App 原生界面（NativeHome），不是退出 App。 */
+            @android.webkit.JavascriptInterface
+            public void exitConsole() {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!bridgeAllowed()) {
+                            return;
+                        }
+                        Log.i(TAG, "网页请求退出后台，回原生界面");
+                        leaveConsole();
+                    }
+                });
+            }
+
             @android.webkit.JavascriptInterface
             public void openE2SciLogin() {
                 // 与 openView 一样：先切到 UI 线程，再读取 WebView.getUrl() 做来源校验。
@@ -1218,11 +1233,49 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
         if (web == null) {
             return;
         }
-        final String t1 = I18n.t("菜单");
-        final String s1 = I18n.t("控制后台 · 设置 · 关于");
-        final String t2 = I18n.t("插件");
-        final String s2 = I18n.t("直接跳到网页插件页");
         final String label = I18n.t("菜单");
+        // 快捷菜单：第一项回原生界面，其余是网页里的七个页面（与侧边栏勾选的
+        // 那七项一致）。文字跟随 App 语言，view 名必须是网页自己的 data-view。
+        final String[][] items = {
+                {"exit", I18n.t("退出后台")},
+                {"providers", I18n.t("供应商")},
+                {"routing", I18n.t("路由")},
+                {"groups", I18n.t("路由组")},
+                {"gateway", I18n.t("网关")},
+                {"usage", I18n.t("用量")},
+                {"masking", I18n.t("脱敏")},
+                {"plugins", I18n.t("插件")},
+        };
+        final String[] iconPaths = {
+                // 退出：门 + 向左箭头
+                "M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10",
+                // 供应商：两条横线 + 两个圆点
+                "M4 8h16M4 16h16M9 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4M15 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4",
+                // 路由：三根柱
+                "M5 19V9M12 19V5M19 19v-7",
+                // 路由组：四宫格 + 加号
+                "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6",
+                // 网关：两层机架
+                "M3 4h18v7H3zM3 13h18v7H3zM7 7.5h.01M7 16.5h.01",
+                // 用量：坐标 + 柱状
+                "M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6",
+                // 脱敏：眼睛
+                "M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6zM12 9.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2",
+                // 插件：拼图块
+                "M10 4h4v3a2 2 0 0 0 4 0V4h2v16H4v-4h2a2 2 0 0 0 0-4H4V4z",
+        };
+        StringBuilder itemsJs = new StringBuilder("var ITEMS=[");
+        for (int i = 0; i < items.length; i++) {
+            if (i > 0) {
+                itemsJs.append(',');
+            }
+            itemsJs.append("{v:").append(jsStr(items[i][0]))
+                    .append(",t:").append(jsStr(items[i][1]))
+                    .append(",p:").append(jsStr(iconPaths[i]))
+                    .append(",exit:").append("exit".equals(items[i][0]) ? "1" : "0")
+                    .append('}');
+        }
+        itemsJs.append("];");
         StringBuilder js = new StringBuilder(4096);
         js.append("(function(){")
                 .append("var OLD=document.getElementById('magpie-orb');")
@@ -1272,32 +1325,36 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 .append("document.body.appendChild(b);")
                 // 菜单卡片
                 .append("var m=document.createElement('div');m.id='magpie-orb-menu';")
-                .append("m.style.cssText='position:fixed;z-index:2147483647;min-width:200px;max-width:76vw;")
+                .append("m.style.cssText='position:fixed;z-index:2147483647;min-width:212px;max-width:76vw;")
                 .append("border-radius:16px;overflow:hidden;background:'+cardBg+';border:1px solid '+cardBd+';")
-                .append("box-shadow:0 18px 40px rgba(30,40,80,.24),0 2px 6px rgba(0,0,0,.06);display:none';")
-                .append("function row(iconBg,iconFg,iconTxt,title,sub,cb){")
+                .append("box-shadow:0 18px 40px rgba(30,40,80,.24),0 2px 6px rgba(0,0,0,.06);")
+                .append("display:none;max-height:'+Math.max(220,innerHeight-140)+'px;overflow-y:auto;")
+                .append("-webkit-overflow-scrolling:touch';")
+                .append(itemsJs)
+                .append("function row(it){")
                 .append("var r=document.createElement('div');")
-                .append("r.style.cssText='display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;")
+                .append("r.style.cssText='display:flex;align-items:center;gap:12px;padding:12px 15px;cursor:pointer;")
                 .append("-webkit-tap-highlight-color:transparent';")
+                .append("var fg=it.exit?'#d64545':(dark?'#aab3c4':'#5a6478');")
+                .append("var bg=it.exit?(dark?'rgba(214,69,69,.16)':'#fdeeee'):(dark?'rgba(255,255,255,.07)':'#f1f4fa');")
                 .append("var ic=document.createElement('div');")
-                .append("ic.textContent=iconTxt;")
-                .append("ic.style.cssText='width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:flex;")
-                .append("align-items:center;justify-content:center;font:600 15px/1 -apple-system,system-ui,sans-serif;")
-                .append("background:'+iconBg+';color:'+iconFg+';';")
-                .append("var tx=document.createElement('div');tx.style.cssText='min-width:0';")
-                .append("var t1=document.createElement('div');t1.textContent=title;")
-                .append("t1.style.cssText='font:600 15px/1.25 -apple-system,system-ui,sans-serif;color:'+ink;")
-                .append("var t2=document.createElement('div');t2.textContent=sub;")
-                .append("t2.style.cssText='margin-top:2px;font:400 11.5px/1.35 -apple-system,system-ui,sans-serif;color:'+ink2;")
-                .append("tx.appendChild(t1);tx.appendChild(t2);r.appendChild(ic);r.appendChild(tx);")
-                .append("r.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();hide();cb();});")
+                .append("ic.style.cssText='width:32px;height:32px;border-radius:10px;flex:0 0 auto;display:flex;")
+                .append("align-items:center;justify-content:center;background:'+bg+';color:'+fg+';';")
+                .append("ic.innerHTML='<svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\"")
+                .append(" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"")
+                .append(" stroke-linejoin=\"round\"><path d=\"'+it.p+'\"/></svg>';")
+                .append("var tx=document.createElement('div');tx.textContent=it.t;")
+                .append("tx.style.cssText='min-width:0;font:500 15px/1.3 -apple-system,system-ui,sans-serif;color:'")
+                .append("+(it.exit?'#d64545':ink)+';';")
+                .append("r.appendChild(ic);r.appendChild(tx);")
+                .append("r.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();hide();")
+                .append("try{if(it.exit){MagpieAndroid.exitConsole();}else{MagpieAndroid.openView(it.v);}}catch(_){}});")
                 .append("return r;}")
-                .append("m.appendChild(row(dark?'rgba(90,140,255,.20)':'#eef3ff','#2f6bff','\\u2630',")
-                .append(jsStr(t1)).append(',').append(jsStr(s1))
-                .append(",function(){try{MagpieAndroid.openNativeMenu();}catch(_){}}));")
-                .append("m.appendChild(row(dark?'rgba(24,190,130,.20)':'#e9f8f1','#12a06a','\\u25a3',")
-                .append(jsStr(t2)).append(',').append(jsStr(s2))
-                .append(",function(){try{MagpieAndroid.openView('plugins');}catch(_){}}));")
+                .append("function sep(){var d=document.createElement('div');")
+                .append("d.style.cssText='height:1px;margin:5px 14px;background:'")
+                .append("+(dark?'rgba(255,255,255,.10)':'rgba(0,0,0,.06)');return d;}")
+                .append("for(var i=0;i<ITEMS.length;i++){m.appendChild(row(ITEMS[i]));")
+                .append("if(i===0)m.appendChild(sep());}")
                 .append("document.body.appendChild(m);")
                 .append("function hide(){m.style.display='none';}")
                 .append("function place(){m.style.display='block';")
@@ -1542,6 +1599,23 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
             MenuSheet.show(this, new Ui(this), this);
         } catch (Throwable ignored) {
         }
+    }
+
+    /**
+     * 从控制后台回到 App 原生界面。
+     *
+     * <p>NativeHome 是 singleTask，用 REORDER_TO_FRONT 把已有实例带到前台，
+     * 不会新建第二个首页；它不在栈上时（极少数从通知直开的情况）也能正常打开。
+     */
+    private void leaveConsole() {
+        try {
+            Intent i = new Intent(this, NativeHome.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+            startActivity(i);
+        } catch (Throwable t) {
+            Log.w(TAG, "回到原生界面失败", t);
+        }
+        finish();
     }
 
     /** MenuSheet.Host：优先把动作交给存活的 NativeHome 实例；没有就带 extra 拉起它执行。 */
@@ -2188,6 +2262,8 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
             case "providers": return new String[]{"供应商", "Providers"};
             case "usage": return new String[]{"用量", "Usage"};
             case "routing": return new String[]{"路由", "Routing"};
+            case "groups": return new String[]{"路由组", "Routing groups"};
+            case "gateway": return new String[]{"网关", "Gateway"};
             case "masking": return new String[]{"脱敏", "Masking"};
             default: return new String[]{want};
         }

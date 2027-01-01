@@ -4645,4 +4645,5 @@
     <string name="i18n_4642" formatted="false">"내장 bun 버전 커널을 0.1.8185로 업데이트했습니다"</string>
     <string name="i18n_4643" formatted="false">"콘솔 · 설정 · 정보"</string>
     <string name="i18n_4644" formatted="false">"플러그인 페이지로 바로 이동"</string>
+    <string name="i18n_4645" formatted="false">"콘솔 나가기"</string>
 </resources>

@@ -4732,6 +4732,7 @@ final class I18nCatalog {
         m.put("• 内置 bun 版内核更新到 0.1.8185", R.string.i18n_4642);
         m.put("控制后台 · 设置 · 关于", R.string.i18n_4643);
         m.put("直接跳到网页插件页", R.string.i18n_4644);
+        m.put("退出后台", R.string.i18n_4645);
     }
 
     /** Phrase fallback table for concatenated dynamic strings, per language. */
@@ -9460,6 +9461,7 @@ final class I18nCatalog {
         m.put("• 内置 bun 版内核更新到 0.1.8185", "Bundled-bun build kernel updated to 0.1.8185");
         m.put("控制后台 · 设置 · 关于", "Console · Settings · About");
         m.put("直接跳到网页插件页", "Jump straight to the plugins page");
+        m.put("退出后台", "Leave console");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -14219,6 +14221,7 @@ final class I18nCatalog {
         m.put("• 内置 bun 版内核更新到 0.1.8185", "Ядро версии со встроенным bun обновлено до 0.1.8185");
         m.put("控制后台 · 设置 · 关于", "Консоль · Настройки · О программе");
         m.put("直接跳到网页插件页", "Сразу перейти к странице плагинов");
+        m.put("退出后台", "Выйти из консоли");
         m.put("设备码：", "Код устройства: ");
         m.put("…（说明过长已截断）", "… (описание слишком длинное, сокращено)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "Перед восстановлением автоматически создаётся резервная копия текущего состояния; восстановление сначала останавливает шлюз и запускает его снова по завершении. Продолжить?");
@@ -18978,6 +18981,7 @@ final class I18nCatalog {
         m.put("• 内置 bun 版内核更新到 0.1.8185", "내장 bun 버전 커널을 0.1.8185로 업데이트했습니다");
         m.put("控制后台 · 设置 · 关于", "콘솔 · 설정 · 정보");
         m.put("直接跳到网页插件页", "플러그인 페이지로 바로 이동");
+        m.put("退出后台", "콘솔 나가기");
         m.put("设备码：", "\n기기 코드: ");
         m.put("…（说明过长已截断）", "\n…(설명이 너무 길어 잘렸습니다)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "\n복원 전에 현재 상태를 자동으로 백업하며, 복원 시 게이트웨이를 먼저 중지하고 완료 후 자동으로 재시작합니다. 계속할까요?");

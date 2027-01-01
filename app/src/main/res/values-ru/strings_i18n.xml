@@ -4645,4 +4645,5 @@
     <string name="i18n_4642" formatted="false">"Ядро версии со встроенным bun обновлено до 0.1.8185"</string>
     <string name="i18n_4643" formatted="false">"Консоль · Настройки · О программе"</string>
     <string name="i18n_4644" formatted="false">"Сразу перейти к странице плагинов"</string>
+    <string name="i18n_4645" formatted="false">"Выйти из консоли"</string>
 </resources>
