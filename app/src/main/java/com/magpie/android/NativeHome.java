@@ -469,6 +469,9 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         // 版本更新弹窗 / 保活引导 / 两个自动检查：统一串行队列，一次只弹一个。
         // 之前 1-6 秒内分别调度，Dialog 不会 pause Activity，resumed 检查不能阻止
         // 后续弹窗盖上来。现在按优先级排队，等上一个 dismiss 再弹下一个。
+        // 更新说明排最前，且本地 / 看板模式都弹（队列是串行的，放后面会被
+        // 其它启动任务依次累加到二三十秒后才出现）。
+        LaunchQueue.enqueue(this, launchWhatsNew, 1200);
         if (!dashboard) {
             try {
                 RunHealth.onLaunch(this);
@@ -483,10 +486,6 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
             LaunchQueue.enqueue(this, launchAutoCheck, 4000);
             LaunchQueue.enqueue(this, launchShellCheck, 6000);
         }
-        // 更新说明在本地模式和看板模式都要弹一次（以前写在 !dashboard 分支里，
-        // 切到看板模式后升级就再也看不到更新介绍）。
-        LaunchQueue.enqueue(this, launchWhatsNew, 1200);
-
         // 若这次重建来自切主题：新内容从透明淡入，把重建卡顿藏成一次渐变
         ThemeSwitch.fadeInIfPending(this);
 
