@@ -1366,6 +1366,8 @@ final class NativePageOverview extends NativePage {
                 MagpieApi.Result ck = MagpieApi.get(host, "/api/caller-keys", 3000, 6000);
                 JSONArray arr = ck != null && ck.ok() ? ck.array() : null;
                 if (arr != null) {
+                    String lanKeyIdFound = "";
+                    String masked = "";
                     for (int i = 0; i < arr.length(); i++) {
                         JSONObject k = arr.optJSONObject(i);
                         if (k == null) {
@@ -1380,6 +1382,28 @@ final class NativePageOverview extends NativePage {
                                 dashLanSecret = sec;
                                 break;
                             }
+                            // 远端列表接口只回掩码（masked），完整密钥要另调 copy-key
+                            lanKeyIdFound = k.optString("id", "");
+                            masked = k.optString("masked", "");
+                            break;
+                        }
+                    }
+                    if (dashLanSecret.isEmpty() && !lanKeyIdFound.isEmpty()) {
+                        // 与大写前端一致：POST /api/caller-keys/copy-key {"key": id} 返回完整 secret
+                        JSONObject body = new JSONObject();
+                        try {
+                            body.put("key", lanKeyIdFound);
+                            MagpieApi.Result cp = MagpieApi.post(host,
+                                    "/api/caller-keys/copy-key", body.toString(), 8000);
+                            JSONObject cj = cp != null && cp.ok() ? cp.json() : null;
+                            String sec = cj == null ? "" : cj.optString("secret", "");
+                            if (!sec.isEmpty() && !sec.startsWith("sk-magpie-revoked-")) {
+                                dashLanSecret = sec;
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                        if (dashLanSecret.isEmpty()) {
+                            dashLanSecret = masked;
                         }
                     }
                 }
@@ -1404,6 +1428,10 @@ final class NativePageOverview extends NativePage {
     /** 局域网密钥显示文本：默认只露前缀 + 圆点遮罩，点小眼睛才展开完整密钥。 */
     private String lanKeyDisplayText() {
         String raw = lanKeyText();
+        // 远端只给掩码时（sk-magpie-key-…xxxx）直接原样显示，别再二次遮罩
+        if (raw != null && (raw.contains("…") || raw.contains("••") || raw.contains("..."))) {
+            return raw;
+        }
         if (raw != null && raw.startsWith("sk-") && raw.length() > 16 && !gwLanKeyShown) {
             return raw.substring(0, 12) + "••••••••••••";
         }
@@ -1416,8 +1444,17 @@ final class NativePageOverview extends NativePage {
     }
 
     private void copyRealLanKey() {
-        if (lanSecret != null && !lanSecret.isEmpty()) {
-            copySensitive(lanSecret);
+        boolean dash = Prefs.dashboardActive(host);
+        String sec = dash ? dashLanSecret : lanSecret;
+        if (sec != null && !sec.isEmpty()) {
+            if (sec.contains("…") || sec.contains("••")) {
+                // 远端只有掩码：复制掩码并提示真实密钥需去远端查看
+                Clip.sensitive(host, "magpie", sec);
+                I18n.toast(host, "远端只返回掩码密钥，完整密钥请在远端 Magpie 查看",
+                        android.widget.Toast.LENGTH_LONG).show();
+            } else {
+                copySensitive(sec);
+            }
         } else {
             host.toastPublic(lanKeyText());
         }
@@ -1543,11 +1580,16 @@ final class NativePageOverview extends NativePage {
                     copy(lanUrl);
                 }
             }));
+            final String dashKeyFull = dashLanSecret == null ? "" : dashLanSecret;
             final String lanKey = !dashInfoLoaded ? "读取中…"
-                    : (dashLanOn ? (dashLanSecret.isEmpty() ? "未设置" : dashLanSecret) : "未开启");
+                    : (dashLanOn ? (dashKeyFull.isEmpty() ? "未设置"
+                    : (dashKeyFull.contains("…") || dashKeyFull.contains("••")
+                    ? dashKeyFull
+                    : (dashKeyFull.startsWith("sk-") && dashKeyFull.length() > 16
+                    ? dashKeyFull.substring(0, 12) + "••••••••••••" : dashKeyFull))) : "未开启");
             card.addView(kv("局域网密钥", lanKey, () -> {
-                if (lanKey.startsWith("sk-")) {
-                    copySensitive(lanKey);
+                if (dashKeyFull.startsWith("sk-")) {
+                    copySensitive(dashKeyFull);
                 }
             }));
             TextView note = ui.text("看板模式不启动手机上的网关，远程查看并管理电脑或别处部署的 Magpie：配置写入直接作用到远端；重启本机网关、日志、备份、测速、本地归档不可用。",

@@ -2870,8 +2870,17 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     }
 
     private void copyGateway() {
-        String url = "http://" + Prefs.browserHost(this) + ":"
-                + GatewayService.gatewayPort(this) + "/v1";
+        String url;
+        if (dashboard) {
+            url = dashGatewayCopyUrl;
+            if (url == null || url.isEmpty()) {
+                toast("远端网关地址还没读到，稍后再试");
+                return;
+            }
+        } else {
+            url = "http://" + Prefs.browserHost(this) + ":"
+                    + GatewayService.gatewayPort(this) + "/v1";
+        }
         ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         if (cm != null) {
             cm.setPrimaryClip(ClipData.newPlainText("magpie", url));
@@ -2879,22 +2888,117 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         toast("已复制 " + url);
     }
 
+    /** 看板模式：从远端 /api/state 与 /api/caller-keys 读网关地址和局域网密钥，用于顶栏网关弹窗。 */
+    private volatile String dashGatewayCopyUrl = "";
+
     /**
      * 点顶栏地址胶囊弹出的网关信息卡：本机地址 + 密钥掩码，
      * 三个按钮：复制密钥 / 关闭 / 复制网关。
      */
     private void showGatewayDialog() {
         if (dashboard) {
-            DashboardSheet.show(this, ui, this::runMenuAction);
+            new Thread(() -> {
+                String err = null;
+                String secret = "";
+                String gwUrl = "";
+                String base = MagpieApi.base(this);
+                try {
+                    String remoteHost = "";
+                    int remotePort = 0;
+                    try {
+                        java.net.URI u = java.net.URI.create(base);
+                        remoteHost = u.getHost() == null ? "" : u.getHost();
+                        remotePort = u.getPort();
+                    } catch (Throwable ignored) {
+                    }
+                    MagpieApi.Result st = MagpieApi.stateLast(this, 5000);
+                    JSONObject s = st != null && st.ok() ? st.json() : null;
+                    if (s == null) {
+                        err = st != null && st.error != null && !st.error.isEmpty()
+                                ? st.error : "读取远端网关信息失败";
+                    } else {
+                        JSONObject settings = s.optJSONObject("settings");
+                        boolean lanOn = settings != null && settings.optBoolean("lan", false);
+                        String lanKeyId = settings == null ? "" : settings.optString("lanKeyId", "");
+                        String gw = s.optString("gateway", "");
+                        int gwPort = 0;
+                        try {
+                            gwPort = java.net.URI.create(gw).getPort();
+                        } catch (Throwable ignored) {
+                        }
+                        if (gwPort <= 0) {
+                            gwPort = remotePort > 0 ? Math.max(1, remotePort - 5) : 3425;
+                        }
+                        if (!remoteHost.isEmpty()) {
+                            gwUrl = "http://" + remoteHost + ":" + gwPort + "/v1";
+                        }
+                        if (lanOn) {
+                            MagpieApi.Result ck = MagpieApi.get(this, "/api/caller-keys", 3000, 6000);
+                            JSONArray arr = ck != null && ck.ok() ? ck.array() : null;
+                            if (arr != null) {
+                                String keyId = "";
+                                String masked = "";
+                                for (int i = 0; i < arr.length(); i++) {
+                                    JSONObject k = arr.optJSONObject(i);
+                                    if (k == null) {
+                                        continue;
+                                    }
+                                    boolean def = (lanKeyId != null && !lanKeyId.isEmpty()
+                                            && lanKeyId.equals(k.optString("id", "")))
+                                            || k.optBoolean("lan", false);
+                                    if (def && !k.optBoolean("off", false)) {
+                                        keyId = k.optString("id", "");
+                                        masked = k.optString("masked", "");
+                                        break;
+                                    }
+                                }
+                                if (!keyId.isEmpty()) {
+                                    try {
+                                        JSONObject body = new JSONObject();
+                                        body.put("key", keyId);
+                                        MagpieApi.Result cp = MagpieApi.post(this,
+                                                "/api/caller-keys/copy-key", body.toString(), 8000);
+                                        JSONObject cj = cp != null && cp.ok() ? cp.json() : null;
+                                        String sec = cj == null ? "" : cj.optString("secret", "");
+                                        if (!sec.isEmpty() && !sec.startsWith("sk-magpie-revoked-")) {
+                                            secret = sec;
+                                        }
+                                    } catch (Throwable ignored) {
+                                    }
+                                }
+                                if (secret.isEmpty()) {
+                                    secret = masked;
+                                }
+                            }
+                        }
+                    }
+                } catch (Throwable t) {
+                    err = t.getMessage() == null ? t.toString() : t.getMessage();
+                }
+                final String fGw = gwUrl;
+                final String fSec = secret;
+                final String fErr = err;
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    if (fGw.equals("")) {
+                        toast(fErr == null || fErr.isEmpty() ? "读取远端网关信息失败" : fErr);
+                        return;
+                    }
+                    dashGatewayCopyUrl = fGw;
+                    buildGatewayDialog(fGw, fSec, true);
+                });
+            }, "dash-gateway-info").start();
             return;
         }
         final String url = "http://" + Prefs.browserHost(this) + ":"
                 + GatewayService.gatewayPort(this) + "/v1";
         // 读局域网密钥是磁盘 IO：放后台读，回到主线程再弹窗（别在主线程读文件卡顿）。
-        LanInfo.lanSecretAsync(this, secret -> buildGatewayDialog(url, secret));
+        LanInfo.lanSecretAsync(this, secret -> buildGatewayDialog(url, secret, false));
     }
 
-    private void buildGatewayDialog(String url, final String secret) {
+    private void buildGatewayDialog(String url, final String secret, boolean remote) {
         if (isFinishing() || isDestroyed()) {
             return;
         }
@@ -2922,7 +3026,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
             }, null};
         }
 
-        Dlg.show(this, ui, "网关信息", "本机网关地址与调用密钥",
+        Dlg.show(this, ui, "网关信息", remote ? "远端网关地址与调用密钥" : "本机网关地址与调用密钥",
                 body -> {
                     TextView l1 = ui.text("网关地址", 12f, M3.ON_SURFACE_VARIANT, true);
                     body.addView(l1);
@@ -2949,7 +3053,9 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                         body.addView(none, ui.matchWrap(8));
                     }
 
-                    TextView tip = ui.text("本机调用不需要密钥（Authorization 填任意值，如 magpie）。",
+                    TextView tip = ui.text(remote
+                                    ? "这是看板连接的远端 Magpie 网关；局域网密钥用于其它设备连远端。"
+                                    : "本机调用不需要密钥（Authorization 填任意值，如 magpie）。",
                             11.5f, M3.ON_SURFACE_VARIANT, false);
                     tip.setLineSpacing(ui.dp(2), 1f);
                     body.addView(tip, ui.matchWrap(12));
