@@ -1282,7 +1282,7 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 .append("if(OLD&&OLD.parentNode)OLD.parentNode.removeChild(OLD);")
                 .append("var OLD2=document.getElementById('magpie-orb-menu');")
                 .append("if(OLD2&&OLD2.parentNode)OLD2.parentNode.removeChild(OLD2);")
-                .append("var S=56,M=8,SK='magpieOrbSide',TK='magpieOrbTop';")
+                .append("var S=44,M=8,SK='magpieOrbSide',TK='magpieOrbTop';")
                 // 深色网页给深色材质，浅色给白色毛玻璃
                 .append("var dark=false;")
                 .append("try{dark=matchMedia('(prefers-color-scheme: dark)').matches;}catch(_){}")
@@ -1316,11 +1316,11 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 .append("try{logo=document.querySelector('header.top .brand svg,header.top .brand img,.brand svg,.brand img');}")
                 .append("catch(_){}")
                 .append("if(logo){logo=logo.cloneNode(true);logo.style.pointerEvents='none';")
-                .append("if(logo.tagName&&logo.tagName.toLowerCase()==='svg'){logo.setAttribute('width','26');logo.setAttribute('height','26');}")
-                .append("else{logo.style.width='26px';logo.style.height='26px';logo.style.objectFit='contain';}")
+                .append("if(logo.tagName&&logo.tagName.toLowerCase()==='svg'){logo.setAttribute('width','20');logo.setAttribute('height','20');}")
+                .append("else{logo.style.width='20px';logo.style.height='20px';logo.style.objectFit='contain';}")
                 .append("b.appendChild(logo);}")
                 .append("else{var tx0=document.createElement('span');tx0.textContent='M';")
-                .append("tx0.style.cssText='font:600 20px/1 -apple-system,system-ui,sans-serif;color:'+ink+';pointer-events:none';")
+                .append("tx0.style.cssText='font:600 16px/1 -apple-system,system-ui,sans-serif;color:'+ink+';pointer-events:none';")
                 .append("b.appendChild(tx0);}")
                 .append("document.body.appendChild(b);")
                 // 菜单卡片
