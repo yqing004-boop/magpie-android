@@ -726,7 +726,8 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        startViewJump(v);
+                        Log.i(TAG, "网页请求切视图: " + v);
+                        openViewFromWeb(v);
                     }
                 });
             }
@@ -2023,6 +2024,64 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
         }
     }
 
+    /**
+     * 悬浮球「插件」：先在网页内切视图，切不过去就按 URL 重新进目标页。
+     *
+     * <p>网页里的导航是弹出式分组菜单，脚本点不到时不会有任何反应（用户实测
+     * 「点了没动」），所以这里加一层兜底：1.2 秒后确认目标视图是否真的显示，
+     * 不是就 {@code loadUrl(withView(...))} —— 和原生「插件」胶囊走同一条路。
+     */
+    private void openViewFromWeb(final String want) {
+        if (web == null || want == null || want.isEmpty()) {
+            return;
+        }
+        startViewJump(want);
+        ui.postDelayed(() -> {
+            // 这里不能按 jumpGen 提前退出：网页内一旦「校验通过」，重试循环会
+            // 自己加代并取消任务，代次变了但目标页可能根本没打开。
+            if (web == null || isFinishing() || isDestroyed()) {
+                return;
+            }
+            try {
+                web.evaluateJavascript(viewVisibleJs(want), value -> {
+                    if (isJsTrue(value)) {
+                        return;
+                    }
+                    if (web == null || isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    Log.i(TAG, "页面内跳转未生效，改用 URL 直达 " + want);
+                    try {
+                        // 停掉剩下的页面内重试，别在新页面上继续乱点
+                        jumpGen++;
+                        cancelJumpTasks();
+                        loaded = false;
+                        web.loadUrl(withView(MainActivity.this, want));
+                    } catch (Throwable ignored) {
+                    }
+                });
+            } catch (Throwable ignored) {
+            }
+        }, 1200);
+    }
+
+    /** 目标视图是否已经显示（导航高亮 / 内容标题两种判断，宽松一点）。 */
+    private static String viewVisibleJs(String want) {
+        String[] texts = textsFor(want);
+        return "(function(){try{"
+                + "var want=" + jsStr(want) + ";var txt=" + jsStrArray(texts) + ";"
+                + "var els=document.querySelectorAll('[data-view],[data-page],[data-plugin-page]');"
+                + "for(var i=0;i<els.length;i++){var el=els[i];"
+                + "var v=el.getAttribute('data-view')||el.getAttribute('data-page')||el.getAttribute('data-plugin-page');"
+                + "if(v!==want)continue;"
+                + "var c=' '+(el.className||'')+' ';"
+                + "if(c.indexOf(' on ')>=0||c.indexOf(' active ')>=0||c.indexOf(' sel ')>=0||c.indexOf(' current ')>=0)return true;}"
+                + "var hs=document.querySelectorAll('h1,h2,.page-title,.view-title,.title');"
+                + "for(var j=0;j<hs.length;j++){var t=(hs[j].textContent||'').trim();"
+                + "for(var k=0;k<txt.length;k++){if(t===txt[k])return true;}}"
+                + "return false;}catch(e){return false;}})();";
+    }
+
     /** 一次尝试：先执行「hash + data-view 点击 + 文字匹配」的 JS，320ms 后再校验是否到位。 */
     private void attemptJump(final int gen, final String want, final String[] texts,
                              final int attempt) {
@@ -2091,23 +2150,43 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
         }
     }
 
-    /** 执行动作的 JS：hash → data-view 点击/展开更多 → 文字匹配。 */
+    /**
+     * 执行动作的 JS：可见的 data-view 项 → 可见的同名文字项 → 打开「更多」等下一轮。
+     *
+     * <p>要点是**只点看得见的元素**：导航是弹出式分组菜单，收起时里面的
+     * 「插件」按钮虽然存在但看不见，直接 click 不会有任何反应；而每轮都无脑
+     * 点「更多」又会把已经展开的菜单重新收起来，来回抖。
+     */
     private static String jumpActionJs(String want, String[] texts) {
         return "(function(){\n"
                 + "var want=" + jsStr(want) + ";\n"
                 + "var txt=" + jsStrArray(texts) + ";\n"
+                + "function norm(s){ return String(s==null?'':s).replace(/\\s+/g,' ').trim(); }\n"
+                + "function seen(el){ try{ return !!(el.offsetWidth||el.offsetHeight"
+                + "||el.getClientRects().length); }catch(e){ return false; } }\n"
+                + "function hit(el){ var s=norm(el.textContent);\n"
+                + "  for(var k=0;k<txt.length;k++){ if(s===txt[k]) return true; } return false; }\n"
+                // ① 带 view 标识且可见
+                + "var bs=document.querySelectorAll('[data-view],[data-page],[data-nav],[data-tab]');\n"
+                + "for(var i=0;i<bs.length;i++){ var el=bs[i];\n"
+                + "  var v=el.getAttribute('data-view')||el.getAttribute('data-page')"
+                + "||el.getAttribute('data-nav')||el.getAttribute('data-tab');\n"
+                + "  if(v===want&&seen(el)){ try{el.click();return true;}catch(e){} } }\n"
+                // ② 看得见的同名按钮（菜单已展开时命中）
+                + "var all=document.querySelectorAll('button,a,[role=button],li,.nav-item,.menu-item');\n"
+                + "for(var i=0;i<all.length;i++){ if(seen(all[i])&&hit(all[i])){"
+                + "try{all[i].click();return true;}catch(e){} } }\n"
+                // ③ 还没展开：点「更多」把菜单打开，下一轮再来找
+                + "var moreSel='.nav-more,[data-view=\"more\"],[data-more],#nav .nav-more';\n"
+                + "var ms=document.querySelectorAll(moreSel);\n"
+                + "for(var i=0;i<ms.length;i++){ if(seen(ms[i])){ try{ms[i].click();return true;}catch(e){} } }\n"
+                + "var mb=document.querySelectorAll('button,a,[role=button]');\n"
+                + "for(var i=0;i<mb.length;i++){ if(!seen(mb[i])) continue; var s=norm(mb[i].textContent);\n"
+                + "  if(s==='更多'||s==='More'||s==='more'){ try{mb[i].click();return true;}catch(e){} } }\n"
+                // ④ 最后才动 hash（有些页面靠它路由）
                 + "try{ if(location.hash!=='#view='+want){ location.hash='view='+want;\n"
                 + "  try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(e){}\n"
                 + "} }catch(e){}\n"
-                + "var found=false;\n"
-                + "var bs=document.querySelectorAll('[data-view]');\n"
-                + "for(var i=0;i<bs.length;i++){ if(bs[i].getAttribute('data-view')===want){\n"
-                + "  try{bs[i].click();found=true;}catch(e){} break; } }\n"
-                + "if(!found){ var more=document.querySelector('#nav .nav-more')||document.querySelector('#nav [data-more]');\n"
-                + "  if(more){ try{more.click();}catch(e){} } }\n"
-                + "var all=document.querySelectorAll('button, a, [role=button]');\n"
-                + "for(var i=0;i<all.length;i++){ var s=(all[i].textContent||'').trim();\n"
-                + "  for(var k=0;k<txt.length;k++){ if(s===txt[k]){ try{all[i].click();}catch(e){} } } }\n"
                 + "return true;\n"
                 + "})();";
     }
@@ -2127,7 +2206,8 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 + "var heads=document.querySelectorAll('h1,h2,h3,[role=heading]');\n"
                 + "for(var i=0;i<heads.length;i++){ var s=(heads[i].textContent||'').trim();\n"
                 + "  for(var k=0;k<txt.length;k++){ if(s===txt[k]) return true; } }\n"
-                + "if(location.hash.indexOf('view='+want)>=0) return true;\n"
+                // 不能只看 location.hash：跳转脚本第一轮就会把 hash 设成 #view=xxx，
+                // 但网页未必真的切过去，早先版本因此「验证通过、实际没动」。
                 + "return false;\n"
                 + "})();";
     }
