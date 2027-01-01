@@ -906,7 +906,7 @@
     <string name="i18n_0903" formatted="false">"1. Выясните, как magpie запускается на компьютере (настольное приложение / командная строка / системная служба / Docker).\n"</string>
     <string name="i18n_0904" formatted="false">"2. Зафиксируйте веб-ключ через переменную окружения MAGPIE_WEB_KEY: не менее 16 символов, только буквы, цифры и символы - . _ ~"</string>
     <string name="i18n_0905" formatted="false">"(можно сгенерировать командой openssl rand -hex 16).\n"</string>
-    <string name="i18n_0906" formatted="false">"3. Перезапустите magpie с этим фиксированным ключом и убедитесь, что доступ из локальной сети разрешён (прослушивание 0.0.0.0, веб-порт 3430).\n"</string>
+    <string name="i18n_0906" formatted="false">"3. Перезапустите magpie с этим закреплённым ключом и убедитесь, что доступ из локальной сети разрешён (прослушивание 0.0.0.0, веб-порт 3430).\n"</string>
     <string name="i18n_0907" formatted="false">"4. Убедитесь, что k= в ссылке magpie web из журнала запуска совпадает с фиксированным значением.\n"</string>
     <string name="i18n_0908" formatted="false">"5. В конце сообщите мне веб-адрес (например, http://192.168.1.5:3430) и значение k."</string>
     <string name="i18n_0909" formatted="false">" было "</string>
@@ -1002,7 +1002,7 @@
     <string name="i18n_0999" formatted="false">"\"/procs\":\"Процессы и память этого приложения\","</string>
     <string name="i18n_1000" formatted="false">"\"/prefs\":\"Настройки приложения (чувствительные значения замаскированы)\","</string>
     <string name="i18n_1001" formatted="false">"\"/logs?n=300\":\"Хвост журнала ядра\","</string>
-    <string name="i18n_1002" formatted="false">"\"/exec?cmd=sh команда\":\"Выполнить команду от имени приложения\","</string>
+    <string name="i18n_1002" formatted="false">"\"/exec?cmd=sh命令\":\"Выполнить команду от имени приложения\","</string>
     <string name="i18n_1003" formatted="false">"\"/gw?action=restart\":\"Перезапустить/остановить шлюз\","</string>
     <string name="i18n_1004" formatted="false">"\"/clean?what=bun|index|cache\":\"Очистить восстанавливаемый кэш\""</string>
     <string name="i18n_1005" formatted="false">"Общая папка загрузок (Файловый менеджер → Download)"</string>
@@ -2033,8 +2033,8 @@
     <string name="i18n_2030" formatted="false">"SSE полный, но получено лишь "</string>
     <string name="i18n_2031" formatted="false">" кадров содержимого; только по числу кадров нельзя понять, буферизовался ли поток"</string>
     <string name="i18n_2032" formatted="false">"Не удалось подключиться (возможно, шлюз не запущен)"</string>
-    <string name="i18n_2033" formatted="false">"10 тыс."</string>
-    <string name="i18n_2034" formatted="false">"100 млн"</string>
+    <string name="i18n_2033" formatted="false">"тыс."</string>
+    <string name="i18n_2034" formatted="false">"млн"</string>
     <string name="i18n_2035" formatted="false">"менее чем через 1 мин"</string>
     <string name="i18n_2036" formatted="false">" мин"</string>
     <string name="i18n_2037" formatted="false">" ч"</string>
@@ -2236,7 +2236,7 @@
     <string name="i18n_2233" formatted="false">"Поиск"</string>
     <string name="i18n_2234" formatted="false">"» модели"</string>
     <string name="i18n_2235" formatted="false">"(моделей нет)"</string>
-    <string name="i18n_2236" formatted="false">"Vision"</string>
+    <string name="i18n_2236" formatted="false">"Зрение"</string>
     <string name="i18n_2237" formatted="false">"Рассуждение"</string>
     <string name="i18n_2238" formatted="false">"Генерация изображений"</string>
     <string name="i18n_2239" formatted="false">"Генерация видео"</string>
@@ -2349,11 +2349,11 @@
     <string name="i18n_2346" formatted="false">"Другое"</string>
     <string name="i18n_2347" formatted="false">"Токен"</string>
     <string name="i18n_2348" formatted="false">"Пароль"</string>
-    <string name="i18n_2349" formatted="false">"Email"</string>
+    <string name="i18n_2349" formatted="false">"Почта"</string>
     <string name="i18n_2350" formatted="false">"Телефон"</string>
     <string name="i18n_2351" formatted="false">"Номер документа"</string>
     <string name="i18n_2352" formatted="false">"Банковская карта"</string>
-    <string name="i18n_2353" formatted="false">"URL"</string>
+    <string name="i18n_2353" formatted="false">"Ссылка"</string>
     <string name="i18n_2354" formatted="false">"Путь"</string>
     <string name="i18n_2355" formatted="false">"Команда"</string>
     <string name="i18n_2356" formatted="false">"Ключевое слово"</string>
@@ -2764,7 +2764,7 @@
     <string name="i18n_2761" formatted="false">" / веб "</string>
     <string name="i18n_2762" formatted="false">"- Общий доступ в LAN: "</string>
     <string name="i18n_2763" formatted="false">"- Формат чисел: "</string>
-    <string name="i18n_2764" formatted="false">"китайский (10 тыс. / 100 млн)"</string>
+    <string name="i18n_2764" formatted="false">"китайский формат (万/亿)"</string>
     <string name="i18n_2765" formatted="false">"английский K/M/B"</string>
     <string name="i18n_2766" formatted="false">"…(предыдущее опущено)\n"</string>
     <string name="i18n_2767" formatted="false">"### Конец журнала (замаскировано, ключи заменены на ***)\n\n```\n"</string>
@@ -2873,7 +2873,7 @@
     <string name="i18n_2870" formatted="false">"Светлая"</string>
     <string name="i18n_2871" formatted="false">"Тёмная"</string>
     <string name="i18n_2872" formatted="false">"Как в системе"</string>
-    <string name="i18n_2873" formatted="false">"10 тыс. / 100 млн"</string>
+    <string name="i18n_2873" formatted="false">"тыс. / млн"</string>
     <string name="i18n_2874" formatted="false">"$ USD"</string>
     <string name="i18n_2875" formatted="false">"¥ CNY"</string>
     <string name="i18n_2876" formatted="false">"Не освобождать"</string>
@@ -3052,10 +3052,10 @@
     <string name="i18n_3049" formatted="false">"Содержимое папки превышает 300MB; выберите только папку навыка"</string>
     <string name="i18n_3050" formatted="false">"Недавние вызовы"</string>
     <string name="i18n_3051" formatted="false">"Недавно вызванная модель"</string>
-    <string name="i18n_3052" formatted="false">"Вы — профессиональный переводчик описаний программных навыков. Переведите следующее описание с английского языка на китайский: кратко, естественно и точно."</string>
+    <string name="i18n_3052" formatted="false">"Вы — профессиональный переводчик описаний программных навыков. Переведите следующее описание с английского языка на русский: кратко, естественно и точно."</string>
     <string name="i18n_3053" formatted="false">"Выведите только сам перевод, без кавычек, пояснений, нумерации и любых префиксов или суффиксов.\n\nОригинал:\n"</string>
     <string name="i18n_3054" formatted="false">"Выбрать модель перевода"</string>
-    <string name="i18n_3055" formatted="false">"Когда автоперевод включён, выбранная модель переводит описания навыков с английского на китайский."</string>
+    <string name="i18n_3055" formatted="false">"Когда автоперевод включён, выбранная модель переводит описания навыков с английского на русский."</string>
     <string name="i18n_3056" formatted="false">"Следовать за последней вызванной моделью"</string>
     <string name="i18n_3057" formatted="false">"Сейчас выбрано · чтение последней модели…"</string>
     <string name="i18n_3058" formatted="false">"Автоматически использовать модель из последнего запроса"</string>
@@ -3431,7 +3431,7 @@
     <string name="i18n_3428" formatted="false">"Текущий аккаунт"</string>
     <string name="i18n_3429" formatted="false">"Ожидает чек-ина"</string>
     <string name="i18n_3430" formatted="false">"Нажмите, чтобы повторить"</string>
-    <string name="i18n_3431" formatted="false">"Сегодня можно отметиться · +"</string>
+    <string name="i18n_3431" formatted="false">"Доступен чек-ин сегодня · +"</string>
     <string name="i18n_3432" formatted="false">"Серия чек-инов "</string>
     <string name="i18n_3433" formatted="false">"Отметиться"</string>
     <string name="i18n_3434" formatted="false">"Дневной лимит достигнут"</string>
@@ -3577,16 +3577,16 @@
     <string name="i18n_3574" formatted="false">"Важно"</string>
     <string name="i18n_3575" formatted="false">"• Ядро встроенной bun-версии теперь обновляется вместе с установочным пакетом, а отдельное обновление ядра больше не поддерживается: ядро, упакованное в libmagpie.so и установленное в системный каталог lib, только и может выполняться на новых версиях Android; в приватном каталоге телефона оно, наоборот, не запускается. Нажатие обновления ядра в «Проверить обновления» сразу показывает это сообщение, и скачивать впустую не придётся"</string>
     <string name="i18n_3576" formatted="false">"• Целевой SDK повышен до Android 14 (API 34): новые версии Android дружелюбнее к исполняемым файлам в каталоге lib и мягче ограничивают фоновое поддержание. На устройствах, где фон всё равно не удерживается, рекомендуется скачать встроенную bun-версию"</string>
-    <string name="i18n_3577" formatted="false">"• Встроенная версия всегда использует ядро из пакета и больше не читает файлы ядра, оставленные старой версией в приватном каталоге телефона (это была прямая причина того, что «после обновления поверх старого фон не стартует»)"</string>
-    <string name="i18n_3578" formatted="false">"• Фронтальный сервис объявляет тип (specialUse), как требует Android 14, а разрешение на уведомления запрашивается один раз при первом запуске"</string>
-    <string name="i18n_3579" formatted="false">"Исправления (у старых пользователей после обновления не стартует фон)"</string>
-    <string name="i18n_3580" formatted="false">"• При установке поверх старой версии (например, 1.8.231) в приватном каталоге телефона остаётся старое ядро; его путь на Android 10+ не исполняется, поэтому новая версия, хотя и содержит рабочее ядро, продолжала запускать старый файл — это и выглядело как «фон не стартует». Теперь всегда предпочтение отдаётся libmagpie.so из APK"</string>
+    <string name="i18n_3577" formatted="false">"• Встроенная версия всегда использует ядро из пакета и больше не читает файлы ядра, оставленные старой версией в приватном каталоге телефона (это была прямая причина того, что «после обновления поверх старого не открывается консоль»)"</string>
+    <string name="i18n_3578" formatted="false">"• Служба переднего плана объявляет тип (specialUse), как требует Android 14, а разрешение на уведомления запрашивается один раз при первом запуске"</string>
+    <string name="i18n_3579" formatted="false">"Исправления (у старых пользователей после обновления не открывается консоль)"</string>
+    <string name="i18n_3580" formatted="false">"• При установке поверх старой версии (например, 1.8.231) в приватном каталоге телефона остаётся старое ядро; его путь на Android 10+ не исполняется, поэтому новая версия, хотя и содержит рабочее ядро, продолжала запускать старый файл — это и выглядело как «консоль не открывается». Теперь всегда предпочтение отдаётся libmagpie.so из APK"</string>
     <string name="i18n_3581" formatted="false">"• Одно исключение сохранено: если вы скачали ядро через «Проверить обновления» в приложении и этот файл подтверждён как исполняемый, используется ваше ядро и его не заменят"</string>
     <string name="i18n_3582" formatted="false">"• Версия локального ядра в «Проверить обновления» теперь совпадает с реально запущенным ядром (раньше мог показываться тот уже неиспользуемый старый файл)"</string>
     <string name="i18n_3583" formatted="false">"• Ядро теперь упаковывается как lib/arm64-v8a/libmagpie.so (раньше лежало в assets/bin/magpie.bin, и при первом запуске нужно было скопировать 98MB в приватный каталог приложения, прежде чем сделать exec). Теперь при установке система сразу распаковывает его в nativeLibraryDir, где exec разрешён всегда и не действует ограничение W^X для каталогов данных приложений на Android 10+ — именно так решена проблема, когда на Android 14/16 ядро не читалось и не запускалось"</string>
     <string name="i18n_3584" formatted="false">"• Приоритет поиска ядра: установленное ядро (новая версия, скачанная вами в «Проверить обновления») &gt; libmagpie.so из APK &gt; старый посевной файл из assets; ваше обновлённое ядро никогда не перезаписывается"</string>
-    <string name="i18n_3585" formatted="false">"• Целевой SDK повышен с Android 9 (API 28) до Android 14 (API 34). Это адаптация под Android 14+: фронтальный сервис обязан объявлять тип (specialUse), динамически зарегистрированные широковещательные приёмники должны иметь флаг экспорта, а разрешение на уведомления нужно запрашивать явно"</string>
-    <string name="i18n_3586" formatted="false">"• Фронтальный сервис теперь запускается с указанием типа, чтобы на Android 14 не возникало MissingForegroundServiceTypeException и шлюз мог стартовать"</string>
+    <string name="i18n_3585" formatted="false">"• Целевой SDK повышен с Android 9 (API 28) до Android 14 (API 34). Это адаптация под Android 14+: служба переднего плана обязана объявлять тип (specialUse), динамически зарегистрированные широковещательные приёмники должны иметь флаг экспорта, а разрешение на уведомления нужно запрашивать явно"</string>
+    <string name="i18n_3586" formatted="false">"• Служба переднего плана теперь запускается с указанием типа, чтобы на Android 14 не возникало MissingForegroundServiceTypeException и шлюз мог стартовать"</string>
     <string name="i18n_3587" formatted="false">"• На Android 13+ при первом запуске запрашивается разрешение на уведомления (только один раз): без видимого постоянного уведомления система чаще замораживает шлюз"</string>
     <string name="i18n_3588" formatted="false">"• Платформа сборки переключена на android-34 (в скрипте сборки появился TARGET_SDK, по умолчанию 34; TARGET_SDK=28 возвращает прежнее поведение)"</string>
     <string name="i18n_3589" formatted="false">"Исправления (найдены самопроверкой поддержания)"</string>
@@ -4320,7 +4320,7 @@
     <string name="i18n_4317" formatted="false">"• Исправлены неработающий переключатель авто-чек-ина, вылет при раскрытии баннера ошибки на странице аккаунтов и отсутствие отката при сбое сохранения настроек"</string>
     <string name="i18n_4318" formatted="false">"• Исправлен ряд проблем стабильности: тайм-аут ожидания консоли и освобождение WebView в фоне и его пересоздание, согласованность миграции данных и статистики использования, гонки фильтров истории маршрутизации и использования, планирование автовосстановления панели"</string>
     <string name="i18n_4319" formatted="false">"• Исправлены оставшиеся с проверки проблемы интерфейса: зоны нажатия и перенос строк на малых экранах и при крупном шрифте, единый множитель шрифта, ограничение высоты и позиционирование меню фильтра, контраст светлого текста, а также рукоятка перетаскивания и расположение строки действий сводной карточки на странице аккаунтов"</string>
-    <string name="i18n_4320" formatted="false">"• Из приложения удалён центр чек-инов: кнопка «Центр чек-инов» осталась, по нажатию показывается, что функция временно отключена, и предлагается поискать в магазине плагинов плагины «Кошка-путешественница», «чек-ин» и другие"</string>
+    <string name="i18n_4320" formatted="false">"• Из приложения удалён центр чек-инов: кнопка «Центр чек-инов» осталась; при нажатии показывается, что функция временно отключена, и предлагается поискать в магазине плагинов плагины «猫猫旅行», «签到» и другие"</string>
     <string name="i18n_4321" formatted="false">"• Удалена вложенная страница «Файлы и хранилище»: на главной странице настроек теперь сразу видны «Файловый менеджер» и «Хранилище и кэш»"</string>
     <string name="i18n_4322" formatted="false">"Хранилище и кэш"</string>
     <string name="i18n_4323" formatted="false">"Язык"</string>
@@ -4532,7 +4532,7 @@
     <string name="i18n_4529" formatted="false">"Период обзора"</string>
     <string name="i18n_4530" formatted="false">"Период статистики по умолчанию. Короче период — меньше данных и быстрее загрузка; ручной выбор в обзоре важнее."</string>
     <string name="i18n_4531" formatted="false">"История"</string>
-    <string name="i18n_4532" formatted="false">"Нажмите для подключения; «Изменить» — имя или удаление"</string>
+    <string name="i18n_4532" formatted="false">"Нажмите, чтобы вставить данные; «Изменить» — переименовать или удалить"</string>
     <string name="i18n_4533" formatted="false">"Изменить"</string>
     <string name="i18n_4534" formatted="false">"Данные вставлены; проверьте и нажмите «Сохранить»"</string>
     <string name="i18n_4535" formatted="false">"Нажатие только заполняет поля выше — без переключения и перезапуска; проверьте и нажмите «Сохранить»."</string>
@@ -4550,7 +4550,7 @@
     <string name="i18n_4547" formatted="false">"Если 401: "</string>
     <string name="i18n_4548" formatted="false">"Обычно неверный ключ или у Magpie новый k. Если туннель только создан — первое рукопожатие может истечь; нажмите «Проверить»."</string>
     <string name="i18n_4549" formatted="false">"Скопировать инструкцию для ИИ по k"</string>
-    <string name="i18n_4550" formatted="false">"Нажмите, чтобы свернуть"</string>
+    <string name="i18n_4550" formatted="false">"Развёрнуто; в свёрнутом виде место не занимает"</string>
     <string name="i18n_4551" formatted="false">"Выключить панель (локальный шлюз)"</string>
     <string name="i18n_4552" formatted="false">"Возврат к локальному шлюзу…"</string>
     <string name="i18n_4553" formatted="false">"Изменить подключение"</string>

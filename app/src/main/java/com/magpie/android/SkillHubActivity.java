@@ -2062,8 +2062,9 @@ public class SkillHubActivity extends I18nActivity {
         JSONArray msgs = new JSONArray();
         JSONObject m1 = new JSONObject();
         m1.put("role", "user");
-        m1.put("content", "你是专业的软件技能介绍翻译。请把下面这段英文介绍翻译成简洁、自然、准确的中文。"
-                + "只输出译文本身，不要加引号、解释、编号或任何前后缀。\n\n原文：\n" + text);
+        // 提示词随界面语言翻译：俄/韩/英文界面应把技能介绍译成对应语言，而不是中文
+        m1.put("content", I18n.t("你是专业的软件技能介绍翻译。请把下面这段英文介绍翻译成简洁、自然、准确的中文。")
+                + I18n.t("只输出译文本身，不要加引号、解释、编号或任何前后缀。\n\n原文：\n") + text);
         msgs.put(m1);
         b.put("messages", msgs);
         return b.toString();

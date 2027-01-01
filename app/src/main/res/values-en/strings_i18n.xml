@@ -76,7 +76,7 @@
     <string name="i18n_0073" formatted="false">"Horizontal scrolling tab row"</string>
     <string name="i18n_0074" formatted="false">"Focused card "</string>
     <string name="i18n_0075" formatted="false">" models"</string>
-    <string name="i18n_0076" formatted="false">"accounts · "</string>
+    <string name="i18n_0076" formatted="false">" accounts · "</string>
     <string name="i18n_0077" formatted="false">"Signed in: "</string>
     <string name="i18n_0078" formatted="false">"toggle"</string>
     <string name="i18n_0079" formatted="false">"The previous toggle is still in progress; please wait"</string>
@@ -223,7 +223,7 @@
     <string name="i18n_0220" formatted="false">"Save"</string>
     <string name="i18n_0221" formatted="false">"Save model settings"</string>
     <string name="i18n_0222" formatted="false">" free"</string>
-    <string name="i18n_0223" formatted="false">"models · "</string>
+    <string name="i18n_0223" formatted="false">" models · "</string>
     <string name="i18n_0224" formatted="false">"Selected: "</string>
     <string name="i18n_0225" formatted="false">"Select all"</string>
     <string name="i18n_0226" formatted="false">"Select none"</string>
@@ -563,26 +563,26 @@
     <string name="i18n_0560" formatted="false">"); not signed by the same signer"</string>
     <string name="i18n_0561" formatted="false">", this device "</string>
     <string name="i18n_0562" formatted="false">"Verification failed — "</string>
-    <string name="i18n_0563" formatted="false">"[Auto-recovery] Job scheduling failed — "</string>
-    <string name="i18n_0564" formatted="false">"[Auto-recovery] Alarm scheduling failed — "</string>
-    <string name="i18n_0565" formatted="false">"[Auto-recovery] Alarm probe got no response; handing recovery to the service"</string>
-    <string name="i18n_0566" formatted="false">"[Auto-recovery] Failed to hand off to the service — "</string>
+    <string name="i18n_0563" formatted="false">"[Auto-recoveryy] Job scheduling failed — "</string>
+    <string name="i18n_0564" formatted="false">"[Auto-recoveryy] Alarm scheduling failed — "</string>
+    <string name="i18n_0565" formatted="false">"[Auto-recoveryy] Alarm probe got no response; handing recovery to the service"</string>
+    <string name="i18n_0566" formatted="false">"[Auto-recoveryy] Failed to hand off to the service — "</string>
     <string name="i18n_0567" formatted="false">"The gateway didn't respond and couldn't be started again — "</string>
-    <string name="i18n_0568" formatted="false">"Auto-recovery failed"</string>
-    <string name="i18n_0569" formatted="false">"[Auto-recovery] First probe timed out but the gateway is still up; not restarting"</string>
-    <string name="i18n_0570" formatted="false">"[Auto-recovery] Two probes in a row got no response; starting recovery"</string>
-    <string name="i18n_0571" formatted="false">"[Auto-recovery] Kernel process is alive but unresponsive; restarting it"</string>
-    <string name="i18n_0572" formatted="false">"[Auto-recovery] Kernel process is gone; starting it again"</string>
-    <string name="i18n_0573" formatted="false">"[Auto-recovery] Failed to start — "</string>
+    <string name="i18n_0568" formatted="false">"Auto-recoveryy failed"</string>
+    <string name="i18n_0569" formatted="false">"[Auto-recoveryy] First probe timed out but the gateway is still up; not restarting"</string>
+    <string name="i18n_0570" formatted="false">"[Auto-recoveryy] Two probes in a row got no response; starting recovery"</string>
+    <string name="i18n_0571" formatted="false">"[Auto-recoveryy] Kernel process is alive but unresponsive; restarting it"</string>
+    <string name="i18n_0572" formatted="false">"[Auto-recoveryy] Kernel process is gone; starting it again"</string>
+    <string name="i18n_0573" formatted="false">"[Auto-recoveryy] Failed to start — "</string>
     <string name="i18n_0574" formatted="false">" s)"</string>
-    <string name="i18n_0575" formatted="false">"[Auto-recovery] Recovered (took "</string>
-    <string name="i18n_0576" formatted="false">"[Auto-recovery] Still unresponsive after restart"</string>
+    <string name="i18n_0575" formatted="false">"[Auto-recoveryy] Recovered (took "</string>
+    <string name="i18n_0576" formatted="false">"[Auto-recoveryy] Still unresponsive after restart"</string>
     <string name="i18n_0577" formatted="false">"Gateway still not recovered"</string>
     <string name="i18n_0578" formatted="false">"The gateway is still unreachable after the automatic restart. You can open magpie to check its status, or restart it manually in Settings."</string>
-    <string name="i18n_0579" formatted="false">"[Auto-recovery] JobScheduler registered (period ~15 minutes; the system may delay it)"</string>
-    <string name="i18n_0580" formatted="false">"[Auto-recovery] JobScheduler registration failed, result="</string>
-    <string name="i18n_0581" formatted="false">"[Auto-recovery] Alarm scheduled for next time (~15 minutes; the system may still batch or delay it)"</string>
-    <string name="i18n_0582" formatted="false">"[Auto-recovery] Alarm scheduling failed — "</string>
+    <string name="i18n_0579" formatted="false">"[Auto-recoveryy] JobScheduler registered (period ~15 minutes; the system may delay it)"</string>
+    <string name="i18n_0580" formatted="false">"[Auto-recoveryy] JobScheduler registration failed, result="</string>
+    <string name="i18n_0581" formatted="false">"[Auto-recoveryy] Alarm scheduled for next time (~15 minutes; the system may still batch or delay it)"</string>
+    <string name="i18n_0582" formatted="false">"[Auto-recoveryy] Alarm scheduling failed — "</string>
     <string name="i18n_0583" formatted="false">"Registered"</string>
     <string name="i18n_0584" formatted="false">"Not registered"</string>
     <string name="i18n_0585" formatted="false">"Query failed"</string>
@@ -802,12 +802,12 @@
     <string name="i18n_0799" formatted="false">"Note: you can only make up today's check-in; the upstream doesn't accept retroactive check-ins for missed days."</string>
     <string name="i18n_0800" formatted="false">"Loading…"</string>
     <string name="i18n_0801" formatted="false">"Couldn't read check-in status."</string>
-    <string name="i18n_0802" formatted="false">" provider(s)"</string>
-    <string name="i18n_0803" formatted="false">" provider(s) · disabled: "</string>
-    <string name="i18n_0804" formatted="false">" provider(s) · checked in: "</string>
+    <string name="i18n_0802" formatted="false">" providers"</string>
+    <string name="i18n_0803" formatted="false">" providers · disabled: "</string>
+    <string name="i18n_0804" formatted="false">" providers · checked in: "</string>
     <string name="i18n_0805" formatted="false">"Not checked in today: "</string>
     <string name="i18n_0806" formatted="false">"Check in all"</string>
-    <string name="i18n_0807" formatted="false">" provider(s), failed: "</string>
+    <string name="i18n_0807" formatted="false">" providers, failed: "</string>
     <string name="i18n_0808" formatted="false">"Succeeded: "</string>
     <string name="i18n_0809" formatted="false">"No providers available for check-in."</string>
     <string name="i18n_0810" formatted="false">"The gateway isn't running; start it first."</string>
@@ -825,7 +825,7 @@
     <string name="i18n_0822" formatted="false">"Plugin Chrome sign-in"</string>
     <string name="i18n_0823" formatted="false">"Open the corresponding web page in the App to sign in, then return to magpie."</string>
     <string name="i18n_0824" formatted="false">"Paste Marvis sign-in callback"</string>
-    <string name="i18n_0825" formatted="false">"After signing in in the browser, paste the full URL from the address bar"</string>
+    <string name="i18n_0825" formatted="false">"After signing in on the web, paste the full URL from the address bar"</string>
     <string name="i18n_0826" formatted="false">"E2Sci web sign-in"</string>
     <string name="i18n_0827" formatted="false">"Sign in to E2Sci in the App (no Chromium needed)"</string>
     <string name="i18n_0828" formatted="false">"ChatExcel web sign-in"</string>
@@ -877,7 +877,7 @@
     <string name="i18n_0874" formatted="false">"Testing connection…"</string>
     <string name="i18n_0875" formatted="false">"Connection succeeded; you can save and enable dashboard mode"</string>
     <string name="i18n_0876" formatted="false">"Key"</string>
-    <string name="i18n_0877" formatted="false">". The k value may change each time magpie restarts; see \"How to find k / fix k\" below"</string>
+    <string name="i18n_0877" formatted="false">". The k value may change each time magpie restarts; see \"How to find k / pin k\" below"</string>
     <string name="i18n_0878" formatted="false">"Save and enable"</string>
     <string name="i18n_0879" formatted="false">"Please enter the address of magpie on your computer"</string>
     <string name="i18n_0880" formatted="false">"Please enter the key (or paste a link with ?k=)"</string>
@@ -889,7 +889,7 @@
     <string name="i18n_0886" formatted="false">"the string after k= is the key (copying the whole link works too).\n"</string>
     <string name="i18n_0887" formatted="false">"• For Docker, check the container logs with docker logs; if running as a service, check the output of magpie daemon web.\n"</string>
     <string name="i18n_0888" formatted="false">"• On the desktop version it's usually under \"Open Console / Copy link\"."</string>
-    <string name="i18n_0889" formatted="false">"How to fix k (so you don't have to look it up every time)"</string>
+    <string name="i18n_0889" formatted="false">"How to pin k (so you don't have to look it up every time)"</string>
     <string name="i18n_0890" formatted="false">"• Before starting magpie, set the environment variable MAGPIE_WEB_KEY=your-key (at least 16 characters— "</string>
     <string name="i18n_0891" formatted="false">"only letters, digits, and - . _ ~ are allowed), then restart magpie.\n"</string>
     <string name="i18n_0892" formatted="false">"• Windows (PowerShell): setx MAGPIE_WEB_KEY \"your-key\"— "</string>
@@ -897,7 +897,7 @@
     <string name="i18n_0894" formatted="false">"• Linux/macOS: MAGPIE_WEB_KEY=\"your-key\" magpie serve ...— "</string>
     <string name="i18n_0895" formatted="false">"for systemd services add Environment=MAGPIE_WEB_KEY=your-key— "</string>
     <string name="i18n_0896" formatted="false">"for Docker add -e MAGPIE_WEB_KEY=your-key.\n"</string>
-    <string name="i18n_0897" formatted="false">"• Once fixed, enter the computer address and this fixed k above and save; you won't have to change them again."</string>
+    <string name="i18n_0897" formatted="false">"• Once pinned, enter the computer address and this pinned k above and save; you won't have to change them again."</string>
     <string name="i18n_0898" formatted="false">"Find this too much hassle? You can also have an AI fix it for you; tap the button below to copy the text— "</string>
     <string name="i18n_0899" formatted="false">"send it to an AI on your computer: "</string>
     <string name="i18n_0900" formatted="false">"Copy text for AI"</string>
@@ -906,7 +906,7 @@
     <string name="i18n_0903" formatted="false">"1. Find out how magpie is started on the computer (desktop app / CLI / system service / Docker).\n"</string>
     <string name="i18n_0904" formatted="false">"2. Fix the web key with the environment variable MAGPIE_WEB_KEY: at least 16 characters, only letters, digits, and - . _ ~— "</string>
     <string name="i18n_0905" formatted="false">"for example, generate one with openssl rand -hex 16.\n"</string>
-    <string name="i18n_0906" formatted="false">"3. Restart magpie with this fixed key and confirm it allows LAN access (listens on 0.0.0.0, web port 3430).\n"</string>
+    <string name="i18n_0906" formatted="false">"3. Restart magpie with this pinned key and confirm it allows LAN access (listens on 0.0.0.0, web port 3430).\n"</string>
     <string name="i18n_0907" formatted="false">"4. Confirm that the k= in the magpie web link printed in the startup log matches the fixed value.\n"</string>
     <string name="i18n_0908" formatted="false">"5. Finally, tell me the web address (e.g. http://192.168.1.5:3430) and the k value."</string>
     <string name="i18n_0909" formatted="false">" had "</string>
@@ -981,7 +981,7 @@
     <string name="i18n_0978" formatted="false">"No decorView"</string>
     <string name="i18n_0979" formatted="false">"Failed to read state"</string>
     <string name="i18n_0980" formatted="false">"Reflects today only; for past missed check-ins see history"</string>
-    <string name="i18n_0981" formatted="false">"path is not in the whitelist"</string>
+    <string name="i18n_0981" formatted="false">"path is not in the allowlist"</string>
     <string name="i18n_0982" formatted="false">" kernel has no close_range(436); bun exits with SIGSYS on startup"</string>
     <string name="i18n_0983" formatted="false">"{\"error\":\"?cmd= is required\"}"</string>
     <string name="i18n_0984" formatted="false">"{\"error\":\"action must be start|stop|restart\"}"</string>
@@ -1002,7 +1002,7 @@
     <string name="i18n_0999" formatted="false">"\"/procs\":\"This App's processes and memory\", "</string>
     <string name="i18n_1000" formatted="false">"\"/prefs\":\"App settings (sensitive values masked)\", "</string>
     <string name="i18n_1001" formatted="false">"\"/logs?n=300\":\"Tail of kernel log\", "</string>
-    <string name="i18n_1002" formatted="false">"\"/exec?cmd=sh command\":\"Run a command as the App\", "</string>
+    <string name="i18n_1002" formatted="false">"\"/exec?cmd=sh命令\":\"Run a command as the App\", "</string>
     <string name="i18n_1003" formatted="false">"\"/gw?action=restart\":\"Restart/stop the gateway\", "</string>
     <string name="i18n_1004" formatted="false">"\"/clean?what=bun|index|cache\":\"Clean regenerable cache\""</string>
     <string name="i18n_1005" formatted="false">"Public Downloads folder (File manager → Download)"</string>
@@ -1041,7 +1041,7 @@
     <string name="i18n_1038" formatted="false">"\n—— Running state ——\n"</string>
     <string name="i18n_1039" formatted="false">"Last exit clean: "</string>
     <string name="i18n_1040" formatted="false">"No (abnormal exit; possibly reclaimed by the system, a crash, or a force stop — this flag alone cannot confirm the cause)"</string>
-    <string name="i18n_1041" formatted="false">"Auto-recovery schedule: "</string>
+    <string name="i18n_1041" formatted="false">"Auto-recoveryy schedule: "</string>
     <string name="i18n_1042" formatted="false">"Current process memory: "</string>
     <string name="i18n_1043" formatted="false">"Memory at last backgrounding: "</string>
     <string name="i18n_1044" formatted="false">"Battery optimization exempt: "</string>
@@ -1124,8 +1124,8 @@
     <string name="i18n_1121" formatted="false">"Settings → Gateway → Runtime conditions: tailored to your phone brand, it lists each missing background permission— "</string>
     <string name="i18n_1122" formatted="false">"and can jump straight to the matching system settings page. Check here first if the app keeps getting killed in the background."</string>
     <string name="i18n_1123" formatted="false">"New \"Background keep-alive center\""</string>
-    <string name="i18n_1124" formatted="false">"Settings → Gateway → Background keep-alive center: turn on silent audio / Accessibility / floating ball with one tap, plus three root tiers with whitelist and standalone watchdog— "</string>
-    <string name="i18n_1125" formatted="false">"and it also measures which of notifications, battery whitelist, background data, and exact alarms are still missing."</string>
+    <string name="i18n_1124" formatted="false">"Settings → Gateway → Background keep-alive center: turn on silent audio / Accessibility / floating ball with one tap, plus three root tiers with allowlist and standalone watchdog— "</string>
+    <string name="i18n_1125" formatted="false">"and it also measures which of notifications, battery allowlist, background data, and exact alarms are still missing."</string>
     <string name="i18n_1126" formatted="false">"Could not open file manager: "</string>
     <string name="i18n_1127" formatted="false">"Import file"</string>
     <string name="i18n_1128" formatted="false">"New folder"</string>
@@ -1150,7 +1150,7 @@
     <string name="i18n_1147" formatted="false">"This folder is empty"</string>
     <string name="i18n_1148" formatted="false">" files to "</string>
     <string name="i18n_1149" formatted="false">"Exported "</string>
-    <string name="i18n_1150" formatted="false">" file(s) could not be read and were skipped)"</string>
+    <string name="i18n_1150" formatted="false">" files could not be read and were skipped)"</string>
     <string name="i18n_1151" formatted="false">"Could not enter folder "</string>
     <string name="i18n_1152" formatted="false">"Import failed: "</string>
     <string name="i18n_1153" formatted="false">"Imported to\n"</string>
@@ -1402,11 +1402,11 @@
     <string name="i18n_1399" formatted="false">"Full root keep-alive"</string>
     <string name="i18n_1400" formatted="false">"Optional · requires root"</string>
     <string name="i18n_1401" formatted="false">"Not checked"</string>
-    <string name="i18n_1402" formatted="false">"Tier A · System-level whitelist"</string>
-    <string name="i18n_1403" formatted="false">"Doze whitelist + full AppOps background access + raised standby bucket · zero resident processes, no extra battery use"</string>
+    <string name="i18n_1402" formatted="false">"Tier A · System-level allowlist"</string>
+    <string name="i18n_1403" formatted="false">"Doze allowlist + full AppOps background access + raised standby bucket · zero resident processes, no extra battery use"</string>
     <string name="i18n_1404" formatted="false">"Apply"</string>
     <string name="i18n_1405" formatted="false">"Applying…"</string>
-    <string name="i18n_1406" formatted="false">"Whitelist applied"</string>
+    <string name="i18n_1406" formatted="false">"Allowlist applied"</string>
     <string name="i18n_1407" formatted="false">"Tier B · Standalone watchdog process"</string>
     <string name="i18n_1408" formatted="false">"Runs independently of the app; if the gateway process disappears, is killed, or is frozen, it is restarted/unfrozen within 20 s"</string>
     <string name="i18n_1409" formatted="false">"Stop watchdog"</string>
@@ -1432,7 +1432,7 @@
     <string name="i18n_1429" formatted="false">"Live"</string>
     <string name="i18n_1430" formatted="false">"Local gateway service status"</string>
     <string name="i18n_1431" formatted="false">"Note: a successful self-check only means the gateway is available at that moment; it does not guarantee the system won't freeze it later— "</string>
-    <string name="i18n_1432" formatted="false">"if domestic OEM restrictions are too aggressive, use a root tier or install a keep-alive module."</string>
+    <string name="i18n_1432" formatted="false">"if Chinese OEM ROMs restrictions are too aggressive, use a root tier or install a keep-alive module."</string>
     <string name="i18n_1433" formatted="false">"Checking…"</string>
     <string name="i18n_1434" formatted="false">"Gateway not responding; try \"Restart gateway\""</string>
     <string name="i18n_1435" formatted="false">"Gateway OK (HTTP 200)"</string>
@@ -1551,9 +1551,9 @@
     <string name="i18n_1548" formatted="false">"Live · what the gateway is deciding"</string>
     <string name="i18n_1549" formatted="false">" · enabled "</string>
     <string name="i18n_1550" formatted="false">"Expand"</string>
-    <string name="i18n_1551" formatted="false">"Route group"</string>
+    <string name="i18n_1551" formatted="false">"Routing group"</string>
     <string name="i18n_1552" formatted="false">"Quota first: accounts whose balance resets soonest go first, so quota isn't wasted at reset; "</string>
-    <string name="i18n_1553" formatted="false">"accounts at 90%+ usage are kept for when nothing else responds; accounts resting after a failure go last."</string>
+    <string name="i18n_1553" formatted="false">"accounts at 90%+ usage are kept for when nothing else responds; accounts cooling down after a failure go last."</string>
     <string name="i18n_1554" formatted="false">"Smart: ranks by available quota, model match, and past success rate, preferring accounts that can answer directly."</string>
     <string name="i18n_1555" formatted="false">"Sorted by available quota and match: accounts that can answer directly come first; failed/paused ones go last."</string>
     <string name="i18n_1556" formatted="false">"Routing strategy: "</string>
@@ -1598,7 +1598,7 @@
     <string name="i18n_1595" formatted="false">"Answered this request"</string>
     <string name="i18n_1596" formatted="false">" excluded"</string>
     <string name="i18n_1597" formatted="false">"Doesn't serve this model"</string>
-    <string name="i18n_1598" formatted="false">"Route group only"</string>
+    <string name="i18n_1598" formatted="false">"Routing group only"</string>
     <string name="i18n_1599" formatted="false">"Paused"</string>
     <string name="i18n_1600" formatted="false">"Not a candidate"</string>
     <string name="i18n_1601" formatted="false">"No free port for local proxy"</string>
@@ -1691,10 +1691,10 @@
     <string name="i18n_1688" formatted="false">"Copy the full web address with k= to the clipboard"</string>
     <string name="i18n_1689" formatted="false">"Open in the system browser"</string>
     <string name="i18n_1690" formatted="false">"Change interface theme (Original / Glass / Instrument / Ink / Daylight)"</string>
-    <string name="i18n_1691" formatted="false">"Site-wide layout and font size"</string>
+    <string name="i18n_1691" formatted="false">"App-wide layout and font size"</string>
     <string name="i18n_1692" formatted="false">"Collect global diagnostics and send to the author for troubleshooting"</string>
     <string name="i18n_1693" formatted="false">"Open a diagnostics port on this device for AI software to connect"</string>
-    <string name="i18n_1694" formatted="false">"Desktop floating ball: icon, size, position, and whether it can be dragged off-screen are all on this page"</string>
+    <string name="i18n_1694" formatted="false">"Floating overlay ball: icon, size, position, and whether it can be dragged off-screen are all on this page"</string>
     <string name="i18n_1695" formatted="false">"Floating ball keep-alive; icon and size adjustable"</string>
     <string name="i18n_1696" formatted="false">"Find out why Android freezes Magpie in the background."</string>
     <string name="i18n_1697" formatted="false">"Check background keep-alive: per device model, lists missing permissions and jumps to settings with one tap"</string>
@@ -1702,7 +1702,7 @@
     <string name="i18n_1699" formatted="false">"Remove old Bun versions, leftover update packages, and other rebuildable content"</string>
     <string name="i18n_1700" formatted="false">"Interface theme, layout, and font size; applies immediately"</string>
     <string name="i18n_1701" formatted="false">"Error diagnostics and AI troubleshooting port"</string>
-    <string name="i18n_1702" formatted="false">"Choose which buttons appear in the menu; Open console, Support author, and Settings are always kept"</string>
+    <string name="i18n_1702" formatted="false">"Choose which buttons appear in the menu; Open console, Support the author, and Settings are always kept"</string>
     <string name="i18n_1703" formatted="false">"Expose Library skills as MCP tools; MCP-capable Agents on this device or the same LAN can read them on demand without copying skill files"</string>
     <string name="i18n_1704" formatted="false">"Other devices on the same Wi-Fi can connect to this phone's gateway"</string>
     <string name="i18n_1705" formatted="false">"Keep-alive hub: anti-freeze channels, three Root modes, live permission checks, and gateway status on one page"</string>
@@ -1743,12 +1743,12 @@
     <string name="i18n_1740" formatted="false">"Haptic feedback"</string>
     <string name="i18n_1741" formatted="false">"Customize menu"</string>
     <string name="i18n_1742" formatted="false">"Gateway"</string>
-    <string name="i18n_1743" formatted="false">"Runtime requirements"</string>
+    <string name="i18n_1743" formatted="false">"Runtime conditions"</string>
     <string name="i18n_1744" formatted="false">"Restart gateway"</string>
     <string name="i18n_1745" formatted="false">"Allow LAN access"</string>
     <string name="i18n_1746" formatted="false">"View log"</string>
     <string name="i18n_1747" formatted="false">"Copy gateway address"</string>
-    <string name="i18n_1748" formatted="false">"Lock access key (K value)"</string>
+    <string name="i18n_1748" formatted="false">"Pin access key (K value)"</string>
     <string name="i18n_1749" formatted="false">"Hide from Recents"</string>
     <string name="i18n_1750" formatted="false">"Customize top bar"</string>
     <string name="i18n_1751" formatted="false">"Install Antigravity CLI"</string>
@@ -1832,7 +1832,7 @@
     <string name="i18n_1829" formatted="false">"In progress"</string>
     <string name="i18n_1830" formatted="false">"Success"</string>
     <string name="i18n_1831" formatted="false">"See a whole call end to end"</string>
-    <string name="i18n_1832" formatted="false">"Search models, Agents, or route groups"</string>
+    <string name="i18n_1832" formatted="false">"Search models, Agents, or routing groups"</string>
     <string name="i18n_1833" formatted="false">" entries"</string>
     <string name="i18n_1834" formatted="false">" entries · showing latest "</string>
     <string name="i18n_1835" formatted="false">"Total "</string>
@@ -1883,7 +1883,7 @@
     <string name="i18n_1880" formatted="false">"Fill accounts in order"</string>
     <string name="i18n_1881" formatted="false">"Round-robin in account order"</string>
     <string name="i18n_1882" formatted="false">"Routing strategy: "</string>
-    <string name="i18n_1883" formatted="false">"Chosen by the current route group's strategy"</string>
+    <string name="i18n_1883" formatted="false">"Chosen by the current routing group's strategy"</string>
     <string name="i18n_1884" formatted="false">"Selection basis"</string>
     <string name="i18n_1885" formatted="false">"Actual model"</string>
     <string name="i18n_1886" formatted="false">"Affinity mode"</string>
@@ -1911,7 +1911,7 @@
     <string name="i18n_1908" formatted="false">"Account quota"</string>
     <string name="i18n_1909" formatted="false">"No model calls in this period."</string>
     <string name="i18n_1910" formatted="false">"Loading quota…"</string>
-    <string name="i18n_1911" formatted="false">" more accounts; view them in Full version or the console"</string>
+    <string name="i18n_1911" formatted="false">" more accounts; view them in Full mode or the console"</string>
     <string name="i18n_1912" formatted="false">"Quota critical"</string>
     <string name="i18n_1913" formatted="false">"Quota low"</string>
     <string name="i18n_1914" formatted="false">"Provider didn't provide quota"</string>
@@ -1926,9 +1926,9 @@
     <string name="i18n_1923" formatted="false">"Live probe"</string>
     <string name="i18n_1924" formatted="false">"Dashboard mode is read-only and doesn't support model connectivity tests. Switch back to local mode to use it."</string>
     <string name="i18n_1925" formatted="false">"Upstream sources · Loading…"</string>
-    <string name="i18n_1926" formatted="false">"Select a provider or route group"</string>
-    <string name="i18n_1927" formatted="false">"+ Include unexposed"</string>
-    <string name="i18n_1928" formatted="false">"Search providers or route groups"</string>
+    <string name="i18n_1926" formatted="false">"Select a provider or routing group"</string>
+    <string name="i18n_1927" formatted="false">"+ Include unlisted"</string>
+    <string name="i18n_1928" formatted="false">"Search providers or routing groups"</string>
     <string name="i18n_1929" formatted="false">"Target model"</string>
     <string name="i18n_1930" formatted="false">"Select model"</string>
     <string name="i18n_1931" formatted="false">"Test models on this page"</string>
@@ -1957,11 +1957,11 @@
     <string name="i18n_1954" formatted="false">"Target model · 0 matched"</string>
     <string name="i18n_1955" formatted="false">"No matching models"</string>
     <string name="i18n_1956" formatted="false">"Target model · "</string>
-    <string name="i18n_1957" formatted="false">"No matching providers or route groups"</string>
-    <string name="i18n_1958" formatted="false">"No matching models; adjust the search or tap \"+ Include unexposed\" at top right"</string>
+    <string name="i18n_1957" formatted="false">"No matching providers or routing groups"</string>
+    <string name="i18n_1958" formatted="false">"No matching models; adjust the search or tap \"+ Include unlisted\" at top right"</string>
     <string name="i18n_1959" formatted="false">" · page "</string>
     <string name="i18n_1960" formatted="false">" (per page "</string>
-    <string name="i18n_1961" formatted="false">"Includes unexposed ✓"</string>
+    <string name="i18n_1961" formatted="false">"Includes unlisted ✓"</string>
     <string name="i18n_1962" formatted="false">"Stop streaming probe"</string>
     <string name="i18n_1963" formatted="false">"Stop page test"</string>
     <string name="i18n_1964" formatted="false">"Test in progress; stop it first"</string>
@@ -2075,7 +2075,7 @@
     <string name="i18n_2072" formatted="false">"Login link copied; paste it into a browser (includes the key, no need to enter it)"</string>
     <string name="i18n_2073" formatted="false">"No record yet; visit the console first"</string>
     <string name="i18n_2074" formatted="false">"Copied the last web address"</string>
-    <string name="i18n_2075" formatted="false">"Lock access key"</string>
+    <string name="i18n_2075" formatted="false">"Pin access key"</string>
     <string name="i18n_2076" formatted="false">"Current K value is locked to "</string>
     <string name="i18n_2077" formatted="false">"The current K value will be locked to:\n"</string>
     <string name="i18n_2078" formatted="false">"\n\nIt won't change after gateway/app restarts (only clearing app data resets it). Continue?"</string>
@@ -2111,11 +2111,11 @@
     <string name="i18n_2108" formatted="false">"magpie log (last 200 lines)"</string>
     <string name="i18n_2109" formatted="false">"Copy all"</string>
     <string name="i18n_2110" formatted="false">"Log copied"</string>
-    <string name="i18n_2111" formatted="false">"Export diagnostics pack"</string>
+    <string name="i18n_2111" formatted="false">"Export diagnostics package"</string>
     <string name="i18n_2112" formatted="false">"Report an issue"</string>
     <string name="i18n_2113" formatted="false">"This is a live diagnostics port for AI software: an AI assistant on the phone"</string>
     <string name="i18n_2114" formatted="false">"(or AI on a computer) can connect and read magpie's logs, "</string>
-    <string name="i18n_2115" formatted="false">"crash records, and plugin status without you describing screenshots."</string>
+    <string name="i18n_2115" formatted="false">"crash records, and plugin status — no screenshots or descriptions needed from you."</string>
     <string name="i18n_2116" formatted="false">"If you know how (AI software supports custom addresses): "</string>
     <string name="i18n_2117" formatted="false">"1. In the AI software, tell it to \"access the address below\"\n"</string>
     <string name="i18n_2118" formatted="false">"2. Send it the address; the AI will curl it itself\n"</string>
@@ -2144,7 +2144,7 @@
     <string name="i18n_2141" formatted="false">"A complete diagnostic snapshot will be collected to locate the problem."</string>
     <string name="i18n_2142" formatted="false">"Gateway logs, crash records, process and resource usage"</string>
     <string name="i18n_2143" formatted="false">"Plugin list and load errors for each plugin"</string>
-    <string name="i18n_2144" formatted="false">"Provider/quota/route group config (excluding keys)"</string>
+    <string name="i18n_2144" formatted="false">"Provider/quota/routing group config (excluding keys)"</string>
     <string name="i18n_2145" formatted="false">"System traffic, VPN status, external connections"</string>
     <string name="i18n_2146" formatted="false">"Data directory structure and file sizes"</string>
     <string name="i18n_2147" formatted="false">"Diagnostics may take a while (tens of seconds). Keys, tokens, "</string>
@@ -2160,17 +2160,17 @@
     <string name="i18n_2157" formatted="false">"\n\nNote: this pack contains device and runtime info; its keys are masked automatically, "</string>
     <string name="i18n_2158" formatted="false">"but masking relies on known formats and can't guarantee completeness. Before sending it to others or posting it"</string>
     <string name="i18n_2159" formatted="false">"publicly, we recommend opening and skimming it yourself."</string>
-    <string name="i18n_2160" formatted="false">"Diagnostics pack created"</string>
+    <string name="i18n_2160" formatted="false">"Diagnostics package created"</string>
     <string name="i18n_2161" formatted="false">"Send to author's email"</string>
     <string name="i18n_2162" formatted="false">"Save locally"</string>
     <string name="i18n_2163" formatted="false">"Saved: "</string>
     <string name="i18n_2164" formatted="false">" Diagnostic report"</string>
-    <string name="i18n_2165" formatted="false">"Issue description:\n\n\n(The attached error diagnostics pack, "</string>
+    <string name="i18n_2165" formatted="false">"Issue description:\n\n\n(The attached error diagnostics package, "</string>
     <string name="i18n_2166" formatted="false">"contains logs/plugin status/traffic attribution and other live info; keys are masked)"</string>
-    <string name="i18n_2167" formatted="false">"Send diagnostics pack"</string>
-    <string name="i18n_2168" formatted="false">"Issue description:\n\nDiagnostics pack location: "</string>
+    <string name="i18n_2167" formatted="false">"Send diagnostics package"</string>
+    <string name="i18n_2168" formatted="false">"Issue description:\n\nDiagnostics package location: "</string>
     <string name="i18n_2169" formatted="false">"The email app doesn't support attachments; the author's email has been copied: "</string>
-    <string name="i18n_2170" formatted="false">"\nDiagnostics pack location: "</string>
+    <string name="i18n_2170" formatted="false">"\nDiagnostics package location: "</string>
     <string name="i18n_2171" formatted="false">"This settings page doesn't exist on this system"</string>
     <string name="i18n_2172" formatted="false">" Bun version"</string>
     <string name="i18n_2173" formatted="false">"Open source"</string>
@@ -2276,7 +2276,7 @@
     <string name="i18n_2273" formatted="false">"This account wasn't found in the provider list; check the web UI first"</string>
     <string name="i18n_2274" formatted="false">"Disabled; the gateway no longer sends requests to it"</string>
     <string name="i18n_2275" formatted="false">" keys; refusing to guess"</string>
-    <string name="i18n_2276" formatted="false">"Tail four matched "</string>
+    <string name="i18n_2276" formatted="false">"Last 4 digits matched "</string>
     <string name="i18n_2277" formatted="false">"Reloaded; redrawing…"</string>
     <string name="i18n_2278" formatted="false">"No accounts yet"</string>
     <string name="i18n_2279" formatted="false">"magpie accounts are \"login states\": once clients like Codex or Claude Code have signed in, "</string>
@@ -2624,7 +2624,7 @@
     <string name="i18n_2621" formatted="false">"Couldn't open system settings; go to Settings → Accessibility manually"</string>
     <string name="i18n_2622" formatted="false">"Accessibility anti-freeze channel off"</string>
     <string name="i18n_2623" formatted="false">"You need to enable it manually in system settings; this service doesn't read the screen, listen for key presses, or collect any information, and some systems show a persistent notification."</string>
-    <string name="i18n_2624" formatted="false">"Auto-recovery (experimental)"</string>
+    <string name="i18n_2624" formatted="false">"Auto-recoveryy (experimental)"</string>
     <string name="i18n_2625" formatted="false">"Periodic self-check and auto-restart"</string>
     <string name="i18n_2626" formatted="false">"Periodic jobs are scheduled by Android and may run late"</string>
     <string name="i18n_2627" formatted="false">"Currently: off"</string>
@@ -2666,7 +2666,7 @@
     <string name="i18n_2663" formatted="false">"Tap to copy"</string>
     <string name="i18n_2664" formatted="false">"Command copied"</string>
     <string name="i18n_2665" formatted="false">"Device brand"</string>
-    <string name="i18n_2666" formatted="false">"AOSP whitelist (ignore battery optimization)"</string>
+    <string name="i18n_2666" formatted="false">"AOSP allowlist (ignore battery optimization)"</string>
     <string name="i18n_2667" formatted="false">"Not listed"</string>
     <string name="i18n_2668" formatted="false">"Listed"</string>
     <string name="i18n_2669" formatted="false">"MIUI battery saver policy (bgControl)"</string>
@@ -2717,7 +2717,7 @@
     <string name="i18n_2714" formatted="false">",\"*) echo 已在名单;; "</string>
     <string name="i18n_2715" formatted="false">"\" &amp;&amp; echo 已写入;; esac"</string>
     <string name="i18n_2716" formatted="false">"MILLET unrestricted list"</string>
-    <string name="i18n_2717" formatted="false">"Doze whitelist"</string>
+    <string name="i18n_2717" formatted="false">"Doze allowlist"</string>
     <string name="i18n_2718" formatted="false">"Allow background running"</string>
     <string name="i18n_2719" formatted="false">"Allow wake locks"</string>
     <string name="i18n_2720" formatted="false">"Set active bucket"</string>
@@ -2795,7 +2795,7 @@
     <string name="i18n_2792" formatted="false">" paused · "</string>
     <string name="i18n_2793" formatted="false">" · auto-checked in the background; usable once recovered"</string>
     <string name="i18n_2794" formatted="false">"MMM d, HH:mm"</string>
-    <string name="i18n_2795" formatted="false">"Already on the battery optimization whitelist"</string>
+    <string name="i18n_2795" formatted="false">"Already on the battery optimization allowlist"</string>
     <string name="i18n_2796" formatted="false">"Couldn't find this device's auto-start page; opened app details—look for \"Auto-start\" under permissions"</string>
     <string name="i18n_2797" formatted="false">"Lock in Recents (more resistant to background cleanup)"</string>
     <string name="i18n_2798" formatted="false">"Open the multitasking screen (Recents) → find the Magpie card → "</string>
@@ -2930,7 +2930,7 @@
     <string name="i18n_2927" formatted="false">"Update source not set"</string>
     <string name="i18n_2928" formatted="false">"Wireless debugging: "</string>
     <string name="i18n_2929" formatted="false">"Connection status unknown"</string>
-    <string name="i18n_2930" formatted="false">"\nGuard script: "</string>
+    <string name="i18n_2930" formatted="false">"\nWatchdog script: "</string>
     <string name="i18n_2931" formatted="false">"Can't query (Shizuku authorization required)"</string>
     <string name="i18n_2932" formatted="false">"Running (PID "</string>
     <string name="i18n_2933" formatted="false">" s since last heartbeat"</string>
@@ -2939,15 +2939,15 @@
     <string name="i18n_2936" formatted="false">"Applied (turn off to revoke)"</string>
     <string name="i18n_2937" formatted="false">"Not applied"</string>
     <string name="i18n_2938" formatted="false">"\nRecent log: "</string>
-    <string name="i18n_2939" formatted="false">"\nGuard script: skipped (not authorized)"</string>
-    <string name="i18n_2940" formatted="false">"Guard script: started"</string>
+    <string name="i18n_2939" formatted="false">"\nWatchdog script: skipped (not authorized)"</string>
+    <string name="i18n_2940" formatted="false">"Watchdog script: started"</string>
     <string name="i18n_2941" formatted="false">"Stop marker written (the privileged backend isn't connected, so the stop command can't be sent; the guard script will no longer launch the gateway, but system policies aren't revoked yet; connect the privileged backend, then tap Off again to revoke)"</string>
     <string name="i18n_2942" formatted="false">"Stop guard script"</string>
-    <string name="i18n_2943" formatted="false">"Guard script: privileged backend unavailable"</string>
-    <string name="i18n_2944" formatted="false">"Guard script: not authorized"</string>
-    <string name="i18n_2945" formatted="false">"Guard script: started (PID "</string>
+    <string name="i18n_2943" formatted="false">"Watchdog script: privileged backend unavailable"</string>
+    <string name="i18n_2944" formatted="false">"Watchdog script: not authorized"</string>
+    <string name="i18n_2945" formatted="false">"Watchdog script: started (PID "</string>
     <string name="i18n_2946" formatted="false">", checks every 30 s)"</string>
-    <string name="i18n_2947" formatted="false">"Guard script: failed to start"</string>
+    <string name="i18n_2947" formatted="false">"Watchdog script: failed to start"</string>
     <string name="i18n_2948" formatted="false">"Privileged backend unavailable"</string>
     <string name="i18n_2949" formatted="false">"Not authorized"</string>
     <string name="i18n_2950" formatted="false">"Doze / battery optimization allowlist"</string>
@@ -3051,11 +3051,11 @@
     <string name="i18n_3048" formatted="false">"Failed to read folder"</string>
     <string name="i18n_3049" formatted="false">"Folder contents exceed 300MB; select only the skill directory"</string>
     <string name="i18n_3050" formatted="false">"Recent"</string>
-    <string name="i18n_3051" formatted="false">"Recent model"</string>
-    <string name="i18n_3052" formatted="false">"You are a professional translator of software skill descriptions. Translate the following English description into concise, natural, accurate Chinese."</string>
+    <string name="i18n_3051" formatted="false">"Most recently used model"</string>
+    <string name="i18n_3052" formatted="false">"You are a professional translator of software skill descriptions. Translate the following English description into concise, natural, accurate English."</string>
     <string name="i18n_3053" formatted="false">"Output only the translation itself, with no quotes, explanations, numbering, or any prefix or suffix.\n\nOriginal:\n"</string>
     <string name="i18n_3054" formatted="false">"Choose translation model"</string>
-    <string name="i18n_3055" formatted="false">"When auto-translate is on, the selected model translates English skill descriptions into Chinese."</string>
+    <string name="i18n_3055" formatted="false">"When auto-translate is on, the selected model translates English skill descriptions into English."</string>
     <string name="i18n_3056" formatted="false">"Use the most recently used model"</string>
     <string name="i18n_3057" formatted="false">"Selected · reading the most recent model…"</string>
     <string name="i18n_3058" formatted="false">"Automatically use the model from your last request"</string>
@@ -3389,7 +3389,7 @@
     <string name="i18n_3386" formatted="false">"Total +"</string>
     <string name="i18n_3387" formatted="false">"Credit pack"</string>
     <string name="i18n_3388" formatted="false">"The credentials here come directly from WorkBuddy accounts already signed in to magpie, "</string>
-    <string name="i18n_3389" formatted="false">"so you don't need to scan a QR code again in the check-in site."</string>
+    <string name="i18n_3389" formatted="false">"so you don't need to scan a QR code again in the check-in center."</string>
     <string name="i18n_3390" formatted="false">"No WorkBuddy credentials found"</string>
     <string name="i18n_3391" formatted="false">"Domain"</string>
     <string name="i18n_3392" formatted="false">"Token expiry"</string>
@@ -3399,11 +3399,11 @@
     <string name="i18n_3396" formatted="false">"and this will update automatically."</string>
     <string name="i18n_3397" formatted="false">"No WorkBuddy account found"</string>
     <string name="i18n_3398" formatted="false">" accounts, loading…"</string>
-    <string name="i18n_3399" formatted="false">"Summarizing "</string>
+    <string name="i18n_3399" formatted="false">"Totaling "</string>
     <string name="i18n_3400" formatted="false">" accounts · credits details ›"</string>
     <string name="i18n_3401" formatted="false">"All "</string>
     <string name="i18n_3402" formatted="false">"All accounts "</string>
-    <string name="i18n_3403" formatted="false">" signed"</string>
+    <string name="i18n_3403" formatted="false">" checked in"</string>
     <string name="i18n_3404" formatted="false">"All done today"</string>
     <string name="i18n_3405" formatted="false">"Tap to check in all"</string>
     <string name="i18n_3406" formatted="false">"Check in all"</string>
@@ -3431,7 +3431,7 @@
     <string name="i18n_3428" formatted="false">"Current account"</string>
     <string name="i18n_3429" formatted="false">"Pending check-in"</string>
     <string name="i18n_3430" formatted="false">"Tap to retry"</string>
-    <string name="i18n_3431" formatted="false">"Available today · +"</string>
+    <string name="i18n_3431" formatted="false">"Check-in available today · +"</string>
     <string name="i18n_3432" formatted="false">"Check-in streak "</string>
     <string name="i18n_3433" formatted="false">"Check in now"</string>
     <string name="i18n_3434" formatted="false">"Daily limit reached"</string>
@@ -3568,7 +3568,7 @@
     <string name="i18n_3565" formatted="false">"• The “kernel can't be updated separately” restriction now applies only to the bundled Bun version (Full version / Lite package can update the kernel normally)"</string>
     <string name="i18n_3566" formatted="false">"• New “Restore from system backup (.bak)” (in Backup &amp; restore): after a kernel downgrade blanks providers/sign-ins/plugins, one tap restores what magpie had before it was overwritten. A backup of the current state is made automatically before restoring, so a failure can be rolled back"</string>
     <string name="i18n_3567" formatted="false">"Fixes (crashes)"</string>
-    <string name="i18n_3568" formatted="false">"• Fixed “the app suddenly crashes back to the home screen while in use”: with the check-in site panel open and a background auto check-in task running, closing the panel makes the task write text into views that no longer exist when it returns → a null-pointer exception crashes the whole app. Such background callbacks now confirm the panel still exists and skip otherwise (log time 2026-12-13 03:40)"</string>
+    <string name="i18n_3568" formatted="false">"• Fixed “the app suddenly crashes back to the home screen while in use”: with the check-in center panel open and a background auto check-in task running, closing the panel makes the task write text into views that no longer exist when it returns → a null-pointer exception crashes the whole app. Such background callbacks now confirm the panel still exists and skip otherwise (log time 2026-12-13 03:40)"</string>
     <string name="i18n_3569" formatted="false">"• Cleaner overview numbers: cost no longer has a “≈” prefix; amounts of three digits or more ($100+) drop decimals, and request counts of two digits or more (10+) drop decimals (27.01K → 27K)"</string>
     <string name="i18n_3570" formatted="false">"• The overview “Output speed” card now shows two large, equally bold readings: “Actual average peak” on top and “Theoretical peak” below, with identical formatting on both lines (the number and tokens/sec are rendered as one bold text run)"</string>
     <string name="i18n_3571" formatted="false">"• Actual average peak = overall average (including thinking, tool calls, and time to first token); theoretical peak = median speed during generation only, matching the magpie web page. Previously only one number was shown, often making people think “the app is twice as slow as the web page”"</string>
@@ -3577,10 +3577,10 @@
     <string name="i18n_3574" formatted="false">"Important"</string>
     <string name="i18n_3575" formatted="false">"• The bundled Bun version's kernel now updates with the APK, and standalone kernel updates are no longer supported: the kernel is packaged in libmagpie.so and installed in the system lib directory, which is what lets it run on newer Android versions; moving it back to the phone's private directory actually stops it from running. Tapping kernel update in “Check for updates” now shows this message right away instead of letting you download and then fail"</string>
     <string name="i18n_3576" formatted="false">"• Target SDK raised to Android 14 (API 34): newer Android versions are friendlier to executables inside the lib directory and more lenient about background keep-alive. On devices that still can't keep the background alive, downloading the bundled Bun version is recommended"</string>
-    <string name="i18n_3577" formatted="false">"• The bundled version always uses the in-package kernel and no longer reads old kernel files left in the phone's private directory (that was the direct cause of “background can't start after an in-place upgrade”)"</string>
+    <string name="i18n_3577" formatted="false">"• The bundled version always uses the in-package kernel and no longer reads old kernel files left in the phone's private directory (that was the direct cause of “console won't open after an in-place upgrade”)"</string>
     <string name="i18n_3578" formatted="false">"• The foreground service declares its type (specialUse) as Android 14 requires, and notification permission is requested once on first launch"</string>
-    <string name="i18n_3579" formatted="false">"Fixes (background won't start after upgrading for existing users)"</string>
-    <string name="i18n_3580" formatted="false">"• When installing over an old version (such as 1.8.231), the old kernel remains in the phone's private directory; its path is not executable on Android 10+, so the new version kept starting the old file despite shipping a working kernel — seen as “background won't start”. The APK's own libmagpie.so is now always preferred"</string>
+    <string name="i18n_3579" formatted="false">"Fixes (console won't open after upgrading for existing users)"</string>
+    <string name="i18n_3580" formatted="false">"• When installing over an old version (such as 1.8.231), the old kernel remains in the phone's private directory; its path is not executable on Android 10+, so the new version kept starting the old file despite shipping a working kernel — seen as “console won't open”. The APK's own libmagpie.so is now always preferred"</string>
     <string name="i18n_3581" formatted="false">"• One exception is kept: if you downloaded a kernel via “Check for updates” in the app and that file is verified executable, yours is still used and won't be replaced"</string>
     <string name="i18n_3582" formatted="false">"• The local kernel version shown in “Check for updates” now matches the kernel that's actually running (it may previously have shown the old, unused file)"</string>
     <string name="i18n_3583" formatted="false">"• The kernel is now packaged as lib/arm64-v8a/libmagpie.so (previously assets/bin/magpie.bin, which had to be copied — 98MB — into the app's private directory on first launch before it could be exec'd). On install the system now extracts it straight to nativeLibraryDir, where exec is always allowed and Android 10+'s W^X restriction on app data directories doesn't apply — this is what fixed the kernel being unreadable and failing to start on Android 14/16"</string>
@@ -3613,8 +3613,8 @@
     <string name="i18n_3610" formatted="false">"• The menu now has a fixed “Background keep-alive center” entry (Open Console / Support the author / Settings / Background keep-alive center — four fixed items that can't be removed): the gateway being killed is the most frequent issue, so this page should be within easy reach"</string>
     <string name="i18n_3611" formatted="false">"• Root Tier B “Standalone watchdog” detection now uses a heartbeat: it previously reported “failed to start” even when running because a normal app can't read a root process's /proc; the watchdog now writes a heartbeat every 45 s and the app judges from that whether it's running"</string>
     <string name="i18n_3612" formatted="false">"• Root Tier B “Standalone watchdog” got three fixes: ① after a manual “Stop gateway” the watchdog no longer restarts the gateway you just stopped (it checks the gateway.off flag first); ② a process frozen by SIGSTOP is unfrozen with kill -CONT (it used to only check whether the process existed, which couldn't rescue a frozen one); ③ when pidof is unavailable, /proc is used as a fallback to find the process, and the check interval is down to 45 s"</string>
-    <string name="i18n_3613" formatted="false">"• The “Keep-alive policy lab” is fully merged into “Background keep-alive center”: current status, screen-off power saving, freeze prevention (silent audio / Accessibility), auto restore, adb/Shizuku commands, and set-to-unrestricted are all on the keep-alive center page now, with no separate dialog to open"</string>
-    <string name="i18n_3614" formatted="false">"• Settings → Keep-alive → Keep-alive policy lab also jumps straight to the keep-alive center"</string>
+    <string name="i18n_3613" formatted="false">"• The “Keep-alive Lab” is fully merged into “Background keep-alive center”: current status, screen-off power saving, freeze prevention (silent audio / Accessibility), auto restore, adb/Shizuku commands, and set-to-unrestricted are all on the keep-alive center page now, with no separate dialog to open"</string>
+    <string name="i18n_3614" formatted="false">"• Settings → Keep-alive → Keep-alive Lab also jumps straight to the keep-alive center"</string>
     <string name="i18n_3615" formatted="false">"• The accounts page was slow to load: 1.8.377's “don't cache responses containing credentials” mistook 32-character account ids and key fields in normal responses like /api/usage/quotas for secrets, so caching was skipped entirely → every visit to the accounts page waited out a 30-second timeout. Detection now uses genuine credential shapes only (Bearer / sk- / magpie_web / password-like fields), so quota caching is back"</string>
     <string name="i18n_3616" formatted="false">"• After upgrading the bundled Bun version, built-in Magpie MCP servers like magpie-memory reported “wrong address”: the Bun version's kernel lives in a randomized install directory under data/app, so its path changes with every update, and the kernel didn't recognize libmagpie.so as itself, so a stale path was never fixed. It now recognizes libmagpie.so and replaces the old path with the current install path at startup"</string>
     <string name="i18n_3617" formatted="false">"• The same fix covers all built-in Magpie MCP services such as magpie-image and magpie-vision, so paths no longer need to be edited by hand"</string>
@@ -3674,7 +3674,7 @@
     <string name="i18n_3671" formatted="false">"• The Dashboard mode on/off state in Settings is now shown as a switch: tap the switch to turn Dashboard mode on/off directly, tap the row to open Dashboard settings and change the URL and key"</string>
     <string name="i18n_3672" formatted="false">"• Added a tutorial at the bottom of the Dashboard mode settings page: \"How to find k / How to pin k\", with a one-tap-copy AI prompt (have an AI pin it for you); added \"Paste link from clipboard\" to extract k automatically; a wrong key now points you to the tutorial"</string>
     <string name="i18n_3673" formatted="false">"• Dashboard mode description now reads \"Read-only view of magpie data on your computer or deployed elsewhere\""</string>
-    <string name="i18n_3674" formatted="false">"• Generic plugin web login protocol: plugins declare provider, login URL, and the domains to capture in the request file; after verification in the in-app WebView, tap \"Save login state\" to write all cookies for that domain (including httpOnly) and the UA back to the token file; no more app source or whitelist changes, and legacy mclaw / e2sci / chatexcel logins still capture automatically"</string>
+    <string name="i18n_3674" formatted="false">"• Generic plugin web login protocol: plugins declare provider, login URL, and the domains to capture in the request file; after verification in the in-app WebView, tap \"Save login state\" to write all cookies for that domain (including httpOnly) and the UA back to the token file; no more app source or allowlist changes, and legacy mclaw / e2sci / chatexcel logins still capture automatically"</string>
     <string name="i18n_3675" formatted="false">"• Fixed white screen / crash when opening the Console after a kernel update: the page is no longer force-loaded when the gateway fails validation (shows \"Still starting, please retry\"), and exiting the Console no longer crashes with a null pointer when a background thread callback hits a destroyed page"</string>
     <string name="i18n_3676" formatted="false">"• Compatible with Android 10+ devices that block apps from reading /proc/net/tcp: no longer falsely reports \"Gateway port 3425 has no listener\" on every launch; uses an HTTP check to determine whether the kernel is serving"</string>
     <string name="i18n_3677" formatted="false">"Improvements"</string>
@@ -3685,7 +3685,7 @@
     <string name="i18n_3682" formatted="false">"• Speed test and health check: send a very short request to the selected model to measure first-token latency, total time, and availability; supports Select all / Clear / first per provider, and the last results are remembered"</string>
     <string name="i18n_3683" formatted="false">"• Notification shade shows today's usage summary: today's token usage · output speed · cache hit rate (expand to also see the gateway address)"</string>
     <string name="i18n_3684" formatted="false">"• Removed \"Account quotas\" from the Overview page, replaced with a \"Model connectivity\" card: upstream source (provider / routing group) → target model"</string>
-    <string name="i18n_3685" formatted="false">"• Supports search, including unexposed models, pagination, and batch testing of the current page; connectivity test shows first-token latency and availability, streaming probe displays characters as they arrive and reports TTFT / frames per second / total time"</string>
+    <string name="i18n_3685" formatted="false">"• Supports search, including unlisted models, pagination, and batch testing of the current page; connectivity test shows first-token latency and availability, streaming probe displays characters as they arrive and reports TTFT / frames per second / total time"</string>
     <string name="i18n_3686" formatted="false">"• Fixed the missing \"upstream source → target model\" pipeline node on the Overview page's \"Model connectivity\" card — providers and models can now be selected normally"</string>
     <string name="i18n_3687" formatted="false">"• Removed the \"Speed test &amp; health\" button from the gateway card on the Overview page (now replaced by the Model connectivity card)"</string>
     <string name="i18n_3688" formatted="false">"• Redesigned the Model connectivity card to match the reference app: large connectivity test / streaming probe buttons, node search button, drawer card options, and search box"</string>
@@ -3771,7 +3771,7 @@
     <string name="i18n_3768" formatted="false">"• After switching the check-in panel to a single account, the top-right tag still said \"All accounts N\"; it now shows the current account name (too-long names are ellipsized and won't push the row open)"</string>
     <string name="i18n_3769" formatted="false">"• Kernel update downloads no longer fail on a hiccup: a brief network drop now automatically retries with resume (up to 5 times), showing \"Resuming retry\""</string>
     <string name="i18n_3770" formatted="false">"• The primary button in dialogs is no longer a blue→cyan gradient; it now matches the rest of the app with a light background + primary-color text"</string>
-    <string name="i18n_3771" formatted="false">"• Dialogs on the Update page now use the app's own style: \"Update feed test\" results, rollback confirmation, and the change-feed input no longer use system white square-cornered boxes"</string>
+    <string name="i18n_3771" formatted="false">"• Dialogs on the Update page now use the app's own style: \"Update source test\" results, rollback confirmation, and the change-feed input no longer use system white square-cornered boxes"</string>
     <string name="i18n_3772" formatted="false">"• Fixed Update page crash: when the page was rebuilt, the theme object hadn't been created yet, so entering it crashed. Fixed the initialization order"</string>
     <string name="i18n_3773" formatted="false">"• Update page now uses the same card rows as Settings: one card for version info, and actions as an \"icon + title + arrow\" list instead of a row of buttons"</string>
     <string name="i18n_3774" formatted="false">"• For the gateway-offline dialog (killed by the system / not running when returning to the foreground), tapping \"Got it\" stops it from showing again today; added an \"Alert when gateway goes offline\" switch in the Background keep-alive center so you can turn it off entirely"</string>
@@ -3849,16 +3849,16 @@
     <string name="i18n_3846" formatted="false">"• Copying a key to the clipboard marks it \"sensitive\" (Android 12+ hides previews and blocks IME access)"</string>
     <string name="i18n_3847" formatted="false">"• Web bridge methods now check on every call whether the source is an internal page (one method previously didn't check at all)"</string>
     <string name="i18n_3848" formatted="false">"• Web cache no longer persists responses containing credentials; login deep links are redacted before being written to the diagnostics trace"</string>
-    <string name="i18n_3849" formatted="false">"• After generating a diagnostics package, a note says \"Redaction relies on known formats — scan it yourself before sending\""</string>
+    <string name="i18n_3849" formatted="false">"• After generating a diagnostics packageage, a note says \"Redaction relies on known formats — scan it yourself before sending\""</string>
     <string name="i18n_3850" formatted="false">"• The build script verifies pinned hashes for the kernel and bun (fails if they don't match)"</string>
     <string name="i18n_3851" formatted="false">"Security hardening"</string>
     <string name="i18n_3852" formatted="false">"• Update packages are verified before install: package name is this app, version moves forward, signing certificate is the same. Anything else is discarded with a reason (prevents other apps being slipped in or downgrades)"</string>
-    <string name="i18n_3853" formatted="false">"• Update feed and kernel update feed only accept https; added downgrade protection to kernel updates"</string>
+    <string name="i18n_3853" formatted="false">"• Update source and kernel update source only accept https; added downgrade protection to kernel updates"</string>
     <string name="i18n_3854" formatted="false">"• When another app grabs the web port first, the access key is no longer sent to it (it used to be) — it just reports the port is in use"</string>
     <string name="i18n_3855" formatted="false">"• Web login window: blocks plaintext http login pages, always shows the current domain in the top bar, asks first for addresses not in the known provider list; clears that site's credentials after a successful login"</string>
     <string name="i18n_3856" formatted="false">"• Opening external http links now warns \"Content may be tampered with by others on the same network\""</string>
     <string name="i18n_3857" formatted="false">"Security"</string>
-    <string name="i18n_3858" formatted="false">"• \"Report a problem\" used to paste raw gateway logs into a public Issue, and logs contain the full access key (the part in the dashboard URL) — effectively publishing your dashboard key. Outgoing reports are now always redacted: keys, tokens, cookies, sk- keys, and 32-character hex strings are replaced with ***"</string>
+    <string name="i18n_3858" formatted="false">"• \"Report a problem\" used to paste raw gateway logs into a public Issue, and logs contain the full access key (the part in the console URL) — effectively publishing your console key. Outgoing reports are now always redacted: keys, tokens, cookies, sk- keys, and 32-character hex strings are replaced with ***"</string>
     <string name="i18n_3859" formatted="false">"• Diagnostics export and log export use the same redaction rules, much broader than the previous two narrow rules"</string>
     <string name="i18n_3860" formatted="false">"• The spinner in \"Checking for updates\" was too small (squashed into a 6dp arc by the progress bar): now the bar spans the width and the spinner is 36dp centered, and no blank space is left when no percentage is available"</string>
     <string name="i18n_3861" formatted="false">"• The previous \"Runtime environment check\" only showed \"Kernel\"; the bun and App cards didn't appear (cards were added to the list twice and the second add threw and aborted). Fixed; all three now show"</string>
@@ -3886,7 +3886,7 @@
     <string name="i18n_3883" formatted="false">"• They were merged into one row, so one tap popped two windows at once (one checking APK, one checking the kernel), making it unclear which was which; also the two have completely different update channels and failure reasons, so mixing them made it impossible to tell which feed to switch"</string>
     <string name="i18n_3884" formatted="false">"• Fixed \"can't find updates with a VPN\": it was actually GitHub's anonymous API rate-limiting 60 requests/hour per exit IP, and VPN exit IPs are shared, so the quota was long used up. Now it prefers the version manifest on the CDN, then the releases page redirect — neither touches that rate-limited API"</string>
     <string name="i18n_3885" formatted="false">"• Failed checks no longer just show an error: they tell you \"when the last successful check was and which version was latest then\", so you can at least tell if you're behind"</string>
-    <string name="i18n_3886" formatted="false">"• The 403 message now explains the real cause (exit IP quota exhausted; switch nodes or update feed) instead of making people think the proxy is broken"</string>
+    <string name="i18n_3886" formatted="false">"• The 403 message now explains the real cause (exit IP quota exhausted; switch nodes or update source) instead of making people think the proxy is broken"</string>
     <string name="i18n_3887" formatted="false">"Fixes and security"</string>
     <string name="i18n_3888" formatted="false">"• Check-in: when the plugin returns \"some accounts failed\", it no longer reports success; after a make-up check-in, the panel immediately shows checked in, and the same provider won't be checked in twice"</string>
     <string name="i18n_3889" formatted="false">"• Models: an invalid context limit now shows a message and aborts instead of submitting a half-finished config and saying \"Saved\""</string>
@@ -3917,10 +3917,10 @@
     <string name="i18n_3914" formatted="false">"• The top-right three dots now use a circular ripple inside the button, so no more large gray circles half-clipped by the screen edge"</string>
     <string name="i18n_3915" formatted="false">"• Fixed pull-to-refresh pressed on an account card leaving the card gray forever and stuck shrunk"</string>
     <string name="i18n_3916" formatted="false">"• Fixed account page sub-cards being squeezed too narrow by two levels of indentation, truncating summaries to \"500 / 500 cre…\""</string>
-    <string name="i18n_3917" formatted="false">"• Background keep-alive center (Settings → Gateway): one page manages all keep-alive. Three anti-freeze channels (silent audio / Accessibility / floating ball) switches, three Root levels (system whitelist · standalone guard · boot module), live system permission checks (notifications / battery whitelist / background restrictions / background data / exact alarms), local gateway status and self-check stats"</string>
+    <string name="i18n_3917" formatted="false">"• Background keep-alive center (Settings → Gateway): one page manages all keep-alive. Three anti-freeze channels (silent audio / Accessibility / floating ball) switches, three Root levels (system allowlist · standalone guard · boot module), live system permission checks (notifications / battery allowlist / background restrictions / background data / exact alarms), local gateway status and self-check stats"</string>
     <string name="i18n_3918" formatted="false">"• New \"magpie gateway\" quick tile in the quick settings shade: start/stop the gateway with one tap"</string>
     <string name="i18n_3919" formatted="false">"• \"Go check\" in the killed/frozen dialog now goes straight to the Background keep-alive center"</string>
-    <string name="i18n_3920" formatted="false">"• The error diagnostics package has a new \"Running state\" section: whether the last exit was normal, current/background memory, battery optimization exemption, power saving mode, system background restrictions, whether notifications are on, and the last 15 abnormal exits (time · version · memory at the time · how long the background process survived). When users report \"it keeps getting killed\", the diagnostics package can now pinpoint memory reclaim, freezing, or a crash"</string>
+    <string name="i18n_3920" formatted="false">"• The error diagnostics packageage has a new \"Running state\" section: whether the last exit was normal, current/background memory, battery optimization exemption, power saving mode, system background restrictions, whether notifications are on, and the last 15 abnormal exits (time · version · memory at the time · how long the background process survived). When users report \"it keeps getting killed\", the diagnostics packageage can now pinpoint memory reclaim, freezing, or a crash"</string>
     <string name="i18n_3921" formatted="false">"• Settings → Gateway → Runtime conditions: identifies your phone brand and checks what's missing for background keep-alive item by item — battery optimization exemption, notification permission, system background restrictions, power saving mode, gateway status, floating ball; whatever can be checked is checked, and what can't (auto-start / associated start) gets a brand-specific path + one-tap \"Go to settings\""</string>
     <string name="i18n_3922" formatted="false">"• Killed/frozen detection: on the next launch, if the last run didn't end normally, a note (not a crash) lists which items to enable on this phone; returning to the foreground with the gateway unresponsive but the process alive warns it may have been frozen"</string>
     <string name="i18n_3923" formatted="false">"• The same kind of notice shows only once every 6 hours, so it doesn't nag"</string>
@@ -4131,10 +4131,10 @@
     <string name="i18n_4128" formatted="false">"• Fixed \"no testable account\" in the model connectivity test for key-based providers (e.g. rely): /api/served/check only supports account-based sources; when accounts is empty, it now falls back to a real request through the gateway"</string>
     <string name="i18n_4129" formatted="false">"• Fixed the dead switches in the Auto check-in dialog: the code-created SwitchPill (a CompoundButton) never set clickable; added setClickable(true)+setFocusable(true)"</string>
     <string name="i18n_4130" formatted="false">"• New account-masking eye next to “Check-in center” on the Accounts page: tap to mask account names on the page with a “Accounts masked” toast (tap again to unmask)"</string>
-    <string name="i18n_4131" formatted="false">"• The account-masking eye moved to the far left (where 签到站 was), borderless bare eye; when masked it becomes a slashed eye-off icon; 签到站 moved to the middle"</string>
-    <string name="i18n_4132" formatted="false">"• Fixed the notification stuck on \"Magpie 正在启动网关…\" for some users: isServing/watch only checked the web port 3430, so if 3430 was not listening while gateway 3425 was usable it stayed in starting; now either port reachable or an HTTP probe passes counts as serving"</string>
-    <string name="i18n_4133" formatted="false">"• The control panel now shows the last screen first (a local snapshot) and switches once the new content is ready, so it opens faster; can be turned off in App settings"</string>
-    <string name="i18n_4134" formatted="false">"• Removed the \"show last screen first\" static snapshot (just a non-interactive image); the control panel loads directly again"</string>
+    <string name="i18n_4131" formatted="false">"• The account-masking eye moved to the far left (where the Check-in center was), borderless bare eye; when masked it becomes a slashed eye-off icon; the Check-in center moved to the middle"</string>
+    <string name="i18n_4132" formatted="false">"• Fixed the notification stuck on \"Magpie is starting the gateway…\" for some users: isServing/watch only checked the web port 3430, so if 3430 was not listening while gateway 3425 was usable it stayed in starting; now either port reachable or an HTTP probe passes counts as serving"</string>
+    <string name="i18n_4133" formatted="false">"• The console now shows the last screen first (a local snapshot) and switches once the new content is ready, so it opens faster; can be turned off in App settings"</string>
+    <string name="i18n_4134" formatted="false">"• Removed the \"show last screen first\" static snapshot (just a non-interactive image); the console loads directly again"</string>
     <string name="i18n_4135" formatted="false">"• \"Storage analysis\" is now a full Storage &amp; Cache page and a first-level settings entry: three-part storage breakdown, explicit auto-cleanup rules, auto/manual cache items, separate history card with backup, kernel &amp; previous-backup section, and collapsible folder breakdown"</string>
     <string name="i18n_4136" formatted="false">"• Fixed old dialog issues: masking model pre-checked even while masking is on, icon cache deleted by auto-cleanup, re-enabling auto-cleanup resetting interval to 7 days, and inconsistent storage totals"</string>
     <string name="i18n_4137" formatted="false">"• Fixed crash opening Storage &amp; Cache (a raw colour was passed as a colour-role index; now uses ui.textColor)"</string>
@@ -4222,9 +4222,9 @@
     <string name="i18n_4219" formatted="false">"• Fixed \"Archive now\" briefly stopping and restarting the gateway even when there are no records older than retention: it now checks read-only first and returns immediately without touching the gateway (still records the auto-archive time)"</string>
     <string name="i18n_4220" formatted="false">"• Fixed the archive card not refreshing \"Estimated to archive\" after changing retention days (showed stale value); it now rescans and keeps the scroll position"</string>
     <string name="i18n_4221" formatted="false">"Check-in center temporarily unavailable"</string>
-    <string name="i18n_4222" formatted="false">"The check-in center is temporarily unavailable due to risk controls.\n\nSearch the plugin marketplace for “猫猫旅行” or “签到” to find a suitable plugin."</string>
+    <string name="i18n_4222" formatted="false">"The check-in center is temporarily unavailable due to risk controls.\n\nSearch the plugin marketplace for “猫猫旅行” (Cat Travel) or “签到” (check-in) to find a suitable plugin."</string>
     <string name="i18n_4223" formatted="false">"Open plugin marketplace"</string>
-    <string name="i18n_4224" formatted="false">"• The built-in Check-in station feature is removed (the Check-in station button stays): tapping it shows a notice that it is temporarily unavailable due to risk-control reasons and suggests searching the plugin market for \"猫猫旅行\"/\"签到\" plugins"</string>
+    <string name="i18n_4224" formatted="false">"• The built-in Check-in center feature is removed (the Check-in center button stays): tapping it shows a notice that it is temporarily unavailable due to risk-control reasons and suggests searching the plugin marketplace for \"猫猫旅行\" (Cat Travel) / \"签到\" (check-in) plugins"</string>
     <string name="i18n_4225" formatted="false">"• Fixed crash when expanding account details with \"unreadable / login expired / network error\" banners (raw color passed as color role index; now uses ui.textColor)"</string>
     <string name="i18n_4226" formatted="false">"• New launcher icon \"Midnight Aurora\": obsidian dark background, cyan-to-purple aurora wave and a larger white magpie, with adaptive and legacy icons"</string>
     <string name="i18n_4227" formatted="false">"• Fixed the Midnight Aurora launcher icon showing three stripes on MIUI: adaptive background/foreground and legacy icon now use high-res PNG bitmaps instead of vectors inside a layer-list, matching the preview"</string>
@@ -4320,7 +4320,7 @@
     <string name="i18n_4317" formatted="false">"• Fixed the auto check-in switch being unresponsive, a crash when expanding the account error banner, and failed settings saves not rolling back"</string>
     <string name="i18n_4318" formatted="false">"• Fixed a batch of stability issues: console wait timeout and background WebView release/recreate, data migration and usage totals consistency, routing history and usage filter races, dashboard auto-recovery scheduling and more"</string>
     <string name="i18n_4319" formatted="false">"• Fixed remaining UI review findings: touch targets and wrapping at small sizes / large text, unified font scaling, filter menu height limit and positioning, light-theme text contrast, plus the accounts drag handle and summary-card action row layout"</string>
-    <string name="i18n_4320" formatted="false">"• Removed the built-in check-in station feature: the \"Check-in\" button remains and now shows that it is temporarily unavailable and suggests searching the plugin marketplace for \"猫猫旅行\" / \"签到\" plugins"</string>
+    <string name="i18n_4320" formatted="false">"• Removed the built-in check-in center feature: the \"Check-in\" button remains and now shows that it is temporarily unavailable and suggests searching the plugin marketplace for \"猫猫旅行\" (Cat Travel) / \"签到\" (check-in) plugins"</string>
     <string name="i18n_4321" formatted="false">"• Removed the \"Files &amp; Storage\" sub-page; the main Settings page now shows \"File Manager\" and \"Storage &amp; Cache\" directly"</string>
     <string name="i18n_4322" formatted="false">"Storage &amp; Cache"</string>
     <string name="i18n_4323" formatted="false">"Language"</string>
@@ -4494,7 +4494,7 @@
     <string name="i18n_4491" formatted="false">"• Adds Russian and Korean interfaces (Simplified Chinese / English / Русский / 한국어)"</string>
     <string name="i18n_4492" formatted="false">"• Dashboard local plugin import now uses a temporary npm archive over LAN and no longer requires Git on the receiving device; failures show the specific reason"</string>
     <string name="i18n_4493" formatted="false">"• Live and daily Routes request lists show the latest 15 entries; CNY cost display converts using the kernel FX rate; update dialogs add a tip and the release-page filename"</string>
-    <string name="i18n_4494" formatted="false">"• Diagnostics improved: persistent log per-file limit is now 25 MB and manual diagnostic packages include AppTrace and persistent logs; usage archiving checks kernel version"</string>
+    <string name="i18n_4494" formatted="false">"• Diagnostics improved: persistent log per-file limit is now 25 MB and manual diagnostics packageages include AppTrace and persistent logs; usage archiving checks kernel version"</string>
     <string name="i18n_4495" formatted="false">"• Native UI and home widgets follow the system font by default; provider icons load dynamically from the kernel; console Back is handled by the kernel's web history"</string>
     <string name="i18n_4496" formatted="false">"• Cloud-built kernels are now kept only as Actions artifacts instead of being published as Releases; full and bundled-bun packages update to kernel 0.1.8126 (bun 1.5.0)"</string>
     <string name="i18n_4497" formatted="false">"• Fixed clipped rounded corners on Customize layout switches, menu tiles and lists, skill auto-translation, and port/LAN switches"</string>
@@ -4532,7 +4532,7 @@
     <string name="i18n_4529" formatted="false">"Overview default period"</string>
     <string name="i18n_4530" formatted="false">"Default stats range for Overview. Shorter periods return less data and load faster; a period selected manually on Overview takes precedence."</string>
     <string name="i18n_4531" formatted="false">"Connection history"</string>
-    <string name="i18n_4532" formatted="false">"Tap to switch connections; tap \"Edit\" to rename or delete"</string>
+    <string name="i18n_4532" formatted="false">"Tap to fill in this connection; tap \"Edit\" to rename or delete"</string>
     <string name="i18n_4533" formatted="false">"Edit"</string>
     <string name="i18n_4534" formatted="false">"Connection details filled in; check them and tap \"Save\" to apply"</string>
     <string name="i18n_4535" formatted="false">"Tapping a saved connection only fills the fields above; it does not switch or restart. Check them and tap \"Save changes\" to apply."</string>
@@ -4550,7 +4550,7 @@
     <string name="i18n_4547" formatted="false">"401 tips: "</string>
     <string name="i18n_4548" formatted="false">"Usually the key is wrong or the remote restarted with a new k; if the tunnel was just created, the first handshake may time out—tap \"Test connection\" to retry."</string>
     <string name="i18n_4549" formatted="false">"Copy instructions for letting AI pin k"</string>
-    <string name="i18n_4550" formatted="false">"Expanded; tap to collapse"</string>
+    <string name="i18n_4550" formatted="false">"Expanded; collapsed normally so it doesn't take up space"</string>
     <string name="i18n_4551" formatted="false">"Turn off Dashboard mode (back to local gateway)"</string>
     <string name="i18n_4552" formatted="false">"Switching back to the local gateway…"</string>
     <string name="i18n_4553" formatted="false">"Edit connection"</string>

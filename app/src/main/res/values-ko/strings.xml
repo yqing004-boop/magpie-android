@@ -2,8 +2,8 @@
 <resources>
     <string name="web_ui_title">"웹 UI"</string>
     <string name="status_starting">"게이트웨이 시작 중…"</string>
-    <string name="status_waiting">"게이트웨이에 연결하는 중입니다. 커널 업데이트 직후에는 몇 초 걸릴 수 있으니 잠시 기다려 주십시오…"</string>
-    <string name="status_loading_page">"제어 패널을 불러오는 중…"</string>
+    <string name="status_waiting">"게이트웨이에 연결하는 중입니다. 커널 업데이트 직후에는 몇 초 걸릴 수 있으니 잠시 기다려 주세요…"</string>
+    <string name="status_loading_page">"콘솔을 불러오는 중…"</string>
     <string name="status_loading_page_hint">"페이지 스크립트와 데이터를 불러오는 중입니다. 처음 들어오면 몇 초 걸릴 수 있으니 기다려 주십시오…"</string>
     <string name="status_not_answering">"게이트웨이가 응답하지 않습니다"</string>
     <string name="status_not_running">"게이트웨이가 실행 중이 아닙니다"</string>
@@ -14,7 +14,7 @@
     <string name="storage_cache_title">"저장공간 및 캐시"</string>
     <string name="settings_gateway_port">"게이트웨이 포트"</string>
     <string name="settings_gateway_port_hint">"3425는 Magpie의 기본값입니다. 포트는 1024 이상이어야 하며, 1024 미만은 시스템 예약 포트라 기본값으로 돌아갑니다."</string>
-    <string name="settings_lan">"로컬 네트워크 접속 허용"</string>
+    <string name="settings_lan">"LAN 접속 허용"</string>
     <string name="settings_lan_hint">"같은 Wi-Fi에 있는 다른 기기에서 이 휴대폰의 게이트웨이에 연결할 수 있습니다"</string>
     <string name="settings_update_feed">"업데이트 소스"</string>
     <string name="settings_update_feed_hint">"비워 두면 Magpie 공식 소스를 사용합니다"</string>
@@ -36,27 +36,27 @@
     <string name="settings_units">"숫자 단위"</string>
     <string name="settings_units_hint">"사용량, 요청 수 같은 큰 숫자에 어떤 약어를 쓸지 정합니다"</string>
     <string name="settings_units_en">"영어 (K / M / B)"</string>
-    <string name="settings_units_zh">"중국어 (만 / 억)"</string>
-    <string name="settings_appearance">"테마"</string>
+    <string name="settings_units_zh">"중국어 (万 / 亿)"</string>
+    <string name="settings_appearance">"외관"</string>
     <string name="settings_appearance_hint">"다크 / 라이트 / 시스템 설정 따름, 변경 즉시 적용"</string>
-    <string name="settings_theme_system">"시스템 설정 따름"</string>
+    <string name="settings_theme_system">"시스템 설정에 따름"</string>
     <string name="settings_theme_dark">"다크"</string>
     <string name="settings_theme_light">"라이트"</string>
     <string name="settings_language">"언어"</string>
     <string name="settings_language_hint">"앱 언어입니다. 즉시 적용됩니다."</string>
-    <string name="settings_language_sub">"시스템 설정, 简体中文, English, Русский 또는 한국어"</string>
+    <string name="settings_language_sub">"시스템 설정에 따름, 简体中文, English, Русский 또는 한국어"</string>
     <string name="settings_language_pick_hint">"항목을 누르면 바로 전환되고, 바깥을 누르거나 뒤로 가기를 누르면 취소됩니다."</string>
-    <string name="language_system">"시스템 설정"</string>
+    <string name="language_system">"시스템 설정에 따름"</string>
     <string name="language_system_sub">"휴대전화 시스템 언어로 자동 결정"</string>
     <string name="language_zh">"简体中文"</string>
     <string name="settings_currency">"통화 기호"</string>
-    <string name="settings_currency_hint">"표시 기호만 바뀌며 환율 환산은 하지 않습니다(커널 가격은 USD 기준)."</string>
+    <string name="settings_currency_hint">"커널이 제공하는 환율로 위안화로 환산합니다(커널 가격은 USD 기준)."</string>
     <string name="tile_label">"Magpie 게이트웨이"</string>
     <string name="fgs_desc">"로컬 AI 게이트웨이: Magpie 프로세스와 포트를 포그라운드에서 유지합니다."</string>
     <string name="update_title">"업데이트"</string>
     <string name="update_current">"현재 버전"</string>
     <string name="update_latest">"최신 버전"</string>
-    <string name="update_never">"아직 확인하지 않았습니다. 아래 버튼을 눌러 GitHub에 한 번 확인할 수 있습니다"</string>
+    <string name="update_never">"아직 확인하지 않았습니다. 아래 버튼을 눌러 GitHub에서 확인하세요."</string>
     <string name="update_check">"업데이트 확인"</string>
     <string name="update_now">"다운로드 후 설치"</string>
     <string name="update_page">"릴리스 페이지 열기"</string>
@@ -73,29 +73,29 @@
     <string name="plugin_importing">"플러그인 가져오는 중…"</string>
     <string name="plugin_import_failed">"가져오기 실패: %1$s"</string>
     <string name="plugin_confirm_title">"로컬 플러그인 가져오기"</string>
-    <string name="plugin_confirm_msg">"폴더 ‘%1$s’을(를) 가져올까요? 가져오면 App 샌드박스로 복사되어 Magpie가 불러옵니다."</string>
+    <string name="plugin_confirm_msg">"폴더 ‘%1$s’ 가져오기 — 가져오면 App 샌드박스로 복사되어 Magpie가 불러옵니다."</string>
     <string name="plugin_confirm_ok">"가져오기"</string>
     <string name="plugin_pick_title">"가져올 플러그인 선택"</string>
     <string name="plugin_import_selected">"선택한 플러그인 가져오기"</string>
     <string name="plugin_none_selected">"가져올 플러그인을 먼저 선택하십시오"</string>
     <string name="plugin_import_ok_count">"플러그인 %1$d개를 가져왔습니다"</string>
     <string name="plugin_import_partial">"성공 %1$d개:\n%2$s"</string>
-    <string name="marvis_paste_help">"먼저 브라우저에서 QQ 인증을 완료하십시오. 페이지가 이동하면 주소창에서 https://yybadaccess.3g.qq.com/marvis_client_login/marvis_oauth로 시작하는 전체 URL을 복사하십시오 (code= 포함 필수)"</string>
+    <string name="marvis_paste_help">"먼저 브라우저에서 QQ 인증을 완료하세요. 페이지가 이동하면 주소창에서 https://yybadaccess.3g.qq.com/marvis_client_login/marvis_oauth로 시작하는 전체 URL을 복사하세요(code= 포함 필수)."</string>
     <string name="marvis_paste_ok">"제출"</string>
-    <string name="marvis_paste_done">"Magpie에 전달했습니다. 로그인 상태를 전환하는 중입니다 (최대 10분)"</string>
+    <string name="marvis_paste_done">"Magpie에 넘겼습니다. 로그인 세션으로 교환하는 중입니다(최대 10분)."</string>
     <string name="marvis_paste_failed">"기록할 수 없습니다. Magpie의 HOME 디렉터리를 사용할 수 없습니다"</string>
     <string name="shell_update_title">"App 업데이트"</string>
-    <string name="shell_update_available">"새 버전 %1$s을(를) 발견했습니다. ‘다운로드하러 가기’를 누르면 GitHub Release 페이지에서 직접 내려받아 설치할 수 있습니다."</string>
+    <string name="shell_update_available">"새 버전 %1$s 발견. ‘다운로드’를 누르면 GitHub Release 페이지에서 직접 내려받아 설치할 수 있습니다."</string>
     <string name="shell_update_latest">"최신 버전입니다 (%1$s)"</string>
     <string name="shell_update_failed">"확인 실패: %1$s"</string>
     <string name="shell_change_mirror">"업데이트 소스 변경"</string>
     <string name="shell_checking">"업데이트 확인 중…"</string>
-    <string name="shell_update_go">"다운로드하러 가기"</string>
+    <string name="shell_update_go">"다운로드"</string>
     <string name="lan_security">"주소와 키는 같은 Wi-Fi 안에서만 유효합니다. 이 네트워크 밖의 사람에게 보내지 마십시오"</string>
     <string name="web_restarted">"시스템이 페이지 프로세스를 회수해 페이지를 다시 불러왔습니다"</string>
     <string name="web_render_crashed">"페이지 렌더링 프로세스가 비정상 종료되어 페이지를 다시 불러왔습니다"</string>
-    <string name="settings_web_memory">"백그라운드에서 관리 페이지 메모리 해제"</string>
-    <string name="settings_web_memory_hint">"앱을 한동안 백그라운드에 둔 뒤 관리 페이지 WebView를 닫습니다. 게이트웨이와 AI 요청은 계속 실행됩니다. 돌아오면 페이지가 다시 로드되며, 저장하지 않은 웹 편집 내용은 사라질 수 있습니다."</string>
+    <string name="settings_web_memory">"백그라운드에서 콘솔 페이지 메모리 해제"</string>
+    <string name="settings_web_memory_hint">"앱을 한동안 백그라운드에 둔 뒤 콘솔 WebView를 닫습니다. 게이트웨이와 AI 요청은 계속 실행됩니다. 돌아오면 페이지가 다시 로드되며, 저장하지 않은 웹 편집 내용은 사라질 수 있습니다."</string>
     <string name="settings_web_never">"해제 안 함"</string>
     <string name="settings_web_10">"백그라운드 10분 후 해제"</string>
     <string name="settings_web_15">"백그라운드 15분 후 해제"</string>
@@ -137,7 +137,7 @@
     <string name="update_settings_shell_mirror_hint">"중국에서 GitHub 직접 연결이 어려울 때 미러 접두사를 선택하십시오."</string>
     <string name="update_settings_save_restart">"저장 후 재시작"</string>
     <string name="update_settings_saved">"저장되었습니다. 앱을 다시 시작하는 중…"</string>
-    <string name="shell_update_available_download">"새 버전 %1$s(다운로드 소스: %2$s)을(를) 발견했습니다. ‘다운로드 및 설치’를 누르면 앱 내에서 바로 업데이트할 수 있습니다."</string>
+    <string name="shell_update_available_download">"새 버전 %1$s(다운로드 소스: %2$s) 발견. ‘다운로드 및 설치’를 누르면 앱 내에서 바로 업데이트할 수 있습니다."</string>
     <string name="shell_download_install">"다운로드 및 설치"</string>
     <string name="shell_open_page">"릴리스 페이지 열기"</string>
     <string name="shell_mirror_official">"GitHub 공식"</string>
@@ -146,7 +146,7 @@
     <string name="shell_install_failed">"설치 프로그램을 실행하지 못했습니다"</string>
     <string name="shell_need_unknown_source">"앱 내에서 업데이트하려면 이 앱의 알 수 없는 앱 설치를 허용해야 합니다."</string>
     <string name="shell_go_settings">"설정 열기"</string>
-    <string name="shell_update_auto_found">"새 버전 %1$s을(를) 발견했습니다. 지금 다운로드하여 설치하시겠습니까?"</string>
+    <string name="shell_update_auto_found">"새 버전 %1$s 발견. 지금 다운로드하여 설치하시겠습니까?"</string>
     <string name="settings_shell_update">"앱 업데이트"</string>
     <string name="settings_shell_auto_check">"자동 업데이트 확인"</string>
     <string name="settings_shell_auto_check_hint">"하루에 한 번 확인하여 새 버전이 있으면 알립니다. 끄면 직접 확인할 때만 알려 줍니다."</string>
@@ -158,7 +158,7 @@
     <string name="shell_mirror_add_title">"사용자 지정 미러 추가"</string>
     <string name="shell_mirror_add_hint">"미러 접두사를 입력하십시오(GitHub 직접 링크 앞에 붙습니다). 예: https://example.com/"</string>
     <string name="shell_lanzou_hint">"Lanzou Cloud 다운로드(암호 %1$s), 여기를 눌러 열기"</string>
-    <string name="lanzou_pwd_copied">"암호 %1$s이(가) 복사되었습니다. Lanzou Cloud를 여는 중입니다"</string>
+    <string name="lanzou_pwd_copied">"암호 %1$s 복사됨. Lanzou Cloud를 여는 중입니다"</string>
     <string name="update_local_newer">"현재 버전이 업데이트 소스보다 최신입니다(소스 최신: %1$s). 소스의 버전을 직접 설치할 수 있습니다."</string>
     <string name="update_change_source">"업데이트 소스 변경"</string>
     <string name="update_tip_on">"커널 업데이트 알림: 켜짐(눌러서 끄기)"</string>
@@ -176,6 +176,6 @@
     <string name="widget_output_speed">"출력 속도"</string>
     <string name="widget_speed_unit">"토큰 / 초"</string>
     <string name="widget_cache_hit">"캐시 적중"</string>
-    <string name="widget_today_stats">"오늘"</string>
+    <string name="widget_today_stats">"오늘 통계"</string>
     <string name="widget_open_hint">"탭하여 열기 ›"</string>
 </resources>
