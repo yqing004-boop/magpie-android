@@ -12,7 +12,7 @@
     <string name="i18n_0009" formatted="false">"или впишите порт из «IP-адрес и порт» на том экране в поле порта подключения и нажмите «Только автоподключение» / выполните сопряжение заново"</string>
     <string name="i18n_0010" formatted="false">"Сопряжение не удалось: "</string>
     <string name="i18n_0011" formatted="false">"Беспроводная отладка подключена"</string>
-    <string name="i18n_0012" formatted="false">"Сопряжения ещё нет: нажмите «Авторизация беспроводной отладки» и введите код"</string>
+    <string name="i18n_0012" formatted="false">"Сопряжения ещё нет: нажмите «Разрешение беспроводной отладки» и введите код"</string>
     <string name="i18n_0013" formatted="false">"Автоподключение не удалось: проверьте, что беспроводная отладка включена и сопряжена"</string>
     <string name="i18n_0014" formatted="false">"Автоподключение не удалось: "</string>
     <string name="i18n_0015" formatted="false">"Укажите порт подключения"</string>
@@ -106,7 +106,7 @@
     <string name="i18n_0103" formatted="false">"Сделать основным"</string>
     <string name="i18n_0104" formatted="false">"Включить"</string>
     <string name="i18n_0105" formatted="false">"Отключено"</string>
-    <string name="i18n_0106" formatted="false">"Активно"</string>
+    <string name="i18n_0106" formatted="false">"Включено"</string>
     <string name="i18n_0107" formatted="false">"Чтение лимитов…"</string>
     <string name="i18n_0108" formatted="false">"Не читается: "</string>
     <string name="i18n_0109" formatted="false">" осталось"</string>
@@ -356,7 +356,7 @@
     <string name="i18n_0353" formatted="false">"Вход не удался: "</string>
     <string name="i18n_0354" formatted="false">"Повторите попытку"</string>
     <string name="i18n_0355" formatted="false">"Статус: "</string>
-    <string name="i18n_0356" formatted="false">"\nКод устройства: "</string>
+    <string name="i18n_0356" formatted="false">"Код устройства: "</string>
     <string name="i18n_0357" formatted="false">"Код устройства"</string>
     <string name="i18n_0358" formatted="false">"Время входа истекло (больше 10 минут). Запустите вход заново."</string>
     <string name="i18n_0359" formatted="false">"Не удаётся прочитать статус входа. Убедитесь, что шлюз работает, затем повторите вход."</string>
@@ -413,7 +413,7 @@
     <string name="i18n_0410" formatted="false">"Установленные плагины не загружены"</string>
     <string name="i18n_0411" formatted="false">"Установленные плагины не найдены"</string>
     <string name="i18n_0412" formatted="false">"Плагины ещё не установлены"</string>
-    <string name="i18n_0413" formatted="false">"Выберите плагин в разделе «Обнаружено» на странице плагинов или укажите имя пакета вручную."</string>
+    <string name="i18n_0413" formatted="false">"Выберите плагин в разделе «Обзор» на странице плагинов или укажите имя пакета вручную."</string>
     <string name="i18n_0414" formatted="false">"Источник "</string>
     <string name="i18n_0415" formatted="false">"Измените фильтр или посмотрите все."</string>
     <string name="i18n_0416" formatted="false">"Не относится ни к одному плагину"</string>
@@ -511,7 +511,7 @@
     <string name="i18n_0508" formatted="false">"день"</string>
     <string name="i18n_0509" formatted="false">"месяц"</string>
     <string name="i18n_0510" formatted="false">"Плагин не дал описание, или его не удалось прочитать: "</string>
-    <string name="i18n_0511" formatted="false">"\n…(описание слишком длинное, обрезано)"</string>
+    <string name="i18n_0511" formatted="false">"… (описание слишком длинное, сокращено)"</string>
     <string name="i18n_0512" formatted="false">"Не удалось поставить лайк: "</string>
     <string name="i18n_0513" formatted="false">"Автообновление выключено"</string>
     <string name="i18n_0514" formatted="false">"Автообновление включено"</string>
@@ -626,7 +626,7 @@
     <string name="i18n_0623" formatted="false">"Будут восстановлены следующие «исходные версии до перезаписи»:\n\n"</string>
     <string name="i18n_0624" formatted="false">"нет"</string>
     <string name="i18n_0625" formatted="false">"(сейчас "</string>
-    <string name="i18n_0626" formatted="false">"\nПеред восстановлением автоматически создаётся копия текущего состояния; восстановление сначала остановит шлюз и перезапустит его по завершении. Продолжить?"</string>
+    <string name="i18n_0626" formatted="false">"Перед восстановлением автоматически создаётся резервная копия текущего состояния; восстановление сначала останавливает шлюз и запускает его снова по завершении. Продолжить?"</string>
     <string name="i18n_0627" formatted="false">"Восстановить из системной копии"</string>
     <string name="i18n_0628" formatted="false">"Восстановить"</string>
     <string name="i18n_0629" formatted="false">"Восстановление…"</string>
@@ -640,7 +640,7 @@
     <string name="i18n_0637" formatted="false">"Экспорт"</string>
     <string name="i18n_0638" formatted="false">"Удалить"</string>
     <string name="i18n_0639" formatted="false">"Удалить эту копию?"</string>
-    <string name="i18n_0640" formatted="false">"\nПосле удаления восстановить не удастся."</string>
+    <string name="i18n_0640" formatted="false">"После удаления восстановить их нельзя."</string>
     <string name="i18n_0641" formatted="false">"Создать копию конфигурации"</string>
     <string name="i18n_0642" formatted="false">"Упаковываю конфигурацию…"</string>
     <string name="i18n_0643" formatted="false">"Не удалось создать копию: "</string>
@@ -661,7 +661,7 @@
     <string name="i18n_0658" formatted="false">"Экспорт Magpie не удался: "</string>
     <string name="i18n_0659" formatted="false">"Magpie не вернул путь к файлу"</string>
     <string name="i18n_0660" formatted="false">"Не удалось найти экспортированный файл: "</string>
-    <string name="i18n_0661" formatted="false">"\nВыберите его в Magpie на ПК → Синхронизация и резервные копии → Импорт"</string>
+    <string name="i18n_0661" formatted="false">"Выберите его на компьютере в magpie → Синхронизация и резервные копии → Импорт"</string>
     <string name="i18n_0662" formatted="false">"Не удалось открыть выбор файла: "</string>
     <string name="i18n_0663" formatted="false">"Введите пароль, заданный при экспорте этого файла."</string>
     <string name="i18n_0664" formatted="false">"Провайдеры с тем же id будут заменены версиями из файла; у тех, что без ключа, останется текущий ключ с этого устройства."</string>
@@ -760,7 +760,7 @@
     <string name="i18n_0757" formatted="false">"Сначала отметьте элементы для удаления"</string>
     <string name="i18n_0758" formatted="false">"Будет удалено "</string>
     <string name="i18n_0759" formatted="false">", восстановить нельзя (конфигурация аккаунтов здесь не учитывается)."</string>
-    <string name="i18n_0760" formatted="false">"\n\nВключая magpie.bak: после удаления останется на одну точку отката ядра меньше."</string>
+    <string name="i18n_0760" formatted="false">"Содержит magpie.bak: после удаления останется на одну точку отката ядра меньше."</string>
     <string name="i18n_0761" formatted="false">"Удалить выбранное"</string>
     <string name="i18n_0762" formatted="false">" элем., освобождено "</string>
     <string name="i18n_0763" formatted="false">"Удалено "</string>
@@ -1038,7 +1038,7 @@
     <string name="i18n_1035" formatted="false">"Да"</string>
     <string name="i18n_1036" formatted="false">"Шлюз готов: "</string>
     <string name="i18n_1037" formatted="false">"Обновление ядра: "</string>
-    <string name="i18n_1038" formatted="false">"\n—— Состояние работы ——\n"</string>
+    <string name="i18n_1038" formatted="false">"—— Состояние работы ——\n"</string>
     <string name="i18n_1039" formatted="false">"Последний выход штатный: "</string>
     <string name="i18n_1040" formatted="false">"Нет (аварийный выход; возможно, система освободила процесс, произошёл сбой или принудительная остановка — по одному этому флагу причину не установить)"</string>
     <string name="i18n_1041" formatted="false">"График автовосстановления: "</string>
@@ -1056,20 +1056,20 @@
     <string name="i18n_1053" formatted="false">"# Внешние TCP-соединения этого uid (без loopback)\n"</string>
     <string name="i18n_1054" formatted="false">"# Если magpie передаёт трафик, здесь видно, к какому IP:порту он подключается и какой pid за это отвечает\n"</string>
     <string name="i18n_1055" formatted="false">"(Сейчас нет внешних соединений)\n"</string>
-    <string name="i18n_1056" formatted="false">"\n# Соответствие имён процессов (pid -&gt; name)\n"</string>
+    <string name="i18n_1056" formatted="false">"# Соответствие имён процессов (pid -&gt; name)\n"</string>
     <string name="i18n_1057" formatted="false">"{\"note\": \"Нет plugins.json\"}"</string>
     <string name="i18n_1058" formatted="false">"# Каталог data magpie (два уровня, только &gt; 1MB, сортировка по размеру)\n\n"</string>
     <string name="i18n_1059" formatted="false">"Общий размер data/: "</string>
     <string name="i18n_1060" formatted="false">"== Каталоги (по размеру) ==\n"</string>
-    <string name="i18n_1061" formatted="false">"\n== Файлы в корне data ==\n"</string>
-    <string name="i18n_1062" formatted="false">"\n== cache/ (элементы &gt; 1MB) ==\n"</string>
-    <string name="i18n_1063" formatted="false">"\n== routing/ (ежедневные записи маршрутизации) ==\n"</string>
+    <string name="i18n_1061" formatted="false">"== Файлы в корне data ==\n"</string>
+    <string name="i18n_1062" formatted="false">"== cache/ (элементы &gt; 1MB) ==\n"</string>
+    <string name="i18n_1063" formatted="false">"== routing/ (ежедневные записи маршрутизации) ==\n"</string>
     <string name="i18n_1064" formatted="false">"Ошибка сканирования: "</string>
     <string name="i18n_1065" formatted="false">"# Переменные окружения процесса ядра magpie (учётные данные замаскированы)\n\n"</string>
     <string name="i18n_1066" formatted="false">"Процесс magpie не найден\n"</string>
     <string name="i18n_1067" formatted="false">"# Использование ресурсов процесса\n\n"</string>
-    <string name="i18n_1068" formatted="false">"\n(Нет процесса magpie-bun)\n"</string>
-    <string name="i18n_1069" formatted="false">"\n== Список процессов этого uid ==\n"</string>
+    <string name="i18n_1068" formatted="false">"(процесс magpie-bun не найден)\n"</string>
+    <string name="i18n_1069" formatted="false">"== Список процессов этого UID ==\n"</string>
     <string name="i18n_1070" formatted="false">"  CPU всего: "</string>
     <string name="i18n_1071" formatted="false">" / ядро "</string>
     <string name="i18n_1072" formatted="false">"(пользователь "</string>
@@ -1081,9 +1081,9 @@
     <string name="i18n_1078" formatted="false">"  Ошибка чтения: "</string>
     <string name="i18n_1079" formatted="false">"# Состояние питания и заморозки\n\n"</string>
     <string name="i18n_1080" formatted="false">"== dumpsys power (сводка wake lock) ==\n"</string>
-    <string name="i18n_1081" formatted="false">"\n== cgroup этого процесса (заморожен ли freezer) ==\n"</string>
+    <string name="i18n_1081" formatted="false">"== cgroup этого процесса (заморожен ли freezer) ==\n"</string>
     <string name="i18n_1082" formatted="false">"Не удалось прочитать cgroup: "</string>
-    <string name="i18n_1083" formatted="false">"\n== oom_adj / priority процесса ==\n"</string>
+    <string name="i18n_1083" formatted="false">"== oom_adj / приоритет процессов ==\n"</string>
     <string name="i18n_1084" formatted="false">"(Команда не завершилась за 6 с и была принудительно убита — скорее всего, нет прав)\n"</string>
     <string name="i18n_1085" formatted="false">"… (обрезано)\n"</string>
     <string name="i18n_1086" formatted="false">"(Нет подходящих строк, возможно, нет прав)\n"</string>
@@ -1113,7 +1113,7 @@
     <string name="i18n_1110" formatted="false">"и меню откроется сразу: открыть консоль, настройки, резервная копия и о программе — всё там,"</string>
     <string name="i18n_1111" formatted="false">"это быстрее, чем сначала нажать ⋮ в правом верхнем углу."</string>
     <string name="i18n_1112" formatted="false">"Системы вроде Xiaomi замораживают приложение в фоне, и AI навсегда застревает на «Размышляет»."</string>
-    <string name="i18n_1113" formatted="false">"В ⋮ → Шлюз → Лаборатория стратегий поддержания работы можно одним нажатием выставить «Без ограничений». Нажмите ниже, чтобы сразу перейти туда."</string>
+    <string name="i18n_1113" formatted="false">"В ⋮ → Шлюз → Лаборатория фоновой работы можно одним нажатием выставить «Без ограничений». Нажмите ниже, чтобы сразу перейти туда."</string>
     <string name="i18n_1114" formatted="false">"Пропустить"</string>
     <string name="i18n_1115" formatted="false">"Далее"</string>
     <string name="i18n_1116" formatted="false">"Посмотреть"</string>
@@ -1123,8 +1123,8 @@
     <string name="i18n_1120" formatted="false">"Новая проверка «Условия работы»"</string>
     <string name="i18n_1121" formatted="false">"Настройки → Шлюз → Условия работы: с учётом бренда телефона по пунктам перечислено, каких фоновых разрешений ещё не хватает,"</string>
     <string name="i18n_1122" formatted="false">"и можно одним нажатием перейти на соответствующую страницу системных настроек. Если приложение постоянно убивают в фоне, сначала загляните сюда."</string>
-    <string name="i18n_1123" formatted="false">"Новый «Центр поддержания работы в фоне»"</string>
-    <string name="i18n_1124" formatted="false">"Настройки → Шлюз → Центр поддержания работы в фоне: беззвучное аудио / специальные возможности / плавающий шар включаются одним нажатием, три уровня Root-белого списка и независимый сторож,"</string>
+    <string name="i18n_1123" formatted="false">"Новый «Центр фоновой работы»"</string>
+    <string name="i18n_1124" formatted="false">"Настройки → Шлюз → Центр фоновой работы: беззвучное аудио / специальные возможности / плавающий шар включаются одним нажатием, три уровня Root-белого списка и независимый сторож,"</string>
     <string name="i18n_1125" formatted="false">"Также проверяет, чего не хватает: уведомлений, белого списка батареи, фонового трафика или точных будильников."</string>
     <string name="i18n_1126" formatted="false">"Не удалось открыть файловый менеджер: "</string>
     <string name="i18n_1127" formatted="false">"Импорт файла"</string>
@@ -1156,7 +1156,7 @@
     <string name="i18n_1153" formatted="false">"Импортировано в\n"</string>
     <string name="i18n_1154" formatted="false">"ОК"</string>
     <string name="i18n_1155" formatted="false">"Не удалось переименовать"</string>
-    <string name="i18n_1156" formatted="false">"\n\n⚠️ Это важная папка приложения: при удалении пропадут настройки, данные входа в аккаунт или данные плагинов."</string>
+    <string name="i18n_1156" formatted="false">"⚠️ Это ключевой каталог приложения: при удалении пропадут настройки, сессии аккаунтов или данные плагинов."</string>
     <string name="i18n_1157" formatted="false">"?"</string>
     <string name="i18n_1158" formatted="false">"Удалить "</string>
     <string name="i18n_1159" formatted="false">"Путь скопирован"</string>
@@ -1167,8 +1167,8 @@
     <string name="i18n_1164" formatted="false">"В некоторых системах (MIUI / HyperOS) шлюз всё равно обрывается после выключения экрана, даже если в настройках питания выбрано «Без ограничений», "</string>
     <string name="i18n_1165" formatted="false">"и запросы AI обрываются. Приложения с наложением на экране система замораживает гораздо реже."</string>
     <string name="i18n_1166" formatted="false">"Маленький кружок на экране: можно перемещать и нажимать для входа в приложение"</string>
-    <string name="i18n_1167" formatted="false">"Плавающий шарик"</string>
-    <string name="i18n_1168" formatted="false">"Показывать плавающий шарик"</string>
+    <string name="i18n_1167" formatted="false">"Плавающий шар"</string>
+    <string name="i18n_1168" formatted="false">"Показывать плавающий шар"</string>
     <string name="i18n_1169" formatted="false">"Иконка"</string>
     <string name="i18n_1170" formatted="false">"Логотип приложения / изображение из галереи / полупрозрачный / прозрачный"</string>
     <string name="i18n_1171" formatted="false">"Размер"</string>
@@ -1181,11 +1181,11 @@
     <string name="i18n_1178" formatted="false">"Утащили за экран и не достать? Нажмите, чтобы вернуть в позицию по умолчанию"</string>
     <string name="i18n_1179" formatted="false">"Возвращено в позицию по умолчанию"</string>
     <string name="i18n_1180" formatted="false">"Почти невидимое маленькое окно, созданное для защиты от заморозки"</string>
-    <string name="i18n_1181" formatted="false">"Окно поддержания работы в фоне"</string>
-    <string name="i18n_1182" formatted="false">"Включить окно поддержания работы в фоне"</string>
+    <string name="i18n_1181" formatted="false">"Окно фоновой работы"</string>
+    <string name="i18n_1182" formatted="false">"Включить окно фоновой работы"</string>
     <string name="i18n_1183" formatted="false">"Размер окна"</string>
     <string name="i18n_1184" formatted="false">"1 dp почти невидим; некоторые системы замораживают очень маленькие окна"</string>
-    <string name="i18n_1185" formatted="false">"Окно поддержания работы в фоне (dp)"</string>
+    <string name="i18n_1185" formatted="false">"Окно фоновой работы (dp)"</string>
     <string name="i18n_1186" formatted="false">"Не удалось включить: "</string>
     <string name="i18n_1187" formatted="false">"Готово"</string>
     <string name="i18n_1188" formatted="false">"Сначала разрешите «Поверх других приложений», затем вернитесь и включите"</string>
@@ -1348,7 +1348,7 @@
     <string name="i18n_1345" formatted="false">"Шлюз остановлен"</string>
     <string name="i18n_1346" formatted="false">"Вернитесь на версию bun, чтобы увидеть данные"</string>
     <string name="i18n_1347" formatted="false">"Установлена не та версия"</string>
-    <string name="i18n_1348" formatted="false">"Раньше использовалась полная версия или облегчённый пакет, а сейчас установлена версия bun.\n\n"</string>
+    <string name="i18n_1348" formatted="false">"Раньше использовалась полная версия или лёгкий пакет, а сейчас установлена версия bun.\n\n"</string>
     <string name="i18n_1349" formatted="false">"В этих двух типах пакетов ядро запускается из разных мест, поэтому каталог конфигурации тоже отличается:\n"</string>
     <string name="i18n_1350" formatted="false">"· Полная версия / Лёгкий пакет → files/magpie/data\n"</string>
     <string name="i18n_1351" formatted="false">"· версия bun → files/home/.config/magpie\n\n"</string>
@@ -1369,7 +1369,7 @@
     <string name="i18n_1366" formatted="false">"Не удалось открыть браузер, откройте вручную:\n"</string>
     <string name="i18n_1367" formatted="false">"(ещё не выполнен вход)"</string>
     <string name="i18n_1368" formatted="false">" файлов конфигурации)"</string>
-    <string name="i18n_1369" formatted="false">"Центр поддержания работы в фоне"</string>
+    <string name="i18n_1369" formatted="false">"Центр фоновой работы"</string>
     <string name="i18n_1370" formatted="false">"Проверить сейчас"</string>
     <string name="i18n_1371" formatted="false">"Сохранить шлюз в фоне"</string>
     <string name="i18n_1372" formatted="false">"Если системные разрешения или политики энергосбережения не дают работать, при уходе из переднего плана связь легко обрывается. Ниже пункты разделены по признаку «можно ли проверить автоматически»"</string>
@@ -1388,9 +1388,9 @@
     <string name="i18n_1385" formatted="false">"Последняя"</string>
     <string name="i18n_1386" formatted="false">"Сторож ADB-скрипта (беспроводная отладка)"</string>
     <string name="i18n_1387" formatted="false">"Без Shizuku"</string>
-    <string name="i18n_1388" formatted="false">"Удержание Shizuku (права ADB)"</string>
+    <string name="i18n_1388" formatted="false">"Фоновая работа Shizuku (права ADB)"</string>
     <string name="i18n_1389" formatted="false">"Без root"</string>
-    <string name="i18n_1390" formatted="false">"Лаборатория стратегий поддержания работы в фоне"</string>
+    <string name="i18n_1390" formatted="false">"Лаборатория фоновой работы"</string>
     <string name="i18n_1391" formatted="false">"По требованию"</string>
     <string name="i18n_1392" formatted="false">"Эксперимент"</string>
     <string name="i18n_1393" formatted="false">"Плавающий шар"</string>
@@ -1399,7 +1399,7 @@
     <string name="i18n_1396" formatted="false">"Уведомление об обрыве"</string>
     <string name="i18n_1397" formatted="false">"Показывать диалог при обрыве связи со шлюзом"</string>
     <string name="i18n_1398" formatted="false">"Показывается один раз, если система выгрузила шлюз или при возврате в передний план он не запущен. Если выключить, напоминаний не будет; если включено, нажатие «ОК» также скрывает его до конца дня"</string>
-    <string name="i18n_1399" formatted="false">"Полное поддержание работы в фоне с Root"</string>
+    <string name="i18n_1399" formatted="false">"Полное фоновая работа с Root"</string>
     <string name="i18n_1400" formatted="false">"Опционально · нужен root"</string>
     <string name="i18n_1401" formatted="false">"Не проверено"</string>
     <string name="i18n_1402" formatted="false">"Уровень A · Системный белый список"</string>
@@ -1432,19 +1432,19 @@
     <string name="i18n_1429" formatted="false">"Онлайн"</string>
     <string name="i18n_1430" formatted="false">"Состояние локальной службы шлюза"</string>
     <string name="i18n_1431" formatted="false">"Примечание: успешная самопроверка означает лишь, что шлюз доступен в этот момент, и не гарантирует, что система не заморозит его позже."</string>
-    <string name="i18n_1432" formatted="false">"Если ограничения китайской прошивки слишком жёсткие, используйте уровень Root или установите модуль поддержания работы в фоне."</string>
+    <string name="i18n_1432" formatted="false">"Если ограничения китайской прошивки слишком жёсткие, используйте уровень Root или установите модуль фоновой работы."</string>
     <string name="i18n_1433" formatted="false">"Самопроверка…"</string>
     <string name="i18n_1434" formatted="false">"Шлюз не отвечает, попробуйте «Перезапустить шлюз»"</string>
     <string name="i18n_1435" formatted="false">"Шлюз в норме (HTTP 200)"</string>
     <string name="i18n_1436" formatted="false">"Чтение состояния беспроводной отладки и сторожа…"</string>
     <string name="i18n_1437" formatted="false">"Разрешение беспроводной отладки"</string>
-    <string name="i18n_1438" formatted="false">"Откройте Параметры разработчика → Отладка по Wi-Fi, выполните сопряжение и введите порт и 6-значный код сопряжения; Shizuku не нужен"</string>
+    <string name="i18n_1438" formatted="false">"Откройте Параметры разработчика → Беспроводная отладка, выполните сопряжение и введите порт и 6-значный код сопряжения; Shizuku не нужен"</string>
     <string name="i18n_1439" formatted="false">"Разрешить"</string>
-    <string name="i18n_1440" formatted="false">"Включить поддержание работы в фоне через ADB"</string>
+    <string name="i18n_1440" formatted="false">"Включить фоновая работа через ADB"</string>
     <string name="i18n_1441" formatted="false">"Применяет фоновые политики и запускает сторожевой shell-скрипт (каждые 30 секунд проверяет GatewayService и запускает его, если он не работает)"</string>
     <string name="i18n_1442" formatted="false">"Сначала разрешите беспроводную отладку"</string>
-    <string name="i18n_1443" formatted="false">"Применение поддержания работы в фоне через ADB…"</string>
-    <string name="i18n_1444" formatted="false">"Удержание ADB включено"</string>
+    <string name="i18n_1443" formatted="false">"Применение фоновой работы через ADB…"</string>
+    <string name="i18n_1444" formatted="false">"Фоновая работа ADB включена"</string>
     <string name="i18n_1445" formatted="false">" из них не удалось)"</string>
     <string name="i18n_1446" formatted="false">"Выполнено частично ("</string>
     <string name="i18n_1447" formatted="false">"Отключить и отменить"</string>
@@ -1455,7 +1455,7 @@
     <string name="i18n_1452" formatted="false">"Выполнено, но часть команд завершилась ошибкой"</string>
     <string name="i18n_1453" formatted="false">"Беспроводная отладка требует Android 11+. После перезагрузки телефона она отключается, её нужно снова включить и подключить (обычные приложения не могут включить её автоматически)."</string>
     <string name="i18n_1454" formatted="false">"Одновременно отключается глобальная заморозка кэшированных приложений и ограничение phantom-процессов (влияет на всё устройство, может увеличить расход батареи); это не гарантирует, что процесс не будет убит."</string>
-    <string name="i18n_1455" formatted="false">"Сначала включите «Отладку по Wi-Fi» в параметрах разработчика и нажмите «Сопряжение с помощью кода», чтобы увидеть порт и 6-значный код сопряжения;"</string>
+    <string name="i18n_1455" formatted="false">"Сначала включите «Беспроводную отладку» в параметрах разработчика и нажмите «Сопряжение с помощью кода», чтобы увидеть порт и 6-значный код сопряжения;"</string>
     <string name="i18n_1456" formatted="false">"Для сопряжения на этом устройстве используйте 127.0.0.1. После успешного сопряжения автоматически выполняется попытка подключения к беспроводной отладке."</string>
     <string name="i18n_1457" formatted="false">"Порт сопряжения (порт из диалога сопряжения)"</string>
     <string name="i18n_1458" formatted="false">"Код сопряжения (6 цифр)"</string>
@@ -1475,10 +1475,10 @@
     <string name="i18n_1472" formatted="false">"Shizuku разрешён: "</string>
     <string name="i18n_1473" formatted="false">"Shizuku разрешён"</string>
     <string name="i18n_1474" formatted="false">"В разрешении Shizuku отказано"</string>
-    <string name="i18n_1475" formatted="false">"Включить поддержание работы в фоне через Shizuku"</string>
+    <string name="i18n_1475" formatted="false">"Включить фоновая работа через Shizuku"</string>
     <string name="i18n_1476" formatted="false">"Применяет фоновые политики Doze / AppOps / категории ожидания и запускает сторожевой shell-скрипт (каждые 30 секунд проверяет и пытается запустить шлюз)"</string>
-    <string name="i18n_1477" formatted="false">"Применение поддержания работы в фоне через Shizuku…"</string>
-    <string name="i18n_1478" formatted="false">"Удержание Shizuku включено"</string>
+    <string name="i18n_1477" formatted="false">"Применение фоновой работы через Shizuku…"</string>
+    <string name="i18n_1478" formatted="false">"Фоновая работа Shizuku включена"</string>
     <string name="i18n_1479" formatted="false">" из них не удалось, см. результаты ниже)"</string>
     <string name="i18n_1480" formatted="false">"Сначала нужно разрешить Shizuku"</string>
     <string name="i18n_1481" formatted="false">"Останавливает сторожевой скрипт и по возможности восстанавливает исходные фоновые настройки; глобальные ограничения phantom-процессов и заморозка кэша также восстанавливаются"</string>
@@ -1551,7 +1551,7 @@
     <string name="i18n_1548" formatted="false">"Онлайн · что решает шлюз"</string>
     <string name="i18n_1549" formatted="false">" · включено "</string>
     <string name="i18n_1550" formatted="false">"Развернуть"</string>
-    <string name="i18n_1551" formatted="false">"Группа маршрутов"</string>
+    <string name="i18n_1551" formatted="false">"Группа маршрутизации"</string>
     <string name="i18n_1552" formatted="false">"Приоритет лимита: первыми идут аккаунты с ближайшим сбросом баланса, чтобы лимит не сгорел при сбросе;"</string>
     <string name="i18n_1553" formatted="false">"аккаунты с расходом 90% и более используются, только когда другие не отвечают; аккаунты на паузе после ошибки идут последними."</string>
     <string name="i18n_1554" formatted="false">"Умная: сортировка по доступному лимиту, соответствию модели и прошлому проценту успеха, приоритет у аккаунтов, которые могут ответить сразу."</string>
@@ -1674,7 +1674,7 @@
     <string name="i18n_1671" formatted="false">"Лог      "</string>
     <string name="i18n_1672" formatted="false">"Ошибка запуска  "</string>
     <string name="i18n_1673" formatted="false">"Код выхода    "</string>
-    <string name="i18n_1674" formatted="false">"\n── последний вывод magpie ──────────────\n"</string>
+    <string name="i18n_1674" formatted="false">"── Последний вывод magpie ──────────────\n"</string>
     <string name="i18n_1675" formatted="false">"(пусто)\n"</string>
     <string name="i18n_1676" formatted="false">"(вывода пока нет)"</string>
     <string name="i18n_1677" formatted="false">"Лог magpie ("</string>
@@ -1705,7 +1705,7 @@
     <string name="i18n_1702" formatted="false">"Выберите кнопки для меню; «Открыть консоль», «Поддержать автора» и «Настройки» остаются всегда"</string>
     <string name="i18n_1703" formatted="false">"Открыть навыки из библиотеки как инструменты MCP: Agent с поддержкой MCP на этом устройстве или в той же сети читает их по требованию, без копирования файлов навыков"</string>
     <string name="i18n_1704" formatted="false">"Другие устройства в том же Wi-Fi смогут подключаться к шлюзу этого телефона"</string>
-    <string name="i18n_1705" formatted="false">"Центр живучести: каналы защиты от заморозки, три режима Root, проверка разрешений и состояние шлюза — на одной странице"</string>
+    <string name="i18n_1705" formatted="false">"Центр фоновой работы: каналы защиты от заморозки, три режима Root, проверка разрешений и состояние шлюза — на одной странице"</string>
     <string name="i18n_1706" formatted="false">"Сначала остановка, затем запуск — пригодится после смены ключа или конфигурации"</string>
     <string name="i18n_1707" formatted="false">"Лаборатория плавающего шара и живучести"</string>
     <string name="i18n_1708" formatted="false">"Последние 300 строк вывода шлюза"</string>
@@ -1795,7 +1795,7 @@
     <string name="i18n_1792" formatted="false">"Консоль"</string>
     <string name="i18n_1793" formatted="false">"Полный веб-интерфейс"</string>
     <string name="i18n_1794" formatted="false">"Все разделы"</string>
-    <string name="i18n_1795" formatted="false">"Центр живучести"</string>
+    <string name="i18n_1795" formatted="false">"Центр фоновой работы"</string>
     <string name="i18n_1796" formatted="false">"Защита от убийства в фоне"</string>
     <string name="i18n_1797" formatted="false">"Обзор"</string>
     <string name="i18n_1798" formatted="false">"magpie (локальный по умолчанию)"</string>
@@ -2078,7 +2078,7 @@
     <string name="i18n_2075" formatted="false">"Закрепить ключ доступа"</string>
     <string name="i18n_2076" formatted="false">"Текущее значение K закреплено как "</string>
     <string name="i18n_2077" formatted="false">"Текущее значение K будет закреплено как:\n"</string>
-    <string name="i18n_2078" formatted="false">"\n\nПосле перезапуска шлюза/приложения оно не изменится (сбросится только при очистке данных приложения). Продолжить?"</string>
+    <string name="i18n_2078" formatted="false">"После перезапуска шлюза или приложения это не изменится (сбросится только при очистке данных приложения). Продолжить?"</string>
     <string name="i18n_2079" formatted="false">"Закреплено, шлюз перезапускается…"</string>
     <string name="i18n_2080" formatted="false">"Не удалось закрепить: эта версия пока не поддерживается"</string>
     <string name="i18n_2081" formatted="false">"Снова показывается в недавних задачах"</string>
@@ -2155,9 +2155,9 @@
     <string name="i18n_2152" formatted="false">"Диагностика не удалась"</string>
     <string name="i18n_2153" formatted="false">"\nРазмер "</string>
     <string name="i18n_2154" formatted="false">"\nРасположение: "</string>
-    <string name="i18n_2155" formatted="false">"\nПолный путь:\n"</string>
-    <string name="i18n_2156" formatted="false">"\n\nСохраните локально или отправьте автору для диагностики."</string>
-    <string name="i18n_2157" formatted="false">"\n\nВнимание: в этом пакете сведения об устройстве и работе, ключи в нём маскируются автоматически, "</string>
+    <string name="i18n_2155" formatted="false">"Полный путь:\n"</string>
+    <string name="i18n_2156" formatted="false">"Сохраните локально или отправьте автору для диагностики."</string>
+    <string name="i18n_2157" formatted="false">"Напоминание: в этом пакете данные об устройстве и работе; содержащиеся в нём ключи автоматически маскируются, "</string>
     <string name="i18n_2158" formatted="false">"но маскирование основано на известных форматах и не гарантирует полноты. Прежде чем отправлять пакет другим или выкладывать "</string>
     <string name="i18n_2159" formatted="false">"его в открытый доступ, лучше сначала открыть и просмотреть самому."</string>
     <string name="i18n_2160" formatted="false">"Диагностический пакет создан"</string>
@@ -2170,7 +2170,7 @@
     <string name="i18n_2167" formatted="false">"Отправить диагностический пакет"</string>
     <string name="i18n_2168" formatted="false">"Описание проблемы:\n\nРасположение диагностического пакета: "</string>
     <string name="i18n_2169" formatted="false">"Почтовое приложение не поддерживает вложения; почта автора скопирована: "</string>
-    <string name="i18n_2170" formatted="false">"\nРасположение диагностического пакета: "</string>
+    <string name="i18n_2170" formatted="false">"Расположение диагностического пакета: "</string>
     <string name="i18n_2171" formatted="false">"В системе нет такой страницы настроек"</string>
     <string name="i18n_2172" formatted="false">" версия bun"</string>
     <string name="i18n_2173" formatted="false">"Открытый исходный код"</string>
@@ -2190,7 +2190,7 @@
     <string name="i18n_2187" formatted="false">"Настройки панели"</string>
     <string name="i18n_2188" formatted="false">"Шлюз запускается…"</string>
     <string name="i18n_2189" formatted="false">"При первом запуске ядро magpie распаковывает бинарники — обычно это занимает десяток секунд."</string>
-    <string name="i18n_2190" formatted="false">"Файл ядра не найден; возможно, установлен «облегчённый пакет»."</string>
+    <string name="i18n_2190" formatted="false">"Файл ядра не найден; возможно, установлен «лёгкий пакет»."</string>
     <string name="i18n_2191" formatted="false">"Если шлюз не запускается дольше трёх минут, проверьте, не скачан ли пакет меньше 1M без ядра; "</string>
     <string name="i18n_2192" formatted="false">"для первого запуска скачайте пакет с ядром размером от 98M."</string>
     <string name="i18n_2193" formatted="false">"Смотреть журнал"</string>
@@ -2269,7 +2269,7 @@
     <string name="i18n_2266" formatted="false">"Оригинал ошибки скопирован"</string>
     <string name="i18n_2267" formatted="false">"Общий баланс "</string>
     <string name="i18n_2268" formatted="false">"В этот раз провайдер не запрашивался — показано последнее прочитанное значение."</string>
-    <string name="i18n_2269" formatted="false">"У этого аккаунта нет читаемых окон лимита (возможно, это только состояние входа, а может,"</string>
+    <string name="i18n_2269" formatted="false">"У этого аккаунта нет читаемых окон лимита (возможно, это только сессия входа, а может,"</string>
     <string name="i18n_2270" formatted="false">" провайдер временно не отдаёт данные)."</string>
     <string name="i18n_2271" formatted="false">" ручных сбросов доступно"</string>
     <string name="i18n_2272" formatted="false">" истекает)"</string>
@@ -2490,7 +2490,7 @@
     <string name="i18n_2487" formatted="false">"Хранилище"</string>
     <string name="i18n_2488" formatted="false">"Логи"</string>
     <string name="i18n_2489" formatted="false">"Задачи"</string>
-    <string name="i18n_2490" formatted="false">"Удержание"</string>
+    <string name="i18n_2490" formatted="false">"Фоновая работа"</string>
     <string name="i18n_2491" formatted="false">"Пробуждение"</string>
     <string name="i18n_2492" formatted="false">"Плавающее окно"</string>
     <string name="i18n_2493" formatted="false">"Батарея"</string>
@@ -2504,7 +2504,7 @@
     <string name="i18n_2501" formatted="false">"…ещё "</string>
     <string name="i18n_2502" formatted="false">" не показано)\n"</string>
     <string name="i18n_2503" formatted="false">"(ещё "</string>
-    <string name="i18n_2504" formatted="false">"\nЭто локальная проверка правил, возможны ложные срабатывания. Всё равно установить?"</string>
+    <string name="i18n_2504" formatted="false">"Это локальная проверка по правилам, возможны ложные срабатывания. Всё равно установить?"</string>
     <string name="i18n_2505" formatted="false">"Реклама или продвижение"</string>
     <string name="i18n_2506" formatted="false">"Отправляет данные наружу"</string>
     <string name="i18n_2507" formatted="false">"Скачивает и запускает код"</string>
@@ -2614,9 +2614,9 @@
     <string name="i18n_2611" formatted="false">"Через сколько минут простоя освобождать"</string>
     <string name="i18n_2612" formatted="false">"Цена: первый запрос при выключенном экране может быть медленнее (ждём пробуждения CPU); при редком таймауте достаточно повторить один раз."</string>
     <string name="i18n_2613" formatted="false">"Защита от заморозки (эксперимент)"</string>
-    <string name="i18n_2614" formatted="false">"Удержание через тихий звук"</string>
-    <string name="i18n_2615" formatted="false">"Удержание через тихий звук выключено"</string>
-    <string name="i18n_2616" formatted="false">"Удержание через тихий звук включено"</string>
+    <string name="i18n_2614" formatted="false">"Фоновая работа через тихий звук"</string>
+    <string name="i18n_2615" formatted="false">"Фоновая работа через тихий звук выключена"</string>
+    <string name="i18n_2616" formatted="false">"Фоновая работа через тихий звук включено"</string>
     <string name="i18n_2617" formatted="false">"Постоянно занимает один аудиоканал и немного расходует заряд; при музыке или звонке автоматически уступает и не мешает."</string>
     <string name="i18n_2618" formatted="false">"Канал защиты от заморозки через спец. возможности (без чтения экрана)"</string>
     <string name="i18n_2619" formatted="false">"Включить в настройках системы"</string>
@@ -2710,7 +2710,7 @@
     <string name="i18n_2707" formatted="false">"Не удалось выдать права временной базе данных"</string>
     <string name="i18n_2708" formatted="false">"Не удалось записать базу данных обратно"</string>
     <string name="i18n_2709" formatted="false">"Не удалось изменить"</string>
-    <string name="i18n_2710" formatted="false">"\n\nМожно нажать «Открыть настройки энергосбережения» и задать «Без ограничений» вручную."</string>
+    <string name="i18n_2710" formatted="false">"Можно нажать «Открыть настройки энергосбережения» и вручную выбрать «Без ограничений»."</string>
     <string name="i18n_2711" formatted="false">"Установлено «Без ограничений», перечитываю…"</string>
     <string name="i18n_2712" formatted="false">"Сначала нажмите «Авторизация Shizuku»"</string>
     <string name="i18n_2713" formatted="false">"Выполняется через Shizuku…"</string>
@@ -2730,7 +2730,7 @@
     <string name="i18n_2727" formatted="false">"ОК"</string>
     <string name="i18n_2728" formatted="false">"Диалог"</string>
     <string name="i18n_2729" formatted="false">"Путешествия"</string>
-    <string name="i18n_2730" formatted="false">"Слепой бокс"</string>
+    <string name="i18n_2730" formatted="false">"Энергобокс"</string>
     <string name="i18n_2731" formatted="false">"Розыгрыш"</string>
     <string name="i18n_2732" formatted="false">"Значок превышает "</string>
     <string name="i18n_2733" formatted="false">" КБ (лимит), отклонено: "</string>
@@ -2840,16 +2840,16 @@
     <string name="i18n_2837" formatted="false">"Процесс есть, но шлюз не поднялся — попробуйте «Перезапустить шлюз»"</string>
     <string name="i18n_2838" formatted="false">"Шлюз не запущен"</string>
     <string name="i18n_2839" formatted="false">"Состояние шлюза"</string>
-    <string name="i18n_2840" formatted="false">"Плавающий шар для поддержания работы в фоне"</string>
+    <string name="i18n_2840" formatted="false">"Плавающий шар для фоновой работы"</string>
     <string name="i18n_2841" formatted="false">"Включено; может улучшить фоновую работу на части систем, но не гарантирует защиту от заморозки и выгрузки"</string>
-    <string name="i18n_2842" formatted="false">"Выключено. На части устройств может помочь, но результат зависит от версии системы (меню → Удержание)"</string>
+    <string name="i18n_2842" formatted="false">"Выключено. На части устройств может помочь, но результат зависит от версии системы (меню → Фоновая работа)"</string>
     <string name="i18n_2843" formatted="false">"Автозапуск / связанный запуск"</string>
     <string name="i18n_2844" formatted="false">"Система не даёт API для проверки — посмотрите сами, разрешён ли путь из строки ниже"</string>
     <string name="i18n_2845" formatted="false">"Открыть настройки приложения"</string>
     <string name="i18n_2846" formatted="false">"Не смахивайте из недавних"</string>
     <string name="i18n_2847" formatted="false">"Смахивание из недавних сразу останавливает шлюз; включите «Скрыть из недавних», чтобы не задеть случайно"</string>
-    <string name="i18n_2848" formatted="false">"Модуль поддержания работы в фоне"</string>
-    <string name="i18n_2849" formatted="false">"Если ограничения китайских прошивок слишком жёсткие, модуль поддержания работы в фоне для LSPosed заметно помогает (скачать можно в меню → «О программе»)"</string>
+    <string name="i18n_2848" formatted="false">"Модуль фоновой работы"</string>
+    <string name="i18n_2849" formatted="false">"Если ограничения китайских прошивок слишком жёсткие, модуль фоновой работы для LSPosed заметно помогает (скачать можно в меню → «О программе»)"</string>
     <string name="i18n_2850" formatted="false">"Обновить"</string>
     <string name="i18n_2851" formatted="false">"Для этого телефона нужно проверить следующее"</string>
     <string name="i18n_2852" formatted="false">"Переключатели производителя выше нельзя прочитать через стандартный API Android — проверьте вручную; отметка «включено» не значит, что ROM будет выполнять фоновые задачи вовремя. Названия настроек зависят от версии MIUI / HyperOS."</string>
@@ -2862,7 +2862,7 @@
     <string name="i18n_2859" formatted="false">"Прошлый выход App был аварийным"</string>
     <string name="i18n_2860" formatted="false">"Запись показывает, что прошлый процесс не завершился нормально: возможно, его выгрузила система, App упал или его принудительно остановили; по этой записи причину не определить.\n\n"</string>
     <string name="i18n_2861" formatted="false">"Это устройство: "</string>
-    <string name="i18n_2862" formatted="false">"Снизить риск фоновых ограничений помогут пункты ниже; диагностику смотрите в «Центре поддержания работы в фоне»: "</string>
+    <string name="i18n_2862" formatted="false">"Снизить риск фоновых ограничений помогут пункты ниже; диагностику смотрите в «Центре фоновой работы»: "</string>
     <string name="i18n_2863" formatted="false">"При возврате на передний план шлюз не работал"</string>
     <string name="i18n_2864" formatted="false">"Возможно, шлюз заморожен системой"</string>
     <string name="i18n_2865" formatted="false">"Процесс ещё виден, но интерфейс шлюза не отвечает; это может быть заморозка системой, зависший процесс или сетевые ограничения — сейчас не определить, что именно.\n\n"</string>
@@ -2874,8 +2874,8 @@
     <string name="i18n_2871" formatted="false">"Тёмная"</string>
     <string name="i18n_2872" formatted="false">"Как в системе"</string>
     <string name="i18n_2873" formatted="false">"тыс. / млн"</string>
-    <string name="i18n_2874" formatted="false">"$ USD"</string>
-    <string name="i18n_2875" formatted="false">"¥ CNY"</string>
+    <string name="i18n_2874" formatted="false">"$ долл."</string>
+    <string name="i18n_2875" formatted="false">"¥ юани"</string>
     <string name="i18n_2876" formatted="false">"Не освобождать"</string>
     <string name="i18n_2877" formatted="false">"Освобождать через 10 мин в фоне"</string>
     <string name="i18n_2878" formatted="false">"Освобождать через 15 мин в фоне"</string>
@@ -2883,17 +2883,17 @@
     <string name="i18n_2880" formatted="false">"Своё время"</string>
     <string name="i18n_2881" formatted="false">"Проверка обновлений отменена"</string>
     <string name="i18n_2882" formatted="false">"Не удалось открыть настройки обновлений: "</string>
-    <string name="i18n_2883" formatted="false">"\nСмените источник обновлений (зеркало) и повторите попытку."</string>
+    <string name="i18n_2883" formatted="false">"Можно сменить источник обновлений (зеркало) и повторить попытку."</string>
     <string name="i18n_2884" formatted="false">"\n\nЗагрузка на этот раз: "</string>
     <string name="i18n_2885" formatted="false">"Полный пакет"</string>
     <string name="i18n_2886" formatted="false">"Лёгкий пакет (без смены ядра)"</string>
     <string name="i18n_2887" formatted="false">"Адрес загрузки не https, поэтому из соображений безопасности загрузка не выполняется:\n\n"</string>
-    <string name="i18n_2888" formatted="false">"\n\nВернитесь к официальному источнику в настройках обновлений или скачайте вручную со страницы Release."</string>
+    <string name="i18n_2888" formatted="false">"Верните официальный источник в настройках обновлений или скачайте вручную со страницы Release."</string>
     <string name="i18n_2889" formatted="false">"Загрузка отменена"</string>
-    <string name="i18n_2890" formatted="false">"\n\nПолный пакет можно скачать вручную со страницы Release (если ядро не установлено или лёгкий пакет не подходит — скачивайте полный)."</string>
+    <string name="i18n_2890" formatted="false">"Можно скачать полный пакет вручную со страницы Release (если ядро не установлено или лёгкий пакет не подходит, скачивайте полный)."</string>
     <string name="i18n_2891" formatted="false">"Проверка пакета обновления не пройдена"</string>
     <string name="i18n_2892" formatted="false">"Скачанный пакет не прошёл проверку и удалён:\n\n"</string>
-    <string name="i18n_2893" formatted="false">"\n\nОбычно это означает, что источник загрузки подменён или файл повреждён. "</string>
+    <string name="i18n_2893" formatted="false">"Обычно это значит, что источник загрузки подменён или файл повреждён — "</string>
     <string name="i18n_2894" formatted="false">"Используйте официальный источник или скачайте вручную со страницы Release."</string>
     <string name="i18n_2895" formatted="false">"Загружено — "</string>
     <string name="i18n_2896" formatted="false">", открываю установщик…"</string>
@@ -2930,16 +2930,16 @@
     <string name="i18n_2927" formatted="false">"Источник обновлений не задан"</string>
     <string name="i18n_2928" formatted="false">"Беспроводная отладка: "</string>
     <string name="i18n_2929" formatted="false">"Состояние соединения неизвестно"</string>
-    <string name="i18n_2930" formatted="false">"\nСторожевой скрипт: "</string>
+    <string name="i18n_2930" formatted="false">"Сторожевой скрипт: "</string>
     <string name="i18n_2931" formatted="false">"Невозможно запросить (требуется авторизация Shizuku)"</string>
     <string name="i18n_2932" formatted="false">"Работает (PID "</string>
     <string name="i18n_2933" formatted="false">" с последнего сигнала"</string>
     <string name="i18n_2934" formatted="false">"Не запущен"</string>
-    <string name="i18n_2935" formatted="false">"\nФоновая политика: "</string>
+    <string name="i18n_2935" formatted="false">"Фоновая политика: "</string>
     <string name="i18n_2936" formatted="false">"Применено (нажмите «Выкл.», чтобы отменить)"</string>
     <string name="i18n_2937" formatted="false">"Не применено"</string>
-    <string name="i18n_2938" formatted="false">"\nПоследние записи: "</string>
-    <string name="i18n_2939" formatted="false">"\nСторожевой скрипт: пропущен (нет авторизации)"</string>
+    <string name="i18n_2938" formatted="false">"Последний журнал: "</string>
+    <string name="i18n_2939" formatted="false">"Сторожевой скрипт: пропущено (нет разрешения)"</string>
     <string name="i18n_2940" formatted="false">"Сторожевой скрипт: запущен"</string>
     <string name="i18n_2941" formatted="false">"Маркер остановки записан (привилегированный бэкенд не подключён, поэтому команду остановки отправить нельзя; сторожевой скрипт больше не будет запускать шлюз, но системные политики ещё не отменены; подключите привилегированный бэкенд, затем нажмите «Выкл.» ещё раз для отмены)"</string>
     <string name="i18n_2942" formatted="false">"Остановить сторожевой скрипт"</string>
@@ -2977,8 +2977,8 @@
     <string name="i18n_2974" formatted="false">"Авторизация Shizuku ещё не получена"</string>
     <string name="i18n_2975" formatted="false">"Все способы беззвучного воспроизведения не сработали"</string>
     <string name="i18n_2976" formatted="false">"Magpie работает в фоне"</string>
-    <string name="i18n_2977" formatted="false">"Беззвучное поддержание работы в фоне"</string>
-    <string name="i18n_2978" formatted="false">"Беззвучное поддержание работы в фоне включено"</string>
+    <string name="i18n_2977" formatted="false">"Беззвучное фоновая работа"</string>
+    <string name="i18n_2978" formatted="false">"Беззвучное фоновая работа включено"</string>
     <string name="i18n_2979" formatted="false">"Автоперевод"</string>
     <string name="i18n_2980" formatted="false">"Автоперевод включён · модель: "</string>
     <string name="i18n_2981" formatted="false">"Автоперевод выключен"</string>
@@ -3155,7 +3155,7 @@
     <string name="i18n_3152" formatted="false">"Первый у провайдера"</string>
     <string name="i18n_3153" formatted="false">"Начать тест"</string>
     <string name="i18n_3154" formatted="false">"Не удаётся прочитать список моделей (возможно, шлюз не запущен)"</string>
-    <string name="i18n_3155" formatted="false">"\nУбедитесь, что шлюз запущен, затем снова откройте эту страницу."</string>
+    <string name="i18n_3155" formatted="false">"Убедитесь, что шлюз работает, и откройте страницу снова."</string>
     <string name="i18n_3156" formatted="false">"Не удалось прочитать список моделей"</string>
     <string name="i18n_3157" formatted="false">"Доступные модели не найдены"</string>
     <string name="i18n_3158" formatted="false">"Остановить тест"</string>
@@ -3200,7 +3200,7 @@
     <string name="i18n_3197" formatted="false">"Запись отклонена "</string>
     <string name="i18n_3198" formatted="false">"Не удалось собрать запрос "</string>
     <string name="i18n_3199" formatted="false">"Сегодня "</string>
-    <string name="i18n_3200" formatted="false">"\nСкорость вывода "</string>
+    <string name="i18n_3200" formatted="false">"Скорость вывода "</string>
     <string name="i18n_3201" formatted="false">" · попаданий в кэш "</string>
     <string name="i18n_3202" formatted="false">"Использование токенов сегодня "</string>
     <string name="i18n_3203" formatted="false">"Страницы инструментов в группе «Плагины» боковой панели Magpie; нажмите, чтобы открыть."</string>
@@ -3243,7 +3243,7 @@
     <string name="i18n_3240" formatted="false">"Сбой рефлексии autoPressScale, обрабатываем как без listener: "</string>
     <string name="i18n_3241" formatted="false">"Нет подробностей"</string>
     <string name="i18n_3242" formatted="false">"В этой версии нет "</string>
-    <string name="i18n_3243" formatted="false">"\nМожно нажать «Сменить источник обновлений», выбрать другое зеркало и повторить попытку."</string>
+    <string name="i18n_3243" formatted="false">"Нажмите «Сменить источник обновлений», чтобы выбрать зеркало и повторить."</string>
     <string name="i18n_3244" formatted="false">"(для этой версии нет описания)"</string>
     <string name="i18n_3245" formatted="false">"Подготовка загрузки…"</string>
     <string name="i18n_3246" formatted="false">"Обновлено до "</string>
@@ -3475,7 +3475,7 @@
     <string name="i18n_3472" formatted="false">"Уровень закрыт (серия активности "</string>
     <string name="i18n_3473" formatted="false">" дн.)"</string>
     <string name="i18n_3474" formatted="false">" дней, осталось "</string>
-    <string name="i18n_3475" formatted="false">"Сбой поддержания работы в фоне "</string>
+    <string name="i18n_3475" formatted="false">"Сбой фоновой работы "</string>
     <string name="i18n_3476" formatted="false">"Не удаётся прочитать plugin-auth.json"</string>
     <string name="i18n_3477" formatted="false">"Нет аккаунтов WorkBuddy"</string>
     <string name="i18n_3478" formatted="false">" шт., порог "</string>
@@ -3499,7 +3499,7 @@
     <string name="i18n_3496" formatted="false">"Сбой чтения cookie "</string>
     <string name="i18n_3497" formatted="false">"Чтение cookie "</string>
     <string name="i18n_3498" formatted="false">"мс, поток="</string>
-    <string name="i18n_3499" formatted="false">"Пройдите капчу и войдите, затем нажмите «Сохранить состояние входа» в самом низу.\n"</string>
+    <string name="i18n_3499" formatted="false">"Пройдите капчу и войдите, затем нажмите «Сохранить сессия входа» в самом низу.\n"</string>
     <string name="i18n_3500" formatted="false">"Будут сохранены все Cookie этих доменов (включая httpOnly): "</string>
     <string name="i18n_3501" formatted="false">"(домены в запросе не указаны)"</string>
     <string name="i18n_3502" formatted="false">"\nОни вместе с UA браузера записываются обратно в плагин."</string>
@@ -3508,7 +3508,7 @@
     <string name="i18n_3505" formatted="false">"Загрузка страницы…"</string>
     <string name="i18n_3506" formatted="false">"Не удалось загрузить: "</string>
     <string name="i18n_3507" formatted="false">"(нажмите, чтобы повторить)"</string>
-    <string name="i18n_3508" formatted="false">"Сохранить состояние входа"</string>
+    <string name="i18n_3508" formatted="false">"Сохранить сессия входа"</string>
     <string name="i18n_3509" formatted="false">"Эта страница входа по открытому http заблокирована"</string>
     <string name="i18n_3510" formatted="false">"Заблокирована http-страница входа: "</string>
     <string name="i18n_3511" formatted="false">"Заблокирована пользовательская scheme: "</string>
@@ -3520,13 +3520,13 @@
     <string name="i18n_3517" formatted="false">"Вводить аккаунт и пароль на такой странице рискованно — их могут украсть.\n\nПродолжить?"</string>
     <string name="i18n_3518" formatted="false">"Закрыть окно"</string>
     <string name="i18n_3519" formatted="false">"Учётные данные из deep link, длина="</string>
-    <string name="i18n_3520" formatted="false">"Состояние входа получено, но сохранить локально не удалось. Повторите попытку"</string>
-    <string name="i18n_3521" formatted="false">"Состояние входа получено, браузер закрыт"</string>
+    <string name="i18n_3520" formatted="false">"Сессия входа получено, но сохранить локально не удалось. Повторите попытку"</string>
+    <string name="i18n_3521" formatted="false">"Сессия входа получено, браузер закрыт"</string>
     <string name="i18n_3522" formatted="false">"В запросе не указаны домены для сбора"</string>
     <string name="i18n_3523" formatted="false">"Не удалось прочитать Cookie. Повторите попытку"</string>
     <string name="i18n_3524" formatted="false">"Cookie не получены: убедитесь, что вход выполнен, или проверьте домены, указанные в запросе"</string>
     <string name="i18n_3525" formatted="false">" Cookie)"</string>
-    <string name="i18n_3526" formatted="false">"Состояние входа сохранено ("</string>
+    <string name="i18n_3526" formatted="false">"Сессия входа сохранено ("</string>
     <string name="i18n_3527" formatted="false">"Улучшения"</string>
     <string name="i18n_3528" formatted="false">"• Строка живого вывода сдвинута вправо на 4dp; вокруг пульсирующей точки добавлен блок фиксированной ширины, поэтому даже при увеличении в 1,5 раза она больше не наезжает на текст «Живой вывод»"</string>
     <string name="i18n_3529" formatted="false">"Исправления"</string>
@@ -3626,10 +3626,10 @@
     <string name="i18n_3623" formatted="false">"• В «Центре поддержания активности» появилось «Shizuku keep-alive (права ADB)»: в один клик через Shizuku изменить Doze / AppOps / standby bucket и другие фоновые политики, опционально отключить глобальный лимит phantom-процессов и заморозку кэшированных приложений"</string>
     <string name="i18n_3624" formatted="false">"• Доступен запуск shell-скрипта сторожа: каждые 30 с он проверяет GatewayService и при отсутствии пытается его поднять; поддерживается отключение в один клик с отзывом политик"</string>
     <string name="i18n_3625" formatted="false">"• Показывает авторизацию Shizuku, состояние сторожа и результат успеха/ошибки для каждой команды политики; сначала нужно установить и запустить Shizuku"</string>
-    <string name="i18n_3626" formatted="false">"• Вверху центра поддержания активности добавлена панель «ADB-скрипт сторожа (отладка по Wi-Fi)»: показывает подключение отладки по Wi-Fi, состояние скрипта сторожа, PID, последний heartbeat и последний журнал перезапуска"</string>
-    <string name="i18n_3627" formatted="false">"• Добавлена «Авторизация отладки по Wi-Fi»: Shizuku не нужен — подключитесь к локальному ADB через порт сопряжения отладки по Wi-Fi Android 11+ и 6-значный код сопряжения, затем в один клик примените фоновые политики и запустите shell-скрипт сторожа"</string>
+    <string name="i18n_3626" formatted="false">"• Вверху центра поддержания активности добавлена панель «ADB-сторожевой скрипт (отладка по Wi-Fi)»: показывает подключение беспроводной отладки, состояние скрипта сторожа, PID, последний heartbeat и последний журнал перезапуска"</string>
+    <string name="i18n_3627" formatted="false">"• Добавлена «Авторизация беспроводной отладки»: Shizuku не нужен — подключитесь к локальному ADB через порт сопряжения беспроводной отладки Android 11+ и 6-значный код сопряжения, затем в один клик примените фоновые политики и запустите shell-сторожевой скрипт"</string>
     <string name="i18n_3628" formatted="false">"• Есть «Включить ADB-keep-alive» и «Отключить и отозвать», с показом успеха или ошибки по каждой команде политики; после перезагрузки телефона отладку по Wi-Fi обычно нужно включать заново, и приложение не может сделать это само"</string>
-    <string name="i18n_3629" formatted="false">"• Изменён макет центра поддержания активности: панели «ADB-скрипт сторожа (отладка по Wi-Fi)» и «Shizuku keep-alive (права ADB)» перенесены вверх страницы (под карточку обзора), чтобы не приходилось листать; панели показываются всегда, независимо от того, включено ли поддержание активности"</string>
+    <string name="i18n_3629" formatted="false">"• Изменён макет центра поддержания активности: панели «ADB-сторожевой скрипт (отладка по Wi-Fi)» и «Shizuku keep-alive (права ADB)» перенесены вверх страницы (под карточку обзора), чтобы не приходилось листать; панели показываются всегда, независимо от того, включено ли поддержание активности"</string>
     <string name="i18n_3630" formatted="false">"• В карточках плагинов в разделе «Провайдеры → Обнаружение / Установленные» добавлена строка метаданных: тип, звёзды GitHub, число пользователей, лайки, недельные загрузки npm, версия и метка «заменяет встроенное»"</string>
     <string name="i18n_3631" formatted="false">"• Сортировка на странице обнаружения теперь по числу пользователей / лайкам (как на веб-странице)"</string>
     <string name="i18n_3632" formatted="false">"• В строку метаданных карточек плагинов добавлены соответствующие маленькие значки (тип, звёзды, пользователи, лайки, загрузки)"</string>
@@ -3674,7 +3674,7 @@
     <string name="i18n_3671" formatted="false">"• Состояние включения «Режима панели» в настройках теперь показывается переключателем: нажатие на переключатель включает или выключает режим панели, нажатие на всю строку открывает настройки панели для изменения адреса и ключа"</string>
     <string name="i18n_3672" formatted="false">"• Внизу страницы настроек режима панели добавлен урок «Как найти k / Как закрепить k» с готовым к копированию текстом для ИИ (пусть ИИ закрепит за вас); добавлено «Вставить ссылку из буфера обмена» с автоматическим извлечением k; при неверном ключе показывается подсказка перейти к уроку"</string>
     <string name="i18n_3673" formatted="false">"• Описание режима панели изменено на «Просмотр только для чтения данных magpie на компьютере или в другом месте»"</string>
-    <string name="i18n_3674" formatted="false">"• Универсальный протокол веб-входа для плагинов: плагин в файле запроса объявляет provider, URL входа и домены для захвата; после проверки во встроенном WebView нажмите «Сохранить состояние входа», чтобы записать все Cookie этого домена (включая httpOnly) и UA обратно в файл token; больше не нужно менять исходники приложения или белый список, а старые входы mclaw / e2sci / chatexcel по-прежнему захватываются автоматически"</string>
+    <string name="i18n_3674" formatted="false">"• Универсальный протокол веб-входа для плагинов: плагин в файле запроса объявляет provider, URL входа и домены для захвата; после проверки во встроенном WebView нажмите «Сохранить сессия входа», чтобы записать все Cookie этого домена (включая httpOnly) и UA обратно в файл token; больше не нужно менять исходники приложения или белый список, а старые входы mclaw / e2sci / chatexcel по-прежнему захватываются автоматически"</string>
     <string name="i18n_3675" formatted="false">"• Исправлен белый экран и вылет при открытии консоли после обновления ядра: страница больше не загружается принудительно, если шлюз не прошёл проверку (показывается «Ещё запускается, повторите»), а выход из консоли больше не приводит к вылету из-за null pointer, когда фоновый поток обращается к уничтоженной странице"</string>
     <string name="i18n_3676" formatted="false">"• Совместимость с моделями Android 10+, где приложениям запрещено читать /proc/net/tcp: больше не выдаётся ложное сообщение «У порта шлюза 3425 нет слушателя» при каждом запуске, вместо этого используется HTTP-проверка того, обслуживает ли ядро запросы"</string>
     <string name="i18n_3677" formatted="false">"Улучшения"</string>
@@ -3778,7 +3778,7 @@
     <string name="i18n_3775" formatted="false">"• Исправлены кнопки страницы обновлений: в прошлой версии фон слишком совпадал с фоном страницы, и шесть кнопок выглядели как парящий текст. Теперь второстепенные кнопки — белый фон и волосяная рамка 1dp, основное действие — мягкий основной фон и тонкая основная рамка, все высотой 48dp, больше не растягиваются системным стилем в целую строку"</string>
     <string name="i18n_3776" formatted="false">"• Страница обновлений переоформлена: кнопки больше не сплошные синие блоки, а такие же светлые подложки и текст основного цвета, как на других страницах; у второстепенных кнопок больше нет синей обводки"</string>
     <string name="i18n_3777" formatted="false">"• «Что нового» отображается как markdown: заголовки, списки, ссылки и блоки кода нормально форматируются, больше не видны голые ## и обратные кавычки"</string>
-    <string name="i18n_3778" formatted="false">"• Вход MClaw теперь берёт на себя приложение: раньше плагин требовал Chrome/Chromium на устройстве (на Android его нет, и по нажатию появлялось «Браузер не найден»). Теперь, если браузер не найден, автоматически открывается веб-вход внутри приложения, а после входа состояние входа возвращается плагину"</string>
+    <string name="i18n_3778" formatted="false">"• Вход MClaw теперь берёт на себя приложение: раньше плагин требовал Chrome/Chromium на устройстве (на Android его нет, и по нажатию появлялось «Браузер не найден»). Теперь, если браузер не найден, автоматически открывается веб-вход внутри приложения, а после входа сессия входа возвращается плагину"</string>
     <string name="i18n_3779" formatted="false">"• На странице веб-входа (MClaw) время и поток чтения Cookie записываются в системный журнал, чтобы было видно, что чтение больше не идёт в основном потоке (в обычном использовании разницы не заметно, результат — страница входа больше не подтормаживает)"</string>
     <string name="i18n_3780" formatted="false">"• Страница веб-входа (MClaw) больше не читает базу Cookie в основном потоке каждую секунду: чтение перенесено в фоновый поток, результаты обрабатываются в основном, страница входа больше не должна дёргаться"</string>
     <string name="i18n_3781" formatted="false">"• Страница веб-входа: «Назад» сначала возвращает назад внутри страницы и только в начале истории закрывает страницу входа (раньше одно нажатие закрывало всё, и при ошибке приходилось авторизовываться заново)"</string>
@@ -3833,7 +3833,7 @@
     <string name="i18n_3830" formatted="false">"Единообразие интерфейса"</string>
     <string name="i18n_3831" formatted="false">"• Диалог «Импорт плагина…» приведён к стилю приложения и показывает прогресс в процентах (раньше это был системный белый прямоугольный диалог с большим спиннером)"</string>
     <string name="i18n_3832" formatted="false">"• Все прогресс-диалоги в приложении, сделанные в системном стиле по умолчанию, унифицированы: резервное копирование/экспорт/восстановление, упаковка файлов, проверка обновлений приложения, установка Antigravity CLI и т. д. — всего 7 мест"</string>
-    <string name="i18n_3833" formatted="false">"• Энергосбережение при выключенном экране (тот переключатель в лаборатории поддержания работы в фоне): выключение теперь действительно срабатывает сразу — раньше после выключения фоновые потоки продолжали отпускать wake lock, а включение начинало работать только после перезапуска шлюза"</string>
+    <string name="i18n_3833" formatted="false">"• Энергосбережение при выключенном экране (тот переключатель в лаборатории фоновой работы): выключение теперь действительно срабатывает сразу — раньше после выключения фоновые потоки продолжали отпускать wake lock, а включение начинало работать только после перезапуска шлюза"</string>
     <string name="i18n_3834" formatted="false">"• При выключении энергосбережения возвращается ранее отпущенный CPU wake lock, так что не будет ситуации «переключатель выключен, а блокировка так и осталась снятой и запросы тормозят»"</string>
     <string name="i18n_3835" formatted="false">"• При неудаче регистрации broadcast о выключении экрана теперь автоматический повтор каждые 30 секунд (раньше после одной неудачи повторов не было, и энергосбережение тихо переставало работать)"</string>
     <string name="i18n_3836" formatted="false">"• При запуске приложение теперь спрашивает систему, выключен ли экран (раньше всегда считалось, что он включён, и при старте с выключенным экраном энергосбережение не срабатывало)"</string>
@@ -3917,9 +3917,9 @@
     <string name="i18n_3914" formatted="false">"• Три точки в правом верхнем углу теперь дают круглую волну внутри кнопки — серый круг, обрезанный краем экрана, больше не появляется"</string>
     <string name="i18n_3915" formatted="false">"• Исправлено: при нажатии на карточку аккаунта во время обновления свайпом карточка навсегда оставалась серой и не разжималась"</string>
     <string name="i18n_3916" formatted="false">"• Исправлено: подкарточки на странице аккаунтов сжимались двумя уровнями отступов и обрезались до «500 / 500 кре…»"</string>
-    <string name="i18n_3917" formatted="false">"• Центр поддержания работы в фоне (Настройки → Шлюз): одна страница для всего keep-alive. Переключатели трёх каналов защиты от заморозки (беззвучное аудио / Специальные возможности / плавающий шар), три уровня Root (системный белый список · отдельный страж · загрузочный модуль), live-проверка системных разрешений (уведомления / белый список батареи / фоновые ограничения / фоновый трафик / точные будильники), состояние локального шлюза и статистика самопроверки"</string>
+    <string name="i18n_3917" formatted="false">"• Центр фоновой работы (Настройки → Шлюз): одна страница для всего keep-alive. Переключатели трёх каналов защиты от заморозки (беззвучное аудио / Специальные возможности / плавающий шар), три уровня Root (системный белый список · отдельный страж · загрузочный модуль), live-проверка системных разрешений (уведомления / белый список батареи / фоновые ограничения / фоновый трафик / точные будильники), состояние локального шлюза и статистика самопроверки"</string>
     <string name="i18n_3918" formatted="false">"• В панели быстрых настроек появилась плитка «Magpie шлюз»: запуск и остановка шлюза одним касанием"</string>
-    <string name="i18n_3919" formatted="false">"• Кнопка «Проверить» в диалоге о завершении/заморозке теперь ведёт прямо в центр поддержания работы в фоне"</string>
+    <string name="i18n_3919" formatted="false">"• Кнопка «Проверить» в диалоге о завершении/заморозке теперь ведёт прямо в центр фоновой работы"</string>
     <string name="i18n_3920" formatted="false">"• В пакете диагностики ошибок появился раздел «Состояние работы»: был ли нормальным прошлый выход, текущая память / память в фоне, исключение из оптимизации батареи, режим энергосбережения, системные фоновые ограничения, включены ли уведомления, а также последние 15 аномальных выходов (время · версия · память на тот момент · сколько прожил фоновый процесс). Когда пользователь снова сообщает «постоянно убивают», по пакету диагностики можно понять, это выгрузка из памяти, заморозка или падение"</string>
     <string name="i18n_3921" formatted="false">"• Настройки → Шлюз → Условия работы: определяется бренд телефона и по пунктам проверяется, чего не хватает для фоновой работы — исключение из оптимизации батареи, разрешение на уведомления, системные фоновые ограничения, режим энергосбережения, состояние шлюза, плавающий шар; что можно проверить, проверяется, а для недоступного (автозапуск / связанный запуск) по бренду выдаётся конкретный путь и кнопка «Перейти в настройки»"</string>
     <string name="i18n_3922" formatted="false">"• Определение завершения/заморозки: при следующем запуске, если прошлый раз завершился ненормально, показывается пояснение (не отчёт о падении) со списком того, что стоит включить на этом телефоне; при возврате на передний план, если шлюз не отвечает, а процесс жив, выводится подсказка о возможной заморозке"</string>
@@ -4021,7 +4021,7 @@
     <string name="i18n_4018" formatted="false">"Диагностический порт не поднимается: "</string>
     <string name="i18n_4019" formatted="false">"accept прерван: "</string>
     <string name="i18n_4020" formatted="false">"Плавающий шар показан, size="</string>
-    <string name="i18n_4021" formatted="false">"Окно поддержания работы в фоне показано "</string>
+    <string name="i18n_4021" formatted="false">"Окно фоновой работы показано "</string>
     <string name="i18n_4022" formatted="false">"Отправлено уведомление-подсказка о проверке фоновых ограничений"</string>
     <string name="i18n_4023" formatted="false">"В фоне "</string>
     <string name="i18n_4024" formatted="false">" с, но недавно уже напоминали; пропуск"</string>
@@ -4265,7 +4265,7 @@
     <string name="i18n_4262" formatted="false">"Копия не создана, исходные записи не удалены"</string>
     <string name="i18n_4263" formatted="false">"Нет старых записей для очистки (0 B)"</string>
     <string name="i18n_4264" formatted="false">" (часть элементов сохранена: не удалось создать копию)"</string>
-    <string name="i18n_4265" formatted="false">"\nРасположение копии: "</string>
+    <string name="i18n_4265" formatted="false">"Расположение резервных копий: "</string>
     <string name="i18n_4266" formatted="false">"; шлюз перезапущен"</string>
     <string name="i18n_4267" formatted="false">"Очищено: 1 элемент, освобождено 2.3 MB; шлюз перезапущен"</string>
     <string name="i18n_4268" formatted="false">"1 день назад"</string>

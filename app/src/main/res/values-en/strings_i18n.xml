@@ -1043,7 +1043,7 @@
     <string name="i18n_1040" formatted="false">"No (abnormal exit; possibly reclaimed by the system, a crash, or a force stop — this flag alone cannot confirm the cause)"</string>
     <string name="i18n_1041" formatted="false">"Auto-recoveryy schedule: "</string>
     <string name="i18n_1042" formatted="false">"Current process memory: "</string>
-    <string name="i18n_1043" formatted="false">"Memory at last backgrounding: "</string>
+    <string name="i18n_1043" formatted="false">"Memory when last backgrounded: "</string>
     <string name="i18n_1044" formatted="false">"Battery optimization exempt: "</string>
     <string name="i18n_1045" formatted="false">"Battery saver: "</string>
     <string name="i18n_1046" formatted="false">"Background restricted: "</string>
@@ -1206,7 +1206,7 @@
     <string name="i18n_1203" formatted="false">"Range "</string>
     <string name="i18n_1204" formatted="false">"Check Magpie background restrictions"</string>
     <string name="i18n_1205" formatted="false">"Setting Magpie to \"No restrictions\" reduces Android battery optimization restrictions; Xiaomi / HyperOS may also have separate autostart and background activity policies. Tap here to check settings (this does not guarantee all OEM restrictions will be lifted)."</string>
-    <string name="i18n_1206" formatted="false">"Gateway status may be abnormal while in the background"</string>
+    <string name="i18n_1206" formatted="false">"Gateway state may be unreliable while in the background"</string>
     <string name="i18n_1207" formatted="false">" min "</string>
     <string name="i18n_1208" formatted="false">" sec "</string>
     <string name="i18n_1209" formatted="false">"Magpie was in the background for "</string>
@@ -1254,15 +1254,15 @@
     <string name="i18n_1251" formatted="false">"New kernel took over the gateway; port conflict resolved"</string>
     <string name="i18n_1252" formatted="false">"New kernel did not take over the gateway automatically; restarting once"</string>
     <string name="i18n_1253" formatted="false">"webkey verified: "</string>
-    <string name="i18n_1254" formatted="false">"Detected that magpie's actual key differs from local; aligned automatically: "</string>
+    <string name="i18n_1254" formatted="false">"Detected that magpie's actual key differs from the local one; resynced automatically: "</string>
     <string name="i18n_1255" formatted="false">"Failed to parse magpie key: "</string>
-    <string name="i18n_1256" formatted="false">"Page reported an out-of-sync key; read back from the log and aligned: "</string>
+    <string name="i18n_1256" formatted="false">"The page reported an out-of-sync key; read it back from the log and resynced: "</string>
     <string name="i18n_1257" formatted="false">"False port-conflict alert cleared (confirmed it is our own gateway)"</string>
     <string name="i18n_1258" formatted="false">" is not this app's gateway (may be occupied by another app)"</string>
     <string name="i18n_1259" formatted="false">"Old watch exited (taken over by the new flow); leaving global state unchanged"</string>
     <string name="i18n_1260" formatted="false">"magpie exited, exit code "</string>
     <string name="i18n_1261" formatted="false">"ms (retry "</string>
-    <string name="i18n_1262" formatted="false">"Gateway exited abnormally; auto-restarting in "</string>
+    <string name="i18n_1262" formatted="false">"Gateway exited unexpectedly; restarting in "</string>
     <string name="i18n_1263" formatted="false">" total)"</string>
     <string name="i18n_1264" formatted="false">"A new restart flow has already taken over; this old exit recovery will not run"</string>
     <string name="i18n_1265" formatted="false">"A restart is already in progress; ignoring this duplicate restart request"</string>
@@ -1277,7 +1277,7 @@
     <string name="i18n_1274" formatted="false">" bytes)"</string>
     <string name="i18n_1275" formatted="false">"The extracted file is not an ELF ("</string>
     <string name="i18n_1276" formatted="false">"Could not write "</string>
-    <string name="i18n_1277" formatted="false">"Released the magpie binary from the APK (first run / recovery): "</string>
+    <string name="i18n_1277" formatted="false">"Extracted the magpie binary from the APK (first run / recovery): "</string>
     <string name="i18n_1278" formatted="false">"The gateway answered from our kernel (/proc/net unreadable; verified via HTTP instead)"</string>
     <string name="i18n_1279" formatted="false">"Startup check: /proc/net unreadable, web port not responding yet (port probing will decide later)"</string>
     <string name="i18n_1280" formatted="false">" is served by our kernel (pid="</string>
@@ -1369,12 +1369,12 @@
     <string name="i18n_1366" formatted="false">"Could not open the browser; please visit manually:\n"</string>
     <string name="i18n_1367" formatted="false">"(not signed in yet)"</string>
     <string name="i18n_1368" formatted="false">" config files)"</string>
-    <string name="i18n_1369" formatted="false">"Background keep-alive center"</string>
+    <string name="i18n_1369" formatted="false">"Keep-alive center"</string>
     <string name="i18n_1370" formatted="false">"Check now"</string>
     <string name="i18n_1371" formatted="false">"Keep the gateway alive in the background"</string>
     <string name="i18n_1372" formatted="false">"If system permissions or power-saving policies do not allow it, leaving the foreground easily breaks the connection. Below, items are grouped by whether they can be checked automatically— "</string>
     <string name="i18n_1373" formatted="false">"listed separately, and anything that can't be checked comes with a path so you can confirm manually."</string>
-    <string name="i18n_1374" formatted="false">"Abnormal stops"</string>
+    <string name="i18n_1374" formatted="false">"Unexpected stalls"</string>
     <string name="i18n_1375" formatted="false">"0 times"</string>
     <string name="i18n_1376" formatted="false">" times"</string>
     <string name="i18n_1377" formatted="false">"Total"</string>
@@ -1432,12 +1432,12 @@
     <string name="i18n_1429" formatted="false">"Live"</string>
     <string name="i18n_1430" formatted="false">"Local gateway service status"</string>
     <string name="i18n_1431" formatted="false">"Note: a successful self-check only means the gateway is available at that moment; it does not guarantee the system won't freeze it later— "</string>
-    <string name="i18n_1432" formatted="false">"if Chinese OEM ROMs restrictions are too aggressive, use a root tier or install a keep-alive module."</string>
+    <string name="i18n_1432" formatted="false">"if Chinese OEM ROMs are too aggressive, use a root tier or install a keep-alive module."</string>
     <string name="i18n_1433" formatted="false">"Checking…"</string>
     <string name="i18n_1434" formatted="false">"Gateway not responding; try \"Restart gateway\""</string>
     <string name="i18n_1435" formatted="false">"Gateway OK (HTTP 200)"</string>
     <string name="i18n_1436" formatted="false">"Reading wireless debugging and watchdog status…"</string>
-    <string name="i18n_1437" formatted="false">"Wireless debugging authorization"</string>
+    <string name="i18n_1437" formatted="false">"Wireless debugging permission"</string>
     <string name="i18n_1438" formatted="false">"Open Developer options → Wireless debugging, pair, then enter the pairing port and 6-digit pairing code; no Shizuku needed"</string>
     <string name="i18n_1439" formatted="false">"Authorize"</string>
     <string name="i18n_1440" formatted="false">"Enable ADB keep-alive"</string>
@@ -1553,7 +1553,7 @@
     <string name="i18n_1550" formatted="false">"Expand"</string>
     <string name="i18n_1551" formatted="false">"Routing group"</string>
     <string name="i18n_1552" formatted="false">"Quota first: accounts whose balance resets soonest go first, so quota isn't wasted at reset; "</string>
-    <string name="i18n_1553" formatted="false">"accounts at 90%+ usage are kept for when nothing else responds; accounts cooling down after a failure go last."</string>
+    <string name="i18n_1553" formatted="false">"accounts at 90%+ usage are held back until nothing else responds; accounts cooling down after a failure go last."</string>
     <string name="i18n_1554" formatted="false">"Smart: ranks by available quota, model match, and past success rate, preferring accounts that can answer directly."</string>
     <string name="i18n_1555" formatted="false">"Sorted by available quota and match: accounts that can answer directly come first; failed/paused ones go last."</string>
     <string name="i18n_1556" formatted="false">"Routing strategy: "</string>
@@ -1631,12 +1631,12 @@
     <string name="i18n_1628" formatted="false">"Cannot connect: "</string>
     <string name="i18n_1629" formatted="false">"Can't reach the core (gateway may not be running)"</string>
     <string name="i18n_1630" formatted="false">"Remote magpie denied access (bad key, HTTP 401)"</string>
-    <string name="i18n_1631" formatted="false">"Got 401 (key out of sync); restarting gateway to align key"</string>
-    <string name="i18n_1632" formatted="false">"Key self-heal complete"</string>
-    <string name="i18n_1633" formatted="false">"Key self-heal timed out (15s)"</string>
-    <string name="i18n_1634" formatted="false">"Key self-heal failed: "</string>
-    <string name="i18n_1635" formatted="false">"Key self-heal failed; local key="</string>
-    <string name="i18n_1636" formatted="false">"Key self-heal failed twice in a row; pausing 5 minutes before retrying"</string>
+    <string name="i18n_1631" formatted="false">"Got 401 (key out of sync); restarting the gateway to resync the key"</string>
+    <string name="i18n_1632" formatted="false">"Key resync complete"</string>
+    <string name="i18n_1633" formatted="false">"Key resync timed out (15s)"</string>
+    <string name="i18n_1634" formatted="false">"Key resync failed: "</string>
+    <string name="i18n_1635" formatted="false">"Key resync failed; local key="</string>
+    <string name="i18n_1636" formatted="false">"Key resync failed twice in a row; pausing for 5 minutes before retrying"</string>
     <string name="i18n_1637" formatted="false">"Dashboard mode is read-only; remote data can't be modified"</string>
     <string name="i18n_1638" formatted="false">"Network request on main thread: "</string>
     <string name="i18n_1639" formatted="false">"Content too large, out of memory (reduce history days or try again later)"</string>
@@ -1763,7 +1763,7 @@
     <string name="i18n_1760" formatted="false">"App settings"</string>
     <string name="i18n_1761" formatted="false">"About"</string>
     <string name="i18n_1762" formatted="false">"Getting started"</string>
-    <string name="i18n_1763" formatted="false">"Check for Magpie core updates"</string>
+    <string name="i18n_1763" formatted="false">"Check for kernel updates"</string>
     <string name="i18n_1764" formatted="false">"\" settings"</string>
     <string name="i18n_1765" formatted="false">"No match for \""</string>
     <string name="i18n_1766" formatted="false">"Settings"</string>
@@ -1879,7 +1879,7 @@
     <string name="i18n_1876" formatted="false">"Same conversation turn; reusing the last account"</string>
     <string name="i18n_1877" formatted="false">"Cache affinity hit; reusing the last account"</string>
     <string name="i18n_1878" formatted="false">"Session affinity; reusing the last account"</string>
-    <string name="i18n_1879" formatted="false">"Weighted round-robin across accounts"</string>
+    <string name="i18n_1879" formatted="false">"Weighted round-robin"</string>
     <string name="i18n_1880" formatted="false">"Fill accounts in order"</string>
     <string name="i18n_1881" formatted="false">"Round-robin in account order"</string>
     <string name="i18n_1882" formatted="false">"Routing strategy: "</string>
@@ -2624,7 +2624,7 @@
     <string name="i18n_2621" formatted="false">"Couldn't open system settings; go to Settings → Accessibility manually"</string>
     <string name="i18n_2622" formatted="false">"Accessibility anti-freeze channel off"</string>
     <string name="i18n_2623" formatted="false">"You need to enable it manually in system settings; this service doesn't read the screen, listen for key presses, or collect any information, and some systems show a persistent notification."</string>
-    <string name="i18n_2624" formatted="false">"Auto-recoveryy (experimental)"</string>
+    <string name="i18n_2624" formatted="false">"Auto-recovery (experimental)"</string>
     <string name="i18n_2625" formatted="false">"Periodic self-check and auto-restart"</string>
     <string name="i18n_2626" formatted="false">"Periodic jobs are scheduled by Android and may run late"</string>
     <string name="i18n_2627" formatted="false">"Currently: off"</string>
@@ -2859,7 +2859,7 @@
     <string name="i18n_2856" formatted="false">" h "</string>
     <string name="i18n_2857" formatted="false">" · survived in background "</string>
     <string name="i18n_2858" formatted="false">") · memory then "</string>
-    <string name="i18n_2859" formatted="false">"Last app exit was abnormal"</string>
+    <string name="i18n_2859" formatted="false">"The app exited unexpectedly last time"</string>
     <string name="i18n_2860" formatted="false">"The record shows the last process didn't exit normally; it may have been killed by the system, crashed, or force-stopped; this record alone can't confirm the cause.\n\n"</string>
     <string name="i18n_2861" formatted="false">"This device is "</string>
     <string name="i18n_2862" formatted="false">"You can reduce background restriction risk with the items below, and check diagnostics in Background Keep-Alive Center: "</string>
@@ -3531,7 +3531,7 @@
     <string name="i18n_3528" formatted="false">"• The Live output row shifted 4dp to the right as a whole; the pulsing dot now sits in a fixed-width box, so even at 1.5× zoom it no longer crowds the “Live output” text"</string>
     <string name="i18n_3529" formatted="false">"Fixes"</string>
     <string name="i18n_3530" formatted="false">"• Sheets no longer show a “black top, white bottom” split: the Settings and menu sheets now truly extend under the status bar and navigation bar, with the background reaching the screen edges. The sheet theme previously didn't make the system bars transparent, so the system supplied a dark backdrop"</string>
-    <string name="i18n_3531" formatted="false">"• Status bar and navigation bar icons now switch between dark and light to match the sheet background — dark icons on light, light icons on dark"</string>
+    <string name="i18n_3531" formatted="false">"• Status bar and navigation bar icons now switch between dark and light to match the sheet background. Dark icons on light, light icons on dark"</string>
     <string name="i18n_3532" formatted="false">"• All sheets got the same fix (17 in total: menu, settings, backup, plugins, accounts, usage filters, and more)"</string>
     <string name="i18n_3533" formatted="false">"Fixes (important)"</string>
     <string name="i18n_3534" formatted="false">"• The Full version's kernel is bundled in the APK assets again (back to how 1.8.267 did it). On first install the kernel therefore lands in the app's private directory and the config directory is files/magpie/data from the start, so “accounts and usage disappear after a kernel update” can no longer happen"</string>
@@ -3543,7 +3543,7 @@
     <string name="i18n_3540" formatted="false">"• Unrecognized config files present on both sides are kept as .from-b backups instead of being silently skipped"</string>
     <string name="i18n_3541" formatted="false">"• Data directory migration now merges account by account: accounts signed in on the Bun version are copied into the main directory on upgrade instead of being overwritten. The pre-merge files are kept as .before-merge and .from-b backups for verification at any time"</string>
     <string name="i18n_3542" formatted="false">"• Fixed “upgrading from 1.8.267 or earlier, WorkBuddy accounts and plugin authorizations vanish one by one”: starting with 1.8.302 the kernel launches from the system lib directory, where there is no portable marker, so the kernel switched its config directory from files/magpie/data to files/home/.config/magpie. What long-time users saw as “everything gone” was actually data still sitting in the original directory. On first launch the two directories are now linked automatically (symlink), so accounts and plugins come right back after upgrading with no need to sign in again"</string>
-    <string name="i18n_3543" formatted="false">"• On the same phone, whether you install the Full version, the Lite package, or the Bun version, they will all read the same config — no more “data disappeared”"</string>
+    <string name="i18n_3543" formatted="false">"• On the same phone, whether you install the Full version, the Lite package, or the Bun version, they will all read the same config. No more “data disappeared”"</string>
     <string name="i18n_3544" formatted="false">"Important reminder"</string>
     <string name="i18n_3545" formatted="false">"• **Do not mix the Bun version, Full version, and Lite package.** The three packages start the kernel from different locations and use different config directories: Full/Lite read files/magpie/data, the Bun version reads files/home/.config/magpie. Mixing them looks like “all accounts and plugins are gone”, but the data stays in its original directory and comes back with the right package"</string>
     <string name="i18n_3546" formatted="false">"New"</string>
@@ -3552,19 +3552,19 @@
     <string name="i18n_3549" formatted="false">"• Entries such as “Settings / Background keep-alive center / Runtime conditions / Backup &amp; restore / Plugin Chrome login / Import local plugin / Files &amp; storage / Storage analysis / UI theme / Support the author” in the magpie web menu now open over the web page; closing returns to the page instead of pushing you back to the app's native UI"</string>
     <string name="i18n_3550" formatted="false">"• Only items that genuinely need a new page, such as “Check for updates / Update settings”, switch away"</string>
     <string name="i18n_3551" formatted="false">"• Fixed “opening provider details / model settings / plugin details in the magpie web page and pressing Back jumps straight back to the app's main screen”: those secondary pages are internal web states with no browsing history, so Back assumed there was nowhere to go. Back now closes the sheet in the current page first and still leaves you in the magpie web page; only when there is no sheet does it go back or exit normally"</string>
-    <string name="i18n_3552" formatted="false">"• Fixed “replies cut off after about a minute, reporting connection lost mid-reply (ECONNRESET)”: the app's local proxy confused a connect timeout with a response timeout — after the request was sent, the kernel waited for a response without sending data, and the proxy decided the connection was dead after 60 seconds and half-closed it, cutting off the text still arriving. The connect phase still has a 60-second limit, but after the tunnel is established there is none, so long replies can run to completion"</string>
+    <string name="i18n_3552" formatted="false">"• Fixed “replies cut off after about a minute, reporting connection lost mid-reply (ECONNRESET)”: the app's local proxy confused a connect timeout with a response timeout. After the request was sent, the kernel waited for a response without sending data, and the proxy decided the connection was dead after 60 seconds and half-closed it, cutting off the text still arriving. The connect phase still has a 60-second limit, but after the tunnel is established there is none, so long replies can run to completion"</string>
     <string name="i18n_3553" formatted="false">"• Also fixed idle WebSocket connections being killed (same cause)"</string>
     <string name="i18n_3554" formatted="false">"• The Live output header line now shows current concurrency on the right: “Concurrency: none” when idle, “Concurrency: 3” while requests are running; if a request has been running for over 5 minutes it is shown as “Concurrency: 3 (1 timed out)”, making stuck requests easy to spot"</string>
     <string name="i18n_3555" formatted="false">"• Fixed “with the floating ball enabled, the switch is on but the ball is gone after the app is killed in the background and reopened”: the floating ball window belongs to the app process, so it disappears with the process; previously only the settings panel showed it again and nothing restored it at startup. Opening the app or returning to the foreground now puts the ball back automatically"</string>
     <string name="i18n_3556" formatted="false">"• The floating ball settings add an “Allow dragging off-screen” switch (on by default, preserving the old behavior). When off, dragging is confined to the screen, so you can't drag the ball out of reach and have to use reset to bring it back"</string>
-    <string name="i18n_3557" formatted="false">"• Fixed “the gateway is reported as served by an older magpie and the button can't stop it”: the kernel is now packaged as libmagpie.so and started from the system lib directory, but the cleanup rules only recognized paths under “/data/data/&lt;package&gt;” and file names starting with “magpie”, so libmagpie.so went unrecognized — the old kernel kept holding the port, the new one couldn't bind, and the button did nothing. Both rules now also cover the install directory and libmagpie.so / libmagpiebun.so"</string>
+    <string name="i18n_3557" formatted="false">"• Fixed “the gateway is reported as served by an older magpie and the button can't stop it”: the kernel is now packaged as libmagpie.so and started from the system lib directory, but the cleanup rules only recognized paths under “/data/data/&lt;package&gt;” and file names starting with “magpie”, so libmagpie.so went unrecognized. The old kernel kept holding the port, the new one couldn't bind, and the button did nothing. Both rules now also cover the install directory and libmagpie.so / libmagpiebun.so"</string>
     <string name="i18n_3558" formatted="false">"• When /proc/net/tcp can't be read (common on Android 10+), it no longer just waits: stale kernels are cleaned up by process name as a fallback"</string>
     <string name="i18n_3559" formatted="false">"Hardening (to prevent another “data wiped” incident)"</string>
     <string name="i18n_3560" formatted="false">"• The low-level file cleanup function got a final guard: protected key config (providers/sign-in/plugins/settings) can't be deleted even if a higher layer misses it"</string>
     <string name="i18n_3561" formatted="false">"• “Restore from system backup” now checks the port: it errors out if the gateway hasn't really stopped, so freshly restored config isn't overwritten by an old process"</string>
     <string name="i18n_3562" formatted="false">"• The “is this the bundled Bun version” check is now in one place (there used to be two implementations that could drift)"</string>
     <string name="i18n_3563" formatted="false">"Fixes (Full version / Lite package only)"</string>
-    <string name="i18n_3564" formatted="false">"• Fixed “provider sign-ins and plugins are all gone after an update”: the previous version made “always use the kernel bundled in the APK” apply to every package, so a kernel the user had updated on the Full version was ignored and pushed back to the old bundled version — the old kernel read old config, which looked like data loss. The Full version and Lite package now restore **exactly the previous** logic: an installed kernel takes precedence, and a new kernel downloaded via “Check for updates” takes effect immediately"</string>
+    <string name="i18n_3564" formatted="false">"• Fixed “provider sign-ins and plugins are all gone after an update”: the previous version made “always use the kernel bundled in the APK” apply to every package, so a kernel the user had updated on the Full version was ignored and pushed back to the old bundled version. The old kernel read old config, which looked like data loss. The Full version and Lite package now restore **exactly the previous** logic: an installed kernel takes precedence, and a new kernel downloaded via “Check for updates” takes effect immediately"</string>
     <string name="i18n_3565" formatted="false">"• The “kernel can't be updated separately” restriction now applies only to the bundled Bun version (Full version / Lite package can update the kernel normally)"</string>
     <string name="i18n_3566" formatted="false">"• New “Restore from system backup (.bak)” (in Backup &amp; restore): after a kernel downgrade blanks providers/sign-ins/plugins, one tap restores what magpie had before it was overwritten. A backup of the current state is made automatically before restoring, so a failure can be rolled back"</string>
     <string name="i18n_3567" formatted="false">"Fixes (crashes)"</string>
@@ -3572,7 +3572,7 @@
     <string name="i18n_3569" formatted="false">"• Cleaner overview numbers: cost no longer has a “≈” prefix; amounts of three digits or more ($100+) drop decimals, and request counts of two digits or more (10+) drop decimals (27.01K → 27K)"</string>
     <string name="i18n_3570" formatted="false">"• The overview “Output speed” card now shows two large, equally bold readings: “Actual average peak” on top and “Theoretical peak” below, with identical formatting on both lines (the number and tokens/sec are rendered as one bold text run)"</string>
     <string name="i18n_3571" formatted="false">"• Actual average peak = overall average (including thinking, tool calls, and time to first token); theoretical peak = median speed during generation only, matching the magpie web page. Previously only one number was shown, often making people think “the app is twice as slow as the web page”"</string>
-    <string name="i18n_3572" formatted="false">"• In 1.8.301 the theoretical peak only appeared under the instrument-panel theme and was invisible in the design theme (which the default Sky theme uses) — the design theme's “Output speed” card now shows it too: the main number is the actual peak, with a subtitle line reading “Actual peak XX · Theoretical peak XXX”"</string>
+    <string name="i18n_3572" formatted="false">"• In 1.8.301 the theoretical peak only appeared under the instrument-panel theme and was invisible in the design theme (which the default Sky theme uses). The design theme's “Output speed” card now shows it too: the main number is the actual peak, with a subtitle line reading “Actual peak XX · Theoretical peak XXX”"</string>
     <string name="i18n_3573" formatted="false">"• Overview “Output speed” now gives two numbers and labels what each means: **Actual peak** (overall average, including thinking/tool waits/time to first token, same as the old number) and **Theoretical peak** (median speed during generation only, matching the magpie web page). Previously only the former was given, often making people think “the app is twice as slow as the web page”"</string>
     <string name="i18n_3574" formatted="false">"Important"</string>
     <string name="i18n_3575" formatted="false">"• The bundled Bun version's kernel now updates with the APK, and standalone kernel updates are no longer supported: the kernel is packaged in libmagpie.so and installed in the system lib directory, which is what lets it run on newer Android versions; moving it back to the phone's private directory actually stops it from running. Tapping kernel update in “Check for updates” now shows this message right away instead of letting you download and then fail"</string>
@@ -3580,23 +3580,23 @@
     <string name="i18n_3577" formatted="false">"• The bundled version always uses the in-package kernel and no longer reads old kernel files left in the phone's private directory (that was the direct cause of “console won't open after an in-place upgrade”)"</string>
     <string name="i18n_3578" formatted="false">"• The foreground service declares its type (specialUse) as Android 14 requires, and notification permission is requested once on first launch"</string>
     <string name="i18n_3579" formatted="false">"Fixes (console won't open after upgrading for existing users)"</string>
-    <string name="i18n_3580" formatted="false">"• When installing over an old version (such as 1.8.231), the old kernel remains in the phone's private directory; its path is not executable on Android 10+, so the new version kept starting the old file despite shipping a working kernel — seen as “console won't open”. The APK's own libmagpie.so is now always preferred"</string>
+    <string name="i18n_3580" formatted="false">"• When installing over an old version (such as 1.8.231), the old kernel remains in the phone's private directory; its path is not executable on Android 10+, so the new version kept starting the old file despite shipping a working kernel. Seen as “console won't open”. The APK's own libmagpie.so is now always preferred"</string>
     <string name="i18n_3581" formatted="false">"• One exception is kept: if you downloaded a kernel via “Check for updates” in the app and that file is verified executable, yours is still used and won't be replaced"</string>
     <string name="i18n_3582" formatted="false">"• The local kernel version shown in “Check for updates” now matches the kernel that's actually running (it may previously have shown the old, unused file)"</string>
-    <string name="i18n_3583" formatted="false">"• The kernel is now packaged as lib/arm64-v8a/libmagpie.so (previously assets/bin/magpie.bin, which had to be copied — 98MB — into the app's private directory on first launch before it could be exec'd). On install the system now extracts it straight to nativeLibraryDir, where exec is always allowed and Android 10+'s W^X restriction on app data directories doesn't apply — this is what fixed the kernel being unreadable and failing to start on Android 14/16"</string>
+    <string name="i18n_3583" formatted="false">"• The kernel is now packaged as lib/arm64-v8a/libmagpie.so (previously assets/bin/magpie.bin, which had to be copied. 98MB. Into the app's private directory on first launch before it could be exec'd). On install the system now extracts it straight to nativeLibraryDir, where exec is always allowed and Android 10+'s W^X restriction on app data directories doesn't apply. This is what fixed the kernel being unreadable and failing to start on Android 14/16"</string>
     <string name="i18n_3584" formatted="false">"• Kernel lookup priority: installed kernel (the new version you pulled in “Check for updates”) &gt; the APK's bundled libmagpie.so &gt; the old assets seed; a kernel you updated is never overwritten"</string>
     <string name="i18n_3585" formatted="false">"• Target SDK raised from Android 9 (API 28) to Android 14 (API 34). This is the adaptation for Android 14+: foreground services must declare a type (specialUse), dynamically registered broadcasts must carry an export flag, and notification permission must be requested explicitly"</string>
     <string name="i18n_3586" formatted="false">"• The foreground service now starts with a type, avoiding MissingForegroundServiceTypeException on Android 14 that kept the gateway from starting"</string>
     <string name="i18n_3587" formatted="false">"• Android 13+ asks for notification permission once on first launch: without a visible ongoing notification, the system is more likely to freeze the gateway"</string>
     <string name="i18n_3588" formatted="false">"• Build platform switched to android-34 (the build script gained TARGET_SDK, default 34; TARGET_SDK=28 restores the old behavior)"</string>
     <string name="i18n_3589" formatted="false">"Fixes (issues found by the keep-alive self-check)"</string>
-    <string name="i18n_3590" formatted="false">"• Severe: tapping “Set to unrestricted” in the lab inside “Background keep-alive center” crashed immediately (an empty array index in embedded mode) — it no longer requires the parent dialog"</string>
-    <string name="i18n_3591" formatted="false">"• Severe: the “Auto restore” timed/alarm self-check would restart a gateway the user had stopped manually, making the app seem impossible to stop — it now checks the gateway.off flag first and leaves it alone if the user stopped it"</string>
-    <string name="i18n_3592" formatted="false">"• Detecting root at startup called su on the main thread, which could stall startup or even freeze the UI — moved to a background thread"</string>
-    <string name="i18n_3593" formatted="false">"• Returning to the foreground while the gateway was still starting falsely reported “may be frozen” — starting/ready states are now excluded"</string>
-    <string name="i18n_3594" formatted="false">"• The width parameter of the keep-alive center's three stat cells was overwritten, making the “Abnormal stall” cell misaligned — fixed"</string>
-    <string name="i18n_3595" formatted="false">"• In the keep-alive center, rebuilding the page right after tapping “Start/Stop watchdog” could read a stale heartbeat and leave the button text unchanged — now waits 400 ms"</string>
-    <string name="i18n_3596" formatted="false">"• The keep-alive center's async callbacks (self-check, allowlist, watchdog start/stop) still changed the UI or showed toasts after the page was closed — a page-alive check is now applied everywhere"</string>
+    <string name="i18n_3590" formatted="false">"• Severe: tapping “Set to unrestricted” in the lab inside “Background keep-alive center” crashed immediately (an empty array index in embedded mode). It no longer requires the parent dialog"</string>
+    <string name="i18n_3591" formatted="false">"• Severe: the “Auto restore” timed/alarm self-check would restart a gateway the user had stopped manually, making the app seem impossible to stop. It now checks the gateway.off flag first and leaves it alone if the user stopped it"</string>
+    <string name="i18n_3592" formatted="false">"• Detecting root at startup called su on the main thread, which could stall startup or even freeze the UI. Moved to a background thread"</string>
+    <string name="i18n_3593" formatted="false">"• Returning to the foreground while the gateway was still starting falsely reported “may be frozen”. Starting/ready states are now excluded"</string>
+    <string name="i18n_3594" formatted="false">"• The width parameter of the keep-alive center's three stat cells was overwritten, making the “Abnormal stall” cell misaligned. Fixed"</string>
+    <string name="i18n_3595" formatted="false">"• In the keep-alive center, rebuilding the page right after tapping “Start/Stop watchdog” could read a stale heartbeat and leave the button text unchanged. Now waits 400 ms"</string>
+    <string name="i18n_3596" formatted="false">"• The keep-alive center's async callbacks (self-check, allowlist, watchdog start/stop) still changed the UI or showed toasts after the page was closed. A page-alive check is now applied everywhere"</string>
     <string name="i18n_3597" formatted="false">"• The standalone watchdog's unfreeze action is now logged to keepalive-watcher.log too (previously only restarts were), so you can check directly who brought the gateway back"</string>
     <string name="i18n_3598" formatted="false">"• The standalone watchdog's check interval shortened from 45 s to 20 s: in testing, a killed kernel was brought back within 3 s and a frozen one unfrozen within 2 s; even the worst case now takes only 20 s"</string>
     <string name="i18n_3599" formatted="false">"• Tier B “Standalone watchdog” now remembers its switch: after an app or phone restart the watchdog comes back automatically (it used to work only for the current session and was gone after reopening the app)"</string>
@@ -3604,13 +3604,13 @@
     <string name="i18n_3601" formatted="false">"• The cleanup command when stopping/restarting the watchdog killed its own shell (pgrep matched the command itself); it now uses the bracket trick to avoid that, and also guarantees only one watchdog remains no matter how often you tap"</string>
     <string name="i18n_3602" formatted="false">"Changes"</string>
     <string name="i18n_3603" formatted="false">"• Removed the aggressive “revive with a transparent Activity after force-stop” fallback: a force-stop means the user explicitly wants it stopped, and the app shouldn't force it back. The watchdog now only does “restart the service with am after the process is killed”, which still works when the system cleans it up or reclaims memory"</string>
-    <string name="i18n_3604" formatted="false">"• After an upgrade the old “standalone watchdog” didn't switch to the new script by itself, so the force-stop fallback didn't take effect (the log had only restart, no activity-fallback) — app startup now detects the script version and restarts the watchdog"</string>
+    <string name="i18n_3604" formatted="false">"• After an upgrade the old “standalone watchdog” didn't switch to the new script by itself, so the force-stop fallback didn't take effect (the log had only restart, no activity-fallback). App startup now detects the script version and restarts the watchdog"</string>
     <string name="i18n_3605" formatted="false">"• “Exact wake-up (more punctual, slightly more battery)” is now on by default too"</string>
     <string name="i18n_3606" formatted="false">"• “Auto restore (periodic self-check and automatic restart)” is now on by default: no need to enable it after a fresh install or upgrade, and it self-checks every 15 minutes"</string>
-    <string name="i18n_3607" formatted="false">"• After tapping “Stop watchdog / Start watchdog” in Tier B the button text didn't refresh — the page now rebuilds automatically after the action and the state is immediately correct"</string>
+    <string name="i18n_3607" formatted="false">"• After tapping “Stop watchdog / Start watchdog” in Tier B the button text didn't refresh. The page now rebuilds automatically after the action and the state is immediately correct"</string>
     <string name="i18n_3608" formatted="false">"• Tapping “Start watchdog” now clears the earlier “stopped by user” flag, so the watchdog doesn't sit there enabled without doing anything"</string>
     <string name="i18n_3609" formatted="false">"• Every revival attempt by the watchdog is logged to keepalive-watcher.log, making it easy to check “why didn't it start automatically”"</string>
-    <string name="i18n_3610" formatted="false">"• The menu now has a fixed “Background keep-alive center” entry (Open Console / Support the author / Settings / Background keep-alive center — four fixed items that can't be removed): the gateway being killed is the most frequent issue, so this page should be within easy reach"</string>
+    <string name="i18n_3610" formatted="false">"• The menu now has a fixed “Background keep-alive center” entry (Open Console / Support the author / Settings / Background keep-alive center. Four fixed items that can't be removed): the gateway being killed is the most frequent issue, so this page should be within easy reach"</string>
     <string name="i18n_3611" formatted="false">"• Root Tier B “Standalone watchdog” detection now uses a heartbeat: it previously reported “failed to start” even when running because a normal app can't read a root process's /proc; the watchdog now writes a heartbeat every 45 s and the app judges from that whether it's running"</string>
     <string name="i18n_3612" formatted="false">"• Root Tier B “Standalone watchdog” got three fixes: ① after a manual “Stop gateway” the watchdog no longer restarts the gateway you just stopped (it checks the gateway.off flag first); ② a process frozen by SIGSTOP is unfrozen with kill -CONT (it used to only check whether the process existed, which couldn't rescue a frozen one); ③ when pidof is unavailable, /proc is used as a fallback to find the process, and the check interval is down to 45 s"</string>
     <string name="i18n_3613" formatted="false">"• The “Keep-alive Lab” is fully merged into “Background keep-alive center”: current status, screen-off power saving, freeze prevention (silent audio / Accessibility), auto restore, adb/Shizuku commands, and set-to-unrestricted are all on the keep-alive center page now, with no separate dialog to open"</string>
@@ -3627,7 +3627,7 @@
     <string name="i18n_3624" formatted="false">"• A shell watchdog script can be started: it checks GatewayService every 30 s and tries to start it if it's missing; one tap can also turn it off and revoke the policies"</string>
     <string name="i18n_3625" formatted="false">"• Shows Shizuku authorization, watchdog status, and success/failure results for each policy command; Shizuku must be installed and running first"</string>
     <string name="i18n_3626" formatted="false">"• The top of the Background keep-alive center adds an “ADB script watchdog (Wireless debugging)” panel showing the wireless debugging connection, watchdog script status, PID, last heartbeat, and last restart log"</string>
-    <string name="i18n_3627" formatted="false">"• New “Wireless debugging authorization”: no Shizuku needed — connect to local ADB with Android 11+'s wireless debugging pairing port plus the 6-digit pairing code, then apply background policies and start the shell watchdog script in one tap"</string>
+    <string name="i18n_3627" formatted="false">"• New “Wireless debugging authorization”: no Shizuku needed. Connect to local ADB with Android 11+'s wireless debugging pairing port plus the 6-digit pairing code, then apply background policies and start the shell watchdog script in one tap"</string>
     <string name="i18n_3628" formatted="false">"• Provides “Enable ADB keep-alive” and “Disable and revoke”, showing success or failure for each policy command; wireless debugging usually has to be turned on again after a phone restart, and the app can't enable it automatically"</string>
     <string name="i18n_3629" formatted="false">"• Background keep-alive center layout adjusted: the “ADB script watchdog (Wireless debugging)” and “Shizuku keep-alive (ADB permission)” panels moved to the top of the page (below the overview card) so you don't have to scroll; the panels are always shown regardless of whether keep-alive is enabled"</string>
     <string name="i18n_3630" formatted="false">"• Plugin cards in Provider management → Discover / Installed gained a metadata row: type, GitHub stars, users, likes, weekly npm downloads, version, and the “replaces built-in” label"</string>
@@ -3657,7 +3657,7 @@
     <string name="i18n_3654" formatted="false">"• Large system font sizes scale correctly in both the app and the embedded web page; charts gained screen-reader summaries"</string>
     <string name="i18n_3655" formatted="false">"• Disabled items on the Updates page can no longer be tapped by mistake; buttons show “Processing…” while busy; menu arrows appear only on items that navigate"</string>
     <string name="i18n_3656" formatted="false">"• The “Close” button in the UI theme dialog was half cut off at the bottom: it is now placed at the end of the content so the window edge no longer clips it"</string>
-    <string name="i18n_3657" formatted="false">"• The three buttons at the bottom of Custom menu — “Restore defaults / Cancel / Save” — are now clear pill buttons (Cancel and Restore defaults outlined, Save filled with the primary color)"</string>
+    <string name="i18n_3657" formatted="false">"• The three buttons at the bottom of Custom menu. “Restore defaults / Cancel / Save”. Are now clear pill buttons (Cancel and Restore defaults outlined, Save filled with the primary color)"</string>
     <string name="i18n_3658" formatted="false">"• The top of the Settings page adds a search box + search button: enter keywords (e.g. “theme”, “LAN”, “backup”) to filter settings quickly, trigger it with the keyboard search key, and clearing the box restores all settings"</string>
     <string name="i18n_3659" formatted="false">"• The Settings search box now filters in real time as you type, with no need to tap the search button each time; clearing the input restores all settings"</string>
     <string name="i18n_3660" formatted="false">"• The search button is now a smaller black-and-white outlined button instead of a blue-filled one"</string>
@@ -3679,14 +3679,14 @@
     <string name="i18n_3676" formatted="false">"• Compatible with Android 10+ devices that block apps from reading /proc/net/tcp: no longer falsely reports \"Gateway port 3425 has no listener\" on every launch; uses an HTTP check to determine whether the kernel is serving"</string>
     <string name="i18n_3677" formatted="false">"Improvements"</string>
     <string name="i18n_3678" formatted="false">"• Kernel update downloads now use 4 parallel chunked connections + per-chunk resume (measured 3–4× faster on feeds that throttle per connection)"</string>
-    <string name="i18n_3679" formatted="false">"• Overview page \"Gateway\" card now shows: LAN URL, local key (magpie), LAN key — tap to copy"</string>
+    <string name="i18n_3679" formatted="false">"• Overview page \"Gateway\" card now shows: LAN URL, local key (magpie), LAN key. Tap to copy"</string>
     <string name="i18n_3680" formatted="false">"• On the Overview page's \"Gateway\" card, moved the \"Local key\" row below \"OpenAI compatible\""</string>
     <string name="i18n_3681" formatted="false">"• Home screen widget: shows gateway status and today's requests / cost / errors; tap to open the app"</string>
     <string name="i18n_3682" formatted="false">"• Speed test and health check: send a very short request to the selected model to measure first-token latency, total time, and availability; supports Select all / Clear / first per provider, and the last results are remembered"</string>
     <string name="i18n_3683" formatted="false">"• Notification shade shows today's usage summary: today's token usage · output speed · cache hit rate (expand to also see the gateway address)"</string>
     <string name="i18n_3684" formatted="false">"• Removed \"Account quotas\" from the Overview page, replaced with a \"Model connectivity\" card: upstream source (provider / routing group) → target model"</string>
     <string name="i18n_3685" formatted="false">"• Supports search, including unlisted models, pagination, and batch testing of the current page; connectivity test shows first-token latency and availability, streaming probe displays characters as they arrive and reports TTFT / frames per second / total time"</string>
-    <string name="i18n_3686" formatted="false">"• Fixed the missing \"upstream source → target model\" pipeline node on the Overview page's \"Model connectivity\" card — providers and models can now be selected normally"</string>
+    <string name="i18n_3686" formatted="false">"• Fixed the missing \"upstream source → target model\" pipeline node on the Overview page's \"Model connectivity\" card. Providers and models can now be selected normally"</string>
     <string name="i18n_3687" formatted="false">"• Removed the \"Speed test &amp; health\" button from the gateway card on the Overview page (now replaced by the Model connectivity card)"</string>
     <string name="i18n_3688" formatted="false">"• Redesigned the Model connectivity card to match the reference app: large connectivity test / streaming probe buttons, node search button, drawer card options, and search box"</string>
     <string name="i18n_3689" formatted="false">"• Kernel updated to 0.1.7756; the Bundled Bun version now uses the matching 0.1.7756 kernel (bun 1.5.0)"</string>
@@ -3698,7 +3698,7 @@
     <string name="i18n_3695" formatted="false">"• Provider/model filter panels now auto-collapse: once expanded, tapping anywhere else or pressing Back collapses them without affecting normal page Back or taps"</string>
     <string name="i18n_3696" formatted="false">"• The \"Provider / Model\" filters on the Overview and Usage pages now expand in place downward: tapping opens the option panel right below the filter bar and pushes cards down, instead of showing a floating window"</string>
     <string name="i18n_3697" formatted="false">"• While expanded, you can switch directly between the two filters; tap again or tap \"Collapse\" to close; shows at most 6 full rows with in-panel scrolling; selecting an option collapses and refreshes"</string>
-    <string name="i18n_3698" formatted="false">"• Fixed search box background being too close to the page background on the Settings and Skills pages — now white with a border; fixed English text being replaced by the system theme font and rendered in serif"</string>
+    <string name="i18n_3698" formatted="false">"• Fixed search box background being too close to the page background on the Settings and Skills pages. Now white with a border; fixed English text being replaced by the system theme font and rendered in serif"</string>
     <string name="i18n_3699" formatted="false">"• The Skills page now supports tapping a skill card to view details: full description, source and install count, original/translated toggle; for installed skills you can view and copy the full SKILL.md text"</string>
     <string name="i18n_3700" formatted="false">"• Added an \"Auto-translate\" switch and model selector next to \"Refresh\" in the top-right: choose to follow the most recently called model or pick any available model to translate English skill descriptions into Chinese"</string>
     <string name="i18n_3701" formatted="false">"• Settings' \"Skills\" group has a new native \"Skills\" page: browse and search the Magpie skill store, install with one tap, and view installed skills"</string>
@@ -3721,7 +3721,7 @@
     <string name="i18n_3718" formatted="false">"• Account card load errors now show a friendly Chinese message bar (401 offers one-tap re-login; the raw text goes into a copyable details dialog); the three-line icon on the right is now a six-dot drag handle"</string>
     <string name="i18n_3719" formatted="false">"• The gateway card's LAN key is masked by default, with an eye icon to reveal it; tapping \"LAN\" now opens a modern port and LAN mini-dialog"</string>
     <string name="i18n_3720" formatted="false">"• Settings' \"Plugins\" group has a new \"Toolbox\" entry: lists tool pages from the \"Plugins\" group in magpie's sidebar (such as model fingerprint detection); tap to open the page directly, and it can be added to the custom menu"</string>
-    <string name="i18n_3721" formatted="false">"• In Dashboard mode, \"Check for app updates\" and \"Update settings\" are no longer blocked by read-only mode — you can check for updates normally"</string>
+    <string name="i18n_3721" formatted="false">"• In Dashboard mode, \"Check for app updates\" and \"Update settings\" are no longer blocked by read-only mode. You can check for updates normally"</string>
     <string name="i18n_3722" formatted="false">"• Fixed a possible crash in the WorkBuddy center when tapping \"Streak redemption\": when the sheet reopened, the old sheet's close callback cleared the new sheet's controls, causing a null pointer on the redeem tap"</string>
     <string name="i18n_3723" formatted="false">"• About page is now a unified centered rounded card, and the \"Got it\" button is no longer obscured; the Bundled Bun version shows \"bun build\" after the version number"</string>
     <string name="i18n_3724" formatted="false">"• The gateway card in Dashboard mode shows the full contents: dashboard URL, mode, OpenAI compatible, local key, web UI, LAN, LAN URL, LAN key"</string>
@@ -3767,7 +3767,7 @@
     <string name="i18n_3764" formatted="false">"• \"Auto chat\" is now its own switch on the account management page (off by default): only after turning it on can you check \"Auto chat\" under \"Which auto check-in tasks to run\"; also documents the logout risk measured on 2026-12-20 (invalid_grant: refresh token revoked)"</string>
     <string name="i18n_3765" formatted="false">"• The model used for auto chat changed from glm-5.2 to the free Hy4 flash (FREE) (hy4flash-free, rate 0, no credits charged)"</string>
     <string name="i18n_3766" formatted="false">"• The \"Which auto check-in tasks to run?\" dialog now uses the app-wide unified sheet style (rounded card + primary-color square checkboxes)"</string>
-    <string name="i18n_3767" formatted="false">"• In account details, the \"Refresh quota\" button changed to \"Refresh\" after one tap, so the name no longer matched — fixed"</string>
+    <string name="i18n_3767" formatted="false">"• In account details, the \"Refresh quota\" button changed to \"Refresh\" after one tap, so the name no longer matched. Fixed"</string>
     <string name="i18n_3768" formatted="false">"• After switching the check-in panel to a single account, the top-right tag still said \"All accounts N\"; it now shows the current account name (too-long names are ellipsized and won't push the row open)"</string>
     <string name="i18n_3769" formatted="false">"• Kernel update downloads no longer fail on a hiccup: a brief network drop now automatically retries with resume (up to 5 times), showing \"Resuming retry\""</string>
     <string name="i18n_3770" formatted="false">"• The primary button in dialogs is no longer a blue→cyan gradient; it now matches the rest of the app with a light background + primary-color text"</string>
@@ -3785,7 +3785,7 @@
     <string name="i18n_3782" formatted="false">"• alert / confirm dialogs in the Console web page now use the app's unified style (white background + hairline border + large radius) instead of system default square white boxes"</string>
     <string name="i18n_3783" formatted="false">"• Keep-alive renewal: one account failing to refresh no longer affects the others. Previously \"any failure abandons the whole batch and writes nothing back\", but accounts that had already refreshed had new tokens issued server-side (old ones invalidated), so not writing back caused more logouts. Now failed ones are skipped and successful ones written back; before writing, the file is re-read and merged to avoid overwriting what the kernel just wrote"</string>
     <string name="i18n_3784" formatted="false">"• Check-in records: manual and auto tasks writing at the same time used to overwrite each other; writes are now serialized, and only the last 3 days of records are kept so data no longer piles up"</string>
-    <string name="i18n_3785" formatted="false">"• Auto check-in switch on the account page: when the gateway is unreachable the switch bounced back and forth and kept showing messages — fixed (a failed rollback no longer triggers a request)"</string>
+    <string name="i18n_3785" formatted="false">"• Auto check-in switch on the account page: when the gateway is unreachable the switch bounced back and forth and kept showing messages. Fixed (a failed rollback no longer triggers a request)"</string>
     <string name="i18n_3786" formatted="false">"• The floating ball dropped its white circular background: now just a magpie with transparent surroundings (color follows the theme, automatically lighter on dark wallpapers)"</string>
     <string name="i18n_3787" formatted="false">"• The launcher icon also dropped the cream square, leaving only the magpie itself with transparent surroundings"</string>
     <string name="i18n_3788" formatted="false">"Top bar"</string>
@@ -3795,7 +3795,7 @@
     <string name="i18n_3792" formatted="false">"• The status green dot and \"Running\" are one size smaller (dot 8dp → 6dp, text 12sp → 11sp, spacing tightened a bit too)"</string>
     <string name="i18n_3793" formatted="false">"• After the text yields, pills now align to the left instead of leaving a large gap in the middle; when the title is still shown, they still align right (as before)"</string>
     <string name="i18n_3794" formatted="false">"• When many pills are enabled and space is needed, the words \"Running\" also collapse, leaving only the green dot (color is enough for status; text takes too much room)"</string>
-    <string name="i18n_3795" formatted="false">"• Note: if you turn off the \"Magpie text\" switch yourself, the running status still shows — that's your choice, not a lack of space"</string>
+    <string name="i18n_3795" formatted="false">"• Note: if you turn off the \"Magpie text\" switch yourself, the running status still shows. That's your choice, not a lack of space"</string>
     <string name="i18n_3796" formatted="false">"• The \"Magpie\" text is one size smaller (21sp → 16sp): it used to be more eye-catching than the magpie icon next to it, making the header top-heavy. It now follows the web brand area's proportions, with the text about three-quarters the size of the icon"</string>
     <string name="i18n_3797" formatted="false">"Fixes"</string>
     <string name="i18n_3798" formatted="false">"• In the last version, enabling three pills hid the \"Magpie\" text: the new component spaced pills at 10dp (the old version used only 2–4dp), wasting about 30dp and falsely concluding \"doesn't fit\", triggering the title fallback early. Spacing is back to the old scale (4dp, 2dp when tight), so three pills + title now fit normally"</string>
@@ -3816,24 +3816,24 @@
     <string name="i18n_3813" formatted="false">"• In the last version the top bar avatar was enlarged into a blob and pills were all squashed into icons: the new component measured sizes without respecting child-declared sizes (avatar 34dp, ⋮ 44dp) and used intrinsic content size for everything, so the avatar PNG's original size ate the whole bar width. Fixed"</string>
     <string name="i18n_3814" formatted="false">"• The top bar is now back to its original look: 34dp avatar, pills with text, ⋮ at the right edge"</string>
     <string name="i18n_3815" formatted="false">"Top bar redesign"</string>
-    <string name="i18n_3816" formatted="false">"• The top bar is now a standalone component (three-zone layout): left zone avatar + title, middle zone pills, right zone ⋮. The top-right ⋮ can never be pushed out again — tested with narrow screens, larger fonts, and all four pills enabled"</string>
+    <string name="i18n_3816" formatted="false">"• The top bar is now a standalone component (three-zone layout): left zone avatar + title, middle zone pills, right zone ⋮. The top-right ⋮ can never be pushed out again. Tested with narrow screens, larger fonts, and all four pills enabled"</string>
     <string name="i18n_3817" formatted="false">"• When space runs out, degrade in order: tighten pill spacing → show icons only → hide pills by importance (Console first, then LAN, then plugins; the gateway is always kept) → only then allow the pill area to scroll horizontally"</string>
     <string name="i18n_3818" formatted="false">"• Foldable expand/collapse and split-screen width changes re-layout in real time without leftover misalignment"</string>
     <string name="i18n_3819" formatted="false">"• The custom top bar switch is now a rocker switch (was a \"Hide/Show\" button) and takes effect immediately"</string>
     <string name="i18n_3820" formatted="false">"• New \"Magpie text\" switch: hide the English Magpie word at the top left, keeping only the magpie icon and running status"</string>
     <string name="i18n_3821" formatted="false">"• Top bar pill limit raised from 3 to 4 (when it doesn't fit, the component degrades automatically instead of showing \"Max 3 shown\")"</string>
     <string name="i18n_3822" formatted="false">"• Added a \"Top bar self-check\" to the diagnostics flow: iterates 5 widths × 3 font sizes × 0–4 pills and asserts ⋮ stays fully visible"</string>
-    <string name="i18n_3823" formatted="false">"• The \"Auto check-in\" panel used to hardcode Trae CN / MiniMax Code / Qoder as always listed — even after you deleted those providers in magpie, they still appeared, and tapping a switch would write to a nonexistent provider. Now only providers that still have accounts are listed"</string>
+    <string name="i18n_3823" formatted="false">"• The \"Auto check-in\" panel used to hardcode Trae CN / MiniMax Code / Qoder as always listed. Even after you deleted those providers in magpie, they still appeared, and tapping a switch would write to a nonexistent provider. Now only providers that still have accounts are listed"</string>
     <string name="i18n_3824" formatted="false">"• The \"Check-in center\" page is tightened the same way: providers with no accounts no longer appear in the list or count toward \"N providers not checked in today\""</string>
     <string name="i18n_3825" formatted="false">"• Cause: the kernel's /api/state doesn't send an account list (checkinAccounts) at all, so the app's check returned \"has accounts\" for all of them"</string>
-    <string name="i18n_3826" formatted="false">"• Fixed check-in result detection: previously any 200 response showed \"Check-in complete\" even when the kernel explicitly reported that account's check-in failed. Baidu (\"Your current version can't join this activity\") and iFlytek (missing web session) were both reported as success — now the real failure reason is shown"</string>
+    <string name="i18n_3826" formatted="false">"• Fixed check-in result detection: previously any 200 response showed \"Check-in complete\" even when the kernel explicitly reported that account's check-in failed. Baidu (\"Your current version can't join this activity\") and iFlytek (missing web session) were both reported as success. Now the real failure reason is shown"</string>
     <string name="i18n_3827" formatted="false">"• Cause: the kernel returns check-in results as an array, while the app parsed them as an object; parse failure was treated as \"no failures\""</string>
     <string name="i18n_3828" formatted="false">"• Post-check-in status detection is stricter too: cases like requiring a verification code, only checkable in the official app, or account ineligible no longer show as \"Checked in\""</string>
     <string name="i18n_3829" formatted="false">"• The UI now refreshes after a failed check-in too (previously only success refreshed, so failures looked like nothing happened)"</string>
     <string name="i18n_3830" formatted="false">"UI consistency"</string>
     <string name="i18n_3831" formatted="false">"• The \"Importing plugin…\" dialog now matches the app style and shows a percentage progress (previously a system default white square-cornered dialog with a big spinner)"</string>
-    <string name="i18n_3832" formatted="false">"• All progress dialogs using system default styles across the app are now unified: backup/export/restore backup, file packaging, checking app updates, installing Antigravity CLI, etc. — 7 in total"</string>
-    <string name="i18n_3833" formatted="false">"• Screen-off power saving (the switch in the Keep-alive lab): turning it off now really takes effect immediately — previously background threads still released the wake lock after turning it off, and turning it \"on\" also required restarting the gateway"</string>
+    <string name="i18n_3832" formatted="false">"• All progress dialogs using system default styles across the app are now unified: backup/export/restore backup, file packaging, checking app updates, installing Antigravity CLI, etc.. 7 in total"</string>
+    <string name="i18n_3833" formatted="false">"• Screen-off power saving (the switch in the Keep-alive lab): turning it off now really takes effect immediately. Previously background threads still released the wake lock after turning it off, and turning it \"on\" also required restarting the gateway"</string>
     <string name="i18n_3834" formatted="false">"• Turning screen-off power saving off now re-acquires the CPU wake lock that was released, so you won't get \"switch is off but the lock stays released and requests get slower\""</string>
     <string name="i18n_3835" formatted="false">"• Screen-off broadcast registration failures now retry automatically every 30 seconds (previously one failure meant never retrying, silently disabling power saving)"</string>
     <string name="i18n_3836" formatted="false">"• On startup it now asks the system whether the screen is off (previously always assumed on), so power saving triggers when the app starts with the screen off"</string>
@@ -3849,16 +3849,16 @@
     <string name="i18n_3846" formatted="false">"• Copying a key to the clipboard marks it \"sensitive\" (Android 12+ hides previews and blocks IME access)"</string>
     <string name="i18n_3847" formatted="false">"• Web bridge methods now check on every call whether the source is an internal page (one method previously didn't check at all)"</string>
     <string name="i18n_3848" formatted="false">"• Web cache no longer persists responses containing credentials; login deep links are redacted before being written to the diagnostics trace"</string>
-    <string name="i18n_3849" formatted="false">"• After generating a diagnostics packageage, a note says \"Redaction relies on known formats — scan it yourself before sending\""</string>
+    <string name="i18n_3849" formatted="false">"• After generating a diagnostics packageage, a note says \"Redaction relies on known formats. Scan it yourself before sending\""</string>
     <string name="i18n_3850" formatted="false">"• The build script verifies pinned hashes for the kernel and bun (fails if they don't match)"</string>
     <string name="i18n_3851" formatted="false">"Security hardening"</string>
     <string name="i18n_3852" formatted="false">"• Update packages are verified before install: package name is this app, version moves forward, signing certificate is the same. Anything else is discarded with a reason (prevents other apps being slipped in or downgrades)"</string>
     <string name="i18n_3853" formatted="false">"• Update source and kernel update source only accept https; added downgrade protection to kernel updates"</string>
-    <string name="i18n_3854" formatted="false">"• When another app grabs the web port first, the access key is no longer sent to it (it used to be) — it just reports the port is in use"</string>
+    <string name="i18n_3854" formatted="false">"• When another app grabs the web port first, the access key is no longer sent to it (it used to be). It just reports the port is in use"</string>
     <string name="i18n_3855" formatted="false">"• Web login window: blocks plaintext http login pages, always shows the current domain in the top bar, asks first for addresses not in the known provider list; clears that site's credentials after a successful login"</string>
     <string name="i18n_3856" formatted="false">"• Opening external http links now warns \"Content may be tampered with by others on the same network\""</string>
     <string name="i18n_3857" formatted="false">"Security"</string>
-    <string name="i18n_3858" formatted="false">"• \"Report a problem\" used to paste raw gateway logs into a public Issue, and logs contain the full access key (the part in the console URL) — effectively publishing your console key. Outgoing reports are now always redacted: keys, tokens, cookies, sk- keys, and 32-character hex strings are replaced with ***"</string>
+    <string name="i18n_3858" formatted="false">"• \"Report a problem\" used to paste raw gateway logs into a public Issue, and logs contain the full access key (the part in the console URL). Effectively publishing your console key. Outgoing reports are now always redacted: keys, tokens, cookies, sk- keys, and 32-character hex strings are replaced with ***"</string>
     <string name="i18n_3859" formatted="false">"• Diagnostics export and log export use the same redaction rules, much broader than the previous two narrow rules"</string>
     <string name="i18n_3860" formatted="false">"• The spinner in \"Checking for updates\" was too small (squashed into a 6dp arc by the progress bar): now the bar spans the width and the spinner is 36dp centered, and no blank space is left when no percentage is available"</string>
     <string name="i18n_3861" formatted="false">"• The previous \"Runtime environment check\" only showed \"Kernel\"; the bun and App cards didn't appear (cards were added to the list twice and the second add threw and aborted). Fixed; all three now show"</string>
@@ -3877,14 +3877,14 @@
     <string name="i18n_3874" formatted="false">"• Off by default; turn it off to go back to opening in the app"</string>
     <string name="i18n_3875" formatted="false">"Revert"</string>
     <string name="i18n_3876" formatted="false">"• Reverted the previous version's change to Console page scaling: that change was based on a wrong diagnosis (assumed a viewport width issue), had no effect in tests on old Android 10 devices, and could affect other devices, so it's withdrawn for now"</string>
-    <string name="i18n_3877" formatted="false">"• The Console issue where bottom buttons squeeze into one line and text gets truncated on older devices is still unsolved — the cause is now understood and differs from expectations (it's not page width miscalculation; the bottom bar draws all buttons), and it will be fixed after confirmation"</string>
+    <string name="i18n_3877" formatted="false">"• The Console issue where bottom buttons squeeze into one line and text gets truncated on older devices is still unsolved. The cause is now understood and differs from expectations (it's not page width miscalculation; the bottom bar draws all buttons), and it will be fixed after confirmation"</string>
     <string name="i18n_3878" formatted="false">"Update checks now give feedback"</string>
     <string name="i18n_3879" formatted="false">"• Tapping \"Check for app updates\" immediately shows a spinner instead of waiting a second or two with no response (checking connects to the CDN, GitHub pages, and mirrors, so it can take a while)"</string>
     <string name="i18n_3880" formatted="false">"• When results come back too fast, the spinner now shows for at least 0.4s so it doesn't just flash and vanish"</string>
     <string name="i18n_3881" formatted="false">"Update checks split"</string>
     <string name="i18n_3882" formatted="false">"• Settings → Updates &amp; system now has two rows: \"Check for app updates\" and \"Check for kernel updates\""</string>
     <string name="i18n_3883" formatted="false">"• They were merged into one row, so one tap popped two windows at once (one checking APK, one checking the kernel), making it unclear which was which; also the two have completely different update channels and failure reasons, so mixing them made it impossible to tell which feed to switch"</string>
-    <string name="i18n_3884" formatted="false">"• Fixed \"can't find updates with a VPN\": it was actually GitHub's anonymous API rate-limiting 60 requests/hour per exit IP, and VPN exit IPs are shared, so the quota was long used up. Now it prefers the version manifest on the CDN, then the releases page redirect — neither touches that rate-limited API"</string>
+    <string name="i18n_3884" formatted="false">"• Fixed \"can't find updates with a VPN\": it was actually GitHub's anonymous API rate-limiting 60 requests/hour per exit IP, and VPN exit IPs are shared, so the quota was long used up. Now it prefers the version manifest on the CDN, then the releases page redirect. Neither touches that rate-limited API"</string>
     <string name="i18n_3885" formatted="false">"• Failed checks no longer just show an error: they tell you \"when the last successful check was and which version was latest then\", so you can at least tell if you're behind"</string>
     <string name="i18n_3886" formatted="false">"• The 403 message now explains the real cause (exit IP quota exhausted; switch nodes or update source) instead of making people think the proxy is broken"</string>
     <string name="i18n_3887" formatted="false">"Fixes and security"</string>
@@ -3921,7 +3921,7 @@
     <string name="i18n_3918" formatted="false">"• New \"magpie gateway\" quick tile in the quick settings shade: start/stop the gateway with one tap"</string>
     <string name="i18n_3919" formatted="false">"• \"Go check\" in the killed/frozen dialog now goes straight to the Background keep-alive center"</string>
     <string name="i18n_3920" formatted="false">"• The error diagnostics packageage has a new \"Running state\" section: whether the last exit was normal, current/background memory, battery optimization exemption, power saving mode, system background restrictions, whether notifications are on, and the last 15 abnormal exits (time · version · memory at the time · how long the background process survived). When users report \"it keeps getting killed\", the diagnostics packageage can now pinpoint memory reclaim, freezing, or a crash"</string>
-    <string name="i18n_3921" formatted="false">"• Settings → Gateway → Runtime conditions: identifies your phone brand and checks what's missing for background keep-alive item by item — battery optimization exemption, notification permission, system background restrictions, power saving mode, gateway status, floating ball; whatever can be checked is checked, and what can't (auto-start / associated start) gets a brand-specific path + one-tap \"Go to settings\""</string>
+    <string name="i18n_3921" formatted="false">"• Settings → Gateway → Runtime conditions: identifies your phone brand and checks what's missing for background keep-alive item by item. Battery optimization exemption, notification permission, system background restrictions, power saving mode, gateway status, floating ball; whatever can be checked is checked, and what can't (auto-start / associated start) gets a brand-specific path + one-tap \"Go to settings\""</string>
     <string name="i18n_3922" formatted="false">"• Killed/frozen detection: on the next launch, if the last run didn't end normally, a note (not a crash) lists which items to enable on this phone; returning to the foreground with the gateway unresponsive but the process alive warns it may have been frozen"</string>
     <string name="i18n_3923" formatted="false">"• The same kind of notice shows only once every 6 hours, so it doesn't nag"</string>
     <string name="i18n_3924" formatted="false">"• After an update, new features in this version are introduced automatically: the first time, a bubble points at the new feature; tap \"Got it\" or the blank area to close, and it won't show again (this time pointing at the new \"Long-press the bottom bar\")"</string>
