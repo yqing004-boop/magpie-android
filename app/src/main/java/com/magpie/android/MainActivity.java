@@ -1922,6 +1922,25 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
         }
     }
 
+    /**
+     * 只带 query 的地址，形如 {@code http://127.0.0.1:3430/?k=<key>&view=plugins}。
+     *
+     * <p>网页在浏览器里跳到插件页就是 {@code /?view=plugins} 这个形态（不带 hash），
+     * 所以重新加载时用这条更贴近网页自己路由的写法。
+     */
+    static String withViewQuery(Context ctx, String view) {
+        String base = GatewayService.webUrl(ctx);
+        String v = sanitizeView(view);
+        if (v == null || v.isEmpty()) {
+            return base;
+        }
+        try {
+            return base + "&view=" + java.net.URLEncoder.encode(v, "UTF-8");
+        } catch (Exception e) {
+            return base;
+        }
+    }
+
     private void loadPage() {
         WebView w = web;
         if (loaded || w == null || isFinishing() || isDestroyed()) {
@@ -2055,14 +2074,34 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                         // 停掉剩下的页面内重试，别在新页面上继续乱点
                         jumpGen++;
                         cancelJumpTasks();
-                        loaded = false;
-                        web.loadUrl(withView(MainActivity.this, want));
+                        web.loadUrl(withViewQuery(MainActivity.this, want));
+                        // 兜底的兜底：带 k= 重载后若还没落到目标页，就按浏览器里
+                        // 的那条地址（只留 ?view=xxx，靠已经种下的登录 cookie）重来一次。
+                        ui.postDelayed(() -> {
+                            if (web == null || isFinishing() || isDestroyed()) {
+                                return;
+                            }
+                            try {
+                                web.evaluateJavascript(viewVisibleJs(want), value2 -> {
+                                    if (isJsTrue(value2) || web == null
+                                            || isFinishing() || isDestroyed()) {
+                                        return;
+                                    }
+                                    try {
+                                        web.evaluateJavascript("location.replace('/?view="
+                                                + want + "')", null);
+                                    } catch (Throwable ignored2) {
+                                    }
+                                });
+                            } catch (Throwable ignored2) {
+                            }
+                        }, 2600);
                     } catch (Throwable ignored) {
                     }
                 });
             } catch (Throwable ignored) {
             }
-        }, 1200);
+        }, 1500);
     }
 
     /** 目标视图是否已经显示（导航高亮 / 内容标题两种判断，宽松一点）。 */
@@ -2164,25 +2203,30 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 + "function norm(s){ return String(s==null?'':s).replace(/\\s+/g,' ').trim(); }\n"
                 + "function seen(el){ try{ return !!(el.offsetWidth||el.offsetHeight"
                 + "||el.getClientRects().length); }catch(e){ return false; } }\n"
-                + "function hit(el){ var s=norm(el.textContent);\n"
-                + "  for(var k=0;k<txt.length;k++){ if(s===txt[k]) return true; } return false; }\n"
+                + "function hit(s){ for(var k=0;k<txt.length;k++){ if(s===txt[k]) return true; }"
+                + "  for(var k=0;k<txt.length;k++){ if(s.indexOf(txt[k])===0) return true; } return false; }\n"
+                // 找「文字正好是目标」的最深元素并点击：网页的导航项不一定是
+                // button/a，常见是 div 或 li，只按标签选会漏掉。
+                + "function deepest(ok){ var all=document.querySelectorAll('*');var best=null,bestN=1e9;\n"
+                + "  for(var i=0;i<all.length;i++){ var el=all[i]; if(!seen(el)) continue;\n"
+                + "    if(!ok(norm(el.textContent))) continue;\n"
+                + "    var n=el.querySelectorAll('*').length;\n"
+                + "    if(n<bestN){ bestN=n; best=el; } }\n"
+                + "  return best; }\n"
                 // ① 带 view 标识且可见
                 + "var bs=document.querySelectorAll('[data-view],[data-page],[data-nav],[data-tab]');\n"
                 + "for(var i=0;i<bs.length;i++){ var el=bs[i];\n"
                 + "  var v=el.getAttribute('data-view')||el.getAttribute('data-page')"
                 + "||el.getAttribute('data-nav')||el.getAttribute('data-tab');\n"
                 + "  if(v===want&&seen(el)){ try{el.click();return true;}catch(e){} } }\n"
-                // ② 看得见的同名按钮（菜单已展开时命中）
-                + "var all=document.querySelectorAll('button,a,[role=button],li,.nav-item,.menu-item');\n"
-                + "for(var i=0;i<all.length;i++){ if(seen(all[i])&&hit(all[i])){"
-                + "try{all[i].click();return true;}catch(e){} } }\n"
+                // ② 看得见的同名项（菜单/底栏展开时命中）
+                + "var t=deepest(hit);\n"
+                + "if(t){ try{t.click();return true;}catch(e){} }\n"
                 // ③ 还没展开：点「更多」把菜单打开，下一轮再来找
-                + "var moreSel='.nav-more,[data-view=\"more\"],[data-more],#nav .nav-more';\n"
-                + "var ms=document.querySelectorAll(moreSel);\n"
-                + "for(var i=0;i<ms.length;i++){ if(seen(ms[i])){ try{ms[i].click();return true;}catch(e){} } }\n"
-                + "var mb=document.querySelectorAll('button,a,[role=button]');\n"
-                + "for(var i=0;i<mb.length;i++){ if(!seen(mb[i])) continue; var s=norm(mb[i].textContent);\n"
-                + "  if(s==='更多'||s==='More'||s==='more'){ try{mb[i].click();return true;}catch(e){} } }\n"
+                + "var m2=deepest(function(s){ return s==='更多'||s==='More'||s==='more'; });\n"
+                + "if(m2){ try{m2.click();return true;}catch(e){} }\n"
+                + "var m3=document.querySelector('.nav-more,[data-view=\"more\"],[data-more]');\n"
+                + "if(m3&&seen(m3)){ try{m3.click();return true;}catch(e){} }\n"
                 // ④ 最后才动 hash（有些页面靠它路由）
                 + "try{ if(location.hash!=='#view='+want){ location.hash='view='+want;\n"
                 + "  try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(e){}\n"
