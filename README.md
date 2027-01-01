@@ -92,6 +92,8 @@ QQ 群：**magpie手机移植版**（1053848850）
 
 当前只提供 **Android arm64 / arm64-v8a** 包，最低 Android 7.0（API 24）。下载后直接安装；升级请覆盖安装，不要先卸载，否则 Magpie 的本地配置、账号和数据可能被清除。
 
+> 打不开 GitHub（下载慢、403）的，可以用网盘备用下载：**[小飞机网盘](https://share.feijipan.com/s/ESic3oLj)**
+
 > 本项目不是 yetone/magpie 官方发布，也不代表上游作者提供技术支持。只建议从本仓库的 Releases 下载 APK，并核对 Release 页面给出的 SHA-256。
 >
 
@@ -112,6 +114,7 @@ QQ 群：**magpie手机移植版**（1053848850）
 - **内置版和完整版的更新是分开的**：内置版只会更新到内置版，不会把你换回完整版（否则 bun 又没了）。在 App 里「检查 App 更新」会自动按你装的版本找对应的包。
 - 为什么会有内置版：magpie 的插件依赖一个 108 MB 的 JS 运行时 `bun`，完整版是运行时再去 GitHub 下载。国内访问 `api.github.com` 常被拒（403），就会卡住。内置版把它直接打进包里，代价是包大 108 MB。
 - 蓝奏云只提供完整版和轻量包（内置版 209 MB 超过单文件 100 MB 限制），内置版请从 GitHub Releases 下载。
+- 网盘备用下载：**[小飞机网盘](https://share.feijipan.com/s/ESic3oLj)**（打不开 GitHub 时用；内置版体积大，仍建议从 GitHub Releases 下载）。
 
 ### 配套：后台保活模块
 

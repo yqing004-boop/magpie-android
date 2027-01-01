@@ -63,6 +63,8 @@ gh release create vX.Y.Z --repo yqing004-boop/magpie-android \
 
 - Release 正文只用本次更新，不列往期、不写测试细节、不写「AI 辅助完成」；中英双语，
   英文段注明 AI 翻译可能有误。
+- Release 正文**末尾固定附网盘备用下载**：`https://share.feijipan.com/s/ESic3oLj`
+  （`scripts/release.sh` 会自动追加，手工建 Release 时别忘了抄上）。
 - 不要在正式发布前把新的 `version.json` 单独推到 main：旧版 App（≤1.8.423）会读 main
   上的 `version.json`，提前推送会提示未发布的版本。main、tag、Release 一起发。
 

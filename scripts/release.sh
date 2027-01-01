@@ -51,10 +51,23 @@ echo "== 5/5 推源码 + tag，建 Release"
 git push origin HEAD:main
 git tag -f "$TAG"
 git push origin "refs/tags/$TAG"
+
+# 每版 Release 正文末尾固定附上网盘备用下载（用户 2027-01-01 定）。
+# 单独写进临时文件再交给 gh：直接管道给 --notes-file 就没法追加了。
+NOTES_TMP="$(mktemp)"
+trap 'rm -f "$NOTES_TMP"' EXIT
+cat "${NOTES:-/dev/stdin}" > "$NOTES_TMP"
+cat >> "$NOTES_TMP" <<'NETDISK'
+
+---
+
+**网盘备用下载（打不开 GitHub 时用）**：https://share.feijipan.com/s/ESic3oLj
+NETDISK
+
 gh release create "$TAG" \
     --repo "$OWNER_REPO" \
     --title "$VER" \
-    --notes-file "${NOTES:-/dev/stdin}" \
+    --notes-file "$NOTES_TMP" \
     "$DIST/magpie-android-$VER.apk" \
     "$DIST/magpie-android-$VER-bun.apk" \
     "$DIST/magpie-android-$VER-shell.apk"
