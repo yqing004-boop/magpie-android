@@ -6,5 +6,5 @@
 #
 # 更新方法：确认新二进制来源可信后，改这里的值并一起提交。
 58a18cfd5828890e34ac5e44b450c266d1c3cfdc45134bea2e1d1506313989fe  app/src/main/assets/bin/magpie.bin
-d43924a74469ab5cead71c3a8b45bfed1880a63314814fc2a4899d21371f0739  app/src/main/assets/bin/magpie-bun.bin
+e3c6c11ac7a3c9cb39ca68b7b306a28c7d820e06b1c750ce8efa34fb0900fe95  app/src/main/assets/bin/magpie-bun.bin
 412c5e4f3c3bdeb27ff94079e8c24178949da2795cf083eca345e7550a1dedc5  bun

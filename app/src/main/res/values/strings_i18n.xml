@@ -4641,4 +4641,6 @@
     <string name="i18n_4638" formatted="false">"• 内核更新到 0.1.8185（完整版）"</string>
     <string name="i18n_4639" formatted="false">"• 修复看板模式首次模式选择不弹出、设置页空白、局域网密钥显示未设置、远端图标读取失败等问题"</string>
     <string name="i18n_4640" formatted="false">"• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因"</string>
+    <string name="i18n_4641" formatted="false">"• 修复升级后更新说明弹窗延迟约 29 秒才出现：现在本地模式和看板模式都会在启动后约 1 秒弹出"</string>
+    <string name="i18n_4642" formatted="false">"• 内置 bun 版内核更新到 0.1.8185"</string>
 </resources>

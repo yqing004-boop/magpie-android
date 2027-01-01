@@ -4641,4 +4641,6 @@
     <string name="i18n_4638" formatted="false">"커널을 0.1.8185로 업데이트했습니다(전체 버전)"</string>
     <string name="i18n_4639" formatted="false">"대시보드 모드에서 첫 실행 모드 선택이 뜨지 않던 문제, 설정 화면이 비던 문제, LAN 키가 설정 안 됨으로 표시되던 문제, 원격 공급자 아이콘을 불러오지 못하던 문제를 수정했습니다"</string>
     <string name="i18n_4640" formatted="false">"대시보드 모드의 네트워크 시간 초과와 재연결 안내를 개선해 이유 없이 \"연결 중…\"에 멈추지 않습니다"</string>
+    <string name="i18n_4641" formatted="false">"업그레이드 후 업데이트 안내 창이 약 29초 늦게 뜨던 문제를 수정했습니다. 이제 로컬 모드와 대시보드 모드 모두 실행 후 약 1초에 표시됩니다"</string>
+    <string name="i18n_4642" formatted="false">"내장 bun 버전 커널을 0.1.8185로 업데이트했습니다"</string>
 </resources>

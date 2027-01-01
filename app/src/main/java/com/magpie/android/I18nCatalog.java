@@ -4728,6 +4728,8 @@ final class I18nCatalog {
         m.put("• 内核更新到 0.1.8185（完整版）", R.string.i18n_4638);
         m.put("• 修复看板模式首次模式选择不弹出、设置页空白、局域网密钥显示未设置、远端图标读取失败等问题", R.string.i18n_4639);
         m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", R.string.i18n_4640);
+        m.put("• 修复升级后更新说明弹窗延迟约 29 秒才出现：现在本地模式和看板模式都会在启动后约 1 秒弹出", R.string.i18n_4641);
+        m.put("• 内置 bun 版内核更新到 0.1.8185", R.string.i18n_4642);
     }
 
     /** Phrase fallback table for concatenated dynamic strings, per language. */
@@ -9452,6 +9454,8 @@ final class I18nCatalog {
         m.put("• 内核更新到 0.1.8185（完整版）", "Kernel updated to 0.1.8185 (full build)");
         m.put("• 修复看板模式首次模式选择不弹出、设置页空白、局域网密钥显示未设置、远端图标读取失败等问题", "Fixed Dashboard mode issues: first-run mode selection not appearing, blank settings page, LAN key showing as not set, and remote provider icons not loading");
         m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", "Improved Dashboard network timeout and retry feedback so it no longer stays on \"Connecting\" without explaining why");
+        m.put("• 修复升级后更新说明弹窗延迟约 29 秒才出现：现在本地模式和看板模式都会在启动后约 1 秒弹出", "Fixed the update-notes dialog appearing about 29 seconds late after upgrading: it now opens about 1 second after launch in both Local and Dashboard modes");
+        m.put("• 内置 bun 版内核更新到 0.1.8185", "Bundled-bun build kernel updated to 0.1.8185");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -14207,6 +14211,8 @@ final class I18nCatalog {
         m.put("• 内核更新到 0.1.8185（完整版）", "Ядро обновлено до 0.1.8185 (полная версия)");
         m.put("• 修复看板模式首次模式选择不弹出、设置页空白、局域网密钥显示未设置、远端图标读取失败等问题", "Исправлены проблемы панели: не показывался выбор режима при первом запуске, пустая страница настроек, LAN-ключ отображался как «Не задано», не загружались значки провайдеров");
         m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", "Улучшены сообщения о таймауте и переподключении в панели: больше не зависает на «Подключение…» без причины");
+        m.put("• 修复升级后更新说明弹窗延迟约 29 秒才出现：现在本地模式和看板模式都会在启动后约 1 秒弹出", "Исправлена задержка окна обновлений (~29 с) после обновления: теперь оно появляется примерно через 1 с после запуска в локальном режиме и в панели");
+        m.put("• 内置 bun 版内核更新到 0.1.8185", "Ядро версии со встроенным bun обновлено до 0.1.8185");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -18962,6 +18968,8 @@ final class I18nCatalog {
         m.put("• 内核更新到 0.1.8185（完整版）", "커널을 0.1.8185로 업데이트했습니다(전체 버전)");
         m.put("• 修复看板模式首次模式选择不弹出、设置页空白、局域网密钥显示未设置、远端图标读取失败等问题", "대시보드 모드에서 첫 실행 모드 선택이 뜨지 않던 문제, 설정 화면이 비던 문제, LAN 키가 설정 안 됨으로 표시되던 문제, 원격 공급자 아이콘을 불러오지 못하던 문제를 수정했습니다");
         m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", "대시보드 모드의 네트워크 시간 초과와 재연결 안내를 개선해 이유 없이 \"연결 중…\"에 멈추지 않습니다");
+        m.put("• 修复升级后更新说明弹窗延迟约 29 秒才出现：现在本地模式和看板模式都会在启动后约 1 秒弹出", "업그레이드 후 업데이트 안내 창이 약 29초 늦게 뜨던 문제를 수정했습니다. 이제 로컬 모드와 대시보드 모드 모두 실행 후 약 1초에 표시됩니다");
+        m.put("• 内置 bun 版内核更新到 0.1.8185", "내장 bun 버전 커널을 0.1.8185로 업데이트했습니다");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
