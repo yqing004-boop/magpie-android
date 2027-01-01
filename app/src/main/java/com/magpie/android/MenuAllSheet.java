@@ -134,7 +134,7 @@ final class MenuAllSheet {
             case "settings":
                 return "全部功能入口：网关、插件、更新、外观、诊断都在这里";
             case "dashboard":
-                return "只读查看电脑或别处部署的 magpie 数据：填那台设备 magpie 的网页地址和密钥即可，不启动本机网关";
+                return "连接电脑或别处部署的 Magpie：查看数据并修改远端配置；不启动本机网关";
             case "toolbox":
                 return "magpie 侧边栏「插件」分组里的工具页面（如模型指纹检测等），点开直接用";
             case "skillhub":
@@ -239,7 +239,7 @@ final class MenuAllSheet {
                         new Item("dashboard", R.drawable.ic_monitor_cog, "看板模式",
                                 Prefs.dashboardActive(act) ? "已开启" : "关闭",
                                 true, null, 0, 0, "看板模式", false)
-                                .withSub("只读查看电脑或别处部署的 magpie 数据：填那台设备 magpie 网页地址和密钥")),
+                                .withSub("连接电脑或别处部署的 Magpie：查看数据并修改远端配置；不启动本机网关")),
                 new Section("控制台",
                         Item.nav(KEY_CONSOLE, R.drawable.ic_monitor_cog, 0, 1, "打开控制后台"),
                         // 逃生口：旧版系统 WebView 渲染后台页会排版错乱，
@@ -1015,7 +1015,7 @@ final class MenuAllSheet {
                         I18n.toast(act, "正在关闭看板模式，返回本机模式…",
                                 Toast.LENGTH_SHORT).show();
                         parent.dismiss();
-                        AppRestart.restart(act);
+                        ThemeSwitch.recreate(act);
                     } else {
                         // 开启前需要电脑地址 + 密钥：打开看板模式设置
                         sw.setChecked(false);
@@ -1027,7 +1027,7 @@ final class MenuAllSheet {
                 if (isLan) {
                     if (Prefs.dashboardActive(act)) {
                         sw.setChecked(Prefs.lan(act));
-                        I18n.toast(act, "看板模式只读，不能修改网关设置",
+                        I18n.toast(act, "这个开关只影响本机网关，看板模式不可用",
                                 Toast.LENGTH_SHORT).show();
                         return;
                     }

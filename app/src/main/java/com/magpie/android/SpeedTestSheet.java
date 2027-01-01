@@ -166,7 +166,7 @@ final class SpeedTestSheet {
         root.addView(desc);
 
         if (Prefs.dashboardActive(act)) {
-            TextView msg = ui.text("看板模式只读，不支持测速。请关闭看板模式回到本机网关后再试。",
+            TextView msg = ui.text("测速走本机网关链路，看板模式暂不支持。请关闭看板模式回到本机网关后再试。",
                     Ui.SP_BODY_LG, M3.ON_SURFACE_VARIANT, false);
             msg.setPadding(ui.dp(4), ui.dp(24), ui.dp(4), ui.dp(24));
             root.addView(msg);

@@ -287,21 +287,38 @@ public final class Prefs {
     /**
      * 是否已完成首次模式选择。
      *
-     * <p>老用户升级默认视为已选过：以前只要进过主界面就会生成 {@code webkey}，
-     * 或在看板模式下，就不应该被首次模式选择页打断。全新安装没进过主界面，
-     * 没有 {@code webkey}，默认 false → 先弹模式选择。
+     * <p>用独立标记 {@code mode_onboard_v}：不看 webkey（Application.onCreate 一启动
+     * 就会生成它，按它判断会永远跳过引导），也不看其它设置。旧版本都没写过这个键，
+     * 所以升级后会看到一次模式选择；选完后不再弹。
      */
     public static boolean modeChosen(Context ctx) {
-        SharedPreferences sp = sp(ctx);
-        if (sp.contains("mode_chosen")) {
-            return sp.getBoolean("mode_chosen", true);
-        }
-        return sp.contains(WEBKEY) || dashboardActive(ctx);
+        return sp(ctx).getBoolean("mode_onboard_v", false);
     }
 
     public static void setModeChosen(Context ctx, boolean chosen) {
         // commit：选完马上拉 NativeHome，必须同步落盘
-        sp(ctx).edit().putBoolean("mode_chosen", chosen).commit();
+        sp(ctx).edit().putBoolean("mode_onboard_v", chosen).commit();
+    }
+
+    /** 给一条历史连接自定义名称（空串 = 取消命名，回退显示地址）。 */
+    public static void renameDashboardConnection(Context ctx, String url, String name) {
+        String u = url == null ? "" : url.trim();
+        String n = name == null ? "" : name.trim();
+        org.json.JSONArray arr = new org.json.JSONArray();
+        for (org.json.JSONObject o : dashboardHistory(ctx)) {
+            try {
+                if (u.equals(o.optString("url", "").trim())) {
+                    if (n.isEmpty()) {
+                        o.remove("name");
+                    } else {
+                        o.put("name", n);
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+            arr.put(o);
+        }
+        sp(ctx).edit().putString("dashboard_history", arr.toString()).commit();
     }
 
     /** 看板省流：单次下载限速（KB/s），0 = 不限。 */
@@ -365,10 +382,20 @@ public final class Prefs {
         }
         org.json.JSONArray arr = new org.json.JSONArray();
         try {
+            String prevName = "";
+            for (org.json.JSONObject o : dashboardHistory(ctx)) {
+                if (u.equals(o.optString("url", "").trim())) {
+                    prevName = o.optString("name", "");
+                    break;
+                }
+            }
             org.json.JSONObject item = new org.json.JSONObject();
             item.put("url", u);
             item.put("key", key == null ? "" : key.trim());
             item.put("at", System.currentTimeMillis());
+            if (!prevName.isEmpty()) {
+                item.put("name", prevName);
+            }
             arr.put(item);
             int n = 1;
             for (org.json.JSONObject o : dashboardHistory(ctx)) {

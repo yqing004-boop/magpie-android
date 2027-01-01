@@ -76,11 +76,11 @@ final class DashboardSheet {
         // ===== 1. 顶部说明卡 =====
         LinearLayout intro = card(ui);
         LinearLayout introHead = headerRow(ui, R.drawable.ic_globe, "连接远端 Magpie",
-                "只读查看电脑、NAS 或服务器上的数据", false);
+                "查看并管理电脑、NAS 或服务器上的 Magpie", false);
         intro.addView(introHead);
         TextView introDesc = ui.text(
-                "开启后手机不启动本地网关和内核，只通过网页接口读取远端用量、额度与路由；"
-                        + "添加供应商、改路由等写操作会禁用，避免误改远端配置。",
+                "开启后手机不启动本地网关和内核，读取和修改都走远端网页接口："
+                        + "供应商、路由、脱敏、插件等配置可直接修改；只有重启本机网关、日志、备份、测速、本地归档这些本机功能不可用。",
                 Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
         introDesc.setLineSpacing(ui.dp(2), 1f);
         intro.addView(introDesc, ui.matchWrap(12));
@@ -381,7 +381,8 @@ final class DashboardSheet {
         // ===== 4. 历史连接卡 =====
         final LinearLayout historyCard = card(ui);
         body.addView(historyCard, ui.matchWrap(12));
-        final Runnable renderHistory = new Runnable() {
+        final Runnable[] renderHistory = new Runnable[1];
+        renderHistory[0] = new Runnable() {
             @Override
             public void run() {
                 historyCard.removeAllViews();
@@ -392,11 +393,15 @@ final class DashboardSheet {
                 }
                 historyCard.setVisibility(View.VISIBLE);
                 historyCard.addView(cardTitle(ui, "历史连接"), ui.wrap());
+                TextView histSub = ui.text("点一下切换连接，点「编辑」可改名或删除",
+                        Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+                historyCard.addView(histSub, ui.matchWrap(4));
                 final String cur = Prefs.dashboardUrl(act);
                 int added = 0;
                 for (final org.json.JSONObject o : hist) {
                     final String hu = NativeData.str(o, "url", "");
                     final String hk = NativeData.str(o, "key", "");
+                    final String hn = NativeData.str(o, "name", "");
                     if (hu.isEmpty()) {
                         continue;
                     }
@@ -411,12 +416,17 @@ final class DashboardSheet {
                     row.setGravity(Gravity.CENTER_VERTICAL);
                     row.setPadding(0, ui.dp(12), 0, ui.dp(10));
                     LinearLayout texts = ui.column();
-                    TextView u = ui.text(hu, Ui.SP_CAPTION, M3.ON_SURFACE, true);
+                    boolean named = !hn.trim().isEmpty();
+                    TextView u = ui.text(named ? hn : hu, Ui.SP_CAPTION, M3.ON_SURFACE, true);
                     u.setSingleLine(true);
                     u.setEllipsize(android.text.TextUtils.TruncateAt.END);
                     texts.addView(u);
-                    TextView sub = ui.text(hk.isEmpty() ? "未保存密钥" : "密钥已保存",
+                    String subText = (named ? hu + " · " : "")
+                            + (hk.isEmpty() ? "未保存密钥" : "密钥已保存");
+                    TextView sub = ui.text(subText,
                             Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+                    sub.setSingleLine(true);
+                    sub.setEllipsize(android.text.TextUtils.TruncateAt.END);
                     texts.addView(sub, ui.matchWrap(2));
                     row.addView(texts, ui.weight(1f));
 
@@ -429,21 +439,31 @@ final class DashboardSheet {
                         nlp.leftMargin = ui.dp(8);
                         row.addView(now, nlp);
                     }
-                    TextView del = ui.text("删除", Ui.SP_CAPTION, M3.ERROR, true);
-                    del.setPadding(ui.dp(10), ui.dp(6), ui.dp(4), ui.dp(6));
-                    del.setClickable(true);
-                    del.setFocusable(true);
-                    del.setOnClickListener(v -> {
-                        Prefs.removeDashboardConnection(act, hu);
-                        run();
-                        showStatus(status, "已从历史删除", false);
-                    });
-                    row.addView(del);
-                    ImageView chev = ui.icon(R.drawable.ic_chevron_right, M3.ON_SURFACE_VARIANT, 18);
-                    LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
-                            ui.dp(18), ui.dp(18));
-                    clp.leftMargin = ui.dp(4);
-                    row.addView(chev, clp);
+                    // 编辑标签：铅笔 + 「编辑」，点开可自定义名称或删除
+                    LinearLayout editTag = ui.row();
+                    editTag.setGravity(Gravity.CENTER_VERTICAL);
+                    editTag.setBackground(ui.roundStroke(ui.col(M3.SURFACE_CONTAINER_LOWEST), 9,
+                            ui.col(M3.OUTLINE_VARIANT), 1f));
+                    editTag.setPadding(ui.dp(9), ui.dp(6), ui.dp(9), ui.dp(6));
+                    editTag.addView(ui.icon(R.drawable.ic_edit, M3.ON_SURFACE_VARIANT, 15),
+                            new LinearLayout.LayoutParams(ui.dp(15), ui.dp(15)));
+                    TextView editTxt = ui.text("编辑", Ui.SP_TINY, M3.ON_SURFACE, true);
+                    LinearLayout.LayoutParams etlp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    etlp.leftMargin = ui.dp(4);
+                    editTag.addView(editTxt, etlp);
+                    LinearLayout.LayoutParams etagLp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    etagLp.leftMargin = ui.dp(8);
+                    editTag.setClickable(true);
+                    editTag.setFocusable(true);
+                    editTag.setOnClickListener(v -> showEditConnection(act, ui, hu, hn, new Runnable() {
+                        @Override
+                        public void run() {
+                            renderHistory[0].run();
+                        }
+                    }));
+                    row.addView(editTag, etagLp);
 
                     row.setClickable(true);
                     row.setFocusable(true);
@@ -467,7 +487,7 @@ final class DashboardSheet {
                 }
             }
         };
-        renderHistory.run();
+        renderHistory[0].run();
 
         // ===== 5. 连接帮助（默认折叠） =====
         LinearLayout helpCard = card(ui);
@@ -567,6 +587,114 @@ final class DashboardSheet {
         }
         Ui.setupImmersiveDialog(dialog, ui);
         dialog.show();
+        Ui.installDialogInsets(root, ui, 16, 10, 16);
+    }
+
+    /** 历史连接编辑：自定义名称或删除这条连接。 */
+    static void showEditConnection(final Activity act, final Ui ui, final String url,
+                                   String curName, final Runnable onChanged) {
+        final Dialog d = new Dialog(act, R.style.Theme_Magpie_Sheet);
+        LinearLayout root = ui.column();
+        root.setBackground(ui.round(ui.pageBg(), 0));
+        root.setPadding(ui.dp(16), ui.dp(12), ui.dp(16),
+                ui.dp(20) + MainActivity.barHeightOf(act, "navigation_bar_height"));
+
+        LinearLayout bar = ui.row();
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(10));
+        bar.addView(ui.text("编辑连接", Ui.SP_SUBTITLE, M3.ON_SURFACE, true),
+                ui.weight(1f));
+        ImageView close = ui.icon(R.drawable.ic_chevron_down, M3.ON_SURFACE_VARIANT, 22);
+        LinearLayout closeHit = ui.row();
+        closeHit.setGravity(Gravity.CENTER);
+        closeHit.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
+        closeHit.addView(close, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
+        closeHit.setClickable(true);
+        closeHit.setFocusable(true);
+        closeHit.setOnClickListener(v -> d.dismiss());
+        bar.addView(closeHit);
+        root.addView(bar);
+
+        LinearLayout card = card(ui);
+        card.addView(fieldLabel(ui, "连接名称"), ui.matchWrap(10));
+        final EditText nameIn = input(ui, "给这条连接起个名字（可留空）");
+        nameIn.setText(curName == null ? "" : curName);
+        card.addView(nameIn, ui.matchWrap(8));
+        TextView nameHint = ui.text("自定义名称只保存在手机本地，用来区分多条连接，不会同步到远端。",
+                Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+        nameHint.setLineSpacing(ui.dp(2), 1f);
+        card.addView(nameHint);
+
+        card.addView(fieldLabel(ui, "地址"), ui.matchWrap(16));
+        TextView addr = ui.text(url, Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+        addr.setLineSpacing(ui.dp(2), 1f);
+        addr.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        addr.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_LOWEST), 12));
+        card.addView(addr, ui.matchWrap(6));
+
+        LinearLayout btns = ui.row();
+        btns.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams blp = ui.matchWrap(18);
+        blp.topMargin = ui.dp(8);
+        btns.setLayoutParams(blp);
+        final TextView cancel = footButton(ui, "取消", false);
+        cancel.setOnClickListener(v -> d.dismiss());
+        btns.addView(cancel, new LinearLayout.LayoutParams(ui.dp(110), ui.dp(44)));
+        final TextView save = footButton(ui, "保存名称", true);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, ui.dp(44), 1f);
+        slp.leftMargin = ui.dp(10);
+        save.setOnClickListener(v -> {
+            String name = nameIn.getText().toString().trim();
+            Prefs.renameDashboardConnection(act, url, name);
+            d.dismiss();
+            I18n.toast(act, name.isEmpty() ? "已清除自定义名称" : "已保存连接名称",
+                    Toast.LENGTH_SHORT).show();
+            if (onChanged != null) {
+                onChanged.run();
+            }
+        });
+        btns.addView(save, slp);
+        card.addView(btns);
+
+        final TextView del = ui.text("删除这条连接", Ui.SP_BODY_LG, M3.ERROR, true);
+        del.setTextColor(Color.rgb(214, 52, 48));
+        del.setGravity(Gravity.CENTER);
+        del.setBackground(ui.roundStroke(0xFFFFF8F8, 999, 0xFFF3C2C4, 1f));
+        del.setPadding(ui.dp(16), ui.dp(11), ui.dp(16), ui.dp(11));
+        del.setClickable(true);
+        del.setFocusable(true);
+        Motion.press(del);
+        del.setOnClickListener(v -> {
+            Prefs.removeDashboardConnection(act, url);
+            d.dismiss();
+            I18n.toast(act, "已删除这条连接", Toast.LENGTH_SHORT).show();
+            if (onChanged != null) {
+                onChanged.run();
+            }
+        });
+        LinearLayout.LayoutParams dlp = ui.matchWrap(14);
+        dlp.topMargin = ui.dp(14);
+        card.addView(del, dlp);
+
+        root.addView(card, ui.matchWrap(10));
+
+        d.setContentView(root);
+        Window w = d.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawableResource(android.R.color.transparent);
+            w.setGravity(Gravity.BOTTOM);
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                w.setStatusBarContrastEnforced(false);
+                w.setNavigationBarContrastEnforced(false);
+            }
+            w.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                    | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT);
+            w.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+        }
+        Ui.setupImmersiveDialog(d, ui);
+        d.show();
         Ui.installDialogInsets(root, ui, 16, 10, 16);
     }
 

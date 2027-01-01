@@ -659,23 +659,9 @@ final class MagpieApi {
         return r;
     }
 
-    /**
-     * 看板模式原则上只读；唯一例外是安装插件（POST /api/plugins/add）：
-     * 用户在看板里点「通过 GitHub 链接导入 / 本地导入」会显式确认并安装到远端。
-     * 其余写接口仍一律拦下。
-     */
-    private static boolean dashboardWriteAllowed(String path) {
-        return "/api/plugins/add".equals(path);
-    }
-
     static Result post(Context ctx, String path, String json, int readMs) {
-        // 看板模式只读：不允许修改远端 magpie 的数据（安装插件是唯一放行的显式操作）
-        if (Prefs.dashboardActive(ctx) && !dashboardWriteAllowed(path)) {
-            Result r = new Result();
-            r.code = 403;
-            r.error = "看板模式只读，不能修改远端数据";
-            return r;
-        }
+        // 看板模式：写接口同样放行，直接作用到远端 magpie（和本机模式一致）。
+        // 只读限制只剩「操作本机」的功能（重启本机网关、日志、备份、测速、本地归档）。
         Result r = req(ctx, "POST", path, json, CONNECT_MS, readMs);
         if (r == null) {
             Result fail = new Result();

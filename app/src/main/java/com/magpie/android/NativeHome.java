@@ -297,6 +297,21 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         }
     }
 
+    /** 看板连接页「立即重试 / 重新连接」：清掉退避后马上重新探测远端。 */
+    void retryDashboardNow() {
+        if (!dashboard || !Prefs.dashboardActive(this)) {
+            return;
+        }
+        pollGen++;
+        polling = false;
+        gatewayReady = false;
+        pollFailCount = 0;
+        pollRetryAt = 0;
+        refreshHeader(true);
+        currentPage().showWaiting();
+        pollGateway();
+    }
+
     /** 登录请求轮询是否正在后台跑（避免叠线程）。 */
     private boolean loginPollBusy;
 
@@ -2019,6 +2034,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         if (dashboard) {
             // 看板模式：探测远端 magpie 是否可达（GET /api/state?last=1）
             bg(() -> {
+                final String[] lastWhy = {""};
                 for (int i = 0; i < 5; i++) {
                     if (myGen != pollGen || isDestroyed() || isFinishing()
                             || Thread.currentThread().isInterrupted()) {
@@ -2035,9 +2051,13 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                             pollRetryAt = 0;
                             gatewayReady = true;
                             refreshHeader(true);
-                            currentPage().refresh(false);
+                            currentPage().refresh(true);
                         });
                         return;
+                    }
+                    if (r != null) {
+                        lastWhy[0] = r.error != null && !r.error.isEmpty()
+                                ? r.error : ("HTTP " + r.code);
                     }
                     GatewayService.sleep(3000);
                 }
@@ -2051,7 +2071,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                     long backoff = Math.min(60_000L, 3_000L * pollFailCount);
                     pollRetryAt = System.currentTimeMillis() + backoff;
                     refreshHeader(true);
-                    currentPage().showWaiting();
+                    currentPage().showDashboardOffline(lastWhy[0]);
                 });
             });
             return;
@@ -2282,7 +2302,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
             headerGw = gwShow;
             topBar.setPillLabel(gwPill, gwShow);
         }
-        String lan = dashboard ? "看板" : (Prefs.lan(this) ? "局域网" : "本机");
+        String lan = dashboard ? "远程" : (Prefs.lan(this) ? "局域网" : "本机");
         if (force || !lan.equals(headerLan)) {
             headerLan = lan;
             topBar.setPillLabel(lanPill, lan);
@@ -2381,7 +2401,7 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
                     || (group == 5 && index == 0)
                     || (group == 6 && index == 0);
             if (!allow) {
-                toast("看板模式只读，不能执行该操作");
+                toast("该功能只操作本机，看板模式不可用");
                 return;
             }
         }

@@ -405,27 +405,7 @@ abstract class NativePage {
         headerSpinner(false);
         target.removeAllViews();
         if (Prefs.dashboardActive(host)) {
-            // 看板模式：等的是远端电脑上的 magpie，不是本机网关
-            LinearLayout dbox = ui.column();
-            dbox.setPadding(ui.dp(24), ui.dp(56), ui.dp(24), ui.dp(24));
-            dbox.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
-            TextView dt = ui.text("正在连接远端的 magpie…", Ui.SP_SUBTITLE, M3.ON_SURFACE, true);
-            dt.setGravity(android.view.Gravity.CENTER);
-            dbox.addView(dt);
-            TextView ds = ui.text("看板模式不会启动本机网关。\n请确认部署 magpie 的设备已开启「局域网访问」，"
-                            + "手机和它网络互通（同一 Wi-Fi，或都连了 Tailscale 等），并且地址和密钥填写正确。",
-                    Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
-            ds.setGravity(android.view.Gravity.CENTER);
-            ds.setSingleLine(false);
-            ds.setLineSpacing(ui.dp(4), 1f);
-            ds.setLayoutParams(ui.matchWrap(10));
-            dbox.addView(ds);
-            TextView cfg = ui.pill("看板设置", M3.SECONDARY_CONTAINER, M3.ON_SECONDARY_CONTAINER);
-            cfg.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), ui.dp(8));
-            cfg.setOnClickListener(v -> DashboardSheet.show(host, ui,
-                    (g, i, t) -> host.runMenuAction(g, i, t)));
-            dbox.addView(cfg);
-            target.addView(dbox);
+            showDashboardState(false, null);
             return;
         }
         LinearLayout box = ui.column();
@@ -478,6 +458,158 @@ abstract class NativePage {
             box.addView(l);
         }
         target.addView(box);
+    }
+
+    /** 看板连不上（自动重试 5 次仍失败）时的状态页。 */
+    void showDashboardOffline(String why) {
+        if (!Prefs.dashboardActive(host)) {
+            return;
+        }
+        waiting = true;
+        headerSpinner(false);
+        LinearLayout target = renderTarget();
+        if (target == null) {
+            return;
+        }
+        target.removeAllViews();
+        showDashboardState(true, why);
+    }
+
+    /**
+     * 看板连接状态页（连接中 / 连不上）。
+     * 大按钮 + 当前地址 + 失败原因 + 排查卡，替代原来只有一句小字的等待态。
+     */
+    private void showDashboardState(boolean offline, String why) {
+        LinearLayout target = renderTarget();
+        if (target == null) {
+            return;
+        }
+        LinearLayout page = ui.column();
+        page.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(24));
+
+        LinearLayout hero = ui.card();
+        hero.setPadding(ui.dp(20), ui.dp(28), ui.dp(20), ui.dp(22));
+        hero.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+
+        LinearLayout iconBox = ui.row();
+        iconBox.setGravity(android.view.Gravity.CENTER);
+        iconBox.setBackground(ui.round(ui.col(offline ? M3.ERROR_CONTAINER : M3.PRIMARY_CONTAINER), 18));
+        iconBox.addView(ui.icon(offline ? R.drawable.ic_circle_alert : R.drawable.ic_globe,
+                offline ? M3.ON_ERROR_CONTAINER : M3.PRIMARY, 30),
+                new LinearLayout.LayoutParams(ui.dp(30), ui.dp(30)));
+        hero.addView(iconBox, new LinearLayout.LayoutParams(ui.dp(64), ui.dp(64)));
+
+        TextView badge = ui.text(offline ? "已自动重试仍未连上" : "看板模式 · 远程连接",
+                Ui.SP_TINY, offline ? M3.ERROR : M3.PRIMARY, true);
+        badge.setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(4));
+        badge.setBackground(ui.round(ui.col(offline ? M3.ERROR_CONTAINER : M3.PRIMARY_CONTAINER), 999));
+        LinearLayout.LayoutParams blp = ui.wrap();
+        blp.topMargin = ui.dp(14);
+        hero.addView(badge, blp);
+
+        TextView title = ui.text(offline ? "暂时连不上远端 Magpie" : "正在连接远端 Magpie…",
+                Ui.SP_SUBTITLE, M3.ON_SURFACE, true);
+        title.setGravity(android.view.Gravity.CENTER);
+        hero.addView(title, ui.matchWrap(12));
+
+        TextView sub = ui.text(offline
+                        ? "本机网关保持关闭，网络恢复后可直接重试"
+                        : "不启动本机网关，正在读取远端数据",
+                Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
+        sub.setGravity(android.view.Gravity.CENTER);
+        hero.addView(sub, ui.matchWrap(8));
+
+        // 当前地址
+        LinearLayout addrBox = ui.column();
+        addrBox.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_LOW), 12));
+        addrBox.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+        addrBox.addView(ui.text("当前连接地址", Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false));
+        TextView addr = ui.text(Prefs.dashboardUrl(host), Ui.SP_CAPTION, M3.ON_SURFACE, true);
+        addr.setLineSpacing(ui.dp(2), 1f);
+        addrBox.addView(addr, ui.matchWrap(4));
+        hero.addView(addrBox, ui.matchWrap(18));
+
+        if (offline) {
+            LinearLayout errBox = ui.column();
+            errBox.setBackground(ui.round(ui.col(M3.ERROR_CONTAINER), 12));
+            errBox.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+            TextView err = ui.text("失败原因：" + (why == null || why.isEmpty() ? "连接超时或无法访问" : why),
+                    Ui.SP_CAPTION, M3.ON_ERROR_CONTAINER, true);
+            err.setLineSpacing(ui.dp(2), 1f);
+            errBox.addView(err);
+            hero.addView(errBox, ui.matchWrap(14));
+        }
+
+        // 主按钮：立即重试 / 重新连接
+        TextView retry = ui.text(offline ? "重新连接" : "立即重试",
+                Ui.SP_BODY_LG, M3.ON_PRIMARY, true);
+        retry.setGravity(android.view.Gravity.CENTER);
+        retry.setBackground(ui.round(ui.col(M3.PRIMARY), 999));
+        retry.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
+        retry.setClickable(true);
+        retry.setFocusable(true);
+        Motion.press(retry);
+        retry.setOnClickListener(v -> host.retryDashboardNow());
+        hero.addView(retry, ui.matchWrap(20));
+
+        // 次按钮：看板设置（改地址 / 密钥）
+        TextView cfg = ui.text(offline ? "修改地址 / 密钥" : "看板设置",
+                Ui.SP_BODY_LG, M3.PRIMARY, true);
+        cfg.setGravity(android.view.Gravity.CENTER);
+        cfg.setBackground(ui.roundStroke(ui.col(M3.PRIMARY_CONTAINER), 999,
+                ui.col(M3.PRIMARY), 1f));
+        cfg.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
+        cfg.setClickable(true);
+        cfg.setFocusable(true);
+        Motion.press(cfg);
+        cfg.setOnClickListener(v -> DashboardSheet.show(host, ui,
+                (g, i, t) -> host.runMenuAction(g, i, t)));
+        hero.addView(cfg, ui.matchWrap(12));
+
+        if (offline) {
+            TextView browser = ui.text("用浏览器打开这个地址看看", Ui.SP_CAPTION, M3.ON_SURFACE_VARIANT, false);
+            browser.setGravity(android.view.Gravity.CENTER);
+            browser.setBackground(ui.round(ui.col(M3.SURFACE_CONTAINER_LOW), 999));
+            browser.setPadding(ui.dp(18), ui.dp(11), ui.dp(18), ui.dp(11));
+            browser.setClickable(true);
+            browser.setFocusable(true);
+            Motion.press(browser);
+            browser.setOnClickListener(v -> {
+                try {
+                    Warn.open(host, Prefs.dashboardUrl(host));
+                } catch (Throwable ignored) {
+                }
+            });
+            hero.addView(browser, ui.matchWrap(12));
+        }
+        page.addView(hero, ui.matchWrap(12));
+
+        // 排查卡
+        LinearLayout tips = ui.card();
+        tips.setPadding(ui.dp(20), ui.dp(18), ui.dp(20), ui.dp(12));
+        tips.addView(ui.text(offline ? "快速排查" : "连不上时检查这几项",
+                Ui.SP_BODY_LG, M3.ON_SURFACE, true));
+        tips.addView(dashTip("地址格式要对",
+                "局域网填 http://电脑IP:3430；Cloudflare 隧道等域名请填 https:// 开头的地址。"));
+        tips.addView(dashTip("网络要互通",
+                "局域网需要同一 Wi-Fi 且远端开了「局域网访问」；跨公网用 Tailscale 或隧道域名。"));
+        tips.addView(dashTip("密钥 k 可能变了",
+                "远端 Magpie 重启后 k 会重新生成，到「看板设置」里粘贴新链接并测试连接。"));
+        page.addView(tips, ui.matchWrap(12));
+
+        target.addView(page);
+    }
+
+    private LinearLayout dashTip(String title, String body) {
+        LinearLayout row = ui.row();
+        row.setPadding(0, ui.dp(10), 0, ui.dp(10));
+        LinearLayout texts = ui.column();
+        texts.addView(ui.text(title, Ui.SP_CAPTION, M3.ON_SURFACE, true));
+        TextView t = ui.text(body, Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
+        t.setLineSpacing(ui.dp(2), 1f);
+        texts.addView(t, ui.matchWrap(4));
+        row.addView(texts, ui.weight(1f));
+        return row;
     }
 
     /** 读不到时：原因 + 重试 + 打开网页兜底。 */

@@ -1527,7 +1527,7 @@ final class NativePageOverview extends NativePage {
         if (dash) {
             String remote = MagpieApi.base(host);
             card.addView(kv("看板地址", remote, () -> copy(remote)));
-            card.addView(kv("模式", "看板（只读）", () -> DashboardSheet.show(host, ui,
+            card.addView(kv("模式", "看板（远程）", () -> DashboardSheet.show(host, ui,
                     (g, i, t) -> host.runMenuAction(g, i, t))));
             final String gw = dashGatewayUrl == null || dashGatewayUrl.isEmpty()
                     ? "读取中…" : dashGatewayUrl;
@@ -1550,7 +1550,7 @@ final class NativePageOverview extends NativePage {
                     copySensitive(lanKey);
                 }
             }));
-            TextView note = ui.text("看板模式不启动手机上的网关，只读查看电脑或别处部署的 magpie 数据。",
+            TextView note = ui.text("看板模式不启动手机上的网关，远程查看并管理电脑或别处部署的 Magpie：配置写入直接作用到远端；重启本机网关、日志、备份、测速、本地归档不可用。",
                     Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
             note.setLayoutParams(ui.matchWrap(10));
             card.addView(note);

@@ -185,7 +185,7 @@ public final class MenuSheet {
             // ---- 副标题 / 提示 ----
             if (!editMode[0]) {
                 String subStr = Prefs.dashboardActive(act)
-                        ? "看板模式 · 只读"
+                        ? "看板模式 · 远程连接"
                         : "网关 " + Prefs.browserHost(act) + ":"
                         + GatewayService.gatewayPort(act) + " · 网页 "
                         + GatewayService.webPort(act);
@@ -1102,7 +1102,7 @@ public final class MenuSheet {
         if ("lan".equals(key)) {
             if (Prefs.dashboardActive(act)) {
                 sw.setChecked(false);
-                toastQuiet(act, "看板模式只读，不能修改网关设置");
+                toastQuiet(act, "这个开关只影响本机网关，看板模式不可用");
                 return;
             }
             boolean now = !Prefs.lan(act);
@@ -1146,7 +1146,7 @@ public final class MenuSheet {
                 Prefs.setDashboardMode(act, false);
                 toastQuiet(act, "正在关闭看板模式，返回本机模式…");
                 dialog.dismiss();
-                AppRestart.restart(act);
+                ThemeSwitch.recreate(act);
             } else {
                 sw.setChecked(false);
                 dialog.dismiss();

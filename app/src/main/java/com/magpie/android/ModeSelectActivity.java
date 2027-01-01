@@ -57,6 +57,9 @@ public final class ModeSelectActivity extends I18nActivity {
         if (savedInstanceState != null) {
             step = savedInstanceState.getInt("step", 1);
             dashSelected = savedInstanceState.getBoolean("dash", false);
+        } else {
+            // 已经开着看板模式的用户升级后先看到引导：默认选中看板，下一步预填原来的地址
+            dashSelected = Prefs.dashboardActive(this);
         }
         render();
     }
@@ -163,11 +166,11 @@ public final class ModeSelectActivity extends I18nActivity {
         // 看板模式卡
         LinearLayout dash = modeCard(false);
         LinearLayout dh = cardHead(dash, R.drawable.ic_layout_dashboard, "看板模式", false,
-                "远程只读 · 网关运行在电脑或服务器", false);
+                "远程连接 · 可读写管理远端 Magpie", false);
         dashDot = (View) dh.getTag();
         dash.addView(featureRow("不在手机上运行网关和内核，更省电、不发热", 1), ui.matchWrap(10));
-        dash.addView(featureRow("只读查看远端用量、额度、路由、上下文；支持局域网和内网穿透（Cloudflare 隧道等）", 0), ui.matchWrap(10));
-        dash.addView(featureRow("只读限制：不能改远端供应商或配置；测速、流式探测、本地归档不可用", 3), ui.matchWrap(10));
+        dash.addView(featureRow("查看并管理远端：用量、额度、路由、上下文，供应商、脱敏、插件等配置也能改；支持局域网和内网穿透（Cloudflare 隧道等）", 0), ui.matchWrap(10));
+        dash.addView(featureRow("这些是本机功能、看板不可用：重启本机网关、日志、备份、测速、本地归档", 3), ui.matchWrap(10));
         dash.addView(featureRow("下一步需要填远端网页地址和密钥 k", 3), ui.matchWrap(6));
         dash.setOnClickListener(v -> {
             dashSelected = true;
@@ -350,6 +353,7 @@ public final class ModeSelectActivity extends I18nActivity {
         form.addView(d, ui.matchWrap(8));
         form.addView(DashboardSheet.fieldLabel(ui, "Magpie 网页地址"), ui.matchWrap(12));
         urlIn = DashboardSheet.input(ui, "http://192.168.1.5:3430 或 https://域名");
+        urlIn.setText(Prefs.dashboardUrl(this));
         form.addView(urlIn, ui.matchWrap(10));
 
         LinearLayout pasteBtn = ui.row();
@@ -370,6 +374,7 @@ public final class ModeSelectActivity extends I18nActivity {
 
         form.addView(DashboardSheet.fieldLabel(ui, "访问密钥（k）"), ui.matchWrap(10));
         keyIn = DashboardSheet.input(ui, "粘贴带 ?k= 的链接会自动填入");
+        keyIn.setText(Prefs.dashboardKey(this));
         form.addView(keyIn, ui.matchWrap(12));
 
         LinearLayout btnRow = ui.row();
