@@ -284,6 +284,26 @@ public final class Prefs {
         return dashboardMode(ctx) && !dashboardUrl(ctx).isEmpty();
     }
 
+    /**
+     * 是否已完成首次模式选择。
+     *
+     * <p>老用户升级默认视为已选过：以前只要进过主界面就会生成 {@code webkey}，
+     * 或在看板模式下，就不应该被首次模式选择页打断。全新安装没进过主界面，
+     * 没有 {@code webkey}，默认 false → 先弹模式选择。
+     */
+    public static boolean modeChosen(Context ctx) {
+        SharedPreferences sp = sp(ctx);
+        if (sp.contains("mode_chosen")) {
+            return sp.getBoolean("mode_chosen", true);
+        }
+        return sp.contains(WEBKEY) || dashboardActive(ctx);
+    }
+
+    public static void setModeChosen(Context ctx, boolean chosen) {
+        // commit：选完马上拉 NativeHome，必须同步落盘
+        sp(ctx).edit().putBoolean("mode_chosen", chosen).commit();
+    }
+
     /** 看板省流：单次下载限速（KB/s），0 = 不限。 */
     public static int dashboardRateLimitKb(Context ctx) {
         int v = sp(ctx).getInt("dashboard_rate_kb", 0);

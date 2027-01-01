@@ -306,6 +306,11 @@ final class NativePageOverview extends NativePage {
         refresh(true);
     }
 
+    /** 看板省流设置里改默认周期时，立即作用到当前概览页。 */
+    void applyDefaultPeriod(String v) {
+        onPeriodPicked(v);
+    }
+
     private static final String[][] PERIODS = {
             {"today", "今天"},
             {"last:24h0m0s", "24 小时"},

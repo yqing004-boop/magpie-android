@@ -255,6 +255,48 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
         return (dashboard && Prefs.dashboardLowFreq(this)) ? 120_000L : AUTO_REFRESH;
     }
 
+    /** 看板设置里切换低频开关后，立即按新间隔重排自动刷新。 */
+    void rescheduleAutoRefresh() {
+        uiHandler.removeCallbacks(autoRefresh);
+        uiHandler.postDelayed(autoRefresh, refreshInterval());
+    }
+
+    /** 看板模式下原地更换远端地址/密钥：不杀进程、不重启 App，只重连和重建页面。 */
+    void reloadDashboardConnection() {
+        if (!dashboard || !Prefs.dashboardActive(this)) {
+            return;
+        }
+        polling = false;
+        pollGen++;
+        gatewayReady = false;
+        pollFailCount = 0;
+        pollRetryAt = 0;
+        pendingPageState = null;
+        for (int i = 0; i < pages.length; i++) {
+            if (pages[i] != null) {
+                try {
+                    pages[i].onDetach();
+                } catch (Throwable ignored) {
+                }
+                pages[i] = null;
+            }
+            tabScrollY[i] = 0;
+        }
+        refreshHeader(true);
+        selectTab(tab, false);
+        pollGateway();
+    }
+
+    /** 看板设置里改默认周期时，同步到已经建好的概览页。 */
+    void applyDashboardPeriod(String period) {
+        if (!dashboard || pages == null || TAB_OVERVIEW >= pages.length) {
+            return;
+        }
+        if (pages[TAB_OVERVIEW] instanceof NativePageOverview) {
+            ((NativePageOverview) pages[TAB_OVERVIEW]).applyDefaultPeriod(period);
+        }
+    }
+
     /** 登录请求轮询是否正在后台跑（避免叠线程）。 */
     private boolean loginPollBusy;
 
@@ -328,6 +370,14 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // 首次使用先选运行模式（本地网关 / 远端看板）。老用户升级时 modeChosen 默认 true，不会进这里。
+        if (!Prefs.modeChosen(this)) {
+            Intent modeIntent = new Intent(this, ModeSelectActivity.class);
+            modeIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(modeIntent);
+            finish();
+            return;
+        }
         DiagServer.currentActivity = this; // 供诊断端口 /views 抓视图树
         ui = new Ui(this);
         dashboard = Prefs.dashboardActive(this);

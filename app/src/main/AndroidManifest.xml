@@ -57,6 +57,13 @@
 
         <!-- 旧的 WebView 壳整个留着，从原生界面的 ⋮ 菜单进：插件安装、
              隐私脱敏、同步备份这些深度功能，网页才做得全。 -->
+        <!-- 首次使用模式选择：本地网关 vs 远端只读看板（只弹一次）。 -->
+        <activity
+            android:name=".ModeSelectActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Magpie"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".MainActivity"
             android:exported="false"
