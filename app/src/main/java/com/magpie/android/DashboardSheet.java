@@ -548,7 +548,7 @@ final class DashboardSheet {
             body.addView(off, ui.matchWrap(4));
         }
 
-        root.addView(scroll, ui.weight(1f));
+        root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         dialog.setContentView(root);
         Window w = dialog.getWindow();

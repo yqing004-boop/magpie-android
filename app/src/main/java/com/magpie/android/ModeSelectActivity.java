@@ -100,9 +100,9 @@ public final class ModeSelectActivity extends I18nActivity {
         root.setBackgroundColor(ui.pageBg());
         root.setPadding(0, statusBarHeight(), 0, 0);
         if (step == 1) {
-            root.addView(buildStepOne(), ui.weight(1f));
+            root.addView(buildStepOne(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         } else {
-            root.addView(buildStepTwo(), ui.weight(1f));
+            root.addView(buildStepTwo(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         }
         setContentView(root);
         if (step == 1) {
@@ -180,7 +180,7 @@ public final class ModeSelectActivity extends I18nActivity {
                 Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
         tip.setGravity(Gravity.CENTER);
         body.addView(tip);
-        wrap.addView(scroll, ui.weight(1f));
+        wrap.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         // 底部固定按钮
         LinearLayout bottom = bottomBar();
@@ -410,7 +410,7 @@ public final class ModeSelectActivity extends I18nActivity {
         note.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         note.setBackground(ui.round(ui.col(M3.PRIMARY_CONTAINER), 14));
         body.addView(note);
-        wrap.addView(scroll, ui.weight(1f));
+        wrap.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         LinearLayout bottom = bottomBar();
         TextView save = primaryButton("保存并进入看板");
