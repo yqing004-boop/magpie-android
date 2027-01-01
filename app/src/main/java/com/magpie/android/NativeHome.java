@@ -476,7 +476,6 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
             }
             LaunchQueue.enqueue(this, () -> LightweightPrompt.maybeShow(this, ui), 700);
             LaunchQueue.enqueue(this, () -> InstallMismatch.maybeWarn(this), 1000);
-            LaunchQueue.enqueue(this, launchWhatsNew, 1200);
             LaunchQueue.enqueue(this, launchBackgroundGuide, 2500);
             LaunchQueue.enqueue(this, launchFreezeNudge, 3200);
             LaunchQueue.enqueue(this, () -> FeatureGuide.maybeShowOnLaunch(this), 4200);
@@ -484,6 +483,9 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
             LaunchQueue.enqueue(this, launchAutoCheck, 4000);
             LaunchQueue.enqueue(this, launchShellCheck, 6000);
         }
+        // 更新说明在本地模式和看板模式都要弹一次（以前写在 !dashboard 分支里，
+        // 切到看板模式后升级就再也看不到更新介绍）。
+        LaunchQueue.enqueue(this, launchWhatsNew, 1200);
 
         // 若这次重建来自切主题：新内容从透明淡入，把重建卡顿藏成一次渐变
         ThemeSwitch.fadeInIfPending(this);

@@ -4630,4 +4630,15 @@
     <string name="i18n_4627" formatted="false">"속도 테스트는 로컬 게이트웨이 경로를 사용하므로 대시보드 모드에서는 지원되지 않습니다. 대시보드 모드를 끄고 다시 시도하세요."</string>
     <string name="i18n_4628" formatted="false">"답변 완료"</string>
     <string name="i18n_4629" formatted="false">"동시 실행: "</string>
+    <string name="i18n_4630" formatted="false">"첫 실행 시 로컬 모드(전체 기능, 휴대폰에서 게이트웨이 실행) 또는 대시보드 모드(원격 관리, 배터리 절약)를 선택할 수 있으며, 나중에 메뉴에서 언제든 변경할 수 있습니다"</string>
+    <string name="i18n_4631" formatted="false">"대시보드 모드에서 원격 Magpie를 직접 관리할 수 있습니다. 공급자, 라우팅, 마스킹, 플러그인 등의 설정을 변경할 수 있으며 로컬 게이트웨이 재시작, 로그, 백업, 속도 테스트, 로컬 보관 등 이 기기 전용 기능만 사용할 수 없습니다"</string>
+    <string name="i18n_4632" formatted="false">"대시보드 연결이 Cloudflare 터널과 리버스 프록시를 지원하며(401 수정) gzip 전송을 지원합니다. 다운로드 속도 제한, 저빈도 새로고침, 개요 기본 기간 등 데이터 절약 옵션이 추가되어 즉시 적용됩니다"</string>
+    <string name="i18n_4633" formatted="false">"대시보드 연결 상태 페이지가 현재 주소와 실패 원인을 표시하며 다시 시도, 주소/키 수정, 브라우저로 열기 버튼과 점검 안내를 제공합니다"</string>
+    <string name="i18n_4634" formatted="false">"대시보드 설정 화면을 새로 구성했습니다. 구분 카드, 키 표시/숨김, 접힌 연결 도움말을 제공하며 연결 기록은 연필 \"편집\" 태그로 이름 변경이나 삭제가 가능합니다. 대시보드 모드에서 저장해도 앱이 재시작되지 않습니다"</string>
+    <string name="i18n_4635" formatted="false">"개요의 게이트웨이 카드와 상단 \"대시보드\" 칩에서 원격 게이트웨이 주소와 LAN 키를 확인·복사할 수 있으며, 대시보드 모드에서도 공급자 사용자 지정 아이콘이 표시됩니다"</string>
+    <string name="i18n_4636" formatted="false">"라우팅 페이지의 답변 상태가 \"답변 완료\"로 바뀌고 현재 동시 실행 수를 표시합니다. 요청이 끝나면 애니메이션이 멈춥니다"</string>
+    <string name="i18n_4637" formatted="false">"새 기능의 영어·러시아어·한국어 번역을 보완하고, 러시아어 버튼과 긴 문장을 줄여 잘리지 않게 했습니다"</string>
+    <string name="i18n_4638" formatted="false">"커널을 0.1.8185로 업데이트했습니다(전체 버전)"</string>
+    <string name="i18n_4639" formatted="false">"대시보드 모드에서 첫 실행 모드 선택이 뜨지 않던 문제, 설정 화면이 비던 문제, LAN 키가 설정 안 됨으로 표시되던 문제, 원격 공급자 아이콘을 불러오지 못하던 문제를 수정했습니다"</string>
+    <string name="i18n_4640" formatted="false">"대시보드 모드의 네트워크 시간 초과와 재연결 안내를 개선해 이유 없이 \"연결 중…\"에 멈추지 않습니다"</string>
 </resources>

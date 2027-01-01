@@ -4630,4 +4630,15 @@
     <string name="i18n_4627" formatted="false">"Speed tests use the local gateway path and are not available in Dashboard mode. Turn off Dashboard mode and try again."</string>
     <string name="i18n_4628" formatted="false">"Answer complete"</string>
     <string name="i18n_4629" formatted="false">"Concurrency: "</string>
+    <string name="i18n_4630" formatted="false">"First launch now lets you choose a mode: Local mode (full features, gateway on this phone) or Dashboard mode (remote management, lower battery use); you can switch anytime in the menu"</string>
+    <string name="i18n_4631" formatted="false">"Dashboard mode can now manage the remote side directly: provider, routing, masking, plugin and other settings can be edited; only local-only features (restarting the local gateway, logs, backup, speed test, local archiving) are unavailable"</string>
+    <string name="i18n_4632" formatted="false">"Dashboard connections now work through Cloudflare Tunnel and reverse proxies (fixes 401) and support gzip; new data-saving options — download speed limit, low-frequency refresh, and Overview default period — take effect immediately"</string>
+    <string name="i18n_4633" formatted="false">"New Dashboard connection status page shows the current address and failure reason, with Retry, Edit address/key, Open in browser buttons and troubleshooting tips"</string>
+    <string name="i18n_4634" formatted="false">"Redesigned Dashboard settings: grouped cards, show/hide key, collapsed help; connection history now uses a pencil Edit tag to rename or delete; saving while Dashboard mode is on no longer restarts the app"</string>
+    <string name="i18n_4635" formatted="false">"The Overview gateway card and top-bar Dashboard pill now show and copy the remote gateway address and LAN key; custom provider icons also load in Dashboard mode"</string>
+    <string name="i18n_4636" formatted="false">"On Routes, the completed state now reads \"Answer complete\" and shows current concurrency; animations stop once the request finishes"</string>
+    <string name="i18n_4637" formatted="false">"Added English, Russian, and Korean translations for the new features, and shortened Russian buttons and sentences to avoid clipping"</string>
+    <string name="i18n_4638" formatted="false">"Kernel updated to 0.1.8185 (full build)"</string>
+    <string name="i18n_4639" formatted="false">"Fixed Dashboard mode issues: first-run mode selection not appearing, blank settings page, LAN key showing as not set, and remote provider icons not loading"</string>
+    <string name="i18n_4640" formatted="false">"Improved Dashboard network timeout and retry feedback so it no longer stays on \"Connecting\" without explaining why"</string>
 </resources>

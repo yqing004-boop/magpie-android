@@ -4630,4 +4630,15 @@
     <string name="i18n_4627" formatted="false">"测速走本机网关链路，看板模式暂不支持。请关闭看板模式回到本机网关后再试。"</string>
     <string name="i18n_4628" formatted="false">"回答完成"</string>
     <string name="i18n_4629" formatted="false">"当前并发："</string>
+    <string name="i18n_4630" formatted="false">"• 首次启动新增运行模式选择：本地模式（完整功能，网关跑在手机上）或看板模式（远程管理，省电）；以后可随时在菜单里切换"</string>
+    <string name="i18n_4631" formatted="false">"• 看板模式支持直接管理远端：供应商、路由、脱敏、插件等配置都能修改，仅重启本机网关、日志、备份、测速、本地归档等本机功能不可用"</string>
+    <string name="i18n_4632" formatted="false">"• 看板连接适配 Cloudflare 隧道与反向代理（修复 401），支持 gzip 传输；新增省流选项：下载限速、低频刷新、概览默认周期，改动立即生效"</string>
+    <string name="i18n_4633" formatted="false">"• 看板连接状态页：显示当前地址与失败原因，提供重试、修改地址/密钥、浏览器打开按钮和排查提示"</string>
+    <string name="i18n_4634" formatted="false">"• 看板设置页重做：分组卡片、密钥显隐、连接帮助默认折叠；历史连接改为铅笔「编辑」标签，可自定义名称或删除；已开启看板时保存不再重启 App"</string>
+    <string name="i18n_4635" formatted="false">"• 看板概览网关卡片和顶栏「看板」胶囊可查看远端网关地址、局域网密钥并复制；供应商自定义图标在看板模式下也能显示"</string>
+    <string name="i18n_4636" formatted="false">"• 路由页回答状态改为「回答完成」并显示当前并发；请求结束后动画自动静止"</string>
+    <string name="i18n_4637" formatted="false">"• 补齐新功能的英/俄/韩翻译，缩短俄语按钮和长句避免截断"</string>
+    <string name="i18n_4638" formatted="false">"• 内核更新到 0.1.8185（完整版）"</string>
+    <string name="i18n_4639" formatted="false">"• 修复看板模式首次模式选择不弹出、设置页空白、局域网密钥显示未设置、远端图标读取失败等问题"</string>
+    <string name="i18n_4640" formatted="false">"• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因"</string>
 </resources>

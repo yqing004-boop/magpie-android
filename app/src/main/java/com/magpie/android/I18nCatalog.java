@@ -4717,6 +4717,17 @@ final class I18nCatalog {
         m.put("测速走本机网关链路，看板模式暂不支持。请关闭看板模式回到本机网关后再试。", R.string.i18n_4627);
         m.put("回答完成", R.string.i18n_4628);
         m.put("当前并发：", R.string.i18n_4629);
+        m.put("• 首次启动新增运行模式选择：本地模式（完整功能，网关跑在手机上）或看板模式（远程管理，省电）；以后可随时在菜单里切换", R.string.i18n_4630);
+        m.put("• 看板模式支持直接管理远端：供应商、路由、脱敏、插件等配置都能修改，仅重启本机网关、日志、备份、测速、本地归档等本机功能不可用", R.string.i18n_4631);
+        m.put("• 看板连接适配 Cloudflare 隧道与反向代理（修复 401），支持 gzip 传输；新增省流选项：下载限速、低频刷新、概览默认周期，改动立即生效", R.string.i18n_4632);
+        m.put("• 看板连接状态页：显示当前地址与失败原因，提供重试、修改地址/密钥、浏览器打开按钮和排查提示", R.string.i18n_4633);
+        m.put("• 看板设置页重做：分组卡片、密钥显隐、连接帮助默认折叠；历史连接改为铅笔「编辑」标签，可自定义名称或删除；已开启看板时保存不再重启 App", R.string.i18n_4634);
+        m.put("• 看板概览网关卡片和顶栏「看板」胶囊可查看远端网关地址、局域网密钥并复制；供应商自定义图标在看板模式下也能显示", R.string.i18n_4635);
+        m.put("• 路由页回答状态改为「回答完成」并显示当前并发；请求结束后动画自动静止", R.string.i18n_4636);
+        m.put("• 补齐新功能的英/俄/韩翻译，缩短俄语按钮和长句避免截断", R.string.i18n_4637);
+        m.put("• 内核更新到 0.1.8185（完整版）", R.string.i18n_4638);
+        m.put("• 修复看板模式首次模式选择不弹出、设置页空白、局域网密钥显示未设置、远端图标读取失败等问题", R.string.i18n_4639);
+        m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", R.string.i18n_4640);
     }
 
     /** Phrase fallback table for concatenated dynamic strings, per language. */
@@ -9430,6 +9441,17 @@ final class I18nCatalog {
         m.put("测速走本机网关链路，看板模式暂不支持。请关闭看板模式回到本机网关后再试。", "Speed tests use the local gateway path and are not available in Dashboard mode. Turn off Dashboard mode and try again.");
         m.put("回答完成", "Answer complete");
         m.put("当前并发：", "Concurrency: ");
+        m.put("• 首次启动新增运行模式选择：本地模式（完整功能，网关跑在手机上）或看板模式（远程管理，省电）；以后可随时在菜单里切换", "First launch now lets you choose a mode: Local mode (full features, gateway on this phone) or Dashboard mode (remote management, lower battery use); you can switch anytime in the menu");
+        m.put("• 看板模式支持直接管理远端：供应商、路由、脱敏、插件等配置都能修改，仅重启本机网关、日志、备份、测速、本地归档等本机功能不可用", "Dashboard mode can now manage the remote side directly: provider, routing, masking, plugin and other settings can be edited; only local-only features (restarting the local gateway, logs, backup, speed test, local archiving) are unavailable");
+        m.put("• 看板连接适配 Cloudflare 隧道与反向代理（修复 401），支持 gzip 传输；新增省流选项：下载限速、低频刷新、概览默认周期，改动立即生效", "Dashboard connections now work through Cloudflare Tunnel and reverse proxies (fixes 401) and support gzip; new data-saving options — download speed limit, low-frequency refresh, and Overview default period — take effect immediately");
+        m.put("• 看板连接状态页：显示当前地址与失败原因，提供重试、修改地址/密钥、浏览器打开按钮和排查提示", "New Dashboard connection status page shows the current address and failure reason, with Retry, Edit address/key, Open in browser buttons and troubleshooting tips");
+        m.put("• 看板设置页重做：分组卡片、密钥显隐、连接帮助默认折叠；历史连接改为铅笔「编辑」标签，可自定义名称或删除；已开启看板时保存不再重启 App", "Redesigned Dashboard settings: grouped cards, show/hide key, collapsed help; connection history now uses a pencil Edit tag to rename or delete; saving while Dashboard mode is on no longer restarts the app");
+        m.put("• 看板概览网关卡片和顶栏「看板」胶囊可查看远端网关地址、局域网密钥并复制；供应商自定义图标在看板模式下也能显示", "The Overview gateway card and top-bar Dashboard pill now show and copy the remote gateway address and LAN key; custom provider icons also load in Dashboard mode");
+        m.put("• 路由页回答状态改为「回答完成」并显示当前并发；请求结束后动画自动静止", "On Routes, the completed state now reads \"Answer complete\" and shows current concurrency; animations stop once the request finishes");
+        m.put("• 补齐新功能的英/俄/韩翻译，缩短俄语按钮和长句避免截断", "Added English, Russian, and Korean translations for the new features, and shortened Russian buttons and sentences to avoid clipping");
+        m.put("• 内核更新到 0.1.8185（完整版）", "Kernel updated to 0.1.8185 (full build)");
+        m.put("• 修复看板模式首次模式选择不弹出、设置页空白、局域网密钥显示未设置、远端图标读取失败等问题", "Fixed Dashboard mode issues: first-run mode selection not appearing, blank settings page, LAN key showing as not set, and remote provider icons not loading");
+        m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", "Improved Dashboard network timeout and retry feedback so it no longer stays on \"Connecting\" without explaining why");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -14174,6 +14196,17 @@ final class I18nCatalog {
         m.put("测速走本机网关链路，看板模式暂不支持。请关闭看板模式回到本机网关后再试。", "Тест скорости работает только с локальным шлюзом. Выключите панель и повторите.");
         m.put("回答完成", "Ответ готов");
         m.put("当前并发：", "Параллельно: ");
+        m.put("• 首次启动新增运行模式选择：本地模式（完整功能，网关跑在手机上）或看板模式（远程管理，省电）；以后可随时在菜单里切换", "При первом запуске можно выбрать режим: локальный (все функции, шлюз на телефоне) или панель (удалённое управление, экономия батареи); сменить можно в меню");
+        m.put("• 看板模式支持直接管理远端：供应商、路由、脱敏、插件等配置都能修改，仅重启本机网关、日志、备份、测速、本地归档等本机功能不可用", "Панель теперь управляет удалённым Magpie напрямую: можно менять провайдеров, маршруты, маскирование, плагины и другое; недоступны только локальные функции (перезапуск шлюза, логи, бэкап, тест скорости, архивация)");
+        m.put("• 看板连接适配 Cloudflare 隧道与反向代理（修复 401），支持 gzip 传输；新增省流选项：下载限速、低频刷新、概览默认周期，改动立即生效", "Подключение панели работает через туннель Cloudflare и обратный прокси (исправлен 401), поддерживает gzip; новые опции экономии — лимит загрузки, редкое обновление и период обзора — применяются сразу");
+        m.put("• 看板连接状态页：显示当前地址与失败原因，提供重试、修改地址/密钥、浏览器打开按钮和排查提示", "Новая страница состояния панели показывает адрес и причину ошибки, кнопки «Повторить», «Адрес / ключ», «Открыть в браузере» и подсказки");
+        m.put("• 看板设置页重做：分组卡片、密钥显隐、连接帮助默认折叠；历史连接改为铅笔「编辑」标签，可自定义名称或删除；已开启看板时保存不再重启 App", "Обновлённые настройки панели: карточки по разделам, показ ключа, свёрнутая справка; история подключений — кнопка «Изменить» (имя или удаление); сохранение при включённой панели больше не перезапускает приложение");
+        m.put("• 看板概览网关卡片和顶栏「看板」胶囊可查看远端网关地址、局域网密钥并复制；供应商自定义图标在看板模式下也能显示", "Карточка шлюза в обзоре и кнопка «Панель» в верхней строке показывают адрес удалённого шлюза и LAN-ключ с копированием; значки провайдеров теперь загружаются и в панели");
+        m.put("• 路由页回答状态改为「回答完成」并显示当前并发；请求结束后动画自动静止", "В маршрутах статус ответа — «Ответ готов», показан текущий параллелизм; после завершения запроса анимация останавливается");
+        m.put("• 补齐新功能的英/俄/韩翻译，缩短俄语按钮和长句避免截断", "Добавлены английский, русский и корейский переводы новых функций; русские кнопки и фразы сокращены, чтобы не обрезались");
+        m.put("• 内核更新到 0.1.8185（完整版）", "Ядро обновлено до 0.1.8185 (полная версия)");
+        m.put("• 修复看板模式首次模式选择不弹出、设置页空白、局域网密钥显示未设置、远端图标读取失败等问题", "Исправлены проблемы панели: не показывался выбор режима при первом запуске, пустая страница настроек, LAN-ключ отображался как «Не задано», не загружались значки провайдеров");
+        m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", "Улучшены сообщения о таймауте и переподключении в панели: больше не зависает на «Подключение…» без причины");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -18918,6 +18951,17 @@ final class I18nCatalog {
         m.put("测速走本机网关链路，看板模式暂不支持。请关闭看板模式回到本机网关后再试。", "속도 테스트는 로컬 게이트웨이 경로를 사용하므로 대시보드 모드에서는 지원되지 않습니다. 대시보드 모드를 끄고 다시 시도하세요.");
         m.put("回答完成", "답변 완료");
         m.put("当前并发：", "동시 실행: ");
+        m.put("• 首次启动新增运行模式选择：本地模式（完整功能，网关跑在手机上）或看板模式（远程管理，省电）；以后可随时在菜单里切换", "첫 실행 시 로컬 모드(전체 기능, 휴대폰에서 게이트웨이 실행) 또는 대시보드 모드(원격 관리, 배터리 절약)를 선택할 수 있으며, 나중에 메뉴에서 언제든 변경할 수 있습니다");
+        m.put("• 看板模式支持直接管理远端：供应商、路由、脱敏、插件等配置都能修改，仅重启本机网关、日志、备份、测速、本地归档等本机功能不可用", "대시보드 모드에서 원격 Magpie를 직접 관리할 수 있습니다. 공급자, 라우팅, 마스킹, 플러그인 등의 설정을 변경할 수 있으며 로컬 게이트웨이 재시작, 로그, 백업, 속도 테스트, 로컬 보관 등 이 기기 전용 기능만 사용할 수 없습니다");
+        m.put("• 看板连接适配 Cloudflare 隧道与反向代理（修复 401），支持 gzip 传输；新增省流选项：下载限速、低频刷新、概览默认周期，改动立即生效", "대시보드 연결이 Cloudflare 터널과 리버스 프록시를 지원하며(401 수정) gzip 전송을 지원합니다. 다운로드 속도 제한, 저빈도 새로고침, 개요 기본 기간 등 데이터 절약 옵션이 추가되어 즉시 적용됩니다");
+        m.put("• 看板连接状态页：显示当前地址与失败原因，提供重试、修改地址/密钥、浏览器打开按钮和排查提示", "대시보드 연결 상태 페이지가 현재 주소와 실패 원인을 표시하며 다시 시도, 주소/키 수정, 브라우저로 열기 버튼과 점검 안내를 제공합니다");
+        m.put("• 看板设置页重做：分组卡片、密钥显隐、连接帮助默认折叠；历史连接改为铅笔「编辑」标签，可自定义名称或删除；已开启看板时保存不再重启 App", "대시보드 설정 화면을 새로 구성했습니다. 구분 카드, 키 표시/숨김, 접힌 연결 도움말을 제공하며 연결 기록은 연필 \"편집\" 태그로 이름 변경이나 삭제가 가능합니다. 대시보드 모드에서 저장해도 앱이 재시작되지 않습니다");
+        m.put("• 看板概览网关卡片和顶栏「看板」胶囊可查看远端网关地址、局域网密钥并复制；供应商自定义图标在看板模式下也能显示", "개요의 게이트웨이 카드와 상단 \"대시보드\" 칩에서 원격 게이트웨이 주소와 LAN 키를 확인·복사할 수 있으며, 대시보드 모드에서도 공급자 사용자 지정 아이콘이 표시됩니다");
+        m.put("• 路由页回答状态改为「回答完成」并显示当前并发；请求结束后动画自动静止", "라우팅 페이지의 답변 상태가 \"답변 완료\"로 바뀌고 현재 동시 실행 수를 표시합니다. 요청이 끝나면 애니메이션이 멈춥니다");
+        m.put("• 补齐新功能的英/俄/韩翻译，缩短俄语按钮和长句避免截断", "새 기능의 영어·러시아어·한국어 번역을 보완하고, 러시아어 버튼과 긴 문장을 줄여 잘리지 않게 했습니다");
+        m.put("• 内核更新到 0.1.8185（完整版）", "커널을 0.1.8185로 업데이트했습니다(전체 버전)");
+        m.put("• 修复看板模式首次模式选择不弹出、设置页空白、局域网密钥显示未设置、远端图标读取失败等问题", "대시보드 모드에서 첫 실행 모드 선택이 뜨지 않던 문제, 설정 화면이 비던 문제, LAN 키가 설정 안 됨으로 표시되던 문제, 원격 공급자 아이콘을 불러오지 못하던 문제를 수정했습니다");
+        m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", "대시보드 모드의 네트워크 시간 초과와 재연결 안내를 개선해 이유 없이 \"연결 중…\"에 멈추지 않습니다");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
