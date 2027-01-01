@@ -861,24 +861,24 @@
     <string name="i18n_0858" formatted="false">"Карта контекста: нажмите на блок другого цвета, чтобы увидеть исходный текст"</string>
     <string name="i18n_0859" formatted="false">" элем."</string>
     <string name="i18n_0860" formatted="false">"Плюс "</string>
-    <string name="i18n_0861" formatted="false">"Режим панели"</string>
+    <string name="i18n_0861" formatted="false">"Панель"</string>
     <string name="i18n_0862" formatted="false">"В режиме панели шлюз и ядро на телефоне не запускаются — данные magpie с компьютера или из другого места доступны только для чтения.\n"</string>
     <string name="i18n_0863" formatted="false">"На устройстве с развёрнутым magpie включите «Доступ из локальной сети» и укажите ниже его веб-адрес."</string>
     <string name="i18n_0864" formatted="false">"Адрес magpie (компьютер или другое место)"</string>
     <string name="i18n_0865" formatted="false">"http://192.168.1.5:3430 или ссылка с ?k="</string>
     <string name="i18n_0866" formatted="false">"Ключ (значение k веб-страницы magpie)"</string>
     <string name="i18n_0867" formatted="false">"При вставке ссылки с ?k= ключ извлекается автоматически; можно ввести вручную"</string>
-    <string name="i18n_0868" formatted="false">"Вставить ссылку из буфера обмена (k извлекается автоматически)"</string>
+    <string name="i18n_0868" formatted="false">"Вставить ссылку (извлечь k)"</string>
     <string name="i18n_0869" formatted="false">"Буфер обмена пуст"</string>
     <string name="i18n_0870" formatted="false">"В буфере обмена нет подходящего адреса"</string>
-    <string name="i18n_0871" formatted="false">"Ссылка вставлена, ключ извлечён — можно нажать «Проверить подключение»"</string>
+    <string name="i18n_0871" formatted="false">"Ссылка вставлена, ключ извлечён — нажмите «Проверить»"</string>
     <string name="i18n_0872" formatted="false">"Адрес вставлен (в ссылке нет k=, введите ключ вручную)"</string>
-    <string name="i18n_0873" formatted="false">"Проверить подключение"</string>
-    <string name="i18n_0874" formatted="false">"Проверка подключения…"</string>
+    <string name="i18n_0873" formatted="false">"Проверить"</string>
+    <string name="i18n_0874" formatted="false">"Проверка…"</string>
     <string name="i18n_0875" formatted="false">"Подключение успешно — можно сохранить и включить режим панели"</string>
     <string name="i18n_0876" formatted="false">"Ключ"</string>
     <string name="i18n_0877" formatted="false">". Значение k может меняться при каждом перезапуске magpie — см. ниже «Как найти k / закрепить k»"</string>
-    <string name="i18n_0878" formatted="false">"Сохранить и включить"</string>
+    <string name="i18n_0878" formatted="false">"Включить"</string>
     <string name="i18n_0879" formatted="false">"Сначала укажите адрес magpie на компьютере"</string>
     <string name="i18n_0880" formatted="false">"Укажите ключ (или вставьте ссылку с ?k=)"</string>
     <string name="i18n_0881" formatted="false">"Перезапуск для применения режима панели…"</string>
@@ -4448,7 +4448,7 @@
     <string name="i18n_4445" formatted="false">"Ключ сохранён"</string>
     <string name="i18n_4446" formatted="false">"Удалено из истории"</string>
     <string name="i18n_4447" formatted="false">"Подставлено прошлое подключение, нажмите «Сохранить и включить» для переключения"</string>
-    <string name="i18n_4448" formatted="false">"Текущее подключение"</string>
+    <string name="i18n_4448" formatted="false">"Текущее"</string>
     <string name="i18n_4449" formatted="false">"Ключ не сохранён"</string>
     <string name="i18n_4450" formatted="false">"Журнал чек-инов"</string>
     <string name="i18n_4451" formatted="false">"По пекинскому времени, одна запись в день на каждый аккаунт"</string>
@@ -4503,131 +4503,131 @@
     <string name="i18n_4500" formatted="false">"• Исправлены сжатие и обрезка русского интерфейса, отсутствующие значки провайдеров на странице аккаунтов, незасинхронизированные ошибки маршрутизации, 0% оставшейся квоты, переключатели авточекина и сохранение настроек"</string>
     <string name="i18n_4501" formatted="false">"• Отменена экспериментальная функция пользовательских HTML-тем; удалены старая версия интерфейса маршрутизации и часть старых анимаций"</string>
     <string name="i18n_4502" formatted="false">"Отключено"</string>
-    <string name="i18n_4503" formatted="false">"Подключение к удалённому Magpie"</string>
-    <string name="i18n_4504" formatted="false">"Просмотр и управление Magpie на компьютере, NAS или сервере"</string>
-    <string name="i18n_4505" formatted="false">"При включении телефон не запускает локальный шлюз и ядро: чтение и изменения идут через удалённый веб-интерфейс: "</string>
-    <string name="i18n_4506" formatted="false">"Настройки провайдеров, маршрутизации, маскирования, плагинов и другое можно изменять напрямую; недоступны только локальные функции: перезапуск локального шлюза, журналы, резервное копирование, тест скорости и локальное архивирование."</string>
+    <string name="i18n_4503" formatted="false">"Удалённый Magpie"</string>
+    <string name="i18n_4504" formatted="false">"Просмотр и управление Magpie на ПК, NAS или сервере"</string>
+    <string name="i18n_4505" formatted="false">"Телефон не запускает шлюз и ядро: чтение и запись идут через удалённый Magpie: "</string>
+    <string name="i18n_4506" formatted="false">"Провайдеры, маршруты, маскирование и плагины меняются напрямую; локальные функции (перезапуск шлюза, логи, бэкап, тест скорости, архивация) недоступны."</string>
     <string name="i18n_4507" formatted="false">"Удалённое подключение"</string>
     <string name="i18n_4508" formatted="false">"Веб-адрес Magpie"</string>
-    <string name="i18n_4509" formatted="false">"http://192.168.1.5:3430 или https://домен"</string>
-    <string name="i18n_4510" formatted="false">"Вставьте ссылку с ?k= (адрес и ключ заполнятся автоматически)"</string>
-    <string name="i18n_4511" formatted="false">"Ключ доступа (k)"</string>
-    <string name="i18n_4512" formatted="false">"Сохранить изменения"</string>
-    <string name="i18n_4513" formatted="false">"Режим панели включён: после сохранения приложение сразу переподключится к новому адресу и обновит страницу без перезапуска."</string>
-    <string name="i18n_4514" formatted="false">"После сохранения локальный шлюз будет остановлен, а приложение плавно переключится в режим панели без завершения процесса."</string>
-    <string name="i18n_4515" formatted="false">"Сначала укажите адрес удалённого magpie"</string>
-    <string name="i18n_4516" formatted="false">"Подключение успешно, можно сохранить"</string>
-    <string name="i18n_4517" formatted="false">" (ключ неверен или изменился; разверните «Справка по подключению» ниже)"</string>
-    <string name="i18n_4518" formatted="false">"Сохранено, подключение к новому адресу…"</string>
-    <string name="i18n_4519" formatted="false">"Переключено в режим панели"</string>
-    <string name="i18n_4520" formatted="false">"Экономия трафика и обновление"</string>
-    <string name="i18n_4521" formatted="false">"Используйте, если проброс портов или туннель Cloudflare тормозит или заполняет канал; все изменения здесь вступают в силу сразу, без сохранения и перезапуска."</string>
-    <string name="i18n_4522" formatted="false">"Ограничение скорости загрузки"</string>
+    <string name="i18n_4509" formatted="false">"http://IP:3430 или https://домен"</string>
+    <string name="i18n_4510" formatted="false">"Вставить ссылку с ?k="</string>
+    <string name="i18n_4511" formatted="false">"Ключ (k)"</string>
+    <string name="i18n_4512" formatted="false">"Сохранить"</string>
+    <string name="i18n_4513" formatted="false">"Панель включена: сохранение сразу переподключит новый адрес и обновит страницу без перезапуска."</string>
+    <string name="i18n_4514" formatted="false">"Сохранение остановит локальный шлюз и плавно включит панель без перезапуска приложения."</string>
+    <string name="i18n_4515" formatted="false">"Сначала укажите адрес magpie"</string>
+    <string name="i18n_4516" formatted="false">"Подключено. Можно сохранить"</string>
+    <string name="i18n_4517" formatted="false">" (ключ неверен или изменился; откройте «Справка» ниже)"</string>
+    <string name="i18n_4518" formatted="false">"Сохранено, подключаю новый адрес…"</string>
+    <string name="i18n_4519" formatted="false">"Панель включена"</string>
+    <string name="i18n_4520" formatted="false">"Трафик и обновление"</string>
+    <string name="i18n_4521" formatted="false">"При медленном туннеле (NAT/Cloudflare) или нехватке канала. Всё применяется сразу, без сохранения и перезапуска."</string>
+    <string name="i18n_4522" formatted="false">"Лимит загрузки"</string>
     <string name="i18n_4523" formatted="false">"Сразу"</string>
-    <string name="i18n_4524" formatted="false">"Ограничивает скорость каждой загрузки, чтобы несколько МБ данных об использовании не заполняли туннель мгновенно."</string>
-    <string name="i18n_4525" formatted="false">"Без ограничения"</string>
-    <string name="i18n_4526" formatted="false">"С ограничением большие страницы загружаются медленнее, но остаётся канал для других соединений через туннель."</string>
+    <string name="i18n_4524" formatted="false">"Ограничивает скорость загрузки, чтобы данные не забивали канал туннеля."</string>
+    <string name="i18n_4525" formatted="false">"Безлимит"</string>
+    <string name="i18n_4526" formatted="false">"Страницы грузятся медленнее, зато остаётся канал для других соединений."</string>
     <string name="i18n_4527" formatted="false">"Редкое обновление"</string>
-    <string name="i18n_4528" formatted="false">"Автообновление увеличивается с 40 до 120 с; живые маршруты переходят с 25-секундного длинного опроса на запрос каждые 10 с, что уменьшает повторные переподключения при обрыве туннелем длинных соединений."</string>
-    <string name="i18n_4529" formatted="false">"Период обзора по умолчанию"</string>
-    <string name="i18n_4530" formatted="false">"Диапазон статистики по умолчанию для обзора. Чем короче период, тем меньше данных и быстрее загрузка; ручной выбор периода на странице обзора имеет приоритет."</string>
-    <string name="i18n_4531" formatted="false">"История подключений"</string>
-    <string name="i18n_4532" formatted="false">"Нажмите, чтобы переключить подключение; «Изменить» — переименовать или удалить"</string>
+    <string name="i18n_4528" formatted="false">"Автообновление: 40 → 120 с. Живые маршруты — опрос каждые 10 с вместо 25-секундного ожидания; меньше переподключений при обрывах."</string>
+    <string name="i18n_4529" formatted="false">"Период обзора"</string>
+    <string name="i18n_4530" formatted="false">"Период статистики по умолчанию. Короче период — меньше данных и быстрее загрузка; ручной выбор в обзоре важнее."</string>
+    <string name="i18n_4531" formatted="false">"История"</string>
+    <string name="i18n_4532" formatted="false">"Нажмите для подключения; «Изменить» — имя или удаление"</string>
     <string name="i18n_4533" formatted="false">"Изменить"</string>
-    <string name="i18n_4534" formatted="false">"Данные подключения заполнены; проверьте и нажмите «Сохранить»"</string>
-    <string name="i18n_4535" formatted="false">"Нажатие на сохранённое подключение только заполняет поля выше и не переключает и не перезапускает приложение; проверьте данные и нажмите «Сохранить изменения»."</string>
-    <string name="i18n_4536" formatted="false">"Справка: где найти k / как закрепить k"</string>
-    <string name="i18n_4537" formatted="false">"Нажмите, чтобы увидеть подробные шаги; в свёрнутом виде не занимает место"</string>
-    <string name="i18n_4538" formatted="false">"Где найти k: "</string>
-    <string name="i18n_4539" formatted="false">"На устройстве с Magpie посмотрите журнал запуска: там будет ссылка вида http://...:3430/?k=xxxx, "</string>
-    <string name="i18n_4540" formatted="false">"скопируйте и вставьте ссылку целиком; для Docker используйте docker logs."</string>
-    <string name="i18n_4541" formatted="false">"Как закрепить k: "</string>
-    <string name="i18n_4542" formatted="false">"После перезапуска Magpie значение k может измениться. Задайте переменную среды MAGPIE_WEB_KEY (не менее 16 символов, "</string>
-    <string name="i18n_4543" formatted="false">"буквы, цифры или - . _ ~) и перезапустите Magpie."</string>
-    <string name="i18n_4544" formatted="false">"Туннель Cloudflare / обратный прокси: "</string>
-    <string name="i18n_4545" formatted="false">"Укажите https://ваш-домен (с https://). Приложение использует "</string>
-    <string name="i18n_4546" formatted="false">"Cookie, выданный сервером, поэтому несоответствие портов 443 и 3430 больше не приводит к 401."</string>
-    <string name="i18n_4547" formatted="false">"Совет при 401: "</string>
-    <string name="i18n_4548" formatted="false">"Чаще всего ключ неверен или удалённый Magpie перезапустился с новым k; если туннель только что создан, первое рукопожатие может завершиться по таймауту — нажмите «Проверить подключение»."</string>
-    <string name="i18n_4549" formatted="false">"Скопировать инструкцию «как закрепить k через ИИ»"</string>
-    <string name="i18n_4550" formatted="false">"Развёрнуто; нажмите, чтобы свернуть"</string>
-    <string name="i18n_4551" formatted="false">"Выключить режим панели (вернуться к локальному шлюзу)"</string>
-    <string name="i18n_4552" formatted="false">"Переключение обратно на локальный шлюз…"</string>
+    <string name="i18n_4534" formatted="false">"Данные вставлены; проверьте и нажмите «Сохранить»"</string>
+    <string name="i18n_4535" formatted="false">"Нажатие только заполняет поля выше — без переключения и перезапуска; проверьте и нажмите «Сохранить»."</string>
+    <string name="i18n_4536" formatted="false">"Справка: найти / закрепить k"</string>
+    <string name="i18n_4537" formatted="false">"Нажмите для подробностей"</string>
+    <string name="i18n_4538" formatted="false">"Найти k: "</string>
+    <string name="i18n_4539" formatted="false">"В логе запуска Magpie на сервере будет ссылка вида http://...:3430/?k=xxxx, "</string>
+    <string name="i18n_4540" formatted="false">"скопируйте её целиком; для Docker — docker logs."</string>
+    <string name="i18n_4541" formatted="false">"Закрепить k: "</string>
+    <string name="i18n_4542" formatted="false">"После перезапуска Magpie k может измениться. Задайте MAGPIE_WEB_KEY (от 16 символов, "</string>
+    <string name="i18n_4543" formatted="false">"буквы, цифры или - . _ ~) и перезапустите."</string>
+    <string name="i18n_4544" formatted="false">"Туннель / прокси Cloudflare: "</string>
+    <string name="i18n_4545" formatted="false">"Укажите https://ваш-домен. Приложение использует "</string>
+    <string name="i18n_4546" formatted="false">"Cookie сервера: несовпадение портов 443 и 3430 больше не даёт 401."</string>
+    <string name="i18n_4547" formatted="false">"Если 401: "</string>
+    <string name="i18n_4548" formatted="false">"Обычно неверный ключ или у Magpie новый k. Если туннель только создан — первое рукопожатие может истечь; нажмите «Проверить»."</string>
+    <string name="i18n_4549" formatted="false">"Скопировать инструкцию для ИИ по k"</string>
+    <string name="i18n_4550" formatted="false">"Нажмите, чтобы свернуть"</string>
+    <string name="i18n_4551" formatted="false">"Выключить панель (локальный шлюз)"</string>
+    <string name="i18n_4552" formatted="false">"Возврат к локальному шлюзу…"</string>
     <string name="i18n_4553" formatted="false">"Изменить подключение"</string>
-    <string name="i18n_4554" formatted="false">"Название подключения"</string>
-    <string name="i18n_4555" formatted="false">"Название подключения (можно оставить пустым)"</string>
-    <string name="i18n_4556" formatted="false">"Пользовательское имя хранится только на телефоне, чтобы различать подключения, и не синхронизируется с удалённым устройством."</string>
-    <string name="i18n_4557" formatted="false">"Сохранить имя"</string>
-    <string name="i18n_4558" formatted="false">"Пользовательское имя удалено"</string>
-    <string name="i18n_4559" formatted="false">"Название подключения сохранено"</string>
-    <string name="i18n_4560" formatted="false">"Удалить это подключение"</string>
+    <string name="i18n_4554" formatted="false">"Название"</string>
+    <string name="i18n_4555" formatted="false">"Имя подключения (необязательно)"</string>
+    <string name="i18n_4556" formatted="false">"Имя хранится только на телефоне для различения подключений; на сервер не отправляется."</string>
+    <string name="i18n_4557" formatted="false">"Сохранить"</string>
+    <string name="i18n_4558" formatted="false">"Имя очищено"</string>
+    <string name="i18n_4559" formatted="false">"Имя сохранено"</string>
+    <string name="i18n_4560" formatted="false">"Удалить"</string>
     <string name="i18n_4561" formatted="false">"Подключение удалено"</string>
     <string name="i18n_4562" formatted="false">"Добро пожаловать в Magpie"</string>
-    <string name="i18n_4563" formatted="false">"Первый запуск — выберите режим работы"</string>
+    <string name="i18n_4563" formatted="false">"Первый запуск: выберите режим"</string>
     <string name="i18n_4564" formatted="false">"Локальный режим"</string>
-    <string name="i18n_4565" formatted="false">"Все функции · шлюз работает на этом телефоне"</string>
-    <string name="i18n_4566" formatted="false">"Запускает шлюз и ядро Magpie прямо на телефоне, давая API для ИИ-инструментов на устройстве"</string>
-    <string name="i18n_4567" formatted="false">"Все возможности: добавление и управление провайдерами, маршрутизация, плагины, чек-ины, тест скорости и архивация статистики"</string>
-    <string name="i18n_4568" formatted="false">"Нужна поддержка работы в фоне (уведомление, исключение из оптимизации батареи); расходует батарею быстрее, чем режим панели"</string>
-    <string name="i18n_4569" formatted="false">"Удалённое подключение · чтение и управление удалённым Magpie"</string>
-    <string name="i18n_4570" formatted="false">"Не запускает шлюз и ядро на телефоне — экономит батарею и не греет устройство"</string>
-    <string name="i18n_4571" formatted="false">"Просмотр и управление удалённой стороной: статистика, квоты, маршрутизация, контекст, а также настройки провайдеров, маскирования и плагинов; работает по локальной сети и через туннели (Cloudflare Tunnel и др.)"</string>
-    <string name="i18n_4572" formatted="false">"В режиме панели недоступны локальные функции: перезапуск локального шлюза, журналы, резервное копирование, тест скорости, локальное архивирование"</string>
-    <string name="i18n_4573" formatted="false">"Далее укажите веб-адрес удалённого Magpie и ключ k"</string>
-    <string name="i18n_4574" formatted="false">"Переключить можно в любой момент: меню → «Режим панели»"</string>
-    <string name="i18n_4575" formatted="false">"Использовать локальный режим"</string>
-    <string name="i18n_4576" formatted="false">"Использовать режим панели"</string>
-    <string name="i18n_4577" formatted="false">"Рекомендуется"</string>
-    <string name="i18n_4578" formatted="false">"Режим панели · вернитесь, чтобы сменить режим"</string>
-    <string name="i18n_4579" formatted="false">"Укажите удалённый адрес и ключ"</string>
-    <string name="i18n_4580" formatted="false">"После успешного подключения откроется главная страница панели; шлюз на телефоне не запускается."</string>
-    <string name="i18n_4581" formatted="false">"При вставке ссылки с ?k= значение заполнится автоматически"</string>
-    <string name="i18n_4582" formatted="false">"Рекомендуется сначала проверить адрес и ключ k"</string>
-    <string name="i18n_4583" formatted="false">"Где взять эти два значения?"</string>
-    <string name="i18n_4584" formatted="false">"Компьютер/NAS в локальной сети: "</string>
-    <string name="i18n_4585" formatted="false">"Включите «Доступ в локальной сети» в Magpie на том устройстве; журнал запуска выведет http://...:3430/?k=xxxx."</string>
-    <string name="i18n_4586" formatted="false">"Проброс через туннель (Cloudflare Tunnel и др.): "</string>
-    <string name="i18n_4587" formatted="false">"Укажите домен туннеля, например https://xxx.example.com, и закреплённый удалённый ключ k."</string>
+    <string name="i18n_4565" formatted="false">"Все функции · шлюз на телефоне"</string>
+    <string name="i18n_4566" formatted="false">"Шлюз и ядро Magpie на телефоне — API для ИИ-инструментов"</string>
+    <string name="i18n_4567" formatted="false">"Полный набор: провайдеры, маршруты, плагины, чекины, тест скорости, архивация"</string>
+    <string name="i18n_4568" formatted="false">"Нужен фоновый режим (уведомления, без оптимизации батареи), больше расход"</string>
+    <string name="i18n_4569" formatted="false">"Удалённо · управление Magpie (чтение и запись)"</string>
+    <string name="i18n_4570" formatted="false">"Без шлюза и ядра на телефоне: экономия батареи и меньше нагрева"</string>
+    <string name="i18n_4571" formatted="false">"Удалённый Magpie: статистика, квоты, маршруты, контекст, провайдеры, маскирование, плагины; LAN и туннели (Cloudflare)"</string>
+    <string name="i18n_4572" formatted="false">"Только локально (в панели недоступно): перезапуск шлюза, логи, бэкап, тест скорости, архивация"</string>
+    <string name="i18n_4573" formatted="false">"Далее — веб-адрес и ключ k"</string>
+    <string name="i18n_4574" formatted="false">"Сменить можно в меню → «Панель»"</string>
+    <string name="i18n_4575" formatted="false">"Локально"</string>
+    <string name="i18n_4576" formatted="false">"Панель"</string>
+    <string name="i18n_4577" formatted="false">"Советуем"</string>
+    <string name="i18n_4578" formatted="false">"Панель · назад к выбору режима"</string>
+    <string name="i18n_4579" formatted="false">"Адрес и ключ Magpie"</string>
+    <string name="i18n_4580" formatted="false">"После подключения откроется панель; шлюз на телефоне не запустится."</string>
+    <string name="i18n_4581" formatted="false">"Вставьте ссылку с ?k="</string>
+    <string name="i18n_4582" formatted="false">"Сначала проверьте адрес и ключ k"</string>
+    <string name="i18n_4583" formatted="false">"Где взять адрес и ключ?"</string>
+    <string name="i18n_4584" formatted="false">"ПК/NAS в LAN: "</string>
+    <string name="i18n_4585" formatted="false">"Включите «Доступ в LAN» в Magpie на том устройстве — в логе будет http://...:3430/?k=xxxx."</string>
+    <string name="i18n_4586" formatted="false">"Туннель (Cloudflare и др.): "</string>
+    <string name="i18n_4587" formatted="false">"Укажите домен туннеля (например, https://xxx.example.com) и постоянный ключ k."</string>
     <string name="i18n_4588" formatted="false">"Как закрепить k: "</string>
-    <string name="i18n_4589" formatted="false">"Задайте переменную среды MAGPIE_WEB_KEY на сервере и перезапустите Magpie — значение k больше не изменится."</string>
-    <string name="i18n_4590" formatted="false">"Нестабильный туннель? В режиме панели откройте меню → «Режим панели» и включите редкое обновление, ограничение скорости загрузки и более лёгкий период по умолчанию."</string>
-    <string name="i18n_4591" formatted="false">"Сохранить и открыть панель"</string>
-    <string name="i18n_4592" formatted="false">"Сначала укажите адрес удалённого Magpie"</string>
-    <string name="i18n_4593" formatted="false">"Подключение успешно, можно открыть панель"</string>
-    <string name="i18n_4594" formatted="false">" (проверьте ключ или разверните, чтобы повторить)"</string>
+    <string name="i18n_4589" formatted="false">"Задайте на сервере MAGPIE_WEB_KEY и перезапустите Magpie — k больше не изменится."</string>
+    <string name="i18n_4590" formatted="false">"Туннель нестабилен? В панели: меню → «Панель» → редкое обновление, лимит загрузки, лёгкий период."</string>
+    <string name="i18n_4591" formatted="false">"Открыть панель"</string>
+    <string name="i18n_4592" formatted="false">"Сначала укажите адрес Magpie"</string>
+    <string name="i18n_4593" formatted="false">"Подключено. Можно открыть панель"</string>
+    <string name="i18n_4594" formatted="false">" (проверьте ключ или раскройте и повторите)"</string>
     <string name="i18n_4595" formatted="false">"Удалённо"</string>
-    <string name="i18n_4596" formatted="false">"Эта функция работает только локально и недоступна в режиме панели"</string>
-    <string name="i18n_4597" formatted="false">"Адрес удалённого шлюза ещё не получен, повторите позже"</string>
-    <string name="i18n_4598" formatted="false">"Не удалось получить информацию об удалённом шлюзе"</string>
-    <string name="i18n_4599" formatted="false">"Адрес удалённого шлюза и ключ вызова"</string>
-    <string name="i18n_4600" formatted="false">"Это удалённый шлюз Magpie для данного подключения панели; ключ локальной сети нужен другим устройствам для подключения к удалённому Magpie."</string>
-    <string name="i18n_4601" formatted="false">"Не удалось подключиться после автоповторов"</string>
-    <string name="i18n_4602" formatted="false">"Режим панели · удалённое подключение"</string>
-    <string name="i18n_4603" formatted="false">"Не удаётся подключиться к удалённому Magpie"</string>
-    <string name="i18n_4604" formatted="false">"Подключение к удалённому Magpie…"</string>
-    <string name="i18n_4605" formatted="false">"Локальный шлюз остаётся выключенным; повторите попытку, когда сеть восстановится"</string>
-    <string name="i18n_4606" formatted="false">"Локальный шлюз не запущен; загрузка удалённых данных"</string>
+    <string name="i18n_4596" formatted="false">"Только локальная функция — в панели недоступна"</string>
+    <string name="i18n_4597" formatted="false">"Адрес шлюза ещё не получен, повторите позже"</string>
+    <string name="i18n_4598" formatted="false">"Не удалось прочитать данные шлюза"</string>
+    <string name="i18n_4599" formatted="false">"Адрес шлюза и ключ вызова"</string>
+    <string name="i18n_4600" formatted="false">"Это удалённый шлюз Magpie; LAN-ключ — для подключения других устройств."</string>
+    <string name="i18n_4601" formatted="false">"Автоповторы не помогли"</string>
+    <string name="i18n_4602" formatted="false">"Панель · удалённо"</string>
+    <string name="i18n_4603" formatted="false">"Нет связи с удалённым Magpie"</string>
+    <string name="i18n_4604" formatted="false">"Подключение к Magpie…"</string>
+    <string name="i18n_4605" formatted="false">"Локальный шлюз выключен; повторите, когда сеть появится"</string>
+    <string name="i18n_4606" formatted="false">"Локальный шлюз не запущен; читаем удалённые данные"</string>
     <string name="i18n_4607" formatted="false">"Текущий адрес"</string>
     <string name="i18n_4608" formatted="false">"Причина: "</string>
-    <string name="i18n_4609" formatted="false">"Таймаут подключения или сервер недоступен"</string>
-    <string name="i18n_4610" formatted="false">"Переподключиться"</string>
-    <string name="i18n_4611" formatted="false">"Повторить сейчас"</string>
-    <string name="i18n_4612" formatted="false">"Изменить адрес / ключ"</string>
-    <string name="i18n_4613" formatted="false">"Открыть этот адрес в браузере"</string>
-    <string name="i18n_4614" formatted="false">"Быстрая проверка"</string>
-    <string name="i18n_4615" formatted="false">"Проверьте эти пункты, если нет подключения"</string>
-    <string name="i18n_4616" formatted="false">"Правильный формат адреса"</string>
-    <string name="i18n_4617" formatted="false">"В локальной сети укажите http://IP-компьютера:3430; для доменов Cloudflare Tunnel используйте адрес, начинающийся с https://."</string>
-    <string name="i18n_4618" formatted="false">"Сети должны быть связаны"</string>
-    <string name="i18n_4619" formatted="false">"Для локальной сети нужен один Wi-Fi и включённый «Доступ в локальной сети» на удалённом устройстве; через интернет используйте Tailscale или домен туннеля."</string>
-    <string name="i18n_4620" formatted="false">"Ключ k мог измениться"</string>
-    <string name="i18n_4621" formatted="false">"После перезапуска удалённого Magpie ключ k создаётся заново; вставьте новую ссылку в настройках панели и проверьте подключение."</string>
-    <string name="i18n_4622" formatted="false">"Удалённая сторона возвращает только замаскированный ключ; полный ключ смотрите в удалённом Magpie"</string>
+    <string name="i18n_4609" formatted="false">"Таймаут или нет доступа"</string>
+    <string name="i18n_4610" formatted="false">"Повторить"</string>
+    <string name="i18n_4611" formatted="false">"Повторить"</string>
+    <string name="i18n_4612" formatted="false">"Адрес / ключ"</string>
+    <string name="i18n_4613" formatted="false">"Открыть в браузере"</string>
+    <string name="i18n_4614" formatted="false">"Что проверить"</string>
+    <string name="i18n_4615" formatted="false">"Если нет связи, проверьте:"</string>
+    <string name="i18n_4616" formatted="false">"Формат адреса"</string>
+    <string name="i18n_4617" formatted="false">"В LAN: http://IP:3430. Для Cloudflare Tunnel и доменов: https://..."</string>
+    <string name="i18n_4618" formatted="false">"Связь сетей"</string>
+    <string name="i18n_4619" formatted="false">"LAN: тот же Wi-Fi и «Доступ в LAN» на сервере; извне — Tailscale или домен туннеля."</string>
+    <string name="i18n_4620" formatted="false">"Ключ k изменился?"</string>
+    <string name="i18n_4621" formatted="false">"После перезапуска Magpie k создаётся заново — вставьте новую ссылку в настройках панели и проверьте."</string>
+    <string name="i18n_4622" formatted="false">"Сервер вернул только маску; полный ключ смотрите в Magpie."</string>
     <string name="i18n_4623" formatted="false">"Панель (удалённо)"</string>
-    <string name="i18n_4624" formatted="false">"Режим панели не запускает шлюз на телефоне, а просматривает и управляет Magpie на компьютере или в другом месте: изменения сразу применяются к удалённому устройству; перезапуск локального шлюза, журналы, резервное копирование, тест скорости и локальное архивирование недоступны."</string>
-    <string name="i18n_4625" formatted="false">"Этот переключатель влияет только на локальный шлюз и недоступен в режиме панели"</string>
-    <string name="i18n_4626" formatted="false">"Подключение к Magpie на компьютере или другом устройстве: просмотр данных и изменение удалённых настроек; локальный шлюз не запускается"</string>
-    <string name="i18n_4627" formatted="false">"Тест скорости использует локальный шлюз и пока недоступен в режиме панели. Выключите режим панели и повторите попытку."</string>
-    <string name="i18n_4628" formatted="false">"Ответ завершён"</string>
+    <string name="i18n_4624" formatted="false">"Панель не запускает шлюз на телефоне: Magpie на ПК или сервере доступен удалённо, настройки применяются сразу; локальные функции (перезапуск шлюза, логи, бэкап, тест скорости, архивация) недоступны."</string>
+    <string name="i18n_4625" formatted="false">"Только локальный шлюз; в панели недоступно"</string>
+    <string name="i18n_4626" formatted="false">"Подключение к Magpie на ПК/сервере: данные и настройки удалённо; локальный шлюз не запускается"</string>
+    <string name="i18n_4627" formatted="false">"Тест скорости работает только с локальным шлюзом. Выключите панель и повторите."</string>
+    <string name="i18n_4628" formatted="false">"Ответ готов"</string>
     <string name="i18n_4629" formatted="false">"Параллельно: "</string>
 </resources>
