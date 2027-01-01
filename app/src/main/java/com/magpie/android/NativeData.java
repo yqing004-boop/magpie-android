@@ -145,6 +145,29 @@ final class NativeData {
         return tokens(n);
     }
 
+    /** 请求数单位：避免俄语/英语在 1 次时露出错误复数。 */
+    static String requestUnit(long n) {
+        String l = I18n.langCode();
+        if ("zh".equals(l)) {
+            return "次";
+        }
+        if ("ko".equals(l)) {
+            return "회";
+        }
+        if ("ru".equals(l)) {
+            long n100 = Math.abs(n) % 100;
+            long n10 = n100 % 10;
+            if (n10 == 1 && n100 != 11) {
+                return "запрос";
+            }
+            if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) {
+                return "запроса";
+            }
+            return "запросов";
+        }
+        return n == 1 ? "request" : "requests";
+    }
+
     private static String trim(double v) {
         // 整数部分已经有两位数（10 及以上）就不再显示小数：
         // 27.01K → 27K、128.0 → 128。一位数保留小数才有信息量（如 7.2M）。
@@ -352,21 +375,50 @@ final class NativeData {
         }
         long ms = at - System.currentTimeMillis();
         if (ms <= 0) {
-            return "已重置";
+            return I18n.t("已重置");
         }
         long min = ms / 60000L;
         if (min < 1) {
-            return "不到 1 分钟后";
+            return I18n.t("不到 1 分钟后");
         }
         if (min < 60) {
-            return min + " 分钟后";
+            return I18n.format("%d 分钟后", min);
         }
         long h = min / 60, m2 = min % 60;
         if (h < 24) {
-            return m2 == 0 ? h + " 小时后" : h + "h" + m2 + "m 后";
+            return m2 == 0 ? I18n.format("%d 小时后", h)
+                    : I18n.format("%dh%dm 后", h, m2);
         }
         long d = h / 24;
-        return "约 " + d + " 天后";
+        return I18n.format("约 %d 天后", d);
+    }
+
+    /** 给已本地化的未来时长加上「重置」，已到期时不重复拼接。 */
+    static String resetText(String until) {
+        if (until == null || until.isEmpty()) {
+            return "";
+        }
+        return I18n.t("已重置").equals(until) ? until : I18n.format("%s重置", until);
+    }
+
+    /** 额度过期说明；已到期时只报已过期，避免拼出“已重置过期”。 */
+    static String expireText(String until) {
+        if (until == null || until.isEmpty()) {
+            return "";
+        }
+        return I18n.t("已重置").equals(until)
+                ? I18n.t("额度已过期")
+                : I18n.format("额度 %s过期", until);
+    }
+
+    /** 暂停恢复说明。 */
+    static String resumeText(String until) {
+        if (until == null || until.isEmpty()) {
+            return "";
+        }
+        return I18n.t("已重置").equals(until)
+                ? I18n.t("已恢复")
+                : I18n.format("%s恢复", until);
     }
 
     /** 「14:32」：某条请求的本地时刻。 */

@@ -1540,15 +1540,15 @@ final class LivePanel {
         } else if (limit > 0) {
             double leftAmt = amount > 0 ? amount : limit * remain / 100.0;
             meta = brief(leftAmt) + " / " + brief(limit) + (unit.isEmpty() ? "" : " " + unit);
-            meta += " · " + (I18n.isEnglish() ? "left " : "剩余 ") + Math.round(remain) + "%";
+            meta += " · " + I18n.t("剩余 ") + Math.round(remain) + "%";
         } else {
-            meta = (I18n.isEnglish() ? "left " : "剩余 ") + Math.round(remain) + "%";
+            meta = I18n.t("剩余 ") + Math.round(remain) + "%";
         }
         JSONArray renews = NativeData.arr(w, "renews");
         if (renews.length() > 0) {
             String u = NativeData.until(renews.optString(0, ""));
             if (!u.isEmpty()) {
-                meta += " · " + u + "重置";
+                meta += " · " + NativeData.resetText(u);
             }
         }
         TextView mt = ui.text(meta, 8f, M3.ON_SURFACE_VARIANT, false);
@@ -1698,28 +1698,23 @@ final class LivePanel {
         long left = until - System.currentTimeMillis();
         if (until > 0 && left > 0) {
             sb.append(" · ");
-            if (I18n.isEnglish()) {
-                sb.append("back in ").append(durText(left));
-            } else {
-                sb.append(durText(left)).append("后恢复");
-            }
+            sb.append(I18n.format("%s后恢复", durText(left)));
         }
         return sb.toString();
     }
 
     private String durText(long ms) {
         long sec = Math.max(1, Math.round(ms / 1000.0));
-        boolean en = I18n.isEnglish();
         if (sec < 60) {
-            return sec + (en ? "s" : " 秒");
+            return I18n.format("%d 秒", sec);
         }
         long min = Math.max(1, Math.round(sec / 60.0));
         if (min < 60) {
-            return min + (en ? "m" : " 分钟");
+            return I18n.format("%d 分钟", min);
         }
         long h = min / 60;
         long m = min % 60;
-        return en ? (h + "h " + m + "m") : (h + "小时" + m + "分");
+        return I18n.format("%d小时%d分", h, m);
     }
 
     /** 当前速度：进行中用实时估算，完成后用最后一次 try 的耗时估算。 */
@@ -2363,7 +2358,7 @@ final class LivePanel {
         if (renews.length() > 0) {
             String u = NativeData.until(renews.optString(0, ""));
             if (!u.isEmpty()) {
-                sb.append(" · ").append(u).append("重置");
+                sb.append(" · ").append(NativeData.resetText(u));
             }
         }
         JSONObject rest = NativeData.obj(w, "rest");
@@ -2371,7 +2366,7 @@ final class LivePanel {
             String u = NativeData.until(NativeData.str(rest, "until", ""));
             sb.append(" · 暂停使用");
             if (!u.isEmpty()) {
-                sb.append(' ').append(u).append("恢复");
+                sb.append(' ').append(NativeData.resumeText(u));
             }
         }
         if (NativeData.flag(w, "fallback")) {
@@ -2791,7 +2786,7 @@ final class LivePanel {
         }
         int rest = byId.size() - shown;
         if (rest > 0) {
-            TextView more = ui.text("还有 " + rest + " 个候选账号",
+            TextView more = ui.text(I18n.format("还有 %d 个候选账号", rest),
                     Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false);
             more.setPadding(0, ui.dp(2), 0, ui.dp(8));
             list.addView(more);
@@ -2917,7 +2912,7 @@ final class LivePanel {
         if (renews.length() > 0) {
             String u = NativeData.until(renews.optString(0, ""));
             if (!u.isEmpty()) {
-                sb.append(" · ").append(u).append("重置");
+                sb.append(" · ").append(NativeData.resetText(u));
             }
         }
         JSONObject rest = NativeData.obj(w, "rest");
@@ -2925,7 +2920,7 @@ final class LivePanel {
             String u = NativeData.until(NativeData.str(rest, "until", ""));
             sb.append(" · 暂停使用");
             if (!u.isEmpty()) {
-                sb.append(' ').append(u).append("恢复");
+                sb.append(' ').append(NativeData.resumeText(u));
             }
         }
         if (NativeData.flag(w, "fallback")) {

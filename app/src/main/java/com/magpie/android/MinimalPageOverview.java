@@ -112,7 +112,7 @@ final class MinimalPageOverview extends MinimalPage {
         bigRow.setLayoutParams(matchWrap(6));
         TextView big = bigNum(NativeData.count(calls), 46f, cText());
         bigRow.addView(big);
-        TextView unit = text("次", 14f, cSub(), false);
+        TextView unit = text(NativeData.requestUnit(calls), 14f, cSub(), false);
         LinearLayout.LayoutParams ulp = wrap();
         ulp.leftMargin = ui.dp(8);
         ulp.bottomMargin = ui.dp(8);
@@ -260,7 +260,7 @@ final class MinimalPageOverview extends MinimalPage {
         TextView big1 = bigNum(speedText(actual) + " token/秒", 32f, cText());
         LinearLayout.LayoutParams l1 = matchWrap(6);
         card.addView(big1, l1);
-        card.addView(text(I18n.isEnglish() ? "Average output speed" : "平均输出速度",
+        card.addView(text(I18n.t("平均输出速度"),
                 11.5f, cFaint(), false), matchWrap(4));
 
         View d = divider();
@@ -271,12 +271,13 @@ final class MinimalPageOverview extends MinimalPage {
 
         TextView big2 = bigNum(speedText(median) + " token/秒", 22f, cText());
         card.addView(big2, matchWrap(12));
-        card.addView(text(I18n.isEnglish() ? "Typical output speed" : "典型输出速度",
+        card.addView(text(I18n.t("典型输出速度"),
                 11.5f, cFaint(), false), matchWrap(4));
 
         String note = timed > 0
-                ? "首字平均 " + NativeData.ms(Math.round(ttftMs / timed)) + " · " + timed + " 次计时"
-                : "没有首字计时数据";
+                ? I18n.format("首字平均 %s · %d 次计时",
+                        NativeData.ms(Math.round(ttftMs / timed)), timed)
+                : I18n.t("没有首字计时数据");
         TextView noteTv = text(note, 11.5f, cSub(), false);
         card.addView(noteTv, matchWrap(12));
         return card;

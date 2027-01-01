@@ -405,7 +405,8 @@ final class CacheCleaner {
             }
             StringBuilder sb = new StringBuilder();
             if (aborted) {
-                sb.append(I18n.isEnglish() ? "Cleanup not started: the gateway could not be stopped safely." : "清理未执行：网关没有安全停止，原文件未改动。");
+                sb.append(I18n.alt("清理未执行：网关没有安全停止，原文件未改动。",
+                        "Cleanup not started: the gateway could not be stopped safely."));
             } else if (m == 0 && freed == 0) {
                 sb.append(backupFailed ? "备份失败，未删除任何原记录" : "没有可清理的旧记录（0 B）");
             } else {
@@ -533,17 +534,18 @@ final class CacheCleaner {
     }
 
     static String human(long bytes) {
+        boolean ru = I18n.isRussian();
         if (bytes < 1024) {
-            return bytes + " B";
+            return bytes + (ru ? " Б" : " B");
         }
         double v = bytes;
-        String[] u = {"KB", "MB", "GB"};
+        String[] u = ru ? new String[]{"КБ", "МБ", "ГБ"} : new String[]{"KB", "MB", "GB"};
         int i = -1;
         do {
             v /= 1024;
             i++;
         } while (v >= 1024 && i < u.length - 1);
-        return I18n.format(java.util.Locale.US, "%.1f %s", v, u[i]);
+        return I18n.format(ru ? java.util.Locale.GERMANY : java.util.Locale.US, "%.1f %s", v, u[i]);
     }
 
     // ==================================================================

@@ -424,7 +424,7 @@ final class SilentAudio {
     }
 
     private static String mediaTitle() {
-        return I18n.isEnglish() ? "Magpie is running in the background" : "Magpie 后台运行中";
+        return I18n.alt("Magpie 后台运行中", "Magpie is running in the background");
     }
 
     private static void updateMetadata(MediaSession ms) {

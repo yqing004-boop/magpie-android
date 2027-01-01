@@ -100,8 +100,9 @@ final class KeepAliveCenter {
 
         LinearLayout stats = ui.row();
         stats.addView(statCell(act, ui, "异常停滞",
-                Prefs.runAbnormalLog(act).isEmpty() ? "0 次"
-                        : Prefs.runAbnormalLog(act).split("\n").length + " 次", "累计"), statLp(ui, 8));
+                Prefs.runAbnormalLog(act).isEmpty() ? I18n.format("%s 次", "0")
+                        : I18n.format("%s 次", String.valueOf(Prefs.runAbnormalLog(act).split("\n").length)),
+                "累计"), statLp(ui, 8));
         stats.addView(statCell(act, ui, "唤醒锁",
                 SilentAudio.isRunning() ? "音频保活" : "按需", "策略"), statLp(ui, 8));
         stats.addView(statCell(act, ui, "健康探测",

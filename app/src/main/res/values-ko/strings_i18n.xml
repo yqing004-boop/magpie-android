@@ -9,7 +9,7 @@
     <string name="i18n_0006" formatted="false">"페어링 실패: 페어링 코드 또는 포트가 올바르지 않습니다"</string>
     <string name="i18n_0007" formatted="false">"페어링되었습니다. "</string>
     <string name="i18n_0008" formatted="false">"페어링은 되었지만 연결에 실패했습니다. 무선 디버깅 메인 화면으로 돌아가 스위치가 켜져 있는지 확인한 뒤, "</string>
-    <string name="i18n_0009" formatted="false">"또는 그 화면의 ‘IP 주소 및 포트’에 표시된 포트를 연결 포트에 입력하고 ‘자동 연결만’을 누르거나 다시 페어링하세요"</string>
+    <string name="i18n_0009" formatted="false">"또는 그 화면의 ‘IP 주소 및 포트’에 표시된 포트를 연결 포트에 입력하고 ‘자동 연결 / 포트로 연결’을 누르거나 다시 페어링하세요"</string>
     <string name="i18n_0010" formatted="false">"페어링 실패: "</string>
     <string name="i18n_0011" formatted="false">"무선 디버깅 연결됨"</string>
     <string name="i18n_0012" formatted="false">"아직 페어링되지 않았습니다. ‘무선 디버깅 권한’을 눌러 페어링 코드를 입력하세요"</string>
@@ -77,7 +77,7 @@
     <string name="i18n_0074" formatted="false">"포커스된 카드 "</string>
     <string name="i18n_0075" formatted="false">"개 모델"</string>
     <string name="i18n_0076" formatted="false">"개 계정 · "</string>
-    <string name="i18n_0077" formatted="false">"로그인됨 "</string>
+    <string name="i18n_0077" formatted="false">"로그인됨"</string>
     <string name="i18n_0078" formatted="false">"켜기/끄기 스위치"</string>
     <string name="i18n_0079" formatted="false">"이전 켜기/끄기 작업이 아직 끝나지 않았습니다. 잠시 기다려 주세요"</string>
     <string name="i18n_0080" formatted="false">" 비활성화됨, "</string>
@@ -1123,8 +1123,8 @@
     <string name="i18n_1120" formatted="false">"새 ‘실행 조건’ 점검"</string>
     <string name="i18n_1121" formatted="false">"설정 → 게이트웨이 → 실행 조건: 휴대폰 브랜드에 맞춰 아직 없는 백그라운드 권한을 항목별로 나열하고,"</string>
     <string name="i18n_1122" formatted="false">"한 번에 시스템의 해당 설정 페이지로 이동할 수 있습니다. 백그라운드에서 자꾸 종료된다면 먼저 여기를 확인하세요."</string>
-    <string name="i18n_1123" formatted="false">"새 ‘백그라운드 백그라운드 유지 센터’"</string>
-    <string name="i18n_1124" formatted="false">"설정 → 게이트웨이 → 백그라운드 백그라운드 유지 센터: 무음 오디오/접근성/플로팅 볼을 한 번에 켜고, Root 3단계 허용 목록과 독립 감시,"</string>
+    <string name="i18n_1123" formatted="false">"새 ‘백그라운드 유지 센터’"</string>
+    <string name="i18n_1124" formatted="false">"설정 → 게이트웨이 → 백그라운드 유지 센터: 무음 오디오/접근성/플로팅 볼을 한 번에 켜고, Root 3단계 허용 목록과 독립 감시,"</string>
     <string name="i18n_1125" formatted="false">"알림, 배터리 허용 목록, 백그라운드 트래픽, 정확한 알람 중 무엇이 부족한지도 실제로 확인합니다."</string>
     <string name="i18n_1126" formatted="false">"파일 관리자를 열 수 없습니다: "</string>
     <string name="i18n_1127" formatted="false">"파일 가져오기"</string>
@@ -1211,7 +1211,7 @@
     <string name="i18n_1208" formatted="false">"초 "</string>
     <string name="i18n_1209" formatted="false">"Magpie가 백그라운드에서 "</string>
     <string name="i18n_1210" formatted="false">"후 포그라운드로 돌아왔습니다. 시스템 동결 / 회수, 앱 비정상 종료 또는 백그라운드 네트워크 제한으로 요청이 멈출 수 있으며, 자리를 비운 시간만으로는 원인을 확인할 수 없습니다."</string>
-    <string name="i18n_1211" formatted="false">"배터리, 자동 시작, 백그라운드 활동 설정을 확인하고 ‘백그라운드 백그라운드 유지 센터’에서 진단을 볼 수 있습니다."</string>
+    <string name="i18n_1211" formatted="false">"배터리, 자동 시작, 백그라운드 활동 설정을 확인하고 ‘백그라운드 유지 센터’에서 진단을 볼 수 있습니다."</string>
     <string name="i18n_1212" formatted="false">"백그라운드 동결 알림"</string>
     <string name="i18n_1213" formatted="false">"Xiaomi 절전 정책이 magpie 게이트웨이를 동결하면 앱을 ‘제한 없음’으로 설정하도록 알립니다"</string>
     <string name="i18n_1214" formatted="false">"무음 오디오 유지 시작 실패: "</string>
@@ -1369,7 +1369,7 @@
     <string name="i18n_1366" formatted="false">"브라우저를 열 수 없습니다. 직접 방문하세요:\n"</string>
     <string name="i18n_1367" formatted="false">"(아직 로그인하지 않음)"</string>
     <string name="i18n_1368" formatted="false">"개 구성 파일)"</string>
-    <string name="i18n_1369" formatted="false">"백그라운드 백그라운드 유지 센터"</string>
+    <string name="i18n_1369" formatted="false">"백그라운드 유지 센터"</string>
     <string name="i18n_1370" formatted="false">"지금 점검"</string>
     <string name="i18n_1371" formatted="false">"게이트웨이 백그라운드 유지"</string>
     <string name="i18n_1372" formatted="false">"시스템 권한이나 절전 정책이 허용하지 않으면 포그라운드를 벗어날 때 연결이 끊기기 쉽습니다. 아래는 ‘자동으로 확인 가능한지’ 기준으로"</string>
@@ -1499,7 +1499,7 @@
     <string name="i18n_1496" formatted="false">"실행 중"</string>
     <string name="i18n_1497" formatted="false">"접근성 채널: "</string>
     <string name="i18n_1498" formatted="false">"연결 안 됨"</string>
-    <string name="i18n_1499" formatted="false">"꺼짐"</string>
+    <string name="i18n_1499" formatted="false">"실행 안 됨"</string>
     <string name="i18n_1500" formatted="false">"독립 감시: "</string>
     <string name="i18n_1501" formatted="false">"초 전 · "</string>
     <string name="i18n_1502" formatted="false">"마지막 확인: "</string>
@@ -1670,7 +1670,7 @@
     <string name="i18n_1667" formatted="false">"  http://&lt;기기 IP&gt;:"</string>
     <string name="i18n_1668" formatted="false">"데이터 폴더  "</string>
     <string name="i18n_1669" formatted="false">"바이너리    "</string>
-    <string name="i18n_1670" formatted="false">" (아직 배포되지 않음)"</string>
+    <string name="i18n_1670" formatted="false">" (아직 압축 해제되지 않음)"</string>
     <string name="i18n_1671" formatted="false">"로그      "</string>
     <string name="i18n_1672" formatted="false">"시작 오류  "</string>
     <string name="i18n_1673" formatted="false">"종료 코드    "</string>
@@ -1788,7 +1788,7 @@
     <string name="i18n_1785" formatted="false">"포팅과 지속적인 업데이트를 지원해 주셔서 감사합니다"</string>
     <string name="i18n_1786" formatted="false">"더보기"</string>
     <string name="i18n_1787" formatted="false">"아래에 표시할 항목이 없습니다. 아래 ‘레이아웃 맞춤’에서 켜세요"</string>
-    <string name="i18n_1788" formatted="false">"순서 변경 / 표시"</string>
+    <string name="i18n_1788" formatted="false">"드래그하여 순서 변경 / 표시·숨기기"</string>
     <string name="i18n_1789" formatted="false">"목록"</string>
     <string name="i18n_1790" formatted="false">"그리드"</string>
     <string name="i18n_1791" formatted="false">"길게 눌러 드래그: "</string>
@@ -2231,7 +2231,7 @@
     <string name="i18n_2228" formatted="false">"모델 표를 새로고침했습니다. 다시 읽는 중…"</string>
     <string name="i18n_2229" formatted="false">"모델 목록을 읽을 수 없습니다: "</string>
     <string name="i18n_2230" formatted="false">"모델 목록 구문 분석 실패"</string>
-    <string name="i18n_2231" formatted="false">"표시 이름 / provider id / 모델 id · 전체 수용 표기"</string>
+    <string name="i18n_2231" formatted="false">"표시 이름 / provider id / 모델 id · 와일드카드 표기(id/*)"</string>
     <string name="i18n_2232" formatted="false">"모델 이름 / provider id / 모델 id 검색…"</string>
     <string name="i18n_2233" formatted="false">"검색"</string>
     <string name="i18n_2234" formatted="false">"’의 모델"</string>
@@ -2260,7 +2260,7 @@
     <string name="i18n_2257" formatted="false">"다시 로그인"</string>
     <string name="i18n_2258" formatted="false">"공급자 페이지에서 해당 계정을 찾아 ‘다시 로그인’(Sign in again)을 누르세요"</string>
     <string name="i18n_2259" formatted="false">"다시 읽는 중…"</string>
-    <string name="i18n_2260" formatted="false">"로그인 자격 증명이 만료되었거나 취소되었습니다. 다시 로그인하면 자동으로 복구됩니다"</string>
+    <string name="i18n_2260" formatted="false">"로그인 자격 증명이 만료되었거나 폐기되었습니다. 다시 로그인하면 자동으로 복구됩니다"</string>
     <string name="i18n_2261" formatted="false">"네트워크 시간 초과 또는 API 혼잡입니다. 잠시 후 새로고침하세요"</string>
     <string name="i18n_2262" formatted="false">"오른쪽 ‘상세’를 눌러 정확한 원인을 확인하세요"</string>
     <string name="i18n_2263" formatted="false">"상세 ›"</string>
@@ -2443,7 +2443,7 @@
     <string name="i18n_2440" formatted="false">"모델 순위"</string>
     <string name="i18n_2441" formatted="false">"이 기간에는 호출이 없습니다."</string>
     <string name="i18n_2442" formatted="false">" 개 모델 미표시"</string>
-    <string name="i18n_2443" formatted="false">"사용자"</string>
+    <string name="i18n_2443" formatted="false">"사용 중인 클라이언트"</string>
     <string name="i18n_2444" formatted="false">"클라이언트 호출 기록이 없습니다."</string>
     <string name="i18n_2445" formatted="false">" 회 · "</string>
     <string name="i18n_2446" formatted="false">"세부 정보를 읽지 못했습니다."</string>
@@ -2476,8 +2476,8 @@
     <string name="i18n_2473" formatted="false">"환경 변수에서 인식됨"</string>
     <string name="i18n_2474" formatted="false">"(?:key|token|secret|密钥|令牌|秘钥)\\s*[:=]?\\s*[\"'`]?([A-Za-z0-9][\\w.\\-~+/=]{11,})"</string>
     <string name="i18n_2475" formatted="false">"주소와 Key를 분리했습니다"</string>
-    <string name="i18n_2476" formatted="false">"주소는 인식했고 Key가 남았습니다"</string>
-    <string name="i18n_2477" formatted="false">"Key를 인식했고 주소가 남았습니다 (프리셋을 선택해 채우기)"</string>
+    <string name="i18n_2476" formatted="false">"주소를 확인했습니다. Key가 필요합니다"</string>
+    <string name="i18n_2477" formatted="false">"Key를 확인했습니다. 주소가 필요합니다 (또는 프리셋을 선택해 입력하세요)"</string>
     <string name="i18n_2478" formatted="false">"K 값"</string>
     <string name="i18n_2479" formatted="false">"신원"</string>
     <string name="i18n_2480" formatted="false">"확장"</string>
@@ -2526,7 +2526,7 @@
     <string name="i18n_2523" formatted="false">"플러그인 디렉터리를 만들 수 없습니다"</string>
     <string name="i18n_2524" formatted="false">"저장 공간이 부족합니다 (&lt;50MB). 정리한 뒤 다시 시도해 주세요"</string>
     <string name="i18n_2525" formatted="false">"단일 파일은 .js / .mjs / .cjs 플러그인 진입점만 가능합니다. "</string>
-    <string name="i18n_2526" formatted="false">"압축 파일은 한 번에 가져오기 ("</string>
+    <string name="i18n_2526" formatted="false">"압축 파일은 전체를 가져오세요 ("</string>
     <string name="i18n_2527" formatted="false">"이전 파일 이름 변경 실패 "</string>
     <string name="i18n_2528" formatted="false">"교체 실패 "</string>
     <string name="i18n_2529" formatted="false">"magpie가 로드되지 않았습니다 (다시 읽어도 찾을 수 없음: "</string>
@@ -2534,8 +2534,8 @@
     <string name="i18n_2531" formatted="false">"이전 디렉터리 이름 변경 실패 "</string>
     <string name="i18n_2532" formatted="false">"이 압축 파일에는 최상위 package.json이 없습니다"</string>
     <string name="i18n_2533" formatted="false">"(포함 항목: "</string>
-    <string name="i18n_2534" formatted="false">": 플러그인은 package.json이 압축 파일 최상위에 있어야 합니다, "</string>
-    <string name="i18n_2535" formatted="false">"또는 유일한 하위 폴더 안에 있어야 합니다"</string>
+    <string name="i18n_2534" formatted="false">": package.json은 압축 파일 최상위나 "</string>
+    <string name="i18n_2535" formatted="false">"유일한 최상위 폴더 안에 있어야 합니다"</string>
     <string name="i18n_2536" formatted="false">"package.json 파싱 실패: "</string>
     <string name="i18n_2537" formatted="false">"package.json에 name 필드가 없습니다"</string>
     <string name="i18n_2538" formatted="false">"보안 검사에서 차단되었으나 경고 내역이 없습니다"</string>
@@ -2646,11 +2646,11 @@
     <string name="i18n_2643" formatted="false">"진단 (읽기 전용)"</string>
     <string name="i18n_2644" formatted="false">"패키지 이름을 MILLET 목록에 추가 (ADB/Shizuku 필요)"</string>
     <string name="i18n_2645" formatted="false">"캐시 동결 / 프로세스 제한 / 백그라운드 권한 (범용, ADB/Shizuku 필요)"</string>
-    <string name="i18n_2646" formatted="false">"참고: MILLET 목록은 사본일 뿐이며, 실제 스위치는 MIUI 절전 정책의 ‘제한 없음’입니다."</string>
+    <string name="i18n_2646" formatted="false">"참고: MILLET 목록은 미러일 뿐이며, 실제 스위치는 MIUI 절전 정책의 ‘제한 없음’입니다."</string>
     <string name="i18n_2647" formatted="false">"Shizuku (root 없는 권한 부여)"</string>
     <string name="i18n_2648" formatted="false">"Shizuku를 설치하고 권한을 부여하면 앱이 shell 또는 root 권한으로 명령을 실행할 수 있습니다."</string>
     <string name="i18n_2649" formatted="false">"Shizuku 열기"</string>
-    <string name="i18n_2650" formatted="false">"명령 실행"</string>
+    <string name="i18n_2650" formatted="false">"한 번에 명령 실행"</string>
     <string name="i18n_2651" formatted="false">"한 번에 ‘제한 없음’으로 설정"</string>
     <string name="i18n_2652" formatted="false">"MIUI의 절전 정책 데이터베이스를 직접 수정하므로 설정에서 ‘제한 없음’을 누른 것과 같습니다. 변경 후 PowerKeeper를 재시작해 다시 읽도록 시도합니다."</string>
     <string name="i18n_2653" formatted="false">"제한 없음으로 설정"</string>
@@ -2691,7 +2691,7 @@
     <string name="i18n_2688" formatted="false">"목록에 있음"</string>
     <string name="i18n_2689" formatted="false">"제한됨"</string>
     <string name="i18n_2690" formatted="false">"root 또는 Shizuku 필요"</string>
-    <string name="i18n_2691" formatted="false">"한 번 설정은 MIUI 절전 정책 데이터베이스를 읽고 쓰므로 root 권한이 필요합니다"</string>
+    <string name="i18n_2691" formatted="false">"한 번에 설정하려면 MIUI 절전 정책 데이터베이스를 읽고 써야 하므로 root 권한이 필요합니다"</string>
     <string name="i18n_2692" formatted="false">"(또는 root 권한으로 실행 중인 인증된 Shizuku).\n\n"</string>
     <string name="i18n_2693" formatted="false">"현재 둘 다 사용할 수 없습니다. 다음을 할 수 있습니다:\n"</string>
     <string name="i18n_2694" formatted="false">"· ‘Shizuku 권한 부여’로 설치하고 권한을 부여하세요 (root로 시작하면 가장 안정적)\n"</string>
@@ -2862,7 +2862,7 @@
     <string name="i18n_2859" formatted="false">"지난번 App이 비정상 종료되었습니다"</string>
     <string name="i18n_2860" formatted="false">"기록상 지난 프로세스가 정상 종료되지 않았습니다. 시스템 회수, App 충돌, 강제 중지 등일 수 있으나 이 기록만으로는 원인을 확인할 수 없습니다.\n\n"</string>
     <string name="i18n_2861" formatted="false">"이 기기는 "</string>
-    <string name="i18n_2862" formatted="false">"아래 항목으로 백그라운드 제한 위험을 줄이고, ‘백그라운드 백그라운드 유지 센터’에서 진단을 확인하세요: "</string>
+    <string name="i18n_2862" formatted="false">"아래 항목으로 백그라운드 제한 위험을 줄이고, ‘백그라운드 유지 센터’에서 진단을 확인하세요: "</string>
     <string name="i18n_2863" formatted="false">"포그라운드로 돌아왔을 때 게이트웨이가 실행 중이 아니었습니다"</string>
     <string name="i18n_2864" formatted="false">"게이트웨이가 시스템에 의해 동결되었을 수 있습니다"</string>
     <string name="i18n_2865" formatted="false">"프로세스는 보이지만 게이트웨이 인터페이스가 응답하지 않습니다. 시스템 동결, 프로세스 멈춤, 네트워크 제한 중 무엇인지 현재로선 확인할 수 없습니다.\n\n"</string>
@@ -2936,12 +2936,12 @@
     <string name="i18n_2933" formatted="false">" 초 전 하트비트"</string>
     <string name="i18n_2934" formatted="false">"실행 중 아님"</string>
     <string name="i18n_2935" formatted="false">"\n백그라운드 정책: "</string>
-    <string name="i18n_2936" formatted="false">"적용됨(끄기를 눌러 취소)"</string>
+    <string name="i18n_2936" formatted="false">"적용됨 (‘끄고 되돌리기’를 선택해 취소)"</string>
     <string name="i18n_2937" formatted="false">"적용되지 않음"</string>
     <string name="i18n_2938" formatted="false">"\n최근 로그: "</string>
     <string name="i18n_2939" formatted="false">"\n감시 스크립트: 건너뜀(권한 없음)"</string>
     <string name="i18n_2940" formatted="false">"감시 스크립트: 시작됨"</string>
-    <string name="i18n_2941" formatted="false">"중지 표시가 기록되었습니다(권한 백엔드가 연결되지 않아 중지 명령을 보낼 수 없음; 감시 스크립트는 더 이상 게이트웨이를 시작하지 않지만 시스템 정책은 아직 취소되지 않음; 권한 백엔드를 먼저 연결한 뒤 끄기를 한 번 더 눌러 취소하세요)"</string>
+    <string name="i18n_2941" formatted="false">"중지 표시가 기록되었습니다(권한 백엔드가 연결되지 않아 중지 명령을 보낼 수 없음; 감시 스크립트는 더 이상 게이트웨이를 시작하지 않지만 시스템 정책은 아직 취소되지 않음; 권한 백엔드를 먼저 연결한 뒤 ‘끄고 되돌리기’를 한 번 더 선택해 취소하세요)"</string>
     <string name="i18n_2942" formatted="false">"감시 스크립트 중지"</string>
     <string name="i18n_2943" formatted="false">"감시 스크립트: 권한 백엔드 사용 불가"</string>
     <string name="i18n_2944" formatted="false">"감시 스크립트: 아직 권한 없음"</string>
@@ -3115,7 +3115,7 @@
     <string name="i18n_3112" formatted="false">"라이브러리의 스킬을 MCP 도구로 공개합니다. MCP를 지원하는 Agent가 이 기기 또는 같은 LAN에 연결되면, "</string>
     <string name="i18n_3113" formatted="false">"필요할 때 스킬을 나열하고 읽을 수 있으며, 스킬 파일을 복사할 필요가 없고 매 요청마다 모든 스킬을 넣지 않습니다."</string>
     <string name="i18n_3114" formatted="false">"MCP 스킬 서비스 사용"</string>
-    <string name="i18n_3115" formatted="false">"기본적으로 로컬 127.0.0.1만 수신합니다. ‘LAN 접근 허용’을 켜면 LAN에서도 함께 수신합니다"</string>
+    <string name="i18n_3115" formatted="false">"기본적으로 127.0.0.1에서만 연결을 기다립니다. ‘LAN 접근 허용’을 켜면 LAN에서도 연결을 기다립니다"</string>
     <string name="i18n_3116" formatted="false">"시작 실패: "</string>
     <string name="i18n_3117" formatted="false">"현재 꺼져 있습니다. 스위치를 켜야 Agent가 MCP 주소로 스킬을 읽을 수 있습니다."</string>
     <string name="i18n_3118" formatted="false">"참고: Agent가 MCP(Streamable HTTP)를 지원해야 사용할 수 있습니다; "</string>
@@ -3128,7 +3128,7 @@
     <string name="i18n_3125" formatted="false">"스킬 수"</string>
     <string name="i18n_3126" formatted="false">" 개(라이브러리 library/skills)"</string>
     <string name="i18n_3127" formatted="false">"제공 도구"</string>
-    <string name="i18n_3128" formatted="false">"현재 로컬 127.0.0.1만 수신합니다. 같은 Wi-Fi의 다른 기기에서 사용하려면 설정 → 게이트웨이에서 ‘LAN 접근 허용’을 켜세요."</string>
+    <string name="i18n_3128" formatted="false">"현재 127.0.0.1에서만 연결을 기다립니다. 같은 Wi-Fi의 다른 기기에서 사용하려면 설정 → 게이트웨이에서 ‘LAN 접근 허용’을 켜세요."</string>
     <string name="i18n_3129" formatted="false">"사용법: Agent의 MCP 설정에서 HTTP / Streamable HTTP 서버를 추가하고 위 주소를 붙여넣으세요.\n"</string>
     <string name="i18n_3130" formatted="false">"• Agent가 먼저 Magpie_skill_list를 호출해 사용 가능한 스킬을 확인합니다(키워드 필터 가능)\n"</string>
     <string name="i18n_3131" formatted="false">"• 선택한 뒤 Magpie_skill_get으로 해당 스킬의 전체 SKILL.md를 읽고 설명대로 실행합니다\n"</string>
@@ -3143,7 +3143,7 @@
     <string name="i18n_3140" formatted="false">"테스트 방법이 복사되었습니다"</string>
     <string name="i18n_3141" formatted="false">"클라이언트 예시: Claude Code에서 실행\n"</string>
     <string name="i18n_3142" formatted="false">"DSH / Codex 등 MCP 지원 클라이언트: Streamable HTTP 서버를 추가하고 URL에 해당 주소를 입력하세요."</string>
-    <string name="i18n_3143" formatted="false">"보안: 기본적으로 127.0.0.1만 수신합니다. ‘LAN 접근 허용’을 켜면 0.0.0.0을 수신하며 위에 LAN 주소가 표시됩니다(HTTP 평문, 임의 token 포함)."</string>
+    <string name="i18n_3143" formatted="false">"보안: 기본적으로 127.0.0.1에서만 연결을 기다립니다. ‘LAN 접근 허용’을 켜면 0.0.0.0에서 연결을 기다리며 위에 LAN 주소가 표시됩니다(HTTP 평문, 임의 token 포함)."</string>
     <string name="i18n_3144" formatted="false">"라이브러리 스킬 디렉터리를 읽기 전용으로만 사용하며, 스위치를 끄면 포트가 중지됩니다."</string>
     <string name="i18n_3145" formatted="false">"MCP 서버 주소가 복사되었습니다"</string>
     <string name="i18n_3146" formatted="false">"속도 측정 및 상태"</string>
@@ -3371,7 +3371,7 @@
     <string name="i18n_3368" formatted="false">"여행 파견 / 선물 받기"</string>
     <string name="i18n_3369" formatted="false">"횟수가 있으면 열기"</string>
     <string name="i18n_3370" formatted="false">"횟수가 있으면 추첨(횟수 소모)"</string>
-    <string name="i18n_3371" formatted="false">"등급 도달 시 교환(연속 로그인을 추첨 횟수로 소모)"</string>
+    <string name="i18n_3371" formatted="false">"등급에 도달하면 교환(연속 체크인 일수를 사용해 추첨 횟수로 교환)"</string>
     <string name="i18n_3372" formatted="false">"활동 히트맵 점수에 반영되며 Buddy 입양의 선행 조건입니다"</string>
     <string name="i18n_3373" formatted="false">"먼저 계정 관리 페이지에서 ‘자동 대화’ 스위치를 켜야 합니다(로그아웃 위험 있음)"</string>
     <string name="i18n_3374" formatted="false">"체크는 ‘자동’에만 영향을 줍니다. 개별 동작은 목록에서 눌러 수동으로 실행할 수 있습니다."</string>
@@ -3548,8 +3548,8 @@
     <string name="i18n_3545" formatted="false">"• **bun 버전, 풀 버전, 라이트 패키지는 섞어 설치할 수 없습니다**. 세 패키지는 커널 시작 위치가 달라 구성 디렉터리도 다릅니다. 풀 버전과 라이트 패키지는 files/magpie/data를, bun 버전은 files/home/.config/magpie를 읽습니다. 섞어 설치하면 ‘계정과 플러그인이 모두 사라진’ 것처럼 보이지만 데이터는 원래 디렉터리에 그대로 있으며 올바른 패키지로 되돌리면 복구됩니다"</string>
     <string name="i18n_3546" formatted="false">"추가"</string>
     <string name="i18n_3547" formatted="false">"• 잘못된 패키지 감지: 첫 실행 시 현재 패키지 종류와 기존 데이터가 있는 디렉터리가 맞지 않으면, 데이터 위치를 설명하고 올바른 버전을 내려받을 수 있는 경로를 보여 주는 창이 뜹니다. ‘그대로 사용’을 누르면 다시 표시하지 않습니다"</string>
-    <string name="i18n_3548" formatted="false">"• 백그라운드 백그라운드 유지 센터 상태 페이지에 ‘구성 디렉터리’ 행이 추가되어, 현재 어느 디렉터리를 읽는지와 그 안의 설정 파일 수를 바로 보여 줍니다"</string>
-    <string name="i18n_3549" formatted="false">"• magpie 웹의 메뉴 ‘설정 / 백그라운드 백그라운드 유지 센터 / 실행 조건 / 백업과 복원 / 플러그인 Chrome 로그인 / 로컬 플러그인 가져오기 / 파일과 저장소 / 저장소 분석 / 인터페이스 테마 / 작성자 후원’ 항목이 이제 웹 페이지 위에 바로 열리고, 닫으면 페이지로 돌아오며 앱 네이티브 화면으로 밀려나지 않습니다"</string>
+    <string name="i18n_3548" formatted="false">"• 백그라운드 유지 센터 상태 페이지에 ‘구성 디렉터리’ 행이 추가되어, 현재 어느 디렉터리를 읽는지와 그 안의 설정 파일 수를 바로 보여 줍니다"</string>
+    <string name="i18n_3549" formatted="false">"• magpie 웹의 메뉴 ‘설정 / 백그라운드 유지 센터 / 실행 조건 / 백업과 복원 / 플러그인 Chrome 로그인 / 로컬 플러그인 가져오기 / 파일과 저장소 / 저장소 분석 / 인터페이스 테마 / 작성자 후원’ 항목이 이제 웹 페이지 위에 바로 열리고, 닫으면 페이지로 돌아오며 앱 네이티브 화면으로 밀려나지 않습니다"</string>
     <string name="i18n_3550" formatted="false">"• ‘업데이트 확인 / 업데이트 설정’처럼 실제로 화면을 이동해야 하는 항목만 전환됩니다"</string>
     <string name="i18n_3551" formatted="false">"• ‘magpie 웹에서 공급자 상세/모델 설정/플러그인 상세를 열고 뒤로 가기를 누르면 앱 메인 화면으로 튕김’ 문제를 수정했습니다. 이런 하위 페이지는 웹 내부 상태라 방문 기록을 만들지 않아, 뒤로 가기가 갈 곳이 없다고 판단했습니다. 이제 뒤로 가기는 현재 페이지의 시트를 먼저 닫고 여전히 magpie 웹에 머무르며, 시트가 없을 때만 정상적으로 뒤로 가거나 종료합니다"</string>
     <string name="i18n_3552" formatted="false">"• ‘답변이 1분쯤 지나면 갑자기 끊기고 connection lost mid-reply (ECONNRESET) 오류’ 문제를 수정했습니다. 앱 내장 로컬 프록시가 ‘연결 수립 타임아웃’과 ‘응답 타임아웃’을 혼동했습니다. 요청을 보낸 뒤 커널은 응답을 기다리며 데이터를 보내지 않는데, 프록시가 60초 후 연결이 죽었다고 판단해 스스로 하프 클로즈하여 전송 중인 본문을 끊었습니다. 이제 연결 수립 단계는 60초 그대로이고 터널이 열린 뒤에는 제한이 없어 긴 답변도 끝까지 이어집니다"</string>
@@ -3590,7 +3590,7 @@
     <string name="i18n_3587" formatted="false">"• Android 13+에서는 첫 실행 시 알림 권한을 한 번 요청합니다. 보이는 상시 알림이 없으면 시스템이 게이트웨이를 더 쉽게 동결합니다"</string>
     <string name="i18n_3588" formatted="false">"• 빌드 플랫폼을 android-34로 전환했습니다 (빌드 스크립트에 TARGET_SDK가 추가되어 기본값은 34이며, TARGET_SDK=28로 예전 동작으로 되돌릴 수 있습니다)"</string>
     <string name="i18n_3589" formatted="false">"수정 (유지 기능 자체 점검에서 탐색된 문제)"</string>
-    <string name="i18n_3590" formatted="false">"• 심각: ‘백그라운드 백그라운드 유지 센터’의 실험실에서 ‘한 번에 무제한으로 설정’을 누르면 바로 크래시가 났습니다(임베드 모드에서 빈 배열 인덱스를 참조). 이제 부모 대화상자가 필요하지 않습니다"</string>
+    <string name="i18n_3590" formatted="false">"• 심각: ‘백그라운드 유지 센터’의 실험실에서 ‘한 번에 무제한으로 설정’을 누르면 바로 크래시가 났습니다(임베드 모드에서 빈 배열 인덱스를 참조). 이제 부모 대화상자가 필요하지 않습니다"</string>
     <string name="i18n_3591" formatted="false">"• 심각: ‘자동 복구’의 타이머/알람 자체 점검이 사용자가 수동으로 멈춘 게이트웨이를 다시 띄워 ‘이 소프트웨어는 멈출 수 없다’는 증상이 났습니다. 이제 gateway.off 표시를 먼저 확인하고 사용자가 직접 멈춘 경우에는 건드리지 않습니다"</string>
     <string name="i18n_3592" formatted="false">"• 시작 시 root 감지가 메인 스레드에서 su를 호출해 시작이 지연되거나 화면이 멈출 수 있었습니다. 백그라운드 스레드로 옮겼습니다"</string>
     <string name="i18n_3593" formatted="false">"• 포그라운드로 돌아올 때 게이트웨이가 시작 중이면 ‘동결되었을 수 있음’을 잘못 알렸습니다. 시작 중/준비 완료 상태는 제외했습니다"</string>
@@ -3610,10 +3610,10 @@
     <string name="i18n_3607" formatted="false">"• 등급 B에서 와치독 중지/시작을 누른 뒤 버튼 텍스트가 갱신되지 않았습니다 — 이제 작업 후 페이지가 자동으로 다시 만들어져 상태가 즉시 정확합니다"</string>
     <string name="i18n_3608" formatted="false">"• 와치독 시작을 누르면 이전의 사용자 중지 표시가 지워져, 와치독이 켜져 있으면서 아무 일도 하지 않는 상황을 막습니다"</string>
     <string name="i18n_3609" formatted="false">"• 와치독의 모든 되살리기 시도를 keepalive-watcher.log에 기록해 왜 자동으로 뜨지 않았는지 확인하기 쉽게 했습니다"</string>
-    <string name="i18n_3610" formatted="false">"• 메뉴에 고정 항목 백그라운드 백그라운드 유지 센터를 추가했습니다(콘솔 열기 / 작성자 후원 / 설정 / 백그라운드 백그라운드 유지 센터 — 제거할 수 없는 네 항목). 게이트웨이가 종료되는 것이 가장 흔한 문제라 이 페이지는 쉽게 닿을 수 있어야 합니다"</string>
+    <string name="i18n_3610" formatted="false">"• 메뉴에 고정 항목 백그라운드 유지 센터를 추가했습니다(콘솔 열기 / 작성자 후원 / 설정 / 백그라운드 유지 센터 — 제거할 수 없는 네 항목). 게이트웨이가 종료되는 것이 가장 흔한 문제라 이 페이지는 쉽게 닿을 수 있어야 합니다"</string>
     <string name="i18n_3611" formatted="false">"• Root 등급 B의 독립 와치독 판정을 하트비트로 바꿨습니다. 이전에는 실제로 실행 중인데도 시작 실패로 보고되었는데, 일반 앱은 root 프로세스의 /proc을 읽을 수 없기 때문입니다. 이제 와치독이 45초마다 하트비트를 쓰고 앱은 이를 기준으로 실행 여부를 판단합니다"</string>
     <string name="i18n_3612" formatted="false">"• Root 등급 B의 독립 와치독 세 곳을 수정했습니다. ① 수동으로 게이트웨이 중지를 한 뒤 와치독이 방금 중지한 게이트웨이를 다시 띄우지 않습니다(gateway.off 플래그를 먼저 확인) ② SIGSTOP으로 멈춘 프로세스는 kill -CONT로 풀어 줍니다(이전에는 프로세스 존재 여부만 확인해 멈춘 프로세스를 살리지 못했습니다) ③ pidof를 사용할 수 없을 때 /proc으로 프로세스를 찾고 점검 간격을 45초로 낮췄습니다"</string>
-    <string name="i18n_3613" formatted="false">"• 유지 정책 실험실을 백그라운드 백그라운드 유지 센터로 완전히 통합했습니다. 현재 상태, 화면 꺼짐 절전, 멈춤 방지(무음 오디오 / 접근성), 자동 복구, adb/Shizuku 명령, 무제한으로 설정이 이제 백그라운드 유지 센터 한 페이지에 있으며 별도 대화상자를 열 필요가 없습니다"</string>
+    <string name="i18n_3613" formatted="false">"• 유지 정책 실험실을 백그라운드 유지 센터로 완전히 통합했습니다. 현재 상태, 화면 꺼짐 절전, 멈춤 방지(무음 오디오 / 접근성), 자동 복구, adb/Shizuku 명령, 무제한으로 설정이 이제 백그라운드 유지 센터 한 페이지에 있으며 별도 대화상자를 열 필요가 없습니다"</string>
     <string name="i18n_3614" formatted="false">"• 설정 → 유지 → 유지 정책 실험실도 백그라운드 유지 센터로 바로 이동합니다"</string>
     <string name="i18n_3615" formatted="false">"• 계정 페이지 로딩이 느린 문제: 1.8.377의 자격 증명이 포함된 응답은 캐시하지 않음 규칙이 /api/usage/quotas 같은 정상 응답의 32자리 계정 id와 key 필드를 비밀로 오인해 캐시를 전부 건너뛰었고, 계정 페이지에 들어갈 때마다 30초 타임아웃을 기다려야 했습니다. 이제 실제 자격 증명 형태(Bearer / sk- / magpie_web / 비밀번호류 필드)만 판별해 할당량 캐시가 복구되었습니다"</string>
     <string name="i18n_3616" formatted="false">"• 내장 bun 버전 업그레이드 후 magpie-memory 등 Magpie 내장 MCP가 주소 오류를 보고했습니다. bun 버전 커널은 data/app의 임의 설치 디렉터리에 있어 업데이트마다 경로가 바뀌는데, 커널이 libmagpie.so를 자기 자신으로 인식하지 못해 오래된 경로를 자동으로 고치지 못했습니다. 이제 libmagpie.so를 인식하고 시작 시 이전 경로를 현재 설치 경로로 자동 교체합니다"</string>
@@ -3623,15 +3623,15 @@
     <string name="i18n_3620" formatted="false">"• 실행 조건과 유지 안내가 설정하면 종료되지 않는다고 약속하지 않습니다. Android 배터리 최적화 예외와 제조사 백그라운드 정책을 명확히 구분하고, 제조사 스위치는 직접 확인해야 함을 안내합니다"</string>
     <string name="i18n_3621" formatted="false">"• 백그라운드 이상 안내를 근거 기반 표현(정상 종료되지 않음 / 게이트웨이 응답 없음)으로 바꾸고, 원인을 시스템 멈춤이나 회수로 단정하지 않습니다"</string>
     <string name="i18n_3622" formatted="false">"• 진단 정보와 백그라운드 유지 센터에서 자동 복구 예약 상태를 표시하고, 시스템이 백그라운드 작업을 지연시키거나 막을 수 있음을 명시합니다"</string>
-    <string name="i18n_3623" formatted="false">"• 백그라운드 백그라운드 유지 센터에 Shizuku 유지(ADB 권한)를 추가했습니다. Shizuku로 Doze / AppOps / standby bucket 등 백그라운드 정책을 한 번에 바꾸고, 전역 phantom 프로세스 제한과 캐시 앱 멈춤을 선택적으로 해제할 수 있습니다"</string>
+    <string name="i18n_3623" formatted="false">"• 백그라운드 유지 센터에 Shizuku 유지(ADB 권한)를 추가했습니다. Shizuku로 Doze / AppOps / standby bucket 등 백그라운드 정책을 한 번에 바꾸고, 전역 phantom 프로세스 제한과 캐시 앱 멈춤을 선택적으로 해제할 수 있습니다"</string>
     <string name="i18n_3624" formatted="false">"• shell 와치독 스크립트를 시작할 수 있습니다. 30초마다 GatewayService를 확인하고 없으면 띄우려 시도합니다. 한 번에 끄고 정책을 철회하는 것도 지원합니다"</string>
     <string name="i18n_3625" formatted="false">"• Shizuku 인증, 와치독 상태, 각 정책 명령의 성공/실패 결과를 보여줍니다. 먼저 Shizuku를 설치하고 실행해야 합니다"</string>
-    <string name="i18n_3626" formatted="false">"• 백그라운드 백그라운드 유지 센터 상단에 ADB 스크립트 와치독(무선 디버깅) 패널을 추가했습니다. 무선 디버깅 연결, 와치독 스크립트 상태, PID, 최근 하트비트, 최근 재시작 로그를 보여줍니다"</string>
+    <string name="i18n_3626" formatted="false">"• 백그라운드 유지 센터 상단에 ADB 스크립트 와치독(무선 디버깅) 패널을 추가했습니다. 무선 디버깅 연결, 와치독 스크립트 상태, PID, 최근 하트비트, 최근 재시작 로그를 보여줍니다"</string>
     <string name="i18n_3627" formatted="false">"• 무선 디버깅 인증을 추가했습니다. Shizuku 없이 Android 11+ 무선 디버깅 페어링 포트와 6자리 페어링 코드로 로컬 ADB에 연결한 뒤, 한 번에 백그라운드 정책을 적용하고 shell 와치독 스크립트를 시작할 수 있습니다"</string>
     <string name="i18n_3628" formatted="false">"• ADB 유지 켜기와 끄고 철회를 제공하고 각 정책 명령의 성공/실패를 하나씩 표시합니다. 휴대폰을 재부팅하면 무선 디버깅을 보통 다시 켜야 하며 앱이 자동으로 켤 수는 없습니다"</string>
-    <string name="i18n_3629" formatted="false">"• 백그라운드 백그라운드 유지 센터 배치를 조정했습니다. ADB 스크립트 와치독(무선 디버깅)과 Shizuku 유지(ADB 권한) 패널을 페이지 상단(개요 카드 아래)으로 옮겨 스크롤하지 않아도 됩니다. 패널은 유지 기능 활성화 여부와 관계없이 항상 표시됩니다"</string>
-    <string name="i18n_3630" formatted="false">"• 공급자 관리 → 검색 / 설치된 플러그인 카드에 메타 정보 줄을 추가했습니다. 종류, GitHub 별, 사용자 수, 좋아요 수, npm 주간 다운로드, 버전, 내장 대체 라벨"</string>
-    <string name="i18n_3631" formatted="false">"• 검색 페이지 정렬을 사용자 수 / 좋아요 수 기준으로 바꿨습니다(웹 페이지와 동일)"</string>
+    <string name="i18n_3629" formatted="false">"• 백그라운드 유지 센터 배치를 조정했습니다. ADB 스크립트 와치독(무선 디버깅)과 Shizuku 유지(ADB 권한) 패널을 페이지 상단(개요 카드 아래)으로 옮겨 스크롤하지 않아도 됩니다. 패널은 유지 기능 활성화 여부와 관계없이 항상 표시됩니다"</string>
+    <string name="i18n_3630" formatted="false">"• 공급자 관리 → 탐색 / 설치된 플러그인 카드에 메타 정보 줄을 추가했습니다. 종류, GitHub 별, 사용자 수, 좋아요 수, npm 주간 다운로드, 버전, 내장 대체 라벨"</string>
+    <string name="i18n_3631" formatted="false">"• 탐색 페이지 정렬을 사용자 수 / 좋아요 수 기준으로 바꿨습니다(웹 페이지와 동일)"</string>
     <string name="i18n_3632" formatted="false">"• 플러그인 카드 메타 정보 줄에 해당하는 작은 아이콘을 추가했습니다(종류, 별, 사용자, 좋아요, 다운로드)"</string>
     <string name="i18n_3633" formatted="false">"• 공급자 목록의 프리셋 줄에 공급자 아이콘을 추가했습니다(이전에는 점 자리표시자였습니다)"</string>
     <string name="i18n_3634" formatted="false">"• 요청 수의 큰 숫자가 시스템 글꼴을 키우면 잘렸습니다(4.54k의 k가 반만 보임). autoSize 하한을 올리던 중복 설정을 제거했습니다"</string>
@@ -3774,7 +3774,7 @@
     <string name="i18n_3771" formatted="false">"• 업데이트 페이지의 대화상자를 앱 자체 스타일로 바꿨습니다: 업데이트 소스 테스트 결과, 롤백 확인, 업데이트 소스 변경 입력란이 더 이상 시스템 흰 직각 상자를 쓰지 않습니다"</string>
     <string name="i18n_3772" formatted="false">"• 업데이트 페이지 종료 문제를 수정했습니다. 페이지를 다시 만들 때 테마 객체가 아직 만들어지지 않아 들어가면 종료되던 문제로, 초기화 순서를 보완했습니다"</string>
     <string name="i18n_3773" formatted="false">"• 업데이트 페이지를 설정 페이지와 같은 카드 줄로 바꿨습니다: 버전 정보는 카드 하나, 작업 항목은 아이콘 + 제목 + 화살표 행 목록으로 표시하고 더 이상 버튼 한 줄이 아닙니다"</string>
-    <string name="i18n_3774" formatted="false">"• 게이트웨이 오프라인 대화상자(시스템에 의해 정리됨 / 포그라운드 복귀 시 실행 중 아님)에서 확인을 누르면 오늘은 더 이상 뜨지 않습니다. 백그라운드 백그라운드 유지 센터에 게이트웨이 오프라인 시 알림 스위치를 추가해 완전히 끌 수 있습니다"</string>
+    <string name="i18n_3774" formatted="false">"• 게이트웨이 오프라인 대화상자(시스템에 의해 정리됨 / 포그라운드 복귀 시 실행 중 아님)에서 확인을 누르면 오늘은 더 이상 뜨지 않습니다. 백그라운드 유지 센터에 게이트웨이 오프라인 시 알림 스위치를 추가해 완전히 끌 수 있습니다"</string>
     <string name="i18n_3775" formatted="false">"• 업데이트 페이지 버튼을 수정했습니다. 이전 버전은 배경색이 페이지 배경과 너무 비슷해 여섯 버튼이 떠 있는 글자처럼 보였습니다. 이제 보조 버튼은 흰 배경 + 1dp 실선 테두리, 주요 동작은 부드러운 기본색 배경 + 얇은 기본색 테두리, 높이는 48dp로 통일하며 시스템 스타일 때문에 한 줄로 늘어나지 않습니다"</string>
     <string name="i18n_3776" formatted="false">"• 업데이트 페이지 스타일을 바꿨습니다: 버튼이 더 이상 파란 채움 블록이 아니라 다른 페이지와 같은 밝은 배경 + 기본색 글자이며, 보조 버튼에도 파란 테두리가 없습니다"</string>
     <string name="i18n_3777" formatted="false">"• 업데이트 안내가 markdown으로 표시됩니다: 제목, 목록, 링크, 코드 블록이 정상적으로 배치되고 더 이상 ##와 백틱이 그대로 노출되지 않습니다"</string>
@@ -3917,9 +3917,9 @@
     <string name="i18n_3914" formatted="false">"• 우측 상단 점 세 개를 버튼 내부의 원형 리플로 바꿔, 화면 가장자리에 반쯤 잘린 큰 회색 원이 나타나지 않습니다"</string>
     <string name="i18n_3915" formatted="false">"• 계정 카드에서 당겨서 새로고침할 때 카드가 계속 회색으로 남고 축소된 채 돌아오지 않던 문제를 수정했습니다"</string>
     <string name="i18n_3916" formatted="false">"• 계정 페이지 하위 카드가 두 단계 들여쓰기에 눌려 너무 좁아지고, 요약이 ‘500 / 500 크…’처럼 잘리던 문제를 수정했습니다"</string>
-    <string name="i18n_3917" formatted="false">"• 백그라운드 백그라운드 유지 센터(설정 → 게이트웨이): 한 페이지에서 모든 유지를 관리합니다. 동결 방지 세 채널(무음 오디오 / 접근성 / 플로팅 볼) 스위치, 루트 3단계(시스템 허용 목록 · 독립 가드 · 부팅 모듈), 시스템 권한 실측(알림 / 배터리 허용 목록 / 백그라운드 제한 / 백그라운드 데이터 / 정확한 알람), 로컬 게이트웨이 상태와 자체 점검 통계"</string>
+    <string name="i18n_3917" formatted="false">"• 백그라운드 유지 센터(설정 → 게이트웨이): 한 페이지에서 모든 유지를 관리합니다. 동결 방지 세 채널(무음 오디오 / 접근성 / 플로팅 볼) 스위치, 루트 3단계(시스템 허용 목록 · 독립 가드 · 부팅 모듈), 시스템 권한 실측(알림 / 배터리 허용 목록 / 백그라운드 제한 / 백그라운드 데이터 / 정확한 알람), 로컬 게이트웨이 상태와 자체 점검 통계"</string>
     <string name="i18n_3918" formatted="false">"• 알림창에 ‘Magpie 게이트웨이’ 빠른 설정 타일을 추가했습니다. 한 번 눌러 게이트웨이를 켜고 끕니다"</string>
-    <string name="i18n_3919" formatted="false">"• 종료/동결 안내 대화상자의 ‘확인하러 가기’가 이제 백그라운드 백그라운드 유지 센터로 바로 이동합니다"</string>
+    <string name="i18n_3919" formatted="false">"• 종료/동결 안내 대화상자의 ‘확인하러 가기’가 이제 백그라운드 유지 센터로 바로 이동합니다"</string>
     <string name="i18n_3920" formatted="false">"• 오류 진단 패키지에 ‘실행 상태’ 항목을 추가했습니다. 지난 종료가 정상이었는지, 현재/백그라운드 메모리, 배터리 최적화 예외 여부, 절전 모드, 시스템 백그라운드 제한, 알림 활성화 여부, 그리고 최근 15회의 비정상 종료 기록(시간 · 버전 · 당시 메모리 · 백그라운드 생존 시간)을 담습니다. 사용자가 다시 ‘자꾸 종료된다’고 할 때 진단 패키지로 메모리 회수인지, 동결인지, 크래시인지 가릴 수 있습니다"</string>
     <string name="i18n_3921" formatted="false">"• 설정 → 게이트웨이 → 실행 조건: 휴대전화 브랜드를 인식해 백그라운드 유지에 무엇이 빠졌는지 항목별로 점검합니다. 배터리 최적화 예외, 알림 권한, 시스템 백그라운드 제한, 절전 모드, 게이트웨이 상태, 플로팅 볼을 확인할 수 있는 것은 직접 확인하고, 확인할 수 없는 것(자동 시작/연계 시작)은 브랜드별 구체적 경로와 ‘설정으로 이동’ 원터치 이동을 제공합니다"</string>
     <string name="i18n_3922" formatted="false">"• 종료/동결 감지: 다음 실행 시 지난번이 비정상 종료였다면 설명(크래시 아님)을 띄우고 이 기기에서 무엇을 켜야 하는지 나열합니다. 포그라운드로 돌아왔을 때 게이트웨이가 응답하지 않지만 프로세스는 살아 있으면 동결되었을 수 있다고 알립니다"</string>
@@ -4205,7 +4205,7 @@
     <string name="i18n_4202" formatted="false">"지금 바로 아카이브할까요?"</string>
     <string name="i18n_4203" formatted="false">"현재 약 "</string>
     <string name="i18n_4204" formatted="false">"의 기록이 보존 일수보다 오래되어 지금 아카이브할 수 있습니다."</string>
-    <string name="i18n_4205" formatted="false">"지금은 보존 일수보다 오래된 기록이 없습니다. 지금 아카이브하면 데이터를 옮기지 않고 게이트웨이도 재시작하지 않으며 오늘을 주기 시작일로 기록합니다."</string>
+    <string name="i18n_4205" formatted="false">"지금은 보존 일수보다 오래된 기록이 없습니다. 지금 아카이브해도 데이터를 옮기거나 게이트웨이를 재시작하지 않으며, 오늘을 주기 시작일로 기록합니다."</string>
     <string name="i18n_4206" formatted="false">"‘지금은 안 함’을 선택해도 간격은 오늘부터 계산되어 "</string>
     <string name="i18n_4207" formatted="false">"일 후에 다시 자동 아카이브됩니다."</string>
     <string name="i18n_4208" formatted="false">"마지막 자동 아카이브"</string>
@@ -4215,7 +4215,7 @@
     <string name="i18n_4212" formatted="false">" 후 네이티브 홈으로 돌아올 때"</string>
     <string name="i18n_4213" formatted="false">"기본 꺼짐, ‘자동 아카이브 간격’마다 최대 1회 자동 아카이브"</string>
     <string name="i18n_4214" formatted="false">"아카이브 미완료:"</string>
-    <string name="i18n_4215" formatted="false">"• ‘사용량 로그 시간 기준 아카이브’에 ‘자동 아카이브 간격’ 설정을 추가했습니다(보존 일수보다 커야 하며 최대 730일). 간격이 되었을 때만 확인하며, 간격 전에는 스캔하지 않고 하루 3회 제한도 없습니다"</string>
+    <string name="i18n_4215" formatted="false">"• ‘사용량 로그 시간 기준 아카이브’에 ‘자동 아카이브 간격’ 설정을 추가했습니다(보존 일수보다 커야 하며 최대 730일). 간격이 되었을 때만 확인하며, 간격 전에는 스캔하지 않고 하루 3회 확인도 하지 않습니다"</string>
     <string name="i18n_4216" formatted="false">"• 자동 아카이브 스위치를 켜면 지금 바로 한 번 아카이브할지 묻습니다. ‘지금 아카이브’(오래된 데이터가 없으면 주기 시작만 기록하고 게이트웨이는 재시작하지 않음) 또는 ‘지금은 안 함’(역시 오늘부터 계산)을 선택합니다. ‘마지막 자동 아카이브’는 실제 자동 아카이브만 기록하며 수동 아카이브는 자동 주기에 영향을 주지 않습니다"</string>
     <string name="i18n_4217" formatted="false">"자동 아카이브를 켤까요?"</string>
     <string name="i18n_4218" formatted="false">"• ‘저장 공간 및 캐시’에서 자동 아카이브를 켤 때 뒤로 가기로 안내 창을 닫아도 스위치가 켜져 있던 문제를 수정했습니다. 이제 ‘지금 아카이브’ 또는 ‘지금은 안 함’을 선택해야 실제로 켜지며, 뒤로 가기/바깥 누르기/아래로 밀어 닫기는 취소로 처리되어 꺼진 상태가 유지됩니다"</string>
@@ -4334,7 +4334,7 @@
     <string name="i18n_4331" formatted="false">"팁:"</string>
     <string name="i18n_4332" formatted="false">"중국 본토에서 다운로드가 느리면 릴리스 페이지를 열어 링크를 복사해 Doubao에 보내고, Doubao 작업 모드를 켜서 파일을 받아 보내 달라고 하세요!"</string>
     <string name="i18n_4333" formatted="false">"릴리스 페이지 파일 이름:"</string>
-    <string name="i18n_4334" formatted="false">"앱 추적 수집"</string>
+    <string name="i18n_4334" formatted="false">"앱 실행 기록 수집"</string>
     <string name="i18n_4335" formatted="false">"게이트웨이 로그 수집(영구 로그 우선)"</string>
     <string name="i18n_4336" formatted="false">"게이트웨이 유지 보수 중: "</string>
     <string name="i18n_4337" formatted="false">"내장 bun 버전: "</string>
@@ -4462,7 +4462,7 @@
     <string name="i18n_4459" formatted="false">"로그인이 만료되었습니다"</string>
     <string name="i18n_4460" formatted="false">"다시 로그인 필요"</string>
     <string name="i18n_4461" formatted="false">"조건 미충족"</string>
-    <string name="i18n_4462" formatted="false">"미지원"</string>
+    <string name="i18n_4462" formatted="false">"아직 열리지 않음"</string>
     <string name="i18n_4463" formatted="false">"• 러시아어 개요 카드를 추가로 수정했습니다. 실시간 출력 제목과 상태 문구를 줄이고 동시 요청 수를 별도 줄로 옮겼으며, 출력 속도 카드의 첫 토큰 시간은 제목 아래에 표시해 아이콘을 밀어내지 않게 했습니다. 러시아어에만 적용됩니다."</string>
     <string name="i18n_4464" formatted="false">"• 러시아어 UI 감사 수정: 천/백만 숫자 형식, 영어 폴백, 필터 라벨, 차트 축 여백, 라우팅/체크인 용어를 수정했습니다. 표시 로직 변경은 러시아어에만 적용됩니다."</string>
     <string name="i18n_4465" formatted="false">"GitHub 링크 또는 로컬 파일로 플러그인 가져오기"</string>
@@ -4475,7 +4475,7 @@
     <string name="i18n_4472" formatted="false">"GitHub에서 설치 중…"</string>
     <string name="i18n_4473" formatted="false">"LAN을 통해 원격 Magpie에 플러그인을 전달하는 중…"</string>
     <string name="i18n_4474" formatted="false">"임시 디렉터리를 만들 수 없습니다"</string>
-    <string name="i18n_4475" formatted="false">"대시보드 모드 로컬 가져오기는 플러그인 폴더 또는 압축 파일(.zip/.tar.gz)을 선택하세요"</string>
+    <string name="i18n_4475" formatted="false">"대시보드 모드에서 로컬로 가져오려면 플러그인 폴더나 압축 파일(.zip/.tar.gz)을 선택하세요"</string>
     <string name="i18n_4476" formatted="false">"magpie가 성공했다고 응답했지만 플러그인을 다시 읽을 수 없습니다"</string>
     <string name="i18n_4477" formatted="false">"플러그인이 설치되었습니다: "</string>
     <string name="i18n_4478" formatted="false">"원격 기기에서 보안 공지를 확인하지 못했습니다. npm 또는 GitHub 연결을 확인하세요."</string>
@@ -4486,7 +4486,7 @@
     <string name="i18n_4483" formatted="false">"Magpie가 성공을 반환했지만 목록에 가져온 플러그인이 없습니다."</string>
     <string name="i18n_4484" formatted="false">"보안 검사를 통과하지 못해 플러그인이 설치되지 않았습니다."</string>
     <string name="i18n_4485" formatted="false">"선택하지 않은 모델은 에이전트에 제공되지 않습니다"</string>
-    <string name="i18n_4486" formatted="false">"• 라우팅 페이지가 전면 개편되었습니다. 실시간 요청이 카드로 표시되며 시간, 에이전트, 상태, 요청/실제 모델, 공급자·계정, 입력/출력/캐시 적중, 비용, 지연/첫 토큰/속도, 프로토콜 배지가 포함됩니다. 할당량 진행률, 대화별 컨텍스트 창, 오류 및 복구 카운트다운도 표시합니다"</string>
+    <string name="i18n_4486" formatted="false">"• 라우팅 페이지가 전면 개편되었습니다. 실시간 요청이 카드로 표시되며 시간, 에이전트, 상태, 요청/실제 모델, 공급자·계정, 입력/출력/캐시 적중, 비용, 소요 시간/첫 토큰/속도, 프로토콜 배지가 포함됩니다. 할당량 진행률, 대화별 컨텍스트 창, 오류 및 복구 카운트다운도 표시합니다"</string>
     <string name="i18n_4487" formatted="false">"• 실시간 카드는 타임라인·아이스 블루·오로라 세 가지 효과를 지원하고 계기·먹·창공 테마에 맞춰집니다. 노드에는 공급자 아이콘, 모델, 추론 강도가 표시됩니다"</string>
     <string name="i18n_4488" formatted="false">"• 계정 페이지에 체크인 로그가 추가되었습니다. 베이징 시간 기준으로 계정별 일일 체크인 결과와 보상을 확인하며 크레딧·할당량·토큰·금액을 구분하고 실패 시 원인을 표시합니다"</string>
     <string name="i18n_4489" formatted="false">"• 전체 모델 대화상자에서 에이전트에 공개할 모델을 선택하고 저장할 수 있으며 오른쪽 위에 새로고침 버튼이 추가되었습니다"</string>
@@ -4494,7 +4494,7 @@
     <string name="i18n_4491" formatted="false">"• 러시아어 및 한국어 인터페이스가 추가되었습니다(简体中文 / English / Русский / 한국어)"</string>
     <string name="i18n_4492" formatted="false">"• 대시보드 로컬 플러그인 가져오기가 LAN 임시 npm 압축 파일을 사용하도록 바뀌어 수신 기기에 Git이 필요 없습니다. 실패 시 구체적인 원인을 표시합니다"</string>
     <string name="i18n_4493" formatted="false">"• 라우팅 페이지의 실시간 및 날짜별 요청 목록이 최근 15개를 표시합니다. 비용을 위안화로 표시할 때 커널 환율로 환산하며 업데이트 대화상자에 팁과 릴리스 페이지 파일명을 추가했습니다"</string>
-    <string name="i18n_4494" formatted="false">"• 진단 기능 개선: 영구 로그 파일당 한도가 25MB로 조정되고 수동 진단 패키지에 AppTrace와 영구 로그가 포함됩니다. 사용량 아카이브는 커널 버전을 확인합니다"</string>
+    <string name="i18n_4494" formatted="false">"• 진단 기능 개선: 영구 로그 파일당 한도가 25MB로 조정되고 수동 진단 패키지에 앱 실행 기록과 영구 로그가 포함됩니다. 사용량 아카이브는 커널 버전을 확인합니다"</string>
     <string name="i18n_4495" formatted="false">"• 네이티브 UI와 홈 위젯 글꼴이 시스템 글꼴을 따르며 공급자 아이콘은 커널에서 동적으로 불러옵니다. 콘솔 뒤로 가기는 커널 웹 기록에서 처리합니다"</string>
     <string name="i18n_4496" formatted="false">"• 클라우드 빌드 커널은 이제 Release 자산으로 게시하지 않고 Actions 아티팩트로만 보관합니다. 전체 및 내장 bun 패키지 커널이 0.1.8126(bun 1.5.0)으로 업데이트되었습니다"</string>
     <string name="i18n_4497" formatted="false">"• 메뉴 레이아웃 편집, 메뉴 타일과 목록, 스킬 자동 번역, 포트/LAN 설정 스위치의 둥근 모서리가 잘리던 문제를 수정했습니다"</string>
@@ -4569,7 +4569,7 @@
     <string name="i18n_4566" formatted="false">"휴대폰에서 Magpie 게이트웨이와 커널을 직접 시작해 휴대폰의 AI 도구에 API를 제공합니다"</string>
     <string name="i18n_4567" formatted="false">"모든 기능: 공급자 추가/관리, 라우팅, 플러그인, 체크인, 속도 테스트, 사용량 보관을 모두 사용할 수 있습니다"</string>
     <string name="i18n_4568" formatted="false">"백그라운드 유지가 필요합니다(알림, 배터리 최적화 예외). 대시보드 모드보다 배터리를 더 소모합니다"</string>
-    <string name="i18n_4569" formatted="false">"원격 연결 · 원격 Magpie 읽기 및 관리"</string>
+    <string name="i18n_4569" formatted="false">"원격 연결 · 원격 Magpie 읽기·쓰기 및 관리"</string>
     <string name="i18n_4570" formatted="false">"휴대폰에서 게이트웨이와 커널을 실행하지 않아 배터리를 아끼고 발열을 줄입니다"</string>
     <string name="i18n_4571" formatted="false">"원격의 사용량, 할당량, 라우팅, 컨텍스트를 보고 공급자, 마스킹, 플러그인 같은 설정도 변경합니다. LAN과 터널(Cloudflare Tunnel 등)을 지원합니다"</string>
     <string name="i18n_4572" formatted="false">"로컬 게이트웨이 재시작, 로그, 백업, 속도 테스트, 로컬 보관 등 이 기기 전용 기능은 대시보드 모드에서 사용할 수 없습니다"</string>
@@ -4634,7 +4634,7 @@
     <string name="i18n_4631" formatted="false">"대시보드 모드에서 원격 Magpie를 직접 관리할 수 있습니다. 공급자, 라우팅, 마스킹, 플러그인 등의 설정을 변경할 수 있으며 로컬 게이트웨이 재시작, 로그, 백업, 속도 테스트, 로컬 보관 등 이 기기 전용 기능만 사용할 수 없습니다"</string>
     <string name="i18n_4632" formatted="false">"대시보드 연결이 Cloudflare 터널과 리버스 프록시를 지원하며(401 수정) gzip 전송을 지원합니다. 다운로드 속도 제한, 저빈도 새로고침, 개요 기본 기간 등 데이터 절약 옵션이 추가되어 즉시 적용됩니다"</string>
     <string name="i18n_4633" formatted="false">"대시보드 연결 상태 페이지가 현재 주소와 실패 원인을 표시하며 다시 시도, 주소/키 수정, 브라우저로 열기 버튼과 점검 안내를 제공합니다"</string>
-    <string name="i18n_4634" formatted="false">"대시보드 설정 화면을 새로 구성했습니다. 구분 카드, 키 표시/숨김, 접힌 연결 도움말을 제공하며 연결 기록은 연필 \"편집\" 태그로 이름 변경이나 삭제가 가능합니다. 대시보드 모드에서 저장해도 앱이 재시작되지 않습니다"</string>
+    <string name="i18n_4634" formatted="false">"• 대시보드 설정 화면을 새로 구성했습니다. 그룹별 카드, 키 표시/숨김, 접힌 연결 도움말을 제공하며 연결 기록은 연필 \"편집\" 태그로 이름 변경이나 삭제가 가능합니다. 대시보드 모드에서 저장해도 앱이 재시작되지 않습니다"</string>
     <string name="i18n_4635" formatted="false">"개요의 게이트웨이 카드와 상단 \"대시보드\" 칩에서 원격 게이트웨이 주소와 LAN 키를 확인·복사할 수 있으며, 대시보드 모드에서도 공급자 사용자 지정 아이콘이 표시됩니다"</string>
     <string name="i18n_4636" formatted="false">"라우팅 페이지의 답변 상태가 \"답변 완료\"로 바뀌고 현재 동시 실행 수를 표시합니다. 요청이 끝나면 애니메이션이 멈춥니다"</string>
     <string name="i18n_4637" formatted="false">"새 기능의 영어·러시아어·한국어 번역을 보완하고, 러시아어 버튼과 긴 문장을 줄여 잘리지 않게 했습니다"</string>
@@ -4646,4 +4646,95 @@
     <string name="i18n_4643" formatted="false">"콘솔 · 설정 · 정보"</string>
     <string name="i18n_4644" formatted="false">"플러그인 페이지로 바로 이동"</string>
     <string name="i18n_4645" formatted="false">"콘솔 나가기"</string>
+    <string name="i18n_4646" formatted="false">"%d분 후"</string>
+    <string name="i18n_4647" formatted="false">"%d시간 후"</string>
+    <string name="i18n_4648" formatted="false">"%1$d시간 %2$d분 후"</string>
+    <string name="i18n_4649" formatted="false">"약 %d일 후"</string>
+    <string name="i18n_4650" formatted="false">"%s 재설정"</string>
+    <string name="i18n_4651" formatted="false">"할당량 %s 만료"</string>
+    <string name="i18n_4652" formatted="false">"할당량 만료됨"</string>
+    <string name="i18n_4653" formatted="false">"%s 후 재개"</string>
+    <string name="i18n_4654" formatted="false">"재개됨"</string>
+    <string name="i18n_4655" formatted="false">"남음 "</string>
+    <string name="i18n_4656" formatted="false">"%d초"</string>
+    <string name="i18n_4657" formatted="false">"%d분"</string>
+    <string name="i18n_4658" formatted="false">"%1$d시간 %2$d분"</string>
+    <string name="i18n_4659" formatted="false">"첫 토큰 평균 %s · %d회 측정"</string>
+    <string name="i18n_4660" formatted="false">"실패한 요청 %1$d건 · 성공률 %2$s"</string>
+    <string name="i18n_4661" formatted="false">"재시도 후 성공한 요청 %d건"</string>
+    <string name="i18n_4662" formatted="false">"취소된 요청 %d건"</string>
+    <string name="i18n_4663" formatted="false">"비용 미산정 호출 %d건"</string>
+    <string name="i18n_4664" formatted="false">"계측 횟수 %d회"</string>
+    <string name="i18n_4665" formatted="false">"미집계 요청 %d건"</string>
+    <string name="i18n_4666" formatted="false">"절약한 요청: %s건"</string>
+    <string name="i18n_4667" formatted="false">"재시도 후 성공한 요청 %d건"</string>
+    <string name="i18n_4668" formatted="false">"실패한 요청 %d건"</string>
+    <string name="i18n_4669" formatted="false">"캐시 미집계 요청 %d건"</string>
+    <string name="i18n_4670" formatted="false">"미집계 요청 %d건(공급자가 캐시 통계를 제공하지 않음)"</string>
+    <string name="i18n_4671" formatted="false">"호출 %s회"</string>
+    <string name="i18n_4672" formatted="false">"표시하지 않은 모델 %d개"</string>
+    <string name="i18n_4673" formatted="false">"개별 비활성화 계정 %d개"</string>
+    <string name="i18n_4674" formatted="false">"수동 재설정 %d회 가능"</string>
+    <string name="i18n_4675" formatted="false">" (%s 만료)"</string>
+    <string name="i18n_4676" formatted="false">" · 토큰/화폐 할당량이 집계되지 않은 계정 %d개"</string>
+    <string name="i18n_4677" formatted="false">"계정 %d개"</string>
+    <string name="i18n_4678" formatted="false">" · 할당량 확인 불가 %d개"</string>
+    <string name="i18n_4679" formatted="false">"로그인한 계정 %1$d개 · 모델 %2$d개"</string>
+    <string name="i18n_4680" formatted="false">"계정 %d개 · 할당량 읽는 중…"</string>
+    <string name="i18n_4681" formatted="false">"계정 %d개 · 할당량을 읽지 못했습니다"</string>
+    <string name="i18n_4682" formatted="false">" · 모델 %d개"</string>
+    <string name="i18n_4683" formatted="false">"로그인한 계정 %d개"</string>
+    <string name="i18n_4684" formatted="false">"계속 내려서 더 불러오기(남은 개수: %d)"</string>
+    <string name="i18n_4685" formatted="false">"모델 %d개를 불러왔습니다. 사용할 모델을 선택하세요(선택하지 않으면 공급자 목록을 사용합니다)."</string>
+    <string name="i18n_4686" formatted="false">"플러그인 업데이트: %d개 — "</string>
+    <string name="i18n_4687" formatted="false">"보안 경고 %d건"</string>
+    <string name="i18n_4688" formatted="false">"업데이트 가능한 플러그인: %d개"</string>
+    <string name="i18n_4689" formatted="false">"취소됨. 확인하지 않은 보안 경고: %d건"</string>
+    <string name="i18n_4690" formatted="false">"보관 기간(일): %d · 자동 아카이브 간격(일): %d"</string>
+    <string name="i18n_4691" formatted="false">"‘지금은 안 함’을 선택해도 간격은 오늘부터 계산됩니다. 다음 자동 아카이브는 %d일 후에 실행됩니다."</string>
+    <string name="i18n_4692" formatted="false">"평균 출력 속도"</string>
+    <string name="i18n_4693" formatted="false">"출력 속도 중앙값"</string>
+    <string name="i18n_4694" formatted="false">"계정 %d개 더 ›"</string>
+    <string name="i18n_4695" formatted="false">"정리를 시작하지 않았습니다. 게이트웨이를 안전하게 중지하지 못했습니다."</string>
+    <string name="i18n_4696" formatted="false">"%s 모델은 이 시스템에서 사용할 수 없습니다(Android에는 로컬 추론 구성 요소가 없습니다). 아래의 AstrLink Guard로 전환하세요."</string>
+    <string name="i18n_4697" formatted="false">"⏳ %s 종단 간 연결 테스트 진행 중…"</string>
+    <string name="i18n_4698" formatted="false">"대상 %s의 bgControl을 noRestrict(제한 없음)로 변경합니다. 이는 시스템 설정에서 ‘제한 없음’을 선택한 것과 같습니다."</string>
+    <string name="i18n_4699" formatted="false">"웹 포트 %s: другой 앱이 사용 중입니다(uid %s). 액세스 키 보호를 위해 키를 보내지 않았습니다. 해당 앱을 닫고 ‘다시 시도’를 누르세요."</string>
+    <string name="i18n_4700" formatted="false">"파일을 관리 중입니다"</string>
+    <string name="i18n_4701" formatted="false">"잠시 기다린 뒤 ‘다시 시도’를 누르세요."</string>
+    <string name="i18n_4702" formatted="false">"콘솔에 아직 연결할 수 없습니다"</string>
+    <string name="i18n_4703" formatted="false">"웹 포트가 감지되지 않았습니다."</string>
+    <string name="i18n_4704" formatted="false">"웹 포트에 연결할 수 있었지만 이제 닫혔습니다."</string>
+    <string name="i18n_4705" formatted="false">"검사 제한 시간이 지났지만 사용할 수 있는 웹 응답을 받지 못했습니다."</string>
+    <string name="i18n_4706" formatted="false">"페이지 인증 확인을 통과하지 못했습니다."</string>
+    <string name="i18n_4707" formatted="false">"페이지를 불러오지 못했습니다."</string>
+    <string name="i18n_4708" formatted="false">"웹 포트는 열려 있지만 전체 검증을 통과하지 못했습니다."</string>
+    <string name="i18n_4709" formatted="false">"이번 검사가 끝났습니다(시도 %1$d회, %2$.1f초)."</string>
+    <string name="i18n_4710" formatted="false">"‘다시 시도’를 눌러 다시 확인하세요."</string>
+    <string name="i18n_4711" formatted="false">"콘솔 로드 시간이 초과되었습니다"</string>
+    <string name="i18n_4712" formatted="false">"문제를 자동으로 확인하는 중…"</string>
+    <string name="i18n_4713" formatted="false">"자동으로 감지된 문제:"</string>
+    <string name="i18n_4714" formatted="false">" (%s)"</string>
+    <string name="i18n_4715" formatted="false">"웹 포트 %s: 다른 앱이 사용 중입니다%s"</string>
+    <string name="i18n_4716" formatted="false">"게이트웨이 서비스가 실행 중이 아닙니다(시스템이 백그라운드에서 종료했을 수 있음)"</string>
+    <string name="i18n_4717" formatted="false">"게이트웨이 서비스가 아직 시작 중입니다"</string>
+    <string name="i18n_4718" formatted="false">"게이트웨이 프로세스가 실행 중이지만 아직 준비되지 않았습니다"</string>
+    <string name="i18n_4719" formatted="false">"%s번 웹 포트가 열려 있지 않습니다"</string>
+    <string name="i18n_4720" formatted="false">"웹 페이지 인증에 실패했습니다(액세스 키 불일치)"</string>
+    <string name="i18n_4721" formatted="false">"웹 포트가 응답하지만 상태가 정상이 아닙니다: %s"</string>
+    <string name="i18n_4722" formatted="false">"페이지 스크립트가 아직 로드되지 않았습니다(WebView가 아직 onPageFinished를 호출하지 않음)"</string>
+    <string name="i18n_4723" formatted="false">"페이지가 반환되었지만 첫 화면이 나타나지 않았습니다"</string>
+    <string name="i18n_4724" formatted="false">" (로드 %d%%)"</string>
+    <string name="i18n_4725" formatted="false">"명확한 오류 신호가 없습니다. 기기가 느리거나 로드가 지연되었을 수 있습니다."</string>
+    <string name="i18n_4726" formatted="false">"‘다시 시도’를 누르거나 앱을 다시 시작한 후 다시 진입하세요."</string>
+    <string name="i18n_4727" formatted="false">"총 %1$d건 · 최근 %2$d건 표시"</string>
+    <string name="i18n_4728" formatted="false">"일치 항목 %d건"</string>
+    <string name="i18n_4729" formatted="false">"추가 후보 계정 %d개"</string>
+    <string name="i18n_4730" formatted="false">"계정 %d개 더 있음 — 전체 모드 또는 콘솔에서 확인하세요"</string>
+    <string name="i18n_4731" formatted="false">"가져오기"</string>
+    <string name="i18n_4732" formatted="false">"%s 재개"</string>
+    <string name="i18n_4733" formatted="false">"%d분 전"</string>
+    <string name="i18n_4734" formatted="false">"%d시간 전"</string>
+    <string name="i18n_4735" formatted="false">"%d일 전"</string>
+    <string name="i18n_4736" formatted="false">"마지막 성공 확인: %s, 당시 최신 버전: %s"</string>
 </resources>

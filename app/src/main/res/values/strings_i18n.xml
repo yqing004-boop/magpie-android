@@ -4646,4 +4646,95 @@
     <string name="i18n_4643" formatted="false">"控制后台 · 设置 · 关于"</string>
     <string name="i18n_4644" formatted="false">"直接跳到网页插件页"</string>
     <string name="i18n_4645" formatted="false">"退出后台"</string>
+    <string name="i18n_4646" formatted="false">"%d 分钟后"</string>
+    <string name="i18n_4647" formatted="false">"%d 小时后"</string>
+    <string name="i18n_4648" formatted="false">"%dh%dm 后"</string>
+    <string name="i18n_4649" formatted="false">"约 %d 天后"</string>
+    <string name="i18n_4650" formatted="false">"%s重置"</string>
+    <string name="i18n_4651" formatted="false">"额度 %s过期"</string>
+    <string name="i18n_4652" formatted="false">"额度已过期"</string>
+    <string name="i18n_4653" formatted="false">"%s后恢复"</string>
+    <string name="i18n_4654" formatted="false">"已恢复"</string>
+    <string name="i18n_4655" formatted="false">"剩余 "</string>
+    <string name="i18n_4656" formatted="false">"%d 秒"</string>
+    <string name="i18n_4657" formatted="false">"%d 分钟"</string>
+    <string name="i18n_4658" formatted="false">"%d小时%d分"</string>
+    <string name="i18n_4659" formatted="false">"首字平均 %s · %d 次计时"</string>
+    <string name="i18n_4660" formatted="false">"%d 次失败 · 成功 %s"</string>
+    <string name="i18n_4661" formatted="false">"%d 次重试后成功"</string>
+    <string name="i18n_4662" formatted="false">"%d 次已取消"</string>
+    <string name="i18n_4663" formatted="false">"%d 次调用未计价"</string>
+    <string name="i18n_4664" formatted="false">"%d 次计时"</string>
+    <string name="i18n_4665" formatted="false">"%d 个未计入"</string>
+    <string name="i18n_4666" formatted="false">"节省 %s 次请求"</string>
+    <string name="i18n_4667" formatted="false">"%d 次重试成功"</string>
+    <string name="i18n_4668" formatted="false">"%d 次失败"</string>
+    <string name="i18n_4669" formatted="false">"%d 次不计缓存"</string>
+    <string name="i18n_4670" formatted="false">"%d 个请求未计入：其服务商不统计缓存"</string>
+    <string name="i18n_4671" formatted="false">"%s 次"</string>
+    <string name="i18n_4672" formatted="false">"还有 %d 个模型没列出来"</string>
+    <string name="i18n_4673" formatted="false">"%d 个账号已单独关闭"</string>
+    <string name="i18n_4674" formatted="false">"还有 %d 次手动重置可用"</string>
+    <string name="i18n_4675" formatted="false">"（%s过期）"</string>
+    <string name="i18n_4676" formatted="false">" · 另有 %d 个账号的令牌或货币额度未计入"</string>
+    <string name="i18n_4677" formatted="false">"%d 个账号"</string>
+    <string name="i18n_4678" formatted="false">" · %d 个读不到"</string>
+    <string name="i18n_4679" formatted="false">"已登录 %d 个账号 · %d 个模型"</string>
+    <string name="i18n_4680" formatted="false">"%d 个账号 · 额度读取中…"</string>
+    <string name="i18n_4681" formatted="false">"%d 个账号 · 额度没读到"</string>
+    <string name="i18n_4682" formatted="false">" · %d 个模型"</string>
+    <string name="i18n_4683" formatted="false">"已登录 %d 个账号"</string>
+    <string name="i18n_4684" formatted="false">"继续下滑加载更多（还剩 %d 个）"</string>
+    <string name="i18n_4685" formatted="false">"拉到 %d 个模型，勾选要用的（不勾则用厂商列表）。"</string>
+    <string name="i18n_4686" formatted="false">"%d 个插件有新版本："</string>
+    <string name="i18n_4687" formatted="false">"插件有 %d 条安全警告"</string>
+    <string name="i18n_4688" formatted="false">"%d 个插件可更新"</string>
+    <string name="i18n_4689" formatted="false">"已取消：插件有 %d 条安全警告未确认"</string>
+    <string name="i18n_4690" formatted="false">"保留最近 %d 天 · 每 %d 天自动归档一次"</string>
+    <string name="i18n_4691" formatted="false">"选「暂不归档」同样从今天开始计算间隔，%d 天后才会再次自动归档。"</string>
+    <string name="i18n_4692" formatted="false">"平均输出速度"</string>
+    <string name="i18n_4693" formatted="false">"典型输出速度"</string>
+    <string name="i18n_4694" formatted="false">"另有 %d 个账号 ›"</string>
+    <string name="i18n_4695" formatted="false">"清理未执行：网关没有安全停止，原文件未改动。"</string>
+    <string name="i18n_4696" formatted="false">"%s 在此系统不可用（Android 没有它的本地推理组件），换下面的 AstrLink Guard 即可使用"</string>
+    <string name="i18n_4697" formatted="false">"⏳ 正在向 %s 发起端到端连通性测试…"</string>
+    <string name="i18n_4698" formatted="false">"把 %s 的 bgControl 改成 noRestrict（无限制），等于替你在系统设置里点了「无限制」。"</string>
+    <string name="i18n_4699" formatted="false">"网页端口 %s 被其他应用占用（uid %s）。为保护访问密钥，未向它发送密钥。请关闭该应用后点「重试」。"</string>
+    <string name="i18n_4700" formatted="false">"正在维护文件"</string>
+    <string name="i18n_4701" formatted="false">"请稍等，再点「重试」。"</string>
+    <string name="i18n_4702" formatted="false">"控制后台暂时无法连接"</string>
+    <string name="i18n_4703" formatted="false">"没有检测到网页端口。"</string>
+    <string name="i18n_4704" formatted="false">"网页端口曾经打开，但现在已经关闭。"</string>
+    <string name="i18n_4705" formatted="false">"检查达到总时限，未取得可用的网页响应。"</string>
+    <string name="i18n_4706" formatted="false">"页面认证校验未通过。"</string>
+    <string name="i18n_4707" formatted="false">"页面加载失败。"</string>
+    <string name="i18n_4708" formatted="false">"网页端口已打开，但未通过完整校验。"</string>
+    <string name="i18n_4709" formatted="false">"本轮检查已结束（检查 %d 次，用时 %.1f 秒）。"</string>
+    <string name="i18n_4710" formatted="false">"请点「重试」重新检查。"</string>
+    <string name="i18n_4711" formatted="false">"控制后台加载超时"</string>
+    <string name="i18n_4712" formatted="false">"正在自动检测问题…"</string>
+    <string name="i18n_4713" formatted="false">"自动检测到的问题："</string>
+    <string name="i18n_4714" formatted="false">"（%s）"</string>
+    <string name="i18n_4715" formatted="false">"网页端口 %s 被其他应用占用%s"</string>
+    <string name="i18n_4716" formatted="false">"网关服务没有在运行（可能被系统后台清理）"</string>
+    <string name="i18n_4717" formatted="false">"网关服务还在启动中"</string>
+    <string name="i18n_4718" formatted="false">"网关进程在运行，但还没有就绪"</string>
+    <string name="i18n_4719" formatted="false">"网页端口 %s 没有打开"</string>
+    <string name="i18n_4720" formatted="false">"网页认证没有通过（访问密钥不一致）"</string>
+    <string name="i18n_4721" formatted="false">"网页端口有响应但异常：%s"</string>
+    <string name="i18n_4722" formatted="false">"页面脚本还没有加载完（WebView 还没回调 onPageFinished）"</string>
+    <string name="i18n_4723" formatted="false">"页面已经返回，但首屏内容没有出现"</string>
+    <string name="i18n_4724" formatted="false">"（加载进度 %d%%）"</string>
+    <string name="i18n_4725" formatted="false">"没有发现明确的故障信号，可能是手机比较卡或加载较慢。"</string>
+    <string name="i18n_4726" formatted="false">"您可以点击重试，或重启软件后再重新进入。"</string>
+    <string name="i18n_4727" formatted="false">"共 %d 条 · 显示最近 %d 条"</string>
+    <string name="i18n_4728" formatted="false">"匹配 %d 条"</string>
+    <string name="i18n_4729" formatted="false">"还有 %d 个候选账号"</string>
+    <string name="i18n_4730" formatted="false">"还有 %d 个账号，去完整模式或控制后台查看"</string>
+    <string name="i18n_4731" formatted="false">"导入"</string>
+    <string name="i18n_4732" formatted="false">"%s恢复"</string>
+    <string name="i18n_4733" formatted="false">"%d 分钟前"</string>
+    <string name="i18n_4734" formatted="false">"%d 小时前"</string>
+    <string name="i18n_4735" formatted="false">"%d 天前"</string>
+    <string name="i18n_4736" formatted="false">"上次成功检查：%s，当时最新是 %s"</string>
 </resources>

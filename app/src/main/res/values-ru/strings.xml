@@ -128,8 +128,8 @@
     <string name="update_settings_core_test">"Бета"</string>
     <string name="update_settings_core_hint">"Стабильная — только версии, опубликованные более трёх дней назад; Бета — каждая версия (включая срочные исправления)."</string>
     <string name="update_settings_shell_channel">"Канал обновлений приложения"</string>
-    <string name="update_settings_shell_stable">"Stable"</string>
-    <string name="update_settings_shell_test">"Beta"</string>
+    <string name="update_settings_shell_stable">"Стабильный"</string>
+    <string name="update_settings_shell_test">"Бета"</string>
     <string name="update_settings_shell_hint">"Stable — только официальные Release; Beta включает и предварительные (prerelease) версии."</string>
     <string name="update_settings_core_feed">"Источник обновлений ядра magpie"</string>
     <string name="update_settings_core_feed_hint">"Оставьте пустым для источника по умолчанию; свой источник имеет наивысший приоритет."</string>
@@ -174,7 +174,7 @@
     <string name="widget_today_tokens">"Токены сегодня"</string>
     <string name="widget_token_total">"всего токенов"</string>
     <string name="widget_output_speed">"Скорость вывода"</string>
-    <string name="widget_speed_unit">"токенов / сек"</string>
+    <string name="widget_speed_unit">"токен/с"</string>
     <string name="widget_cache_hit">"Попадание в кэш"</string>
     <string name="widget_today_stats">"Сегодня"</string>
     <string name="widget_open_hint">"Нажмите, чтобы открыть ›"</string>

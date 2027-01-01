@@ -1688,7 +1688,7 @@ final class ModelPingCard {
         Mdl m = findModel(ref);
         statusLine.setText(I18n.t((polished ? "正在测 " : "⏳ 正在测 ") + ref + (polished ? "…" : " …")));
         showResultRunning(ref, m != null ? m.label : ref,
-                "⏳ 正在向 " + ref + " 发起端到端连通性测试…", false);
+                I18n.format("⏳ 正在向 %s 发起端到端连通性测试…", ref), false);
         new Thread(() -> {
             PingRes r = checkServed(ref);
             host.post(() -> {

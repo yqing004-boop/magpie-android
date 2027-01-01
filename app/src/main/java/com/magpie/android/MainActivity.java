@@ -1940,30 +1940,30 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 if (fResult == WebGatewayWait.Result.OCCUPIED) {
                     statusTitle.setText(I18n.t("端口被占用"));
                     statusTitle.setTextColor(M3.current(this)[M3.ERROR]);
-                    statusBody.setText(I18n.isEnglish()
-                            ? "Web port " + port + " is used by another app (uid " + fForeign + "). To protect your access key it was not sent. Close that app, then tap Retry."
-                            : "网页端口 " + port + " 被其他应用占用（uid " + fForeign + "）。为保护访问密钥，未向它发送密钥。请关闭该应用后点「重试」。");
+                    statusBody.setText(I18n.format(
+                            "网页端口 %s 被其他应用占用（uid %s）。为保护访问密钥，未向它发送密钥。请关闭该应用后点「重试」。",
+                            port, fForeign));
                     statusBody.setText(statusBody.getText() + bootTail);
                 } else if (fResult == WebGatewayWait.Result.MAINTENANCE) {
-                    statusTitle.setText(I18n.isEnglish() ? "Maintenance in progress" : "正在维护文件");
-                    statusBody.setText(I18n.isEnglish() ? "Please wait, then tap Retry." : "请稍等，再点「重试」。");
+                    statusTitle.setText(I18n.t("正在维护文件"));
+                    statusBody.setText(I18n.t("请稍等，再点「重试」。"));
                     statusBody.setText(statusBody.getText() + bootTail);
                 } else {
-                    statusTitle.setText(I18n.isEnglish() ? "Console is not ready" : "控制后台暂时无法连接");
+                    statusTitle.setText(I18n.t("控制后台暂时无法连接"));
                     String detail;
                     switch (fResult) {
-                        case CLOSED: detail = I18n.isEnglish() ? "No web port was detected." : "没有检测到网页端口。"; break;
-                        case LOST: detail = I18n.isEnglish() ? "The web port was reachable earlier, but has now closed." : "网页端口曾经打开，但现在已经关闭。"; break;
-                        case TIMEOUT: detail = I18n.isEnglish() ? "The time limit was reached before a usable web response." : "检查达到总时限，未取得可用的网页响应。"; break;
-                        case REJECTED: detail = I18n.isEnglish() ? "The page authentication check did not pass." : "页面认证校验未通过。"; break;
-                        case PAGE_ERROR: detail = I18n.isEnglish() ? "The page failed to load." : "页面加载失败。"; break;
-                        default: detail = I18n.isEnglish() ? "The web port was reachable, but full verification did not pass." : "网页端口已打开，但未通过完整校验。"; break;
+                        case CLOSED: detail = I18n.t("没有检测到网页端口。"); break;
+                        case LOST: detail = I18n.t("网页端口曾经打开，但现在已经关闭。"); break;
+                        case TIMEOUT: detail = I18n.t("检查达到总时限，未取得可用的网页响应。"); break;
+                        case REJECTED: detail = I18n.t("页面认证校验未通过。"); break;
+                        case PAGE_ERROR: detail = I18n.t("页面加载失败。"); break;
+                        default: detail = I18n.t("网页端口已打开，但未通过完整校验。"); break;
                     }
-                    String timing = I18n.isEnglish()
-                            ? String.format(java.util.Locale.US, "This check has ended (%d attempts, %.1f s).", fAttempts, fElapsed / 1000.0)
-                            : String.format(java.util.Locale.US, "本轮检查已结束（检查 %d 次，用时 %.1f 秒）。", fAttempts, fElapsed / 1000.0);
+                    String timing = I18n.format(java.util.Locale.US,
+                            "本轮检查已结束（检查 %d 次，用时 %.1f 秒）。",
+                            fAttempts, fElapsed / 1000.0);
                     statusBody.setText(timing + "\n" + detail + bootTail + "\n"
-                            + (I18n.isEnglish() ? "Tap Retry to check again." : "请点「重试」重新检查。"));
+                            + I18n.t("请点「重试」重新检查。"));
                 }
                 overlay.setVisibility(View.VISIBLE);
             });
@@ -2497,50 +2497,48 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
         ui.removeCallbacks(loadCountdownTick);
         if (loadCountdownText != null) loadCountdownText.setText("0S");
         statusTitle.setTextColor(M3.current(this)[M3.ON_SURFACE]);
-        statusTitle.setText(I18n.isEnglish() ? "Console load timed out" : "控制后台加载超时");
-        statusBody.setText(I18n.isEnglish() ? "Checking what went wrong…" : "正在自动检测问题…");
+        statusTitle.setText(I18n.t("控制后台加载超时"));
+        statusBody.setText(I18n.t("正在自动检测问题…"));
         final boolean pf = pageFinished;
         final int prog = web == null ? -1 : web.getProgress();
         new Thread(() -> {
             StringBuilder sb = new StringBuilder();
-            sb.append(I18n.isEnglish() ? "Problems detected:" : "自动检测到的问题：").append("\n");
+            sb.append(I18n.t("自动检测到的问题：")).append("\n");
             java.util.ArrayList<String> rows = new java.util.ArrayList<>();
             final String host = Prefs.browserHost(MainActivity.this);
             final int port = GatewayService.webPort(MainActivity.this);
             if (GatewayService.portConflict != 0) {
-                rows.add(I18n.isEnglish()
-                        ? "Web port " + port + " is used by another app" + (GatewayService.portConflictOwner.isEmpty() ? "" : " (" + GatewayService.portConflictOwner + ")")
-                        : "网页端口 " + port + " 被其他应用占用" + (GatewayService.portConflictOwner.isEmpty() ? "" : "（" + GatewayService.portConflictOwner + "）"));
+                String owner = GatewayService.portConflictOwner.isEmpty() ? ""
+                        : I18n.format("（%s）", GatewayService.portConflictOwner);
+                rows.add(I18n.format("网页端口 %s 被其他应用占用%s", port, owner));
             }
             if (!GatewayService.isAlive() && !GatewayService.isStarting()) {
-                rows.add(I18n.isEnglish() ? "Gateway service is not running (may have been killed)" : "网关服务没有在运行（可能被系统后台清理）");
+                rows.add(I18n.t("网关服务没有在运行（可能被系统后台清理）"));
             } else if (GatewayService.isStarting()) {
-                rows.add(I18n.isEnglish() ? "Gateway is still starting" : "网关服务还在启动中");
+                rows.add(I18n.t("网关服务还在启动中"));
             } else if (!GatewayService.isReady()) {
-                rows.add(I18n.isEnglish() ? "Gateway process is running but not ready" : "网关进程在运行，但还没有就绪");
+                rows.add(I18n.t("网关进程在运行，但还没有就绪"));
             }
             if (!GatewayService.portOpen(host, port)) {
-                rows.add(I18n.isEnglish() ? "Web port " + port + " is not open" : "网页端口 " + port + " 没有打开");
+                rows.add(I18n.format("网页端口 %s 没有打开", port));
             } else {
                 int st = GatewayService.gatewayHttpState(MainActivity.this, port, 0L);
                 if (st == GatewayService.GW_PROBE_BAD_KEY) {
-                    rows.add(I18n.isEnglish() ? "Web page auth failed (access key mismatch)" : "网页认证没有通过（访问密钥不一致）");
+                    rows.add(I18n.t("网页认证没有通过（访问密钥不一致）"));
                 } else if (st != GatewayService.GW_PROBE_OK) {
                     String why = GatewayService.lastProbeWhy();
-                    rows.add((I18n.isEnglish() ? "Web port responds but is not healthy: " : "网页端口有响应但异常：")
-                            + (why == null || why.isEmpty() ? "HTTP probe failed" : why));
+                    rows.add(I18n.format("网页端口有响应但异常：%s",
+                            why == null || why.isEmpty() ? "HTTP probe failed" : why));
                 }
             }
             String boot = bootSummary();
             if (!boot.isEmpty()) rows.add(boot);
-            if (!pf) rows.add(I18n.isEnglish() ? "Page script has not finished loading (no onPageFinished)" : "页面脚本还没有加载完（WebView 还没回调 onPageFinished）");
-            else rows.add((I18n.isEnglish() ? "Page returned but the first screen stayed blank" : "页面已经返回，但首屏内容没有出现")
-                    + (prog >= 0 ? (I18n.isEnglish() ? " (progress " + prog + "%)" : "（加载进度 " + prog + "%）") : ""));
-            if (rows.isEmpty()) rows.add(I18n.isEnglish() ? "No obvious fault signal found; the phone may just be slow." : "没有发现明确的故障信号，可能是手机比较卡或加载较慢。");
+            if (!pf) rows.add(I18n.t("页面脚本还没有加载完（WebView 还没回调 onPageFinished）"));
+            else rows.add(I18n.t("页面已经返回，但首屏内容没有出现")
+                    + (prog >= 0 ? I18n.format("（加载进度 %d%%）", prog) : ""));
+            if (rows.isEmpty()) rows.add(I18n.t("没有发现明确的故障信号，可能是手机比较卡或加载较慢。"));
             for (String r : rows) sb.append("· ").append(r).append("\n");
-            sb.append("\n").append(I18n.isEnglish()
-                    ? "You can tap Retry, or restart the app and try again."
-                    : "您可以点击重试，或重启软件后再重新进入。");
+            sb.append("\n").append(I18n.t("您可以点击重试，或重启软件后再重新进入。"));
             final String out = sb.toString();
             GatewayService.appendLog("[load-timeout] " + out.replace('\n', ' '));
             AppTrace.add("ui", "load timeout: "

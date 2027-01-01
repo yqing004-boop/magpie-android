@@ -350,20 +350,20 @@ final class NativePageUsage extends NativePage {
 
         StringBuilder tail = new StringBuilder();
         if (errors > 0) {
-            tail.append(errors).append(" 次失败");
+            tail.append(I18n.format("%d 次失败", errors));
         }
         if (retried > 0) {
             if (tail.length() > 0) {
                 tail.append(" · ");
             }
-            tail.append(retried).append(" 次重试成功");
+            tail.append(I18n.format("%d 次重试成功", retried));
         }
         long unknownCalls = NativeData.num(usage, "cache_unknown_calls");
         if (unknownCalls > 0) {
             if (tail.length() > 0) {
                 tail.append(" · ");
             }
-            tail.append(unknownCalls).append(" 次不计缓存");
+            tail.append(I18n.format("%d 次不计缓存", unknownCalls));
         }
         if (cacheWrite > 0) {
             if (tail.length() > 0) {
@@ -410,7 +410,7 @@ final class NativePageUsage extends NativePage {
             card.addView(rankRow(m, top, i == 0));
         }
         if (models.length() > 8) {
-            TextView more = ui.text("还有 " + (models.length() - 8) + " 个模型没列出来",
+            TextView more = ui.text(I18n.format("还有 %d 个模型没列出来", models.length() - 8),
                     11, M3.ON_SURFACE_VARIANT, false);
             more.setLayoutParams(ui.matchWrap(8));
             card.addView(more);
@@ -452,7 +452,7 @@ final class NativePageUsage extends NativePage {
         track.addView(new View(host), rest);
         box.addView(track);
 
-        String sub = NativeData.count(calls) + " 次";
+        String sub = I18n.format("%s 次", NativeData.count(calls));
         if (cost > 0) {
             sub += " · " + NativeData.cost(cost);
         }
@@ -491,7 +491,7 @@ final class NativePageUsage extends NativePage {
             String nm = NativeData.str(a, "name", NativeData.pretty(id));
             row.addView(ui.text(nm, Ui.SP_BODY, M3.ON_SURFACE, i == 0), ui.weight(1));
             long tok = NativeData.lng(a, "input") + NativeData.lng(a, "output");
-            row.addView(ui.text(NativeData.count(NativeData.num(a, "calls")) + " 次 · "
+            row.addView(ui.text(I18n.format("%s 次", NativeData.count(NativeData.num(a, "calls"))) + " · "
                     + NativeData.tokens(tok), 11.5f, M3.ON_SURFACE_VARIANT, false));
             card.addView(row);
         }

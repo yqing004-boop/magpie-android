@@ -610,17 +610,15 @@ public class StorageActivity extends I18nActivity {
         long cutB = archInfo != null ? archInfo.cutoffBytes : 0;
         final boolean[] chosen = {false};
         Dialog d0 = SheetPanel.show(this, ui, L("开启自动归档？", "Enable auto archiving?"),
-                L("保留最近 ", "Keep ") + kd + L(" 天 · 每 ", " days · every ") + interval + L(" 天自动归档一次", " days"),
+                I18n.format("保留最近 %d 天 · 每 %d 天自动归档一次", kd, interval),
                 (list, dlg) -> {
                     LinearLayout info = innerCard();
                     info.addView(ui.text(L("是否立即自动归档一次？", "Archive now?"), 12.5f, M3.ON_SURFACE, true));
                     String stateLine = cutB > 0
                             ? L("当前有约 ", "About ") + CacheCleaner.human(cutB) + L(" 的记录早于保留天数，可以立即归档。", " of records are older than retention and can be archived now.")
-                            : L("当前没有早于保留天数的旧记录，立即归档不会移动数据也不会重启网关，只把今天记为周期起点。",
-                                    "No records older than retention right now; archiving now moves nothing and won't restart the gateway, it just sets today as the cycle start.");
+                            : I18n.t("当前没有早于保留天数的旧记录，立即归档不会移动数据也不会重启网关，只把今天记为周期起点。");
                     info.addView(ui.text(stateLine, 11, M3.ON_SURFACE_VARIANT, false), ui.matchWrap(4));
-                    info.addView(ui.text(L("选「暂不归档」同样从今天开始计算间隔，", "Choosing \"Not now\" also starts the interval today, ")
-                            + interval + L(" 天后才会再次自动归档。", " days from now before the next auto archive."),
+                    info.addView(ui.text(I18n.format("选「暂不归档」同样从今天开始计算间隔，%d 天后才会再次自动归档。", interval),
                             11, M3.ON_SURFACE_VARIANT, false), ui.matchWrap(4));
                     list.addView(info, cardInSheetLp());
 

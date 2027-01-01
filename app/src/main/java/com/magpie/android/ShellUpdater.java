@@ -238,13 +238,13 @@ public final class ShellUpdater {
         long mins = Math.max(0, (System.currentTimeMillis() - at) / 60000L);
         String when;
         if (mins < 60) {
-            when = mins + " 分钟前";
+            when = I18n.format("%d 分钟前", mins);
         } else if (mins < 48 * 60) {
-            when = (mins / 60) + " 小时前";
+            when = I18n.format("%d 小时前", mins / 60);
         } else {
-            when = (mins / (24 * 60)) + " 天前";
+            when = I18n.format("%d 天前", mins / (24 * 60));
         }
-        return "上次成功检查：" + when + "，当时最新是 " + tag;
+        return I18n.format("上次成功检查：%s，当时最新是 %s", when, tag);
     }
 
     /**

@@ -771,8 +771,8 @@ final class PowerLab {
                         .setTitle(I18n.t("修改系统省电策略？"))
                         .setMessage(I18n.t("这会直接改写 MIUI 的省电策略数据库：\n\n"
                                 + DB_PATH + "\n\n"
-                                + "把 " + act.getPackageName() + " 的 bgControl 改成 noRestrict（无限制），"
-                                + "等于替你在系统设置里点了「无限制」。\n\n"
+                                + I18n.format("把 %s 的 bgControl 改成 noRestrict（无限制），等于替你在系统设置里点了「无限制」。", act.getPackageName())
+                                + "\n\n"
                                 + "改完会尝试重启 PowerKeeper 让它重读。需要 root 授权。"))
                         .setPositiveButton(I18n.t("确认修改"), (d, w) -> doFix(act, ui, statusBox))
                         .setNegativeButton(android.R.string.cancel, null)

@@ -311,6 +311,14 @@ final class I18n {
                     if (!z.startsWith(p.zh, i)) {
                         continue;
                     }
+                    // 数字开头的量词/时间短语只能从完整数字的开头匹配。
+                    // 否则「10 次调用未计价」会从个位 0 命中「0 次」，
+                    // 「11 天前」会从末位 1 命中「1 天前」。
+                    char p0 = p.zh.charAt(0);
+                    if (p0 >= '0' && p0 <= '9' && i > 0
+                            && z.charAt(i - 1) >= '0' && z.charAt(i - 1) <= '9') {
+                        continue;
+                    }
                     // 单字中文词（是/否/关/开…）只有独立成词时才替换：
                     // 否则会钻进「是否」「开启」这类词中间，翻出 “yes否” 这种残句。
                     if (p.zh.length() == 1 && isHan(p.zh.charAt(0))) {

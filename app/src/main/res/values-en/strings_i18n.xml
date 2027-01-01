@@ -9,10 +9,10 @@
     <string name="i18n_0006" formatted="false">"Pairing failed: wrong pairing code or port"</string>
     <string name="i18n_0007" formatted="false">"Paired successfully— "</string>
     <string name="i18n_0008" formatted="false">"Paired successfully, but connection failed: go back to the Wireless debugging main screen and confirm the switch is on— "</string>
-    <string name="i18n_0009" formatted="false">"or enter the port shown under “IP address and port” on that screen as the connection port, then tap “Auto-connect only” / pair again"</string>
+    <string name="i18n_0009" formatted="false">"or enter the port shown under “IP address and port” as the connection port, then tap “Auto-connect / connect by port” or pair again"</string>
     <string name="i18n_0010" formatted="false">"Pairing failed — "</string>
     <string name="i18n_0011" formatted="false">"Wireless debugging connected"</string>
-    <string name="i18n_0012" formatted="false">"Not paired yet: tap “Wireless debugging authorization” and enter the pairing code"</string>
+    <string name="i18n_0012" formatted="false">"Not paired yet. Tap “Wireless debugging permission” and enter the pairing code."</string>
     <string name="i18n_0013" formatted="false">"Auto-connect failed: confirm wireless debugging is on and paired"</string>
     <string name="i18n_0014" formatted="false">"Auto-connect failed — "</string>
     <string name="i18n_0015" formatted="false">"Enter the connection port"</string>
@@ -77,7 +77,7 @@
     <string name="i18n_0074" formatted="false">"Focused card "</string>
     <string name="i18n_0075" formatted="false">" models"</string>
     <string name="i18n_0076" formatted="false">" accounts · "</string>
-    <string name="i18n_0077" formatted="false">"Signed in: "</string>
+    <string name="i18n_0077" formatted="false">"Signed in"</string>
     <string name="i18n_0078" formatted="false">"toggle"</string>
     <string name="i18n_0079" formatted="false">"The previous toggle is still in progress; please wait"</string>
     <string name="i18n_0080" formatted="false">" disabled ("</string>
@@ -563,26 +563,26 @@
     <string name="i18n_0560" formatted="false">"); not signed by the same signer"</string>
     <string name="i18n_0561" formatted="false">", this device "</string>
     <string name="i18n_0562" formatted="false">"Verification failed — "</string>
-    <string name="i18n_0563" formatted="false">"[Auto-recoveryy] Job scheduling failed — "</string>
-    <string name="i18n_0564" formatted="false">"[Auto-recoveryy] Alarm scheduling failed — "</string>
-    <string name="i18n_0565" formatted="false">"[Auto-recoveryy] Alarm probe got no response; handing recovery to the service"</string>
-    <string name="i18n_0566" formatted="false">"[Auto-recoveryy] Failed to hand off to the service — "</string>
+    <string name="i18n_0563" formatted="false">"[Auto-recovery] Job scheduling failed — "</string>
+    <string name="i18n_0564" formatted="false">"[Auto-recovery] Alarm scheduling failed — "</string>
+    <string name="i18n_0565" formatted="false">"[Auto-recovery] Alarm probe got no response; handing recovery to the service"</string>
+    <string name="i18n_0566" formatted="false">"[Auto-recovery] Failed to hand off to the service — "</string>
     <string name="i18n_0567" formatted="false">"The gateway didn't respond and couldn't be started again — "</string>
-    <string name="i18n_0568" formatted="false">"Auto-recoveryy failed"</string>
-    <string name="i18n_0569" formatted="false">"[Auto-recoveryy] First probe timed out but the gateway is still up; not restarting"</string>
-    <string name="i18n_0570" formatted="false">"[Auto-recoveryy] Two probes in a row got no response; starting recovery"</string>
-    <string name="i18n_0571" formatted="false">"[Auto-recoveryy] Kernel process is alive but unresponsive; restarting it"</string>
-    <string name="i18n_0572" formatted="false">"[Auto-recoveryy] Kernel process is gone; starting it again"</string>
-    <string name="i18n_0573" formatted="false">"[Auto-recoveryy] Failed to start — "</string>
+    <string name="i18n_0568" formatted="false">"Auto-recovery failed"</string>
+    <string name="i18n_0569" formatted="false">"[Auto-recovery] First probe timed out but the gateway is still up; not restarting"</string>
+    <string name="i18n_0570" formatted="false">"[Auto-recovery] Two probes in a row got no response; starting recovery"</string>
+    <string name="i18n_0571" formatted="false">"[Auto-recovery] Kernel process is alive but unresponsive; restarting it"</string>
+    <string name="i18n_0572" formatted="false">"[Auto-recovery] Kernel process is gone; starting it again"</string>
+    <string name="i18n_0573" formatted="false">"[Auto-recovery] Failed to start — "</string>
     <string name="i18n_0574" formatted="false">" s)"</string>
-    <string name="i18n_0575" formatted="false">"[Auto-recoveryy] Recovered (took "</string>
-    <string name="i18n_0576" formatted="false">"[Auto-recoveryy] Still unresponsive after restart"</string>
+    <string name="i18n_0575" formatted="false">"[Auto-recovery] Recovered (took "</string>
+    <string name="i18n_0576" formatted="false">"[Auto-recovery] Still unresponsive after restart"</string>
     <string name="i18n_0577" formatted="false">"Gateway still not recovered"</string>
     <string name="i18n_0578" formatted="false">"The gateway is still unreachable after the automatic restart. You can open magpie to check its status, or restart it manually in Settings."</string>
-    <string name="i18n_0579" formatted="false">"[Auto-recoveryy] JobScheduler registered (period ~15 minutes; the system may delay it)"</string>
-    <string name="i18n_0580" formatted="false">"[Auto-recoveryy] JobScheduler registration failed, result="</string>
-    <string name="i18n_0581" formatted="false">"[Auto-recoveryy] Alarm scheduled for next time (~15 minutes; the system may still batch or delay it)"</string>
-    <string name="i18n_0582" formatted="false">"[Auto-recoveryy] Alarm scheduling failed — "</string>
+    <string name="i18n_0579" formatted="false">"[Auto-recovery] JobScheduler registered (period ~15 minutes; the system may delay it)"</string>
+    <string name="i18n_0580" formatted="false">"[Auto-recovery] JobScheduler registration failed, result="</string>
+    <string name="i18n_0581" formatted="false">"[Auto-recovery] Alarm scheduled for next time (~15 minutes; the system may still batch or delay it)"</string>
+    <string name="i18n_0582" formatted="false">"[Auto-recovery] Alarm scheduling failed — "</string>
     <string name="i18n_0583" formatted="false">"Registered"</string>
     <string name="i18n_0584" formatted="false">"Not registered"</string>
     <string name="i18n_0585" formatted="false">"Query failed"</string>
@@ -1041,7 +1041,7 @@
     <string name="i18n_1038" formatted="false">"\n—— Running state ——\n"</string>
     <string name="i18n_1039" formatted="false">"Last exit clean: "</string>
     <string name="i18n_1040" formatted="false">"No (abnormal exit; possibly reclaimed by the system, a crash, or a force stop — this flag alone cannot confirm the cause)"</string>
-    <string name="i18n_1041" formatted="false">"Auto-recoveryy schedule: "</string>
+    <string name="i18n_1041" formatted="false">"Auto-recovery schedule: "</string>
     <string name="i18n_1042" formatted="false">"Current process memory: "</string>
     <string name="i18n_1043" formatted="false">"Memory when last backgrounded: "</string>
     <string name="i18n_1044" formatted="false">"Battery optimization exempt: "</string>
@@ -1499,7 +1499,7 @@
     <string name="i18n_1496" formatted="false">"Running"</string>
     <string name="i18n_1497" formatted="false">"Accessibility channel: "</string>
     <string name="i18n_1498" formatted="false">"Not connected"</string>
-    <string name="i18n_1499" formatted="false">"Off"</string>
+    <string name="i18n_1499" formatted="false">"Not running"</string>
     <string name="i18n_1500" formatted="false">"Standalone watchdog: "</string>
     <string name="i18n_1501" formatted="false">" s ago · "</string>
     <string name="i18n_1502" formatted="false">"Last probe: "</string>
@@ -1670,7 +1670,7 @@
     <string name="i18n_1667" formatted="false">"  http://&lt;device IP&gt;: "</string>
     <string name="i18n_1668" formatted="false">"Data directory  "</string>
     <string name="i18n_1669" formatted="false">"Binary    "</string>
-    <string name="i18n_1670" formatted="false">"(not yet released)"</string>
+    <string name="i18n_1670" formatted="false">" (not yet extracted)"</string>
     <string name="i18n_1671" formatted="false">"Log      "</string>
     <string name="i18n_1672" formatted="false">"Startup error  "</string>
     <string name="i18n_1673" formatted="false">"Exit code    "</string>
@@ -1721,8 +1721,8 @@
     <string name="i18n_1718" formatted="false">"Export the configuration as an archive to the phone or restore from zip; plugin bodies and caches are excluded"</string>
     <string name="i18n_1719" formatted="false">"Turn on if the console page won't open"</string>
     <string name="i18n_1720" formatted="false">"Check for a new app version (APK) and download it directly"</string>
-    <string name="i18n_1721" formatted="false">"Update the Magpie core without reinstalling the app."</string>
-    <string name="i18n_1722" formatted="false">"Choose update channels and sources for the Magpie core and the app separately."</string>
+    <string name="i18n_1721" formatted="false">"Check for Magpie kernel updates. No app reinstall is needed."</string>
+    <string name="i18n_1722" formatted="false">"Set stable or test channels and update sources separately for the Magpie kernel and the app."</string>
     <string name="i18n_1723" formatted="false">"Port, LAN access, background release, and launch at boot"</string>
     <string name="i18n_1724" formatted="false">"Official repository, port author, and license"</string>
     <string name="i18n_1725" formatted="false">"Quick tour: long-press the icon to customize the top bar, open the console"</string>
@@ -2035,7 +2035,7 @@
     <string name="i18n_2032" formatted="false">"Connection failed (gateway may not be running)"</string>
     <string name="i18n_2033" formatted="false">"万"</string>
     <string name="i18n_2034" formatted="false">"亿"</string>
-    <string name="i18n_2035" formatted="false">"&lt;1 min"</string>
+    <string name="i18n_2035" formatted="false">"in under 1 min"</string>
     <string name="i18n_2036" formatted="false">" min"</string>
     <string name="i18n_2037" formatted="false">" h"</string>
     <string name="i18n_2038" formatted="false">"m"</string>
@@ -2276,7 +2276,7 @@
     <string name="i18n_2273" formatted="false">"This account wasn't found in the provider list; check the web UI first"</string>
     <string name="i18n_2274" formatted="false">"Disabled; the gateway no longer sends requests to it"</string>
     <string name="i18n_2275" formatted="false">" keys; refusing to guess"</string>
-    <string name="i18n_2276" formatted="false">"Last 4 digits matched "</string>
+    <string name="i18n_2276" formatted="false">"Last 4 characters matched "</string>
     <string name="i18n_2277" formatted="false">"Reloaded; redrawing…"</string>
     <string name="i18n_2278" formatted="false">"No accounts yet"</string>
     <string name="i18n_2279" formatted="false">"magpie accounts are \"login states\": once clients like Codex or Claude Code have signed in, "</string>
@@ -2391,7 +2391,7 @@
     <string name="i18n_2388" formatted="false">"24 hours"</string>
     <string name="i18n_2389" formatted="false">"No failures"</string>
     <string name="i18n_2390" formatted="false">" failures · success "</string>
-    <string name="i18n_2391" formatted="false">" retries before succeeding"</string>
+    <string name="i18n_2391" formatted="false">" requests succeeded after a retry"</string>
     <string name="i18n_2392" formatted="false">" canceled"</string>
     <string name="i18n_2393" formatted="false">" unpriced calls"</string>
     <string name="i18n_2394" formatted="false">" requests not counted: their providers don't report cache"</string>
@@ -2408,7 +2408,7 @@
     <string name="i18n_2405" formatted="false">" not counted"</string>
     <string name="i18n_2406" formatted="false">" failures"</string>
     <string name="i18n_2407" formatted="false">" · success "</string>
-    <string name="i18n_2408" formatted="false">" retries succeeded"</string>
+    <string name="i18n_2408" formatted="false">" requests succeeded after a retry"</string>
     <string name="i18n_2409" formatted="false">"Input "</string>
     <string name="i18n_2410" formatted="false">" · Output "</string>
     <string name="i18n_2411" formatted="false">" · Cache "</string>
@@ -2936,12 +2936,12 @@
     <string name="i18n_2933" formatted="false">" s since last heartbeat"</string>
     <string name="i18n_2934" formatted="false">"Not running"</string>
     <string name="i18n_2935" formatted="false">"\nBackground policy: "</string>
-    <string name="i18n_2936" formatted="false">"Applied (turn off to revoke)"</string>
+    <string name="i18n_2936" formatted="false">"Applied (use “Turn off and undo” to revoke)"</string>
     <string name="i18n_2937" formatted="false">"Not applied"</string>
     <string name="i18n_2938" formatted="false">"\nRecent log: "</string>
     <string name="i18n_2939" formatted="false">"\nWatchdog script: skipped (not authorized)"</string>
     <string name="i18n_2940" formatted="false">"Watchdog script: started"</string>
-    <string name="i18n_2941" formatted="false">"Stop marker written (the privileged backend isn't connected, so the stop command can't be sent; the guard script will no longer launch the gateway, but system policies aren't revoked yet; connect the privileged backend, then tap Off again to revoke)"</string>
+    <string name="i18n_2941" formatted="false">"Stop marker written (the privileged backend isn't connected, so the stop command can't be sent; the watchdog script will no longer launch the gateway, but system policies aren't revoked yet; connect the privileged backend, then use “Turn off and undo” again to revoke)"</string>
     <string name="i18n_2942" formatted="false">"Stop guard script"</string>
     <string name="i18n_2943" formatted="false">"Watchdog script: privileged backend unavailable"</string>
     <string name="i18n_2944" formatted="false">"Watchdog script: not authorized"</string>
@@ -3785,7 +3785,7 @@
     <string name="i18n_3782" formatted="false">"• alert / confirm dialogs in the Console web page now use the app's unified style (white background + hairline border + large radius) instead of system default square white boxes"</string>
     <string name="i18n_3783" formatted="false">"• Keep-alive renewal: one account failing to refresh no longer affects the others. Previously \"any failure abandons the whole batch and writes nothing back\", but accounts that had already refreshed had new tokens issued server-side (old ones invalidated), so not writing back caused more logouts. Now failed ones are skipped and successful ones written back; before writing, the file is re-read and merged to avoid overwriting what the kernel just wrote"</string>
     <string name="i18n_3784" formatted="false">"• Check-in records: manual and auto tasks writing at the same time used to overwrite each other; writes are now serialized, and only the last 3 days of records are kept so data no longer piles up"</string>
-    <string name="i18n_3785" formatted="false">"• Auto check-in switch on the account page: when the gateway is unreachable the switch bounced back and forth and kept showing messages. Fixed (a failed rollback no longer triggers a request)"</string>
+    <string name="i18n_3785" formatted="false">"• Auto check-in switch on the Accounts page: when the gateway was unreachable the switch bounced back and forth and kept showing alerts. Fixed: reverting the switch after a failed request no longer sends another request."</string>
     <string name="i18n_3786" formatted="false">"• The floating ball dropped its white circular background: now just a magpie with transparent surroundings (color follows the theme, automatically lighter on dark wallpapers)"</string>
     <string name="i18n_3787" formatted="false">"• The launcher icon also dropped the cream square, leaving only the magpie itself with transparent surroundings"</string>
     <string name="i18n_3788" formatted="false">"Top bar"</string>
@@ -4205,8 +4205,8 @@
     <string name="i18n_4202" formatted="false">"Archive now?"</string>
     <string name="i18n_4203" formatted="false">"About "</string>
     <string name="i18n_4204" formatted="false">" of records are older than retention and can be archived now."</string>
-    <string name="i18n_4205" formatted="false">"No records older than retention right now; archiving now moves nothing and won't restart the gateway, it just sets today as the cycle start."</string>
-    <string name="i18n_4206" formatted="false">"Choosing \"Not now\" also starts the interval today, "</string>
+    <string name="i18n_4205" formatted="false">"No records are older than the retention period. Archiving now won’t move any data or restart the gateway. It will just start the cycle today."</string>
+    <string name="i18n_4206" formatted="false">"Choosing “Not now” also starts the interval today, "</string>
     <string name="i18n_4207" formatted="false">" days from now before the next auto archive."</string>
     <string name="i18n_4208" formatted="false">"Last auto archive"</string>
     <string name="i18n_4209" formatted="false">"Next auto archive"</string>
@@ -4360,8 +4360,8 @@
     <string name="i18n_4357" formatted="false">"Quota used up"</string>
     <string name="i18n_4358" formatted="false">"Cheapest first"</string>
     <string name="i18n_4359" formatted="false">"Cheapest first: prefers the model with the lowest price per million tokens right now."</string>
-    <string name="i18n_4360" formatted="false">"Least used first"</string>
-    <string name="i18n_4361" formatted="false">"Least used first: accounts with the most remaining allowance go first (keys sorted by recently sent tokens)."</string>
+    <string name="i18n_4360" formatted="false">"Most remaining quota first"</string>
+    <string name="i18n_4361" formatted="false">"Most remaining quota first: accounts with the most remaining quota come first. Keys are ranked by the number of tokens sent recently."</string>
     <string name="i18n_4362" formatted="false">"Free first"</string>
     <string name="i18n_4363" formatted="false">"Free first: prefers free models that spend no subscription quota or credits, using paid models only when free ones cannot answer."</string>
     <string name="i18n_4364" formatted="false">"Free quota by expiry"</string>
@@ -4464,7 +4464,7 @@
     <string name="i18n_4461" formatted="false">"Not eligible"</string>
     <string name="i18n_4462" formatted="false">"Not available"</string>
     <string name="i18n_4463" formatted="false">"• Further fixed Russian Overview cards: shorter live-output title and status, concurrency on its own row, and first-token timing moved below the output-speed title so it cannot squeeze the icon; Russian layout only"</string>
-    <string name="i18n_4464" formatted="false">"• Russian UI audit fixes: 10-thousand/million number formatting, English fallbacks, filter labels, chart axis padding, and routing/check-in terms; display logic changes only for Russian"</string>
+    <string name="i18n_4464" formatted="false">"• Russian-only display changes: fixed number formatting for units of 10,000 and 100 million, English fallbacks, filter labels, chart axis padding, and routing/check-in terminology."</string>
     <string name="i18n_4465" formatted="false">"Import a plugin via GitHub link or a local file"</string>
     <string name="i18n_4466" formatted="false">"Choose how to import. The connected Magpie performs the install; works in dashboard mode too."</string>
     <string name="i18n_4467" formatted="false">"Import via GitHub link"</string>
@@ -4484,7 +4484,7 @@
     <string name="i18n_4481" formatted="false">"Could not reload the plugin list: "</string>
     <string name="i18n_4482" formatted="false">"Plugin installed but failed to load: "</string>
     <string name="i18n_4483" formatted="false">"Magpie reported success, but the imported plugin is missing from the list."</string>
-    <string name="i18n_4484" formatted="false">"The security check is still pending. The plugin was not installed."</string>
+    <string name="i18n_4484" formatted="false">"The plugin still failed the security check and was not installed."</string>
     <string name="i18n_4485" formatted="false">"Unchecked models are not exposed to agents"</string>
     <string name="i18n_4486" formatted="false">"• Revamped Routes page: live requests appear as cards with time, agent, status, requested/actual model, provider/account, input/output/cache hit, cost, latency/time-to-first-token/speed and protocol badges; also shows quota progress, per-conversation context windows, errors and recovery countdown"</string>
     <string name="i18n_4487" formatted="false">"• Live cards support Timeline / Ice Blue / Aurora effects and adapt to Instrument / Ink / Daylight themes; nodes show provider icons, models and reasoning effort"</string>
@@ -4646,4 +4646,95 @@
     <string name="i18n_4643" formatted="false">"Console · Settings · About"</string>
     <string name="i18n_4644" formatted="false">"Jump straight to the plugins page"</string>
     <string name="i18n_4645" formatted="false">"Leave console"</string>
+    <string name="i18n_4646" formatted="false">"in %d min"</string>
+    <string name="i18n_4647" formatted="false">"in %d h"</string>
+    <string name="i18n_4648" formatted="false">"in %1$dh %2$dm"</string>
+    <string name="i18n_4649" formatted="false">"in about %d d"</string>
+    <string name="i18n_4650" formatted="false">"Resets %s"</string>
+    <string name="i18n_4651" formatted="false">"Quota expires %s"</string>
+    <string name="i18n_4652" formatted="false">"Quota expired"</string>
+    <string name="i18n_4653" formatted="false">"Back in %s"</string>
+    <string name="i18n_4654" formatted="false">"Resumed"</string>
+    <string name="i18n_4655" formatted="false">"left "</string>
+    <string name="i18n_4656" formatted="false">"%d sec"</string>
+    <string name="i18n_4657" formatted="false">"%d min"</string>
+    <string name="i18n_4658" formatted="false">"%1$dh %2$dm"</string>
+    <string name="i18n_4659" formatted="false">"Avg. first-token time %s · timing samples: %d"</string>
+    <string name="i18n_4660" formatted="false">"Failed requests: %1$d · Success: %2$s"</string>
+    <string name="i18n_4661" formatted="false">"Requests succeeded after a retry: %d"</string>
+    <string name="i18n_4662" formatted="false">"Canceled requests: %d"</string>
+    <string name="i18n_4663" formatted="false">"Unpriced requests: %d"</string>
+    <string name="i18n_4664" formatted="false">"Timing samples: %d"</string>
+    <string name="i18n_4665" formatted="false">"Requests not counted: %d"</string>
+    <string name="i18n_4666" formatted="false">"Saved requests: %s"</string>
+    <string name="i18n_4667" formatted="false">"Requests succeeded after a retry: %d"</string>
+    <string name="i18n_4668" formatted="false">"Failed requests: %d"</string>
+    <string name="i18n_4669" formatted="false">"Requests without cache data: %d"</string>
+    <string name="i18n_4670" formatted="false">"Requests not counted (provider does not report cache): %d"</string>
+    <string name="i18n_4671" formatted="false">"Calls: %s"</string>
+    <string name="i18n_4672" formatted="false">"More models not listed: %d"</string>
+    <string name="i18n_4673" formatted="false">"Accounts individually disabled: %d"</string>
+    <string name="i18n_4674" formatted="false">"Manual resets available: %d"</string>
+    <string name="i18n_4675" formatted="false">" (expires %s)"</string>
+    <string name="i18n_4676" formatted="false">" · Token/currency quotas not counted for %d accounts"</string>
+    <string name="i18n_4677" formatted="false">"Accounts: %d"</string>
+    <string name="i18n_4678" formatted="false">" · Quota unavailable: %d"</string>
+    <string name="i18n_4679" formatted="false">"Signed in accounts: %1$d · Models: %2$d"</string>
+    <string name="i18n_4680" formatted="false">"Accounts: %d · Loading quota…"</string>
+    <string name="i18n_4681" formatted="false">"Accounts: %d · Quota unavailable"</string>
+    <string name="i18n_4682" formatted="false">" · Models: %d"</string>
+    <string name="i18n_4683" formatted="false">"Signed in accounts: %d"</string>
+    <string name="i18n_4684" formatted="false">"Scroll down to load more (%d left)"</string>
+    <string name="i18n_4685" formatted="false">"Fetched %d models; select the ones to use (or use the vendor list if none are selected)."</string>
+    <string name="i18n_4686" formatted="false">"Plugin updates: %d — "</string>
+    <string name="i18n_4687" formatted="false">"Security warnings: %d"</string>
+    <string name="i18n_4688" formatted="false">"Plugin updates available: %d"</string>
+    <string name="i18n_4689" formatted="false">"Canceled. Unconfirmed security warnings: %d"</string>
+    <string name="i18n_4690" formatted="false">"Retention period (days): %d · Auto-archive interval (days): %d"</string>
+    <string name="i18n_4691" formatted="false">"Choosing “Not now” also starts the interval today. The next automatic archive will run in %d days."</string>
+    <string name="i18n_4692" formatted="false">"Average output speed"</string>
+    <string name="i18n_4693" formatted="false">"Typical output speed"</string>
+    <string name="i18n_4694" formatted="false">"More accounts: %d ›"</string>
+    <string name="i18n_4695" formatted="false">"Cleanup not started: the gateway could not be stopped safely."</string>
+    <string name="i18n_4696" formatted="false">"%s is unavailable on this system (Android has no local inference component for it). Switch to AstrLink Guard below to use it."</string>
+    <string name="i18n_4697" formatted="false">"⏳ Testing %s with an end-to-end request…"</string>
+    <string name="i18n_4698" formatted="false">"Sets bgControl for %s to noRestrict. This is equivalent to selecting “Unlimited” in system settings."</string>
+    <string name="i18n_4699" formatted="false">"Web port %s is used by another app (uid %s). The access key was not sent to protect it. Close that app, then tap Retry."</string>
+    <string name="i18n_4700" formatted="false">"Maintenance in progress"</string>
+    <string name="i18n_4701" formatted="false">"Please wait, then tap Retry."</string>
+    <string name="i18n_4702" formatted="false">"Console is not ready"</string>
+    <string name="i18n_4703" formatted="false">"No web port was detected."</string>
+    <string name="i18n_4704" formatted="false">"The web port was reachable earlier, but has now closed."</string>
+    <string name="i18n_4705" formatted="false">"The time limit was reached before a usable web response."</string>
+    <string name="i18n_4706" formatted="false">"The page authentication check did not pass."</string>
+    <string name="i18n_4707" formatted="false">"The page failed to load."</string>
+    <string name="i18n_4708" formatted="false">"The web port was reachable, but full verification did not pass."</string>
+    <string name="i18n_4709" formatted="false">"This check ended (attempts: %1$d, time: %2$.1f s)."</string>
+    <string name="i18n_4710" formatted="false">"Tap Retry to check again."</string>
+    <string name="i18n_4711" formatted="false">"Console load timed out"</string>
+    <string name="i18n_4712" formatted="false">"Checking what went wrong…"</string>
+    <string name="i18n_4713" formatted="false">"Problems detected:"</string>
+    <string name="i18n_4714" formatted="false">" (%s)"</string>
+    <string name="i18n_4715" formatted="false">"Web port %s is used by another app%s"</string>
+    <string name="i18n_4716" formatted="false">"Gateway service is not running (may have been killed)"</string>
+    <string name="i18n_4717" formatted="false">"Gateway is still starting"</string>
+    <string name="i18n_4718" formatted="false">"Gateway process is running but not ready"</string>
+    <string name="i18n_4719" formatted="false">"Web port %s is not open"</string>
+    <string name="i18n_4720" formatted="false">"Web page auth failed (access key mismatch)"</string>
+    <string name="i18n_4721" formatted="false">"Web port responds but is not healthy: %s"</string>
+    <string name="i18n_4722" formatted="false">"Page script has not finished loading (no onPageFinished)"</string>
+    <string name="i18n_4723" formatted="false">"Page returned but the first screen stayed blank"</string>
+    <string name="i18n_4724" formatted="false">" (loading %d%%)"</string>
+    <string name="i18n_4725" formatted="false">"No obvious fault signal found; the phone may just be slow."</string>
+    <string name="i18n_4726" formatted="false">"You can tap Retry, or restart the app and try again."</string>
+    <string name="i18n_4727" formatted="false">"Total: %1$d · Showing latest: %2$d"</string>
+    <string name="i18n_4728" formatted="false">"Matched: %d"</string>
+    <string name="i18n_4729" formatted="false">"More candidate accounts: %d"</string>
+    <string name="i18n_4730" formatted="false">"More accounts: %d; view them in Full mode or the console"</string>
+    <string name="i18n_4731" formatted="false">"Import"</string>
+    <string name="i18n_4732" formatted="false">"Resumes %s"</string>
+    <string name="i18n_4733" formatted="false">"%d min ago"</string>
+    <string name="i18n_4734" formatted="false">"%d h ago"</string>
+    <string name="i18n_4735" formatted="false">"%d d ago"</string>
+    <string name="i18n_4736" formatted="false">"Last successful check: %s; latest was %s"</string>
 </resources>

@@ -159,10 +159,7 @@ final class MinimalQuota {
         if (u == null || u.isEmpty()) {
             return "";
         }
-        if (u.startsWith("约 ") || u.contains("后")) {
-            return I18n.t(u) + I18n.t("重置");
-        }
-        return I18n.t("已重置");
+        return NativeData.resetText(u);
     }
 
     /** 点额度行：极简风格明细弹窗（主窗口 + 进度条 + 明确的「知道了」按钮）。 */

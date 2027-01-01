@@ -403,12 +403,12 @@ final class PolishedViews {
         double median = NativePageOverview.medianSpeed(usage);
         String rightText;
         if (timed > 0) {
-            rightText = "首字平均 " + NativeData.ms(ttftMs / Math.max(1, timed))
-                    + " · " + timed + " 次计时";
+            rightText = I18n.format("首字平均 %s · %d 次计时",
+                    NativeData.ms(ttftMs / Math.max(1, timed)), timed);
         } else if (decodeN > 0) {
-            rightText = decodeN + " 次计时";
+            rightText = I18n.format("%d 次计时", decodeN);
         } else {
-            rightText = "没有计时数据";
+            rightText = I18n.t("没有计时数据");
         }
         return speedCardInner(ui, actual, median, rightText, true);
     }
@@ -444,7 +444,7 @@ final class PolishedViews {
         row.setLayoutParams(lp);
 
         LinearLayout left = inset(ui);
-        left.addView(ui.text(I18n.isEnglish() ? "Average output speed" : "平均输出速度",
+        left.addView(ui.text(I18n.t("平均输出速度"),
                 11.5f, M3.ON_SURFACE_VARIANT, false));
         left.addView(speedNum(ui, actual, M3.ON_SURFACE), ui.matchWrap(4));
         LinearLayout.LayoutParams llp = lpW(1f);
@@ -452,7 +452,7 @@ final class PolishedViews {
         row.addView(left, llp);
 
         LinearLayout right = insetBg(ui, ui.col(M3.SECONDARY_CONTAINER));
-        right.addView(ui.text(I18n.isEnglish() ? "Typical output speed" : "典型输出速度",
+        right.addView(ui.text(I18n.t("典型输出速度"),
                 11.5f, M3.ON_PRIMARY_CONTAINER, false));
         right.addView(speedNum(ui, median, M3.PRIMARY), ui.matchWrap(4));
         LinearLayout.LayoutParams rlp = lpW(1f);
@@ -756,7 +756,7 @@ final class PolishedViews {
         foot.setLayoutParams(ui.matchWrap(11));
         StringBuilder sb = new StringBuilder();
         if (errors > 0) {
-            sb.append(errors).append(" 次失败");
+            sb.append(I18n.format("%d 次失败", errors));
         }
         if (retried > 0) {
             if (sb.length() > 0) {
@@ -823,13 +823,14 @@ final class PolishedViews {
 
             box.addView(bar(ui, (double) tokens / top, M3.PRIMARY));
             ((ViewGroup.MarginLayoutParams) box.getChildAt(box.getChildCount() - 1).getLayoutParams()).topMargin = ui.dp(6);
-            TextView sub = ui.text(NativeData.count(calls) + " 次" + (cost > 0 ? " · " + NativeData.cost(cost) : ""),
+            TextView sub = ui.text(I18n.format("%s 次", NativeData.count(calls))
+                    + (cost > 0 ? " · " + NativeData.cost(cost) : ""),
                     11f, M3.ON_SURFACE_VARIANT, false);
             box.addView(sub, ui.matchWrap(4));
             card.addView(box, ui.matchWrap(i == 0 ? 10 : 8));
         }
         if (models.length() > 8) {
-            card.addView(ui.text("还有 " + (models.length() - 8) + " 个模型没列出来",
+            card.addView(ui.text(I18n.format("还有 %d 个模型没列出来", models.length() - 8),
                     11, M3.ON_SURFACE_VARIANT, false), ui.matchWrap(10));
         }
         return card;
@@ -921,9 +922,9 @@ final class PolishedViews {
             }
             if (clean.contains("另有")) {
                 String moreTxt = "展开全部 ›";
-                java.util.regex.Matcher mch = java.util.regex.Pattern.compile("另有\\s*(\\d+)\\s*家").matcher(clean);
+                java.util.regex.Matcher mch = java.util.regex.Pattern.compile("另有\\s*(\\d+)\\s*(?:家|个账号)").matcher(clean);
                 if (mch.find()) {
-                    moreTxt = "另有 " + mch.group(1) + " 家 ›";
+                    moreTxt = I18n.format("另有 %d 个账号 ›", Integer.parseInt(mch.group(1)));
                 }
                 TextView more = ui.text(moreTxt, 11f, M3.ON_PRIMARY_CONTAINER, true);
                 more.setSingleLine(true);
@@ -1045,7 +1046,12 @@ final class PolishedViews {
                                     continue;
                                 }
                                 if (v.contains("另有")) {
-                                    otherNote = v;
+                                    java.util.regex.Matcher om =
+                                            java.util.regex.Pattern.compile("另有\\s*(\\d+)\\s*(?:家|个账号)").matcher(v);
+                                    otherNote = om.find()
+                                            ? I18n.format(" · 另有 %d 个账号的令牌或货币额度未计入",
+                                                    Integer.parseInt(om.group(1))).trim()
+                                            : I18n.t(v);
                                     continue;
                                 }
                                 String name;

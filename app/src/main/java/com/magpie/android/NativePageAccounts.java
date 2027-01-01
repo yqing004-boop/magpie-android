@@ -780,7 +780,7 @@ final class NativePageAccounts extends NativePage {
                                     ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
 
                             if (offN > 0) {
-                                TextView offTip = ui.text(offN + " 个账号已单独关闭",
+                                TextView offTip = ui.text(I18n.format("%d 个账号已单独关闭", offN),
                                         10.5f, M3.TERTIARY, false);
                                 LinearLayout.LayoutParams olp = ui.matchWrap(0);
                                 olp.bottomMargin = ui.dp(4);
@@ -2419,10 +2419,10 @@ final class NativePageAccounts extends NativePage {
             int left = NativeData.num(resets, "count");
             if (left > 0) {
                 String untilR = NativeData.str(resets, "until", "");
-                String line = "还有 " + left + " 次手动重置可用";
+                String line = I18n.format("还有 %d 次手动重置可用", left);
                 String u2 = NativeData.until(untilR);
                 if (!u2.isEmpty()) {
-                    line += "（" + u2 + "过期）";
+                    line += I18n.format("（%s过期）", u2);
                 }
                 TextView t = ui.text(line, Ui.SP_TINY, M3.ON_TERTIARY_CONTAINER, false);
                 t.setBackground(ui.round(ui.col(M3.TERTIARY_CONTAINER), 10));
@@ -2712,7 +2712,7 @@ final class NativePageAccounts extends NativePage {
         StringBuilder sub = new StringBuilder();
         String u = NativeData.until(reset);
         if (!u.isEmpty()) {
-            sub.append(u).append("重置");
+            sub.append(NativeData.resetText(u));
         }
         if (!runsOut.isEmpty()) {
             String ru = NativeData.until(runsOut);
@@ -2720,7 +2720,7 @@ final class NativePageAccounts extends NativePage {
                 if (sub.length() > 0) {
                     sub.append(" · ");
                 }
-                sub.append("额度 ").append(ru).append("过期");
+                sub.append(NativeData.expireText(ru));
             }
         }
         if (sub.length() > 0) {

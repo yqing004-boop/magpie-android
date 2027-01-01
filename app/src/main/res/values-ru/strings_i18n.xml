@@ -9,7 +9,7 @@
     <string name="i18n_0006" formatted="false">"Сопряжение не удалось: неверный код или порт"</string>
     <string name="i18n_0007" formatted="false">"Сопряжение выполнено, "</string>
     <string name="i18n_0008" formatted="false">"Сопряжение выполнено, но подключиться не удалось: вернитесь на главный экран беспроводной отладки и убедитесь, что переключатель включён, "</string>
-    <string name="i18n_0009" formatted="false">"или впишите порт из «IP-адрес и порт» на том экране в поле порта подключения и нажмите «Только автоподключение» / выполните сопряжение заново"</string>
+    <string name="i18n_0009" formatted="false">"или впишите порт из «IP-адрес и порт» на том экране в поле порта подключения и нажмите «Автоподключение / по порту» или выполните сопряжение заново"</string>
     <string name="i18n_0010" formatted="false">"Сопряжение не удалось: "</string>
     <string name="i18n_0011" formatted="false">"Беспроводная отладка подключена"</string>
     <string name="i18n_0012" formatted="false">"Сопряжения ещё нет: нажмите «Разрешение беспроводной отладки» и введите код"</string>
@@ -77,7 +77,7 @@
     <string name="i18n_0074" formatted="false">"Карточка в фокусе "</string>
     <string name="i18n_0075" formatted="false">" моделей"</string>
     <string name="i18n_0076" formatted="false">" аккаунтов · "</string>
-    <string name="i18n_0077" formatted="false">"Вход выполнен: "</string>
+    <string name="i18n_0077" formatted="false">"Вход выполнен"</string>
     <string name="i18n_0078" formatted="false">"Переключатель вкл/выкл"</string>
     <string name="i18n_0079" formatted="false">"Предыдущее переключение ещё не завершено, подождите"</string>
     <string name="i18n_0080" formatted="false">" отключён, осталось "</string>
@@ -738,7 +738,7 @@
     <string name="i18n_0735" formatted="false">"Записи маскирования · хранить за последние "</string>
     <string name="i18n_0736" formatted="false">"Анализ хранилища"</string>
     <string name="i18n_0737" formatted="false">"Подсчёт…"</string>
-    <string name="i18n_0738" formatted="false">"Кэш magpie никогда не очищается автоматически и на практике вырастает более чем до 350 MB."</string>
+    <string name="i18n_0738" formatted="false">"Кэш magpie никогда не очищается автоматически и на практике вырастает более чем до 350 МБ."</string>
     <string name="i18n_0739" formatted="false">"Всё перечисленное ниже можно безопасно удалить — это данные, которые можно скачать или построить заново,"</string>
     <string name="i18n_0740" formatted="false">"а конфигурация, журналы и записи использования останутся нетронутыми."</string>
     <string name="i18n_0741" formatted="false">"Текущий объём"</string>
@@ -756,7 +756,7 @@
     <string name="i18n_0753" formatted="false">"    Кэш "</string>
     <string name="i18n_0754" formatted="false">"Всего "</string>
     <string name="i18n_0755" formatted="false">" · данные "</string>
-    <string name="i18n_0756" formatted="false">"Удалить выбранное (0 элем., всего 0 B)"</string>
+    <string name="i18n_0756" formatted="false">"Удалить выбранное (0 элем., всего 0 Б)"</string>
     <string name="i18n_0757" formatted="false">"Сначала отметьте элементы для удаления"</string>
     <string name="i18n_0758" formatted="false">"Будет удалено "</string>
     <string name="i18n_0759" formatted="false">", восстановить нельзя (конфигурация аккаунтов здесь не учитывается)."</string>
@@ -1486,7 +1486,7 @@
     <string name="i18n_1483" formatted="false">"это не гарантия того, что процесс не будет убит. При остановке Shizuku или перезагрузке телефона сторожевой скрипт также останавливается, его нужно включать заново."</string>
     <string name="i18n_1484" formatted="false">"Открыть настройки"</string>
     <string name="i18n_1485" formatted="false">"Найдите у Magpie «Защиту от заморозки (специальные возможности)» и включите её"</string>
-    <string name="i18n_1486" formatted="false">"Не удалось открыть настройки спец. возможностей, откройте вручную Настройки → Специальные возможности"</string>
+    <string name="i18n_1486" formatted="false">"Не удалось открыть настройки специальных возможностей, откройте вручную Настройки → Специальные возможности"</string>
     <string name="i18n_1487" formatted="false">"Служба работает: "</string>
     <string name="i18n_1488" formatted="false">" · готово: "</string>
     <string name="i18n_1489" formatted="false">" · запуск"</string>
@@ -1497,9 +1497,9 @@
     <string name="i18n_1494" formatted="false">"Тихое аудио: "</string>
     <string name="i18n_1495" formatted="false">"Уступает место"</string>
     <string name="i18n_1496" formatted="false">"Работает"</string>
-    <string name="i18n_1497" formatted="false">"Канал спец. возможностей: "</string>
+    <string name="i18n_1497" formatted="false">"Канал специальных возможностей: "</string>
     <string name="i18n_1498" formatted="false">"Не подключено"</string>
-    <string name="i18n_1499" formatted="false">"Выкл."</string>
+    <string name="i18n_1499" formatted="false">"Не запущен"</string>
     <string name="i18n_1500" formatted="false">"Отдельный сторож: "</string>
     <string name="i18n_1501" formatted="false">" с назад · "</string>
     <string name="i18n_1502" formatted="false">"Последняя проверка: "</string>
@@ -1670,7 +1670,7 @@
     <string name="i18n_1667" formatted="false">"  http://&lt;IP устройства&gt;:"</string>
     <string name="i18n_1668" formatted="false">"Каталог данных  "</string>
     <string name="i18n_1669" formatted="false">"Бинарник    "</string>
-    <string name="i18n_1670" formatted="false">" (ещё не выпущен)"</string>
+    <string name="i18n_1670" formatted="false">" (ещё не извлечён)"</string>
     <string name="i18n_1671" formatted="false">"Лог      "</string>
     <string name="i18n_1672" formatted="false">"Ошибка запуска  "</string>
     <string name="i18n_1673" formatted="false">"Код выхода    "</string>
@@ -1788,7 +1788,7 @@
     <string name="i18n_1785" formatted="false">"Спасибо за поддержку порта и его обновлений"</string>
     <string name="i18n_1786" formatted="false">"Ещё"</string>
     <string name="i18n_1787" formatted="false">"Ниже пока нет пунктов — включите их в разделе «Своя вёрстка» ниже."</string>
-    <string name="i18n_1788" formatted="false">"Порядок / видимость"</string>
+    <string name="i18n_1788" formatted="false">"Перетащите для сортировки / показать или скрыть"</string>
     <string name="i18n_1789" formatted="false">"Список"</string>
     <string name="i18n_1790" formatted="false">"Сетка"</string>
     <string name="i18n_1791" formatted="false">"Зажмите и перетащите: "</string>
@@ -2231,7 +2231,7 @@
     <string name="i18n_2228" formatted="false">"Таблица моделей обновлена, перечитываем…"</string>
     <string name="i18n_2229" formatted="false">"Не удаётся прочитать список моделей: "</string>
     <string name="i18n_2230" formatted="false">"Не удалось разобрать список моделей"</string>
-    <string name="i18n_2231" formatted="false">"Отображаемое имя / provider id / id модели · запись «всё сразу»"</string>
+    <string name="i18n_2231" formatted="false">"Отображаемое имя / provider id / id модели · шаблон id/*"</string>
     <string name="i18n_2232" formatted="false">"Поиск по имени модели / provider id / id модели…"</string>
     <string name="i18n_2233" formatted="false">"Поиск"</string>
     <string name="i18n_2234" formatted="false">"» модели"</string>
@@ -2330,7 +2330,7 @@
     <string name="i18n_2327" formatted="false">"Блокировка"</string>
     <string name="i18n_2328" formatted="false">"Локальная модель"</string>
     <string name="i18n_2329" formatted="false">"Правила"</string>
-    <string name="i18n_2330" formatted="false">"Agent: "</string>
+    <string name="i18n_2330" formatted="false">"Агент: "</string>
     <string name="i18n_2331" formatted="false">"Провайдер: "</string>
     <string name="i18n_2332" formatted="false">"Все"</string>
     <string name="i18n_2333" formatted="false">"Выбрать провайдера"</string>
@@ -2391,7 +2391,7 @@
     <string name="i18n_2388" formatted="false">"24 часа"</string>
     <string name="i18n_2389" formatted="false">"Сбоев нет"</string>
     <string name="i18n_2390" formatted="false">" сбоев · успешно "</string>
-    <string name="i18n_2391" formatted="false">" повторов до успеха"</string>
+    <string name="i18n_2391" formatted="false">" успешных запросов после повтора"</string>
     <string name="i18n_2392" formatted="false">" отменено"</string>
     <string name="i18n_2393" formatted="false">" вызовов без цены"</string>
     <string name="i18n_2394" formatted="false">" запросов не учтено: их провайдеры не считают кэш"</string>
@@ -2408,7 +2408,7 @@
     <string name="i18n_2405" formatted="false">" не учтено"</string>
     <string name="i18n_2406" formatted="false">" сбоев"</string>
     <string name="i18n_2407" formatted="false">" · успешно "</string>
-    <string name="i18n_2408" formatted="false">" успешных повторов"</string>
+    <string name="i18n_2408" formatted="false">" успешных запросов после повтора"</string>
     <string name="i18n_2409" formatted="false">"Ввод "</string>
     <string name="i18n_2410" formatted="false">" · вывод "</string>
     <string name="i18n_2411" formatted="false">" · кэш "</string>
@@ -2570,7 +2570,7 @@
     <string name="i18n_2567" formatted="false">" повторов"</string>
     <string name="i18n_2568" formatted="false">"Доля попаданий в кэш"</string>
     <string name="i18n_2569" formatted="false">"Экономия на чтении из кэша"</string>
-    <string name="i18n_2570" formatted="false">" ток/с"</string>
+    <string name="i18n_2570" formatted="false">" токен/с"</string>
     <string name="i18n_2571" formatted="false">"За этот период сбоев нет"</string>
     <string name="i18n_2572" formatted="false">"Осталось: "</string>
     <string name="i18n_2573" formatted="false">"Осталось: "</string>
@@ -2621,7 +2621,7 @@
     <string name="i18n_2618" formatted="false">"Канал защиты от заморозки через спец. возможности (без чтения экрана)"</string>
     <string name="i18n_2619" formatted="false">"Включить в настройках системы"</string>
     <string name="i18n_2620" formatted="false">"Найдите Magpie в списке и включите"</string>
-    <string name="i18n_2621" formatted="false">"Не удалось открыть настройки системы; откройте вручную: Настройки → Спец. возможности"</string>
+    <string name="i18n_2621" formatted="false">"Не удалось открыть настройки системы; откройте вручную: Настройки → Специальные возможности"</string>
     <string name="i18n_2622" formatted="false">"Канал защиты через спец. возможности выключен"</string>
     <string name="i18n_2623" formatted="false">"Нужно включить вручную в настройках системы; служба не читает экран, не отслеживает нажатия клавиш и ничего не собирает, а некоторые системы показывают постоянное уведомление."</string>
     <string name="i18n_2624" formatted="false">"Автовосстановление (эксперимент)"</string>
@@ -2936,12 +2936,12 @@
     <string name="i18n_2933" formatted="false">" с последнего сигнала"</string>
     <string name="i18n_2934" formatted="false">"Не запущен"</string>
     <string name="i18n_2935" formatted="false">"Фоновая политика: "</string>
-    <string name="i18n_2936" formatted="false">"Применено (нажмите «Выкл.», чтобы отменить)"</string>
+    <string name="i18n_2936" formatted="false">"Применено (выберите «Отключить и отменить», чтобы отменить действие)"</string>
     <string name="i18n_2937" formatted="false">"Не применено"</string>
     <string name="i18n_2938" formatted="false">"Последний журнал: "</string>
     <string name="i18n_2939" formatted="false">"Сторожевой скрипт: пропущено (нет разрешения)"</string>
     <string name="i18n_2940" formatted="false">"Сторожевой скрипт: запущен"</string>
-    <string name="i18n_2941" formatted="false">"Маркер остановки записан (привилегированный бэкенд не подключён, поэтому команду остановки отправить нельзя; сторожевой скрипт больше не будет запускать шлюз, но системные политики ещё не отменены; подключите привилегированный бэкенд, затем нажмите «Выкл.» ещё раз для отмены)"</string>
+    <string name="i18n_2941" formatted="false">"Маркер остановки записан (привилегированный бэкенд не подключён, поэтому команду остановки отправить нельзя; сторожевой скрипт больше не будет запускать шлюз, но системные политики ещё не отменены; подключите привилегированный бэкенд, затем выберите «Отключить и отменить» ещё раз для отмены)"</string>
     <string name="i18n_2942" formatted="false">"Остановить сторожевой скрипт"</string>
     <string name="i18n_2943" formatted="false">"Сторожевой скрипт: привилегированный бэкенд недоступен"</string>
     <string name="i18n_2944" formatted="false">"Сторожевой скрипт: нет авторизации"</string>
@@ -3418,7 +3418,7 @@
     <string name="i18n_3415" formatted="false">" готовы к открытию"</string>
     <string name="i18n_3416" formatted="false">"Недоступно"</string>
     <string name="i18n_3417" formatted="false">"Нажмите, чтобы открыть все"</string>
-    <string name="i18n_3418" formatted="false">" розыгрышей"</string>
+    <string name="i18n_3418" formatted="false">" (доступно попыток розыгрыша)"</string>
     <string name="i18n_3419" formatted="false">"Попыток нет"</string>
     <string name="i18n_3420" formatted="false">"Попытки можно получить за серию входов"</string>
     <string name="i18n_3421" formatted="false">"Детали уровня показываются при одном аккаунте"</string>
@@ -4205,7 +4205,7 @@
     <string name="i18n_4202" formatted="false">"Архивировать сейчас?"</string>
     <string name="i18n_4203" formatted="false">"Сейчас около "</string>
     <string name="i18n_4204" formatted="false">" записей старше срока хранения — можно архивировать сразу."</string>
-    <string name="i18n_4205" formatted="false">"Записей старше срока хранения нет; архивация сейчас ничего не перенесёт и не перезапустит шлюз, только отметит сегодня началом периода."</string>
+    <string name="i18n_4205" formatted="false">"Записей старше срока хранения нет. Архивация сейчас ничего не перенесёт и не перезапустит шлюз — только отметит сегодня началом периода."</string>
     <string name="i18n_4206" formatted="false">"При выборе «Не сейчас» интервал тоже считается с сегодняшнего дня, следующая автоархивация — через "</string>
     <string name="i18n_4207" formatted="false">" дн."</string>
     <string name="i18n_4208" formatted="false">"Последняя автоархивация"</string>
@@ -4263,11 +4263,11 @@
     <string name="i18n_4260" formatted="false">" (входит в автоочистку)"</string>
     <string name="i18n_4261" formatted="false">" (не входит в автоочистку)"</string>
     <string name="i18n_4262" formatted="false">"Копия не создана, исходные записи не удалены"</string>
-    <string name="i18n_4263" formatted="false">"Нет старых записей для очистки (0 B)"</string>
+    <string name="i18n_4263" formatted="false">"Нет старых записей для очистки (0 Б)"</string>
     <string name="i18n_4264" formatted="false">" (часть элементов сохранена: не удалось создать копию)"</string>
     <string name="i18n_4265" formatted="false">"Расположение резервных копий: "</string>
     <string name="i18n_4266" formatted="false">"; шлюз перезапущен"</string>
-    <string name="i18n_4267" formatted="false">"Очищено: 1 элемент, освобождено 2.3 MB; шлюз перезапущен"</string>
+    <string name="i18n_4267" formatted="false">"Очищено: 1 элемент, освобождено 2,3 МБ; шлюз перезапущен"</string>
     <string name="i18n_4268" formatted="false">"1 день назад"</string>
     <string name="i18n_4269" formatted="false">"2 дня назад"</string>
     <string name="i18n_4270" formatted="false">"3 дня назад"</string>
@@ -4329,7 +4329,7 @@
     <string name="i18n_4326" formatted="false">"bun/install-cache · кэш загрузки при установке и обновлении среды выполнения; после удаления при переустановке скачается заново (не участвует в автоочистке)"</string>
     <string name="i18n_4327" formatted="false">"icons · после очистки при следующем входе на страницу аккаунтов значки загрузятся заново (не участвует в автоочистке)"</string>
     <string name="i18n_4328" formatted="false">"vision-cache.jsonl · после очистки при следующем распознавании изображения всё пересчитается (не участвует в автоочистке)"</string>
-    <string name="i18n_4329" formatted="false">"Временные рабочие каталоги, оставленные плагинами при работе; показываются, только если больше 1 MB (не участвуют в автоочистке)"</string>
+    <string name="i18n_4329" formatted="false">"Временные рабочие каталоги, оставленные плагинами при работе; показываются, только если больше 1 МБ (не участвуют в автоочистке)"</string>
     <string name="i18n_4330" formatted="false">"В этой загрузке:"</string>
     <string name="i18n_4331" formatted="false">"Совет:"</string>
     <string name="i18n_4332" formatted="false">"Если в материковом Китае загрузка идёт медленно, откройте страницу релиза, скопируйте её ссылку и отправьте Doubao, затем включите рабочий режим Doubao, чтобы Doubao скачал файл и прислал вам!"</string>
@@ -4361,7 +4361,7 @@
     <string name="i18n_4358" formatted="false">"Самая низкая цена"</string>
     <string name="i18n_4359" formatted="false">"Самая низкая цена: в первую очередь используется модель с наименьшей текущей ценой за миллион token."</string>
     <string name="i18n_4360" formatted="false">"Приоритет остатка"</string>
-    <string name="i18n_4361" formatted="false">"Приоритет остатка: аккаунт с наибольшим оставшимся лимитом идёт первым (ключи сортируются по числу недавно отправленных token)."</string>
+    <string name="i18n_4361" formatted="false">"Приоритет остатка: аккаунт с наибольшим оставшимся лимитом идёт первым (ключи сортируются по числу недавно отправленных токенов)."</string>
     <string name="i18n_4362" formatted="false">"Бесплатные вперёд"</string>
     <string name="i18n_4363" formatted="false">"Бесплатные вперёд: сначала используются бесплатные модели, не расходующие лимит подписки или кредиты, платные включаются, только если бесплатные недоступны."</string>
     <string name="i18n_4364" formatted="false">"Сначала бесплатный лимит"</string>
@@ -4646,4 +4646,95 @@
     <string name="i18n_4643" formatted="false">"Консоль · Настройки · О программе"</string>
     <string name="i18n_4644" formatted="false">"Сразу перейти к странице плагинов"</string>
     <string name="i18n_4645" formatted="false">"Выйти из консоли"</string>
+    <string name="i18n_4646" formatted="false">"через %d мин"</string>
+    <string name="i18n_4647" formatted="false">"через %d ч"</string>
+    <string name="i18n_4648" formatted="false">"через %1$d ч %2$d мин"</string>
+    <string name="i18n_4649" formatted="false">"примерно через %d дн."</string>
+    <string name="i18n_4650" formatted="false">"Сброс %s"</string>
+    <string name="i18n_4651" formatted="false">"Лимит истекает %s"</string>
+    <string name="i18n_4652" formatted="false">"Лимит истёк"</string>
+    <string name="i18n_4653" formatted="false">"Возобновится через %s"</string>
+    <string name="i18n_4654" formatted="false">"Возобновлено"</string>
+    <string name="i18n_4655" formatted="false">"осталось "</string>
+    <string name="i18n_4656" formatted="false">"%d с"</string>
+    <string name="i18n_4657" formatted="false">"%d мин"</string>
+    <string name="i18n_4658" formatted="false">"%1$d ч %2$d мин"</string>
+    <string name="i18n_4659" formatted="false">"Среднее время первого токена %s · замеров: %d"</string>
+    <string name="i18n_4660" formatted="false">"Неудачных запросов: %1$d · Успешно: %2$s"</string>
+    <string name="i18n_4661" formatted="false">"Успешных запросов после повтора: %d"</string>
+    <string name="i18n_4662" formatted="false">"Отменённых запросов: %d"</string>
+    <string name="i18n_4663" formatted="false">"Вызовов без расчёта стоимости: %d"</string>
+    <string name="i18n_4664" formatted="false">"Замеров времени: %d"</string>
+    <string name="i18n_4665" formatted="false">"Не учтено запросов: %d"</string>
+    <string name="i18n_4666" formatted="false">"Сэкономлено запросов: %s"</string>
+    <string name="i18n_4667" formatted="false">"Успешных запросов после повтора: %d"</string>
+    <string name="i18n_4668" formatted="false">"Неудачных запросов: %d"</string>
+    <string name="i18n_4669" formatted="false">"Запросов без данных кэша: %d"</string>
+    <string name="i18n_4670" formatted="false">"Не учтено запросов (провайдер не сообщает данные кэша): %d"</string>
+    <string name="i18n_4671" formatted="false">"Вызовов: %s"</string>
+    <string name="i18n_4672" formatted="false">"Не показано моделей: %d"</string>
+    <string name="i18n_4673" formatted="false">"Отдельно отключено аккаунтов: %d"</string>
+    <string name="i18n_4674" formatted="false">"Доступно ручных сбросов: %d"</string>
+    <string name="i18n_4675" formatted="false">" (истекает %s)"</string>
+    <string name="i18n_4676" formatted="false">" · Не учтены лимиты в токенах или валюте у %d аккаунтов"</string>
+    <string name="i18n_4677" formatted="false">"Аккаунтов: %d"</string>
+    <string name="i18n_4678" formatted="false">" · Не удалось получить лимит: %d"</string>
+    <string name="i18n_4679" formatted="false">"Аккаунтов с выполненным входом: %1$d · Моделей: %2$d"</string>
+    <string name="i18n_4680" formatted="false">"Аккаунтов: %d · чтение лимитов…"</string>
+    <string name="i18n_4681" formatted="false">"Аккаунтов: %d · лимит не получен"</string>
+    <string name="i18n_4682" formatted="false">" · Моделей: %d"</string>
+    <string name="i18n_4683" formatted="false">"Аккаунтов с выполненным входом: %d"</string>
+    <string name="i18n_4684" formatted="false">"Прокрутите ниже, чтобы загрузить ещё (осталось: %d)"</string>
+    <string name="i18n_4685" formatted="false">"Получено моделей: %d — отметьте нужные (если не отметить, используется список вендора)."</string>
+    <string name="i18n_4686" formatted="false">"Обновлений плагинов: %d — "</string>
+    <string name="i18n_4687" formatted="false">"Предупреждений безопасности: %d"</string>
+    <string name="i18n_4688" formatted="false">"Доступно обновлений плагинов: %d"</string>
+    <string name="i18n_4689" formatted="false">"Отменено. Неподтверждённых предупреждений безопасности: %d"</string>
+    <string name="i18n_4690" formatted="false">"Срок хранения (дн.): %d · Интервал автоархивации (дн.): %d"</string>
+    <string name="i18n_4691" formatted="false">"Если выбрать «Не сейчас», отсчёт интервала также начнётся сегодня. Следующая автоархивация — через %d дн."</string>
+    <string name="i18n_4692" formatted="false">"Средняя скорость вывода"</string>
+    <string name="i18n_4693" formatted="false">"Типичная скорость вывода"</string>
+    <string name="i18n_4694" formatted="false">"Ещё аккаунтов: %d ›"</string>
+    <string name="i18n_4695" formatted="false">"Очистка не запущена: не удалось безопасно остановить шлюз."</string>
+    <string name="i18n_4696" formatted="false">"%s недоступна в этой системе (в Android нет компонента локального вывода). Переключитесь на AstrLink Guard ниже."</string>
+    <string name="i18n_4697" formatted="false">"⏳ Запрос к %s — сквозной тест связи…"</string>
+    <string name="i18n_4698" formatted="false">"Для %s задаётся bgControl = noRestrict. Это равносильно выбору «Без ограничений» в настройках системы."</string>
+    <string name="i18n_4699" formatted="false">"Веб-порт %s занят другим приложением (uid %s). Ключ доступа не отправлен для его защиты. Закройте это приложение и нажмите «Повторить»."</string>
+    <string name="i18n_4700" formatted="false">"Идёт обслуживание файлов"</string>
+    <string name="i18n_4701" formatted="false">"Подождите и нажмите «Повторить»."</string>
+    <string name="i18n_4702" formatted="false">"Консоль пока не готова"</string>
+    <string name="i18n_4703" formatted="false">"Веб-порт не обнаружен."</string>
+    <string name="i18n_4704" formatted="false">"Веб-порт ранее был доступен, но сейчас закрыт."</string>
+    <string name="i18n_4705" formatted="false">"Истекло общее время проверки, пригодного ответа веб-страницы не получено."</string>
+    <string name="i18n_4706" formatted="false">"Проверка аутентификации страницы не пройдена."</string>
+    <string name="i18n_4707" formatted="false">"Не удалось загрузить страницу."</string>
+    <string name="i18n_4708" formatted="false">"Веб-порт открыт, но полная проверка не пройдена."</string>
+    <string name="i18n_4709" formatted="false">"Проверка завершена (попыток: %1$d, время: %2$.1f с)."</string>
+    <string name="i18n_4710" formatted="false">"Нажмите «Повторить», чтобы проверить снова."</string>
+    <string name="i18n_4711" formatted="false">"Истекло время загрузки консоли"</string>
+    <string name="i18n_4712" formatted="false">"Проверяем возможную причину…"</string>
+    <string name="i18n_4713" formatted="false">"Обнаруженные проблемы:"</string>
+    <string name="i18n_4714" formatted="false">" (%s)"</string>
+    <string name="i18n_4715" formatted="false">"Веб-порт %s занят другим приложением%s"</string>
+    <string name="i18n_4716" formatted="false">"Служба шлюза не запущена (возможно, остановлена системой)"</string>
+    <string name="i18n_4717" formatted="false">"Служба шлюза ещё запускается"</string>
+    <string name="i18n_4718" formatted="false">"Процесс шлюза работает, но ещё не готов"</string>
+    <string name="i18n_4719" formatted="false">"Веб-порт %s не открыт"</string>
+    <string name="i18n_4720" formatted="false">"Аутентификация веб-страницы не пройдена (ключ доступа не совпадает)"</string>
+    <string name="i18n_4721" formatted="false">"Веб-порт отвечает, но состояние неисправно: %s"</string>
+    <string name="i18n_4722" formatted="false">"Скрипт страницы ещё не загружен (WebView ещё не вызвал onPageFinished)"</string>
+    <string name="i18n_4723" formatted="false">"Страница вернулась, но первый экран не появился"</string>
+    <string name="i18n_4724" formatted="false">" (загрузка %d%%)"</string>
+    <string name="i18n_4725" formatted="false">"Явных признаков неисправности не найдено; возможно, телефон просто медленно работает."</string>
+    <string name="i18n_4726" formatted="false">"Нажмите «Повторить» или перезапустите приложение и попробуйте снова."</string>
+    <string name="i18n_4727" formatted="false">"Всего: %1$d · Показано последних: %2$d"</string>
+    <string name="i18n_4728" formatted="false">"Совпадений: %d"</string>
+    <string name="i18n_4729" formatted="false">"Ещё кандидатов-аккаунтов: %d"</string>
+    <string name="i18n_4730" formatted="false">"Ещё аккаунтов: %d — смотреть в полном режиме или в консоли"</string>
+    <string name="i18n_4731" formatted="false">"Импорт"</string>
+    <string name="i18n_4732" formatted="false">"Возобновится %s"</string>
+    <string name="i18n_4733" formatted="false">"%d мин назад"</string>
+    <string name="i18n_4734" formatted="false">"%d ч назад"</string>
+    <string name="i18n_4735" formatted="false">"%d дн. назад"</string>
+    <string name="i18n_4736" formatted="false">"Последняя успешная проверка: %s; последняя версия: %s"</string>
 </resources>

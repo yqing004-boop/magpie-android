@@ -491,14 +491,14 @@ final class NativePageOverview extends NativePage {
         if (errors == 0) {
             reqNotes.append("没有失败");
         } else {
-            reqNotes.append(errors).append(" 次失败 · 成功 ")
-                    .append(NativeData.percent(calls > 0 ? (calls - errors) * 100.0 / calls : 100));
+            reqNotes.append(I18n.format("%d 次失败 · 成功 %s", errors,
+                    NativeData.percent(calls > 0 ? (calls - errors) * 100.0 / calls : 100)));
         }
         if (retried > 0) {
-            reqNotes.append("\n").append(retried).append(" 次重试后成功");
+            reqNotes.append("\n").append(I18n.format("%d 次重试后成功", retried));
         }
         if (canceled > 0) {
-            reqNotes.append("\n").append(canceled).append(I18n.t(" 次已取消"));
+            reqNotes.append("\n").append(I18n.format("%d 次已取消", canceled));
         }
         LinearLayout reqCell = cell("请求", NativeData.count(calls),
                 reqNotes.toString(), null, M3.ON_SURFACE);
@@ -525,7 +525,7 @@ final class NativePageOverview extends NativePage {
         LinearLayout costCell = cell("费用", costText, null, null, null,
                 M3.TERTIARY, 1f, true);
         if (unpriced > 0) {
-            costCell.addView(note(unpriced + " 次调用未计价", M3.ON_SURFACE_VARIANT));
+            costCell.addView(note(I18n.format("%d 次调用未计价", unpriced), M3.ON_SURFACE_VARIANT));
         }
         row2.addView(costCell, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -533,7 +533,7 @@ final class NativePageOverview extends NativePage {
         LinearLayout hitCell = cell("缓存命中率", NativeData.percent(hit), null, null, null,
                 M3.ON_SURFACE, 1f, true);
         if (unknownCalls > 0) {
-            hitCell.addView(note(unknownCalls + " 个请求未计入：其服务商不统计缓存",
+            hitCell.addView(note(I18n.format("%d 个请求未计入：其服务商不统计缓存", unknownCalls),
                     M3.ON_SURFACE_VARIANT));
         }
         LinearLayout barWrap = ui.column();
@@ -568,7 +568,7 @@ final class NativePageOverview extends NativePage {
         line.addView(unit, ulp);
         long decodeN = NativeData.lng(usage, "decode_n");
         if (decodeN > 0) {
-            TextView cnt = ui.text("  " + decodeN + " 次计时", Ui.SP_CAPTION,
+            TextView cnt = ui.text("  " + I18n.format("%d 次计时", decodeN), Ui.SP_CAPTION,
                     M3.ON_SURFACE_VARIANT, false);
             LinearLayout.LayoutParams clp = ui.wrap();
             clp.bottomMargin = ui.dp(4);
@@ -579,11 +579,11 @@ final class NativePageOverview extends NativePage {
         LinearLayout dual = ui.row();
         dual.setGravity(android.view.Gravity.CENTER_VERTICAL);
         dual.setPadding(0, ui.dp(8), 0, 0);
-        TextView labActual = ui.text((I18n.isEnglish() ? "Average output speed " : "平均输出速度 ")
+        TextView labActual = ui.text((I18n.t("平均输出速度") + " ")
                 + speedOf(speedActual), 11.5f,
                 M3.ON_SURFACE_VARIANT, false);
         dual.addView(labActual, ui.weight(1));
-        TextView labPeak = ui.text((I18n.isEnglish() ? "Typical output speed " : "典型输出速度 ")
+        TextView labPeak = ui.text((I18n.t("典型输出速度") + " ")
                 + (speedMedian > 0 ? speedOf(speedMedian) : "—"),
                 11.5f, M3.PRIMARY, false);
         dual.addView(labPeak);
@@ -591,10 +591,10 @@ final class NativePageOverview extends NativePage {
 
         StringBuilder ttft = new StringBuilder();
         if (timed > 0) {
-            ttft.append("首字平均 ").append(NativeData.ms(ttftMs / Math.max(1, timed)))
-                    .append(" · ").append(timed).append(" 次计时");
+            ttft.append(I18n.format("首字平均 %s · %d 次计时",
+                    NativeData.ms(ttftMs / Math.max(1, timed)), timed));
         } else {
-            ttft.append("没有计时数据");
+            ttft.append(I18n.t("没有计时数据"));
         }
         speed.addView(note(ttft.toString(), M3.ON_SURFACE_VARIANT));
         card.addView(speed);
@@ -827,11 +827,11 @@ final class NativePageOverview extends NativePage {
         // 「<$0.01」本身已经表示约等，不再叠 ≈；未计价次数在副文里说，数字后不加「+」
         String costText = costStr;
         row2.addView(designCell("费用", costText,
-                unpriced > 0 ? unpriced + " 次调用未计价" : "模型调用费用"), designCellLp());
+                unpriced > 0 ? I18n.format("%d 次调用未计价", unpriced) : "模型调用费用"), designCellLp());
 
         String hitNote = unknownCalls > 0
-                ? unknownCalls + " 个未计入"
-                : "节省 " + NativeData.count(Math.round(hit * calls / 100.0)) + " 次请求";
+                ? I18n.format("%d 个未计入", unknownCalls)
+                : I18n.format("节省 %s 次请求", NativeData.count(Math.round(hit * calls / 100.0)));
         row2.addView(designCell("缓存命中率", NativeData.percent(hit), hitNote),
                 designCellLp(true));
         grid.addView(row2);
@@ -841,10 +841,10 @@ final class NativePageOverview extends NativePage {
         String speedText = speedOf(speedVal);
         StringBuilder ttft = new StringBuilder();
         if (timed > 0) {
-            ttft.append("首字平均 ").append(NativeData.ms(ttftMs / Math.max(1, timed)))
-                    .append(" · ").append(timed).append(" 次计时");
+            ttft.append(I18n.format("首字平均 %s · %d 次计时",
+                    NativeData.ms(ttftMs / Math.max(1, timed)), timed));
         } else {
-            ttft.append("没有计时数据");
+            ttft.append(I18n.t("没有计时数据"));
         }
 
         // 「实时输出」卡：正在生成的那条回答的模型 / 速度 / 首字 / 推理档位。
@@ -1022,7 +1022,7 @@ final class NativePageOverview extends NativePage {
             sb.append(I18n.t("没有失败"));
             sb.setSpan(okStyle, st, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         } else {
-            String fail = errors + I18n.t(" 次失败");
+            String fail = I18n.format("%d 次失败", errors);
             sb.append(fail);
             sb.setSpan(errStyle, st, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             st = sb.length();
@@ -1036,7 +1036,7 @@ final class NativePageOverview extends NativePage {
         if (retried > 0) {
             sep.run();
             st = sb.length();
-            sb.append(String.valueOf(retried)).append(I18n.t(" 次重试成功"));
+            sb.append(I18n.format("%d 次重试成功", retried));
             sb.setSpan(okStyle, st, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
 

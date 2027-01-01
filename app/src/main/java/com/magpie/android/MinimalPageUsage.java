@@ -337,7 +337,7 @@ final class MinimalPageUsage extends MinimalPage {
             shown++;
         }
         if (quotas.length() > shown) {
-            TextView more = text("还有 " + (quotas.length() - shown) + " 个账号，去完整模式或控制后台查看",
+            TextView more = text(I18n.format("还有 %d 个账号，去完整模式或控制后台查看", quotas.length() - shown),
                     11.5f, cFaint(), false);
             more.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(14));
             slot.addView(more);

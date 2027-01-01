@@ -198,8 +198,9 @@ final class MinimalPageRequests extends MinimalPage {
         }
         if (countText != null) {
             boolean plain = q.isEmpty() && "all".equals(filter);
-            countText.setText(I18n.t(plain ? "共 " + total + " 条 · 显示最近 " + out.size() + " 条"
-                    : "匹配 " + out.size() + " 条"));
+            countText.setText(plain
+                    ? I18n.format("共 %d 条 · 显示最近 %d 条", total, out.size())
+                    : I18n.format("匹配 %d 条", out.size()));
         }
         if (out.isEmpty()) {
             String msg = rows.length() == 0 ? "今天还没有请求。"

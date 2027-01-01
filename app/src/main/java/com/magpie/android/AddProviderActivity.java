@@ -2133,7 +2133,7 @@ public class AddProviderActivity extends I18nActivity {
 
     /** 已登录备注小文字，统一口径：已登录n个账号 · n个模型。 */
     private static String loggedInRemark(int accounts, int models) {
-        return "已登录" + accounts + "个账号 · " + models + "个模型";
+        return I18n.format("已登录 %d 个账号 · %d 个模型", accounts, models);
     }
 
     /**
@@ -2378,9 +2378,9 @@ public class AddProviderActivity extends I18nActivity {
         if (!quotaCards.isEmpty()) {
             summary = QuotaAgg.totalLine(quotaCards);
         } else if (quotasLoading || quotas == null) {
-            summary = accounts.size() + " 个账号 · 额度读取中…";
+            summary = I18n.format("%d 个账号 · 额度读取中…", accounts.size());
         } else {
-            summary = accounts.size() + " 个账号 · 额度没读到";
+            summary = I18n.format("%d 个账号 · 额度没读到", accounts.size());
         }
         TextView summaryText = ui.text(summary, Ui.SP_BODY, M3.ON_SURFACE, false);
         summaryText.setContentDescription(I18n.t("账号实时汇总"));
@@ -2743,11 +2743,11 @@ public class AddProviderActivity extends I18nActivity {
         if (!unlimited) box.addView(ui.quotaBar(remaining, remaining, 4.5f));
         StringBuilder sub = new StringBuilder();
         String u = NativeData.until(str(win, "resetsAt"));
-        if (!u.isEmpty()) sub.append(u).append("重置");
+        if (!u.isEmpty()) sub.append(NativeData.resetText(u));
         String ru = NativeData.until(str(win, "runsOutAt"));
         if (!ru.isEmpty()) {
             if (sub.length() > 0) sub.append(" · ");
-            sub.append("额度 ").append(ru).append("过期");
+            sub.append(NativeData.expireText(ru));
         }
         if (sub.length() > 0) {
             TextView s = ui.text(sub.toString(), 12, M3.ON_SURFACE_VARIANT, false);
@@ -3357,7 +3357,7 @@ public class AddProviderActivity extends I18nActivity {
             String name = str(p, "name");
             String sub = str(p, "host");
             if (sub.isEmpty()) sub = str(p, "preset");
-            if (!sub.isEmpty()) sub += " · " + modelsOf(p) + " 个模型";
+            if (!sub.isEmpty()) sub += I18n.format(" · %d 个模型", modelsOf(p));
             View row = taggedRow(iconTile(iconOfProvider(p), name), name,
                     sub, providerToggle(p, name),
                     () -> toggleExpand("off:" + str(p, "id"), this::renderProviders),
@@ -3593,7 +3593,7 @@ public class AddProviderActivity extends I18nActivity {
             int models = p.optInt("models");
             if (models <= 0 && provider != null) models = modelsOf(provider);
             String subText = signedIn ? loggedInRemark(Math.max(count, 1), models)
-                    : "未登录" + (models > 0 ? " · " + models + " 个模型" : "")
+                    : I18n.t("未登录") + (models > 0 ? I18n.format(" · %d 个模型", models) : "")
                     + (p.optBoolean("single") ? " · 单账号" : "");
             String key = "psub:" + str(p, "pid");
             Runnable rerender = () -> {
@@ -3677,7 +3677,7 @@ public class AddProviderActivity extends I18nActivity {
             int models = p.optInt("models");
             if (models <= 0 && provider != null) models = modelsOf(provider);
             String subText = signedIn ? loggedInRemark(Math.max(count, 1), models)
-                    : "未登录" + (models > 0 ? " · " + models + " 个模型" : "")
+                    : I18n.t("未登录") + (models > 0 ? I18n.format(" · %d 个模型", models) : "")
                     + (p.optBoolean("single") ? " · 单账号" : "");
             String key = "psub:" + str(p, "pid");
             View trailing = signedIn && provider != null
@@ -3950,7 +3950,7 @@ public class AddProviderActivity extends I18nActivity {
         if (to < items.size()) {
             int rest = items.size() - to;
             android.widget.TextView more = ui.text(
-                    "继续下滑加载更多（还剩 " + rest + " 个）",
+                    I18n.format("继续下滑加载更多（还剩 %d 个）", rest),
                     Ui.SP_BODY, M3.ON_SURFACE_VARIANT, false);
             more.setGravity(android.view.Gravity.CENTER);
             more.setPadding(0, ui.dp(16), 0, ui.dp(16));
@@ -3997,7 +3997,7 @@ public class AddProviderActivity extends I18nActivity {
         }
         final JSONObject presetRef = p;
         String sub = count > 0
-                ? ("已登录 " + count + " 个账号" + (models > 0 ? " · " + models + " 个模型" : ""))
+                ? I18n.format("已登录 %d 个账号", count) + (models > 0 ? I18n.format(" · %d 个模型", models) : "")
                 : (note.isEmpty() ? str(p, "id") : note);
         return compactRow(KernelIcons.tile(this, ui, str(p, "icon"), name, 30), name, sub, chevron(),
                 () -> openProviderForm(presetRef, null, null));
@@ -5165,7 +5165,7 @@ public class AddProviderActivity extends I18nActivity {
                             if (!str(x, "model").isEmpty()) fetched.add(str(x, "model"));
                         }
                     }
-                    status.setText(I18n.t("拉到 " + fetched.size() + " 个模型，勾选要用的（不勾则用厂商列表）。"));
+                    status.setText(I18n.format("拉到 %d 个模型，勾选要用的（不勾则用厂商列表）。", fetched.size()));
                     fetchedBox.removeAllViews();
                     LinearLayout c = card();
                     for (int i = 0; i < fetched.size(); i++) {
@@ -6630,7 +6630,7 @@ public class AddProviderActivity extends I18nActivity {
             if (i > 0) names.append("、");
             names.append(installedShownName(outdated.get(i)));
         }
-        TextView msg = ui.text(outdated.size() + " 个插件有新版本：" + names,
+        TextView msg = ui.text(I18n.format("%d 个插件有新版本：", outdated.size()) + names,
                 12, M3.ON_SURFACE, false);
         msg.setLineSpacing(ui.dp(1), 1f);
         LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(0,
@@ -7267,7 +7267,7 @@ public class AddProviderActivity extends I18nActivity {
             return;
         }
         AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle(I18n.t("插件有 " + warns + " 条安全警告"))
+                .setTitle(I18n.format("插件有 %d 条安全警告", warns))
                 .setMessage(I18n.t(PluginHeld.summary(report)))
                 .setPositiveButton(I18n.t("仍然安装"), (d, w) ->
                         installPlugin(spec, key, providerIds, afterDone, warns))
@@ -7486,7 +7486,7 @@ public class AddProviderActivity extends I18nActivity {
         LinearLayout c = card();
         int waiting = waitingUpdates == null ? 0 : waitingUpdates.length();
         c.addView(listRow(null, "检查更新",
-                waiting > 0 ? waiting + " 个插件可更新" : "向核心查询插件新版本",
+                waiting > 0 ? I18n.format("%d 个插件可更新", waiting) : "向核心查询插件新版本",
                 ghostButton("检查", () -> {
                     toast("正在检查更新…");
                     bg(() -> {

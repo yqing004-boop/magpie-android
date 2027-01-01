@@ -300,7 +300,9 @@ final class QuotaAgg {
             }
         }
         if (otherWin > 0) {
-            note.append(" · 另有 ").append(otherWin).append(" 家令牌/货币额度未计");
+            // 这里保留原始中文片段：PolishedViews 还要按「另有 N」拆出胶囊按钮，
+            // 真正的本地化在 PolishedViews 用完整格式模板完成。
+            note.append(" · 另有 ").append(otherWin).append(" 个账号的令牌或货币额度未计入");
         }
         t.note = note.toString();
         return t;
@@ -484,7 +486,7 @@ final class QuotaAgg {
      */
     static String totalLine(List<JSONObject> accounts) {
         StringBuilder sb = new StringBuilder();
-        sb.append(accounts.size()).append(" 个账号");
+        sb.append(I18n.format("%d 个账号", accounts.size()));
 
         String balance = balanceLine(accounts);
         if (!balance.isEmpty()) {
@@ -513,7 +515,7 @@ final class QuotaAgg {
             }
         }
         if (errors > 0) {
-            sb.append(" · ").append(errors).append(" 个读不到");
+            sb.append(I18n.format(" · %d 个读不到", errors));
         }
         return sb.toString();
     }

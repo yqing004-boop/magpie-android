@@ -924,7 +924,7 @@ final class PluginTools {
             }
             int seen = confirmHeld(act, a.held, warns);
             if (seen < 0) {
-                return "已取消：插件有 " + warns + " 条安全警告未确认";
+                return I18n.format("已取消：插件有 %d 条安全警告未确认", warns);
             }
             a = postPluginAddOnce(act, spec, seen);
             if (a.held != null) return "安全检查仍未通过，插件未安装";
@@ -941,7 +941,7 @@ final class PluginTools {
             act.runOnUiThread(() -> {
                 try {
                     AlertDialog dlg = new AlertDialog.Builder(act)
-                            .setTitle(I18n.t("插件有 " + warns + " 条安全警告"))
+                            .setTitle(I18n.format("插件有 %d 条安全警告", warns))
                             .setMessage(I18n.t(PluginHeld.summary(report)))
                             .setPositiveButton(I18n.t("仍然安装"), (d, w) -> {
                                 answer[0] = warns;

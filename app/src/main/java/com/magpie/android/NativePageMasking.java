@@ -367,8 +367,9 @@ final class NativePageMasking extends NativePage {
             stateLine = "正在下载模型：" + NativeData.bytes(done)
                     + " / " + NativeData.bytes(total);
         } else if (!curSupported && !curInstalled) {
-            stateLine = modelName + " 在此系统不可用（Android 没有它的本地推理组件），"
-                    + "换下面的 AstrLink Guard 即可使用";
+            stateLine = I18n.format(
+                    "%s 在此系统不可用（Android 没有它的本地推理组件），换下面的 AstrLink Guard 即可使用",
+                    modelName);
         } else if (curInstalled) {
             stateLine = modelName + " 已下载" + (on ? "，正在参与脱敏" : "，未开启");
         } else {
@@ -1705,7 +1706,7 @@ final class NativePageMasking extends NativePage {
         facts.addView(ui.text(byLabel(NativeData.str(v, "b", "")), 10.5f,
                 M3.ON_SURFACE, false));
         facts.addView(ui.text("   出现 ", Ui.SP_TINY, M3.ON_SURFACE_VARIANT, false));
-        facts.addView(ui.text(NativeData.str(v, "n", "1") + " 次", 10.5f,
+        facts.addView(ui.text(I18n.format("%s 次", NativeData.str(v, "n", "1")), 10.5f,
                 M3.ON_SURFACE, false));
         card.addView(facts);
 
