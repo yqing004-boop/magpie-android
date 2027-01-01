@@ -4643,4 +4643,6 @@
     <string name="i18n_4640" formatted="false">"대시보드 모드의 네트워크 시간 초과와 재연결 안내를 개선해 이유 없이 \"연결 중…\"에 멈추지 않습니다"</string>
     <string name="i18n_4641" formatted="false">"업그레이드 후 업데이트 안내 창이 약 29초 늦게 뜨던 문제를 수정했습니다. 이제 로컬 모드와 대시보드 모드 모두 실행 후 약 1초에 표시됩니다"</string>
     <string name="i18n_4642" formatted="false">"내장 bun 버전 커널을 0.1.8185로 업데이트했습니다"</string>
+    <string name="i18n_4643" formatted="false">"콘솔 · 설정 · 정보"</string>
+    <string name="i18n_4644" formatted="false">"플러그인 페이지로 바로 이동"</string>
 </resources>

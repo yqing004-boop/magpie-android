@@ -709,6 +709,28 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 });
             }
 
+            /**
+             * 网页里的悬浮球「插件」项：让网页自己切到对应视图。
+             *
+             * <p>和 openE2SciLogin 一样必须自校验来源，只认内部页。
+             */
+            @android.webkit.JavascriptInterface
+            public void openView(final String view) {
+                if (!bridgeAllowed()) {
+                    return;
+                }
+                final String v = sanitizeView(view);
+                if (v == null || v.isEmpty()) {
+                    return;
+                }
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        startViewJump(v);
+                    }
+                });
+            }
+
             @android.webkit.JavascriptInterface
             public void openE2SciLogin() {
                 // 桥方法必须自己校验来源：只看顶层 URL 不够，而且这个
@@ -874,7 +896,7 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 if (isInternal(url)) {
                     loaded = true;
                     lastInternal = true;
-                    injectNativeMenuButton();
+                    injectFloatingOrb();
                     injectAndroidCss();
                     pageFinished = true;
                     ui.removeCallbacks(pollPageVisibleTask);
@@ -1179,32 +1201,142 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
         return port == GatewayService.webPort(this) || port == GatewayService.gatewayPort(this);
     }
 
-    /** 在网页左上角 logo 右侧注入「原生菜单」按钮（单击弹原生菜单；幂等）。 */
-    private void injectNativeMenuButton() {
+    /**
+     * 在网页里注入可拖动的悬浮球（幂等）。
+     *
+     * <p>点一下弹两项：<b>菜单</b>走原生 {@link #openNativeMenuFromWeb()}，
+     * <b>插件</b>直接让网页自己切到插件页（{@link #startViewJump}），
+     * 省掉在手机上从网页菜单一层层翻进去。球可以上下拖、松手吸附到左右边缘，
+     * 位置记在网页自己的 localStorage 里，网页刷新后还在原处。
+     */
+    private void injectFloatingOrb() {
         if (web == null) {
             return;
         }
-        // 注入网页的按钮文字跟随 App 语言（网页自己的脚本不认识这几个字，不能靠 u.text）
-        final String menuLabel = I18n.t("原生菜单");
-        final String jsLabel = menuLabel == null ? "" : menuLabel.replace("\\", "\\\\").replace("'", "\\'");
-        String js = "(function(){if(document.getElementById('magpie-native-menu-btn'))return;"
-                + "var b=document.createElement('button');b.id='magpie-native-menu-btn';b.type='button';"
-                + "b.className='icon';"
-                + "b.title='" + jsLabel + "';b.setAttribute('aria-label','" + jsLabel + "');"
-                + "b.innerHTML='<svg viewBox=\"0 0 16 16\" width=\"15\" height=\"15\" aria-hidden=\"true\">'"
-                + "+'<path d=\"M2.75 7.2 8 2.75l5.25 4.45V13a.75.75 0 0 1-.75.75H3.5a.75.75 0 0 1-.75-.75Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>'"
-                + "+'<path d=\"M6.25 13.75v-4h3.5v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>'"
-                + "+'</svg>';"
-                + "b.style.cssText=['position:absolute','left:100%','top:50%','transform:translateY(-50%)',"
-                + "'margin-left:2px','width:40px','height:40px','border-radius:7px',"
-                + "'background:rgba(128,128,128,0.12)','z-index:2147483647','--wails-draggable:no-drag'].join(';');"
-                + "b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{MagpieAndroid.openNativeMenu();}catch(_){ }});"
-                + "var brand=document.querySelector('header.top .brand');"
-                + "if(brand){brand.style.position='relative';brand.appendChild(b);return;}"
-                + "b.style.cssText+='position:fixed;top:8px;right:12px;';"
-                + "document.body.appendChild(b);})();";
+        final String t1 = I18n.t("菜单");
+        final String s1 = I18n.t("控制后台 · 设置 · 关于");
+        final String t2 = I18n.t("插件");
+        final String s2 = I18n.t("直接跳到网页插件页");
+        final String label = I18n.t("菜单");
+        StringBuilder js = new StringBuilder(4096);
+        js.append("(function(){")
+                .append("var OLD=document.getElementById('magpie-orb');")
+                .append("if(OLD&&OLD.parentNode)OLD.parentNode.removeChild(OLD);")
+                .append("var OLD2=document.getElementById('magpie-orb-menu');")
+                .append("if(OLD2&&OLD2.parentNode)OLD2.parentNode.removeChild(OLD2);")
+                .append("var S=56,M=8,SK='magpieOrbSide',TK='magpieOrbTop';")
+                // 深色网页给深色材质，浅色给白色毛玻璃
+                .append("var dark=false;")
+                .append("try{dark=matchMedia('(prefers-color-scheme: dark)').matches;}catch(_){}")
+                .append("try{var c=getComputedStyle(document.body).backgroundColor;")
+                .append("var p=(c||'').replace(/[^0-9,]/g,'').split(',');")
+                .append("if(p.length>=3){var l=(+p[0])*0.299+(+p[1])*0.587+(+p[2])*0.114;")
+                .append("if(!isNaN(l))dark=l<110;}}catch(_){}")
+                .append("var orbBg=dark?'rgba(38,42,56,0.92)':'rgba(255,255,255,0.88)';")
+                .append("var orbBd=dark?'rgba(255,255,255,0.18)':'rgba(255,255,255,0.95)';")
+                .append("var cardBg=dark?'rgba(30,34,46,0.98)':'rgba(255,255,255,0.99)';")
+                .append("var cardBd=dark?'rgba(255,255,255,0.14)':'rgba(0,0,0,0.05)';")
+                .append("var ink=dark?'#eef0f6':'#23262e',ink2=dark?'#a7aeba':'#7b8291';")
+                // 球
+                .append("var b=document.createElement('div');b.id='magpie-orb';")
+                .append("b.setAttribute('role','button');b.setAttribute('aria-label',")
+                .append(jsStr(label)).append(");")
+                .append("var side='right';try{side=localStorage.getItem(SK)||'right';}catch(_){}")
+                .append("var top=NaN;try{top=parseFloat(localStorage.getItem(TK));}catch(_){}")
+                .append("if(!isFinite(top))top=Math.round(innerHeight*0.3);")
+                .append("top=Math.max(M,Math.min(top,innerHeight-S-M));")
+                .append("b.style.cssText='position:fixed;'+(side==='left'?'left':'right')+':'+M+'px;")
+                .append("top:'+top+'px;width:'+S+'px;height:'+S+'px;border-radius:50%;z-index:2147483646;")
+                .append("touch-action:none;-webkit-tap-highlight-color:transparent;")
+                .append("display:flex;align-items:center;justify-content:center;background:'+orbBg+';")
+                .append("border:1px solid '+orbBd+';")
+                .append("box-shadow:0 6px 18px rgba(30,40,80,.20),0 1px 2px rgba(0,0,0,.06);")
+                .append("backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);")
+                .append("cursor:pointer;transition:box-shadow .16s,transform .16s';")
+                // 球里放网页自己的 logo，取不到就退回一个 M
+                .append("var logo=null;")
+                .append("try{logo=document.querySelector('header.top .brand svg,header.top .brand img,.brand svg,.brand img');}")
+                .append("catch(_){}")
+                .append("if(logo){logo=logo.cloneNode(true);logo.style.pointerEvents='none';")
+                .append("if(logo.tagName&&logo.tagName.toLowerCase()==='svg'){logo.setAttribute('width','26');logo.setAttribute('height','26');}")
+                .append("else{logo.style.width='26px';logo.style.height='26px';logo.style.objectFit='contain';}")
+                .append("b.appendChild(logo);}")
+                .append("else{var tx0=document.createElement('span');tx0.textContent='M';")
+                .append("tx0.style.cssText='font:600 20px/1 -apple-system,system-ui,sans-serif;color:'+ink+';pointer-events:none';")
+                .append("b.appendChild(tx0);}")
+                .append("document.body.appendChild(b);")
+                // 菜单卡片
+                .append("var m=document.createElement('div');m.id='magpie-orb-menu';")
+                .append("m.style.cssText='position:fixed;z-index:2147483647;min-width:200px;max-width:76vw;")
+                .append("border-radius:16px;overflow:hidden;background:'+cardBg+';border:1px solid '+cardBd+';")
+                .append("box-shadow:0 18px 40px rgba(30,40,80,.24),0 2px 6px rgba(0,0,0,.06);display:none';")
+                .append("function row(iconBg,iconFg,iconTxt,title,sub,cb){")
+                .append("var r=document.createElement('div');")
+                .append("r.style.cssText='display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;")
+                .append("-webkit-tap-highlight-color:transparent';")
+                .append("var ic=document.createElement('div');")
+                .append("ic.textContent=iconTxt;")
+                .append("ic.style.cssText='width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:flex;")
+                .append("align-items:center;justify-content:center;font:600 15px/1 -apple-system,system-ui,sans-serif;")
+                .append("background:'+iconBg+';color:'+iconFg+';';")
+                .append("var tx=document.createElement('div');tx.style.cssText='min-width:0';")
+                .append("var t1=document.createElement('div');t1.textContent=title;")
+                .append("t1.style.cssText='font:600 15px/1.25 -apple-system,system-ui,sans-serif;color:'+ink;")
+                .append("var t2=document.createElement('div');t2.textContent=sub;")
+                .append("t2.style.cssText='margin-top:2px;font:400 11.5px/1.35 -apple-system,system-ui,sans-serif;color:'+ink2;")
+                .append("tx.appendChild(t1);tx.appendChild(t2);r.appendChild(ic);r.appendChild(tx);")
+                .append("r.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();hide();cb();});")
+                .append("return r;}")
+                .append("m.appendChild(row(dark?'rgba(90,140,255,.20)':'#eef3ff','#2f6bff','\\u2630',")
+                .append(jsStr(t1)).append(',').append(jsStr(s1))
+                .append(",function(){try{MagpieAndroid.openNativeMenu();}catch(_){}}));")
+                .append("m.appendChild(row(dark?'rgba(24,190,130,.20)':'#e9f8f1','#12a06a','\\u25a3',")
+                .append(jsStr(t2)).append(',').append(jsStr(s2))
+                .append(",function(){try{MagpieAndroid.openView('plugins');}catch(_){}}));")
+                .append("document.body.appendChild(m);")
+                .append("function hide(){m.style.display='none';}")
+                .append("function place(){m.style.display='block';")
+                .append("var r=b.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;")
+                .append("var left=(r.left+r.width/2<innerWidth/2)?(r.right+10):(r.left-mw-10);")
+                .append("left=Math.max(8,Math.min(left,innerWidth-mw-8));")
+                .append("var tp=r.top+r.height/2-mh/2;tp=Math.max(60,Math.min(tp,innerHeight-mh-8));")
+                .append("m.style.left=left+'px';m.style.top=tp+'px';}")
+                .append("function toggle(){if(m.style.display==='block'){hide();}else{place();}}")
+                // 拖动 + 轻点判定
+                .append("var dragging=false,moved=false,sx=0,sy=0,ox=0,oy=0,downAt=0;")
+                .append("b.addEventListener('pointerdown',function(e){")
+                .append("dragging=true;moved=false;downAt=Date.now();")
+                .append("var r=b.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;")
+                .append("b.style.transition='none';")
+                .append("try{b.setPointerCapture(e.pointerId);}catch(_){}")
+                .append("e.preventDefault();});")
+                .append("b.addEventListener('pointermove',function(e){")
+                .append("if(!dragging)return;")
+                .append("var dx=e.clientX-sx,dy=e.clientY-sy;")
+                .append("if(Math.abs(dx)+Math.abs(dy)>6)moved=true;")
+                .append("var nl=Math.max(M,Math.min(ox+dx,innerWidth-S-M));")
+                .append("var nt=Math.max(M,Math.min(oy+dy,innerHeight-S-M));")
+                .append("b.style.left=nl+'px';b.style.top=nt+'px';b.style.right='auto';")
+                .append("e.preventDefault();});")
+                .append("function endDrag(){")
+                .append("if(!dragging)return;dragging=false;")
+                .append("b.style.transition='left .2s cubic-bezier(.2,.8,.2,1),top .2s cubic-bezier(.2,.8,.2,1)';")
+                .append("var r=b.getBoundingClientRect();")
+                .append("var goLeft=r.left+r.width/2<innerWidth/2;")
+                .append("var nt=Math.max(M,Math.min(r.top,innerHeight-S-M));")
+                .append("b.style.left=(goLeft?M:(innerWidth-S-M))+'px';b.style.top=nt+'px';b.style.right='auto';")
+                .append("try{localStorage.setItem(SK,goLeft?'left':'right');")
+                .append("localStorage.setItem(TK,String(Math.round(nt)));}catch(_){}")
+                .append("if(!moved&&Date.now()-downAt<480){toggle();}}")
+                .append("b.addEventListener('pointerup',function(){endDrag();});")
+                .append("b.addEventListener('pointercancel',function(){endDrag();});")
+                .append("document.addEventListener('pointerdown',function(e){")
+                .append("if(m.style.display!=='block')return;")
+                .append("if(b.contains(e.target)||m.contains(e.target))return;hide();},true);")
+                .append("addEventListener('resize',function(){if(m.style.display==='block')place();});")
+                .append("})();");
         try {
-            web.evaluateJavascript(js, null);
+            web.evaluateJavascript(js.toString(), null);
         } catch (Throwable ignored) {
         }
     }
@@ -1862,6 +1994,20 @@ public class MainActivity extends I18nActivity implements MenuSheet.Host, Chrome
                 return;
             }
         } catch (Exception ignored) {
+        }
+        startViewJump(want);
+    }
+
+    /**
+     * 在当前网页里切到某个视图（悬浮球「插件」等入口用）。
+     *
+     * <p>网页是自绘单页应用，`show(view)` 调不到，所以按 hash → data-view 点击
+     * → 展开「更多」→ 文字匹配的顺序重试，不依赖单次点击成功。
+     */
+    private void startViewJump(String want) {
+        if (want == null || want.isEmpty() || web == null
+                || isFinishing() || isDestroyed()) {
+            return;
         }
         final String w = want;
         final String[] texts = textsFor(w);

@@ -4730,6 +4730,8 @@ final class I18nCatalog {
         m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", R.string.i18n_4640);
         m.put("• 修复升级后更新说明弹窗延迟约 29 秒才出现：现在本地模式和看板模式都会在启动后约 1 秒弹出", R.string.i18n_4641);
         m.put("• 内置 bun 版内核更新到 0.1.8185", R.string.i18n_4642);
+        m.put("控制后台 · 设置 · 关于", R.string.i18n_4643);
+        m.put("直接跳到网页插件页", R.string.i18n_4644);
     }
 
     /** Phrase fallback table for concatenated dynamic strings, per language. */
@@ -9456,6 +9458,8 @@ final class I18nCatalog {
         m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", "Improved Dashboard network timeout and retry feedback so it no longer stays on \"Connecting\" without explaining why");
         m.put("• 修复升级后更新说明弹窗延迟约 29 秒才出现：现在本地模式和看板模式都会在启动后约 1 秒弹出", "Fixed the update-notes dialog appearing about 29 seconds late after upgrading: it now opens about 1 second after launch in both Local and Dashboard modes");
         m.put("• 内置 bun 版内核更新到 0.1.8185", "Bundled-bun build kernel updated to 0.1.8185");
+        m.put("控制后台 · 设置 · 关于", "Console · Settings · About");
+        m.put("直接跳到网页插件页", "Jump straight to the plugins page");
         m.put("设备码：", "Device code — ");
         m.put("…（说明过长已截断）", "…(README truncated because it is too long)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "A backup of the current state is created automatically before restoring; restoring stops the gateway first and restarts it automatically when done. Continue?");
@@ -14213,6 +14217,8 @@ final class I18nCatalog {
         m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", "Улучшены сообщения о таймауте и переподключении в панели: больше не зависает на «Подключение…» без причины");
         m.put("• 修复升级后更新说明弹窗延迟约 29 秒才出现：现在本地模式和看板模式都会在启动后约 1 秒弹出", "Исправлена задержка окна обновлений (~29 с) после обновления: теперь оно появляется примерно через 1 с после запуска в локальном режиме и в панели");
         m.put("• 内置 bun 版内核更新到 0.1.8185", "Ядро версии со встроенным bun обновлено до 0.1.8185");
+        m.put("控制后台 · 设置 · 关于", "Консоль · Настройки · О программе");
+        m.put("直接跳到网页插件页", "Сразу перейти к странице плагинов");
         m.put("设备码：", "Код устройства: ");
         m.put("…（说明过长已截断）", "… (описание слишком длинное, сокращено)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "Перед восстановлением автоматически создаётся резервная копия текущего состояния; восстановление сначала останавливает шлюз и запускает его снова по завершении. Продолжить?");
@@ -18970,6 +18976,8 @@ final class I18nCatalog {
         m.put("• 优化看板模式网络超时与重连提示，避免卡在「正在连接」而不说明原因", "대시보드 모드의 네트워크 시간 초과와 재연결 안내를 개선해 이유 없이 \"연결 중…\"에 멈추지 않습니다");
         m.put("• 修复升级后更新说明弹窗延迟约 29 秒才出现：现在本地模式和看板模式都会在启动后约 1 秒弹出", "업그레이드 후 업데이트 안내 창이 약 29초 늦게 뜨던 문제를 수정했습니다. 이제 로컬 모드와 대시보드 모드 모두 실행 후 약 1초에 표시됩니다");
         m.put("• 内置 bun 版内核更新到 0.1.8185", "내장 bun 버전 커널을 0.1.8185로 업데이트했습니다");
+        m.put("控制后台 · 设置 · 关于", "콘솔 · 설정 · 정보");
+        m.put("直接跳到网页插件页", "플러그인 페이지로 바로 이동");
         m.put("设备码：", "\n기기 코드: ");
         m.put("…（说明过长已截断）", "\n…(설명이 너무 길어 잘렸습니다)");
         m.put("还原前会自动打一份当前状态的备份；还原会先停网关，完成后自动重启。是否继续？", "\n복원 전에 현재 상태를 자동으로 백업하며, 복원 시 게이트웨이를 먼저 중지하고 완료 후 자동으로 재시작합니다. 계속할까요?");

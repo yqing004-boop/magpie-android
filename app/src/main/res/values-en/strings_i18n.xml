@@ -4643,4 +4643,6 @@
     <string name="i18n_4640" formatted="false">"Improved Dashboard network timeout and retry feedback so it no longer stays on \"Connecting\" without explaining why"</string>
     <string name="i18n_4641" formatted="false">"Fixed the update-notes dialog appearing about 29 seconds late after upgrading: it now opens about 1 second after launch in both Local and Dashboard modes"</string>
     <string name="i18n_4642" formatted="false">"Bundled-bun build kernel updated to 0.1.8185"</string>
+    <string name="i18n_4643" formatted="false">"Console · Settings · About"</string>
+    <string name="i18n_4644" formatted="false">"Jump straight to the plugins page"</string>
 </resources>
