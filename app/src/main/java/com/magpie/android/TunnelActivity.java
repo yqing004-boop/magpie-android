@@ -1,6 +1,5 @@
 package com.magpie.android;
 
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
@@ -139,7 +138,7 @@ public class TunnelActivity extends I18nActivity {
         buttons.setPadding(0, ui.dp(12), 0, 0);
         card.addView(buttons);
 
-        startBtn = ui.actionButton(R.drawable.ic_plug,
+        startBtn = ui.actionButton(R.drawable.ic_link,
                 I18n.alt("启动隧道", "Start tunnel"), 0);
         startBtn.setOnClickListener(v -> onStartStop());
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
@@ -327,38 +326,34 @@ public class TunnelActivity extends I18nActivity {
         }
         int keys = TunnelManager.enabledKeyCount(this);
         if (keys == 0) {
-            new AlertDialog.Builder(this)
-                    .setTitle(I18n.t(I18n.alt("还没有启用的 caller key",
-                            "No enabled caller key")))
-                    .setMessage(I18n.t(I18n.alt(
+            PopDialogs.centerCard(this, ui,
+                    I18n.alt("还没有启用的 caller key", "No enabled caller key"), null,
+                    I18n.alt(
                             "隧道连上后，外部请求会被内核当成外部请求，必须凭 caller key 放行。"
                                     + "现在一个启用的 key 都没有，连上后所有请求都会被拒绝。\n\n"
                                     + "建议先去控制后台 → 网关 → 创建一个 key，再回来开隧道。",
                             "Once connected, external requests need a caller key, and none is "
                                     + "enabled right now, so every request would be refused.\n\n"
-                                    + "Create a key in Console → Gateway first, then come back.")))
-                    .setPositiveButton(I18n.t(I18n.alt("仍然启动", "Start anyway")),
-                            (d, w) -> startTunnel())
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
+                                    + "Create a key in Console → Gateway first, then come back."),
+                    I18n.alt("仍然启动", "Start anyway"), null, this::startTunnel,
+                    I18n.alt("取消", "Cancel"), null);
             return;
         }
         if (port == 3430 && !Prefs.lan(this)) {
-            new AlertDialog.Builder(this)
-                    .setTitle(I18n.t(I18n.alt("3430 需要局域网共享", "3430 needs LAN sharing")))
-                    .setMessage(I18n.t(I18n.alt(
+            PopDialogs.centerCard(this, ui,
+                    I18n.alt("3430 需要局域网共享", "3430 needs LAN sharing"), null,
+                    I18n.alt(
                             "控制台端口只在开启「局域网共享」后才响应外部请求。"
                                     + "要现在开启并重启网关吗？",
                             "The console port only answers external requests while LAN sharing "
-                                    + "is on. Enable it and restart the gateway now?")))
-                    .setPositiveButton(I18n.t(I18n.alt("开启并继续", "Enable and continue")),
-                            (d, w) -> {
-                                LanSync.set(this, true);
-                                GatewayService.restart(this);
-                                startTunnel();
-                            })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
+                                    + "is on. Enable it and restart the gateway now?"),
+                    I18n.alt("开启并继续", "Enable and continue"), null,
+                    () -> {
+                        LanSync.set(this, true);
+                        GatewayService.restart(this);
+                        startTunnel();
+                    },
+                    I18n.alt("取消", "Cancel"), null);
             return;
         }
         startTunnel();
@@ -375,59 +370,63 @@ public class TunnelActivity extends I18nActivity {
             return;
         }
         if (TunnelManager.downloaded(this)) {
-            new AlertDialog.Builder(this)
-                    .setTitle(I18n.t(I18n.alt("删除隧道程序？", "Delete the tunnel binary?")))
-                    .setMessage(I18n.t(I18n.alt(
+            PopDialogs.centerCard(this, ui,
+                    I18n.alt("删除隧道程序？", "Delete the tunnel binary?"), null,
+                    I18n.alt(
                             "会先停止隧道并删掉下载的 cloudflared（约 38 MB），下次要用需要重新下载。",
                             "The tunnel stops and the downloaded cloudflared (~38 MB) is removed; "
-                                    + "you can download it again later.")))
-                    .setPositiveButton(I18n.t(I18n.alt("删除", "Delete")), (d, w) -> {
+                                    + "you can download it again later."),
+                    I18n.alt("删除", "Delete"), null,
+                    () -> {
                         TunnelService.stop(this);
                         TunnelManager.delete(this);
                         refresh();
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
+                    },
+                    I18n.alt("取消", "Cancel"), null);
             return;
         }
         if (!TunnelManager.supported(this)) {
             alert(I18n.alt("不支持", "Not supported"), TunnelManager.unsupportedReason(this));
             return;
         }
-        new AlertDialog.Builder(this)
-                .setTitle(I18n.t(I18n.alt("下载隧道程序", "Download the tunnel binary")))
-                .setMessage(I18n.t(I18n.alt(
-                        "将从 GitHub 下载 cloudflared " + TunnelManager.VERSION
-                                + "（约 38 MB），并校验 SHA-256。\n\n"
+        PopDialogs.centerCard(this, ui,
+                I18n.alt("下载隧道程序", "Download the tunnel binary"),
+                "cloudflared " + TunnelManager.VERSION,
+                I18n.alt(
+                        "将从 GitHub 下载并校验 SHA-256，约 38 MB。\n\n"
                                 + "只在你想从别的设备或外网访问这台手机的网关时才需要。",
-                        "Downloads cloudflared " + TunnelManager.VERSION
-                                + " from GitHub (~38 MB) and verifies its SHA-256.\n\n"
+                        "Downloads ~38 MB from GitHub and verifies its SHA-256.\n\n"
                                 + "Only needed if you want to reach this phone's gateway from "
-                                + "another device or from outside your network.")))
-                .setPositiveButton(I18n.t(I18n.alt("下载", "Download")), (d, w) -> doDownload())
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+                                + "another device or from outside your network."),
+                I18n.alt("下载", "Download"), null, this::doDownload,
+                I18n.alt("取消", "Cancel"), null);
     }
 
     private void doDownload() {
         downloading = true;
         refresh();
-        final AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle(I18n.t(I18n.alt("正在下载…", "Downloading…")))
-                .setMessage(I18n.t(I18n.alt("0%", "0%")))
-                .setNegativeButton(I18n.t(I18n.alt("后台继续", "Run in background")), null)
-                .create();
-        dlg.show();
-        final TextView msg = dlg.findViewById(android.R.id.message);
+        final TextView[] pctText = new TextView[1];
+        final android.app.Dialog[] ref = new android.app.Dialog[1];
+        ref[0] = PopDialogs.centerCard(this, ui,
+                I18n.alt("正在下载隧道程序", "Downloading the tunnel binary"), null, null,
+                null,
+                box -> {
+                    pctText[0] = ui.text("0%", 15, M3.ON_SURFACE, true);
+                    box.addView(pctText[0]);
+                },
+                null,
+                I18n.alt("后台继续", "Run in background"), null);
         TunnelManager.download(this, (done, total) -> {
-            if (msg != null && total > 0) {
+            if (pctText[0] != null && total > 0) {
                 int pct = (int) Math.min(100, done * 100 / total);
-                msg.setText(pct + "%  ·  " + (done >> 20) + " / " + (total >> 20) + " MB");
+                pctText[0].setText(pct + "%  ·  " + (done >> 20) + " / " + (total >> 20) + " MB");
             }
         }, err -> {
             downloading = false;
             try {
-                dlg.dismiss();
+                if (ref[0] != null) {
+                    ref[0].dismiss();
+                }
             } catch (Throwable ignored) {
             }
             if (err == null) {
@@ -552,11 +551,8 @@ public class TunnelActivity extends I18nActivity {
     // ------------------------------------------------------------------
 
     private void alert(String title, String message) {
-        new AlertDialog.Builder(this)
-                .setTitle(I18n.t(title))
-                .setMessage(I18n.t(message))
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
+        PopDialogs.centerCard(this, ui, title, null, message,
+                I18n.alt("知道了", "OK"), null, null);
     }
 
     private void ToastCompat(String s) {
