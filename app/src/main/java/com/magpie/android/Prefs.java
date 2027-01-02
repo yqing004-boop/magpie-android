@@ -76,6 +76,12 @@ public final class Prefs {
     public static final String FX_RATE = "fx_rate";
     /** 按压缩动的触感反馈：默认开。有人不喜欢震动，给个总开关。 */
     public static final String HAPTIC = "haptic_feedback";
+    /** Cloudflare 隧道：token / 目标端口 / 是否保持运行 / 开机自启 / 公网地址。 */
+    public static final String TUNNEL_TOKEN = "tunnel_token";
+    public static final String TUNNEL_PORT = "tunnel_port";
+    public static final String TUNNEL_ENABLED = "tunnel_enabled";
+    public static final String TUNNEL_AUTOSTART = "tunnel_autostart";
+    public static final String TUNNEL_HOST = "tunnel_host";
     /** 脱敏总开关（壳自己的闸）：false = 已把三个子开关全写 false 到 magpie。 */
     public static final String MASK_MASTER = "mask_master";
     /** 关总闸前对 redact/redactPersonal/redactWords/redactKinds 的快照（JSON），恢复用。 */
@@ -1655,6 +1661,60 @@ public final class Prefs {
             value = "";
         }
         sp(ctx).edit().putString("shizuku_orig_" + key, value).apply();
+    }
+
+    // ------------------------------------------------------------------
+    // Cloudflare 隧道（named tunnel）
+    // ------------------------------------------------------------------
+
+    /**
+     * 隧道 token：用户从 Cloudflare 控制台复制的一整串。
+     *
+     * <p>只存在本机的 SharedPreferences 里，不上传、不写日志。
+     */
+    public static String tunnelToken(Context ctx) {
+        return sp(ctx).getString(TUNNEL_TOKEN, "");
+    }
+
+    public static void setTunnelToken(Context ctx, String token) {
+        sp(ctx).edit().putString(TUNNEL_TOKEN, token == null ? "" : token.trim()).apply();
+    }
+
+    /** 隧道指向的本机端口：3425 只服务模型接口，3430 还带控制台。 */
+    public static int tunnelPort(Context ctx) {
+        int p = sp(ctx).getInt(TUNNEL_PORT, 3425);
+        return p == 3430 ? 3430 : 3425;
+    }
+
+    public static void setTunnelPort(Context ctx, int port) {
+        sp(ctx).edit().putInt(TUNNEL_PORT, port == 3430 ? 3430 : 3425).apply();
+    }
+
+    /** 用户希望隧道保持运行（崩溃后据此决定要不要重连）。 */
+    public static boolean tunnelEnabled(Context ctx) {
+        return sp(ctx).getBoolean(TUNNEL_ENABLED, false);
+    }
+
+    public static void setTunnelEnabled(Context ctx, boolean on) {
+        sp(ctx).edit().putBoolean(TUNNEL_ENABLED, on).apply();
+    }
+
+    /** 开机自启（默认关：多数人只是临时远程用一下）。 */
+    public static boolean tunnelAutoStart(Context ctx) {
+        return sp(ctx).getBoolean(TUNNEL_AUTOSTART, false);
+    }
+
+    public static void setTunnelAutoStart(Context ctx, boolean on) {
+        sp(ctx).edit().putBoolean(TUNNEL_AUTOSTART, on).apply();
+    }
+
+    /** 用户自己填的公网地址（只用于显示/复制，不参与连接）。 */
+    public static String tunnelHost(Context ctx) {
+        return sp(ctx).getString(TUNNEL_HOST, "");
+    }
+
+    public static void setTunnelHost(Context ctx, String host) {
+        sp(ctx).edit().putString(TUNNEL_HOST, host == null ? "" : host.trim()).apply();
     }
 
     /** magpie's own key format: 16 random bytes, hex — see

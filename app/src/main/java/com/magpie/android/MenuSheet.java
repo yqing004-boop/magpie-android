@@ -1149,6 +1149,11 @@ public final class MenuSheet {
                 ThemeSwitch.recreate(act);
             } else {
                 sw.setChecked(false);
+                // 看板模式不启动本机网关，隧道也就没有可指向的对象：先停掉，
+                // 免得留下一个连着空端口的 cloudflared。
+                if (TunnelService.isRunning(act)) {
+                    TunnelService.stop(act);
+                }
                 dialog.dismiss();
                 DashboardSheet.show(act, ui, host);
             }

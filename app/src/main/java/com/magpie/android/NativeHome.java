@@ -2511,6 +2511,9 @@ public class NativeHome extends I18nActivity implements ChromeLoginSheet.Host {
             case 10: // MCP 技能服务
                 SkillMcpSheet.show(this, ui);
                 break;
+            case 12: // Cloudflare 隧道（命名隧道）
+                startActivity(new Intent(this, TunnelActivity.class));
+                break;
             case 8: // 运行条件（权限体检，仍可从被杀提示里进来）
                 RunConditions.show(this, ui, this::runMenuAction);
                 break;

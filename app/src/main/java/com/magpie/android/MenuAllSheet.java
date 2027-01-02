@@ -135,6 +135,9 @@ final class MenuAllSheet {
                 return "全部功能入口：网关、插件、更新、外观、诊断都在这里";
             case "dashboard":
                 return "连接电脑或别处部署的 Magpie：查看数据并修改远端配置；不启动本机网关";
+            case "tunnel":
+                return I18n.alt("把本机网关通过 Cloudflare 隧道开放到公网；程序按需下载，可随时删除",
+                        "Expose this phone's gateway through Cloudflare Tunnel; the binary is downloaded on demand");
             case "toolbox":
                 return "magpie 侧边栏「插件」分组里的工具页面（如模型指纹检测等），点开直接用";
             case "skillhub":
@@ -240,6 +243,15 @@ final class MenuAllSheet {
                                 Prefs.dashboardActive(act) ? "已开启" : "关闭",
                                 true, null, 0, 0, "看板模式", false)
                                 .withSub("连接电脑或别处部署的 Magpie：查看数据并修改远端配置；不启动本机网关")),
+                new Section(I18n.alt("远程访问", "Remote access"),
+                        new Item("tunnel", R.drawable.ic_globe,
+                                I18n.alt("Cloudflare 隧道", "Cloudflare Tunnel"),
+                                TunnelManager.statusLabel(act), false, null, 12, 0,
+                                "Cloudflare 隧道", true)
+                                .withSub(I18n.alt(
+                                        "把本机网关通过 Cloudflare 隧道开放到公网；程序按需下载，可随时删除",
+                                        "Expose this phone's gateway through Cloudflare Tunnel; "
+                                                + "the binary is downloaded on demand"))),
                 new Section("控制台",
                         Item.nav(KEY_CONSOLE, R.drawable.ic_monitor_cog, 0, 1, "打开控制后台"),
                         // 逃生口：旧版系统 WebView 渲染后台页会排版错乱，

@@ -118,6 +118,14 @@
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
             android:parentActivityName=".MainActivity" />
 
+        <!-- Cloudflare 隧道页：状态、下载、token、端口与启停 -->
+        <activity
+            android:name=".TunnelActivity"
+            android:exported="false"
+            android:label="Magpie"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+            android:parentActivityName=".MainActivity" />
+
         <!-- No foregroundServiceType is declared on purpose: GatewayService
              calls the two-argument startForeground(), and targetSdk 28 keeps
              the Android 14 type requirements from applying. -->
@@ -126,6 +134,17 @@
              specialUse 意为「不属于其它类型的常驻服务」，网关正是这种。 -->
         <service
             android:name=".GatewayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="@string/fgs_desc" />
+        </service>
+
+        <!-- Cloudflare 隧道（命名隧道）：只在用户打开时运行，关掉即停、不留常驻进程。
+             单独一个前台服务，复用同一套通知/重启做法。 -->
+        <service
+            android:name=".TunnelService"
             android:exported="false"
             android:foregroundServiceType="specialUse">
             <property

@@ -54,5 +54,19 @@ public final class BootReceiver extends BroadcastReceiver {
         } catch (Throwable t) {
             GatewayService.appendLog("开机广播拉起网关失败: " + t.getClass().getSimpleName());
         }
+
+        // Cloudflare 隧道：只在用户开过隧道、并且勾了开机自启时拉起。
+        // 看板模式下本机没有网关，隧道没有意义，直接跳过。
+        try {
+            if (Prefs.dashboardActive(ctx)) {
+                return;
+            }
+            if (Prefs.tunnelEnabled(ctx) && Prefs.tunnelAutoStart(ctx)) {
+                GatewayService.appendLog("开机广播：拉起 Cloudflare 隧道");
+                TunnelService.start(ctx);
+            }
+        } catch (Throwable t) {
+            GatewayService.appendLog("开机广播拉起隧道失败: " + t.getClass().getSimpleName());
+        }
     }
 }
